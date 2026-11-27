@@ -123,7 +123,7 @@ var BOOK='https://www.immoready.ch/booking-calendar/';
 var S={
  hauswartung:{nr:'01',area:'Betreuen',name:'Hauswartung',illu:'entrance',
   h1:'Hauswartung mit festem Ansprechpartner.',
-  intro:'Wir betreuen kleine und mittlere Wohnliegenschaften in Zürich und Aargau nach einem Leistungsumfang, den wir gemeinsam festlegen. Vom Kontrollrundgang über die Pflege der Aussenanlagen bis zur Meldung festgestellter Mängel.',
+  intro:'Wir betreuen kleine und mittlere Wohnliegenschaften in Zürich, Aargau und Zug nach einem Leistungsumfang, den wir gemeinsam festlegen. Vom Kontrollrundgang über die Pflege der Aussenanlagen bis zur Meldung festgestellter Mängel.',
   scope:[['Kontrollrundgänge','In vereinbarten Abständen prüfen wir Treppenhaus, Keller, Waschküche, Technikräume und Umgebung auf Auffälligkeiten.'],
    ['Treppenhaus und Gemeinschaftsflächen','Reinigung von Eingang, Treppenhaus, Lift, Kellergängen und Waschküche nach Reinigungsplan.'],
    ['Aussenpflege','Rasen, Hecken, Rabatten, Wege und Plätze – nach Pflegeplan über das Jahr.'],
@@ -136,7 +136,7 @@ var S={
    ['Können einzelne Leistungen später angepasst werden?','Ja. Der Leistungsumfang wird für jedes Objekt individuell vereinbart und kann bei Bedarf angepasst werden.'],
    ['Wer ist mein Ansprechpartner?','Ardit Gashi ist Ihr direkter Kontakt bei ImmoReady – telefonisch und per E-Mail.']],
   cta:'Hauswartung besprechen',mode:'laufend',book:['Offertbesprechung Hauswartung buchen','kostenlose-offerte-hauswartung'],
-  seo:['Hauswartung Zürich & Aargau | ImmoReady','Hauswartung für Mehrfamilienhäuser und STWEG in Zürich und Aargau: Kontrollrundgänge, Treppenhaus, Aussenpflege, kleiner Unterhalt. Jetzt Offerte anfragen.'],
+  seo:['Hauswartung Zürich, Aargau & Zug | ImmoReady','Hauswartung für Mehrfamilienhäuser und STWEG in Zürich, Aargau und Zug: Kontrollrundgänge, Treppenhaus, Aussenpflege, kleiner Unterhalt. Jetzt Offerte anfragen.'],
   rel:['gartenunterhalt','reinigung','leerstand']},
  sanitaer:{nr:'02',area:'Sanitär & Unterhalt',name:'Sanitär & Unterhalt',illu:'faucet',
   h1:'Sanitärarbeiten und Unterhalt in Bad und Küche.',
@@ -154,7 +154,7 @@ var S={
    ['Übernehmen Sie auch grössere Installationen?','Arbeiten, die über kleinere Sanitärarbeiten hinausgehen, koordinieren wir nach Absprache mit einer Fachfirma.']],
   note:'Das Anfrageformular ist nicht für Notfälle gedacht. Bei einem akuten Wasserschaden wenden Sie sich bitte direkt an einen Sanitär-Notdienst oder an Ihre Verwaltung.',
   cta:'Sanitäranfrage stellen',mode:'einzel',
-  seo:['Sanitärarbeiten & Unterhalt Zürich, Aargau | ImmoReady','Tropfende Armatur, Spülkasten, Siphon: Beschreiben Sie Ihr Sanitäranliegen und senden Sie ein Foto mit. ImmoReady klärt Umfang und Ausführung.'],
+  seo:['Sanitärarbeiten & Unterhalt Zürich, Aargau, Zug | ImmoReady','Tropfende Armatur, Spülkasten, Siphon: Beschreiben Sie Ihr Sanitäranliegen und senden Sie ein Foto mit. ImmoReady klärt Umfang und Ausführung.'],
   rel:['hauswartung','raeumung','reinigung']},
  gartenunterhalt:{nr:'03',area:'Betreuen',name:'Gartenunterhalt',illu:'garden',
   h1:'Gartenunterhalt – einmalig oder das ganze Jahr.',
@@ -170,7 +170,7 @@ var S={
   faq:[['Nehmen Sie den Grünabfall mit?','Ja, Schnittgut und Grünabfall führen wir ab und entsorgen ihn. Den Umfang halten wir in der Offerte fest.'],
    ['Was brauchen Sie für eine Offerte?','Die gewünschten Arbeiten, die ungefähre Rasenfläche in m² oder die Heckenlänge in Metern und wenn möglich ein paar Fotos.']],
   cta:'Gartenarbeiten anfragen',mode:'',
-  seo:['Gartenunterhalt Zürich & Aargau | ImmoReady','Rasenmähen, Heckenschnitt, Rabatten, Laub und Grünabfuhr – als Einzelauftrag oder regelmässige Gartenpflege in Zürich und Aargau.'],
+  seo:['Gartenunterhalt Zürich, Aargau & Zug | ImmoReady','Rasenmähen, Heckenschnitt, Rabatten, Laub und Grünabfuhr – als Einzelauftrag oder regelmässige Gartenpflege in Zürich, Aargau und Zug.'],
   rel:['hauswartung','reinigung','raeumung']},
  reinigung:{nr:'04',area:'Betreuen',name:'Reinigung',illu:'clean',
   h1:'Reinigung für Treppenhaus, Wohnung und Umzug.',
@@ -184,7 +184,7 @@ var S={
   faq:[['Was ist bei der Umzugsreinigung inbegriffen?','Den genauen Umfang halten wir in der Offerte fest – abgestimmt auf die Wohnung und die Anforderungen der Wohnungsübergabe.'],
    ['Wie früh sollte ich eine Umzugsreinigung anfragen?','Sobald Ihr Übergabetermin feststeht. So können wir den Termin besser einplanen.']],
   cta:'Reinigung anfragen',mode:'',book:null,
-  seo:['Reinigung & Umzugsreinigung Zürich, Aargau | ImmoReady','Unterhalts-, Treppenhaus-, Grund- und Umzugsreinigung in Zürich und Aargau. Beschreiben Sie Ihr Objekt und erhalten Sie eine Offerte.'],
+  seo:['Reinigung & Umzugsreinigung Zürich, Aargau, Zug | ImmoReady','Unterhalts-, Treppenhaus-, Grund- und Umzugsreinigung in Zürich, Aargau und Zug. Beschreiben Sie Ihr Objekt und erhalten Sie eine Offerte.'],
   rel:['raeumung','hauswartung','leerstand']},
  raeumung:{nr:'05',area:'Aufbereiten',name:'Räumung & Aufbereitung',illu:'room',
   h1:'Räumen, entsorgen, bereit machen.',
@@ -200,7 +200,7 @@ var S={
   faq:[['Können Sie nach der Räumung auch reinigen?','Ja. Räumung, Entsorgung und Grundreinigung lassen sich in einem Auftrag kombinieren.'],
    ['Was ist, wenn danach verkauft oder vermietet wird?','Wir bereiten die Räume vor und können anschliessend Fotos, Drohnenaufnahmen oder einen 360°-Rundgang erstellen.']],
   cta:'Räumung anfragen',mode:'einzel',book:['Offertbesprechung Aufbereitung buchen','kostenlose-offerte-aufbereitung'],
-  seo:['Räumung & Wohnungsaufbereitung Zürich, Aargau | ImmoReady','Wohnungen, Keller und Nebenräume räumen, entsorgen und für Vermietung oder Verkauf aufbereiten – in Zürich und Aargau.'],
+  seo:['Räumung & Wohnungsaufbereitung Zürich, Aargau, Zug | ImmoReady','Wohnungen, Keller und Nebenräume räumen, entsorgen und für Vermietung oder Verkauf aufbereiten – in Zürich, Aargau und Zug.'],
   rel:['reinigung','verkauf','leerstand']},
  leerstand:{nr:'06',area:'Betreuen',name:'Leerstandsmanagement',illu:'keys',
   h1:'Leerstand im Blick behalten.',
@@ -216,7 +216,7 @@ var S={
   faq:[['Wie erhalte ich Rückmeldungen?','Nach jedem Kontrollgang per E-Mail, bei Bedarf mit Fotos. Die Form stimmen wir mit Ihnen ab.'],
    ['Lässt sich das mit Aufbereitung und Vermarktung kombinieren?','Ja. Viele Leerstände enden mit einer Neuvermietung oder einem Verkauf. Wir können die Wohnung vorbereiten und präsentieren.']],
   cta:'Leerstandsbetreuung anfragen',mode:'laufend',book:['Offertbesprechung Leerstand buchen','kostenlose-offerte-leerstand-management'],
-  seo:['Leerstandsmanagement Zürich & Aargau | ImmoReady','Kontrollgänge, Zustandsmeldungen und Betreuung leerstehender Wohnungen und Häuser in Zürich und Aargau.'],
+  seo:['Leerstandsmanagement Zürich, Aargau & Zug | ImmoReady','Kontrollgänge, Zustandsmeldungen und Betreuung leerstehender Wohnungen und Häuser in Zürich, Aargau und Zug.'],
   rel:['raeumung','verkauf','hauswartung']},
  verkauf:{nr:'07',area:'Vermarkten',name:'Vermarktung & Vermittlung',illu:'facade2',
   h1:'Verkauf, Vermittlung und Bewertung.',
@@ -232,7 +232,7 @@ var S={
    ['Muss ich zuerst aufbereiten lassen?','Nein. Wenn es sinnvoll ist, schlagen wir es vor – die Entscheidung liegt bei Ihnen.']],
   cta:'Verkauf besprechen',mode:'',book:['Erstgespräch Verkauf & Vermittlung buchen','kostenlose-offerte-verkauf-vermittlung'],
   books:[['Termin Immobilienbewertung','kostenlose-immobilienbewertung-1']],
-  seo:['Immobilie verkaufen & bewerten Zürich, Aargau | ImmoReady','Verkauf, Vermittlung und Immobilienbewertung mit persönlicher Begleitung in Zürich und Aargau – auf Wunsch mit Aufbereitung und Präsentation.'],
+  seo:['Immobilie verkaufen & bewerten Zürich, Aargau, Zug | ImmoReady','Verkauf, Vermittlung und Immobilienbewertung mit persönlicher Begleitung in Zürich, Aargau und Zug – auf Wunsch mit Aufbereitung und Präsentation.'],
   rel:['fotografie','raeumung','leerstand']},
  fotografie:{nr:'08',area:'Vermarkten',name:'Immobilienpräsentation',illu:'drone',
   h1:'Ihre Immobilie wirkungsvoll präsentieren.',
@@ -247,7 +247,7 @@ var S={
    ['Wo finde ich die Termine für eine Offertbesprechung?','Für Drohnenfotografie und 360°-Rundgang können Sie direkt online einen Termin buchen.']],
   cta:'Aufnahmen anfragen',mode:'einzel',book:['Termin Drohnenfotografie buchen','kostenlose-offerte-drohnenfotografie'],
   books:[['Termin 360°-Rundgang','kostenlose-offerte-360-rundgang']],
-  seo:['Immobilienfotografie, Drohne & 360°-Rundgang | ImmoReady','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Liegenschaften in Zürich und Aargau.'],
+  seo:['Immobilienfotografie, Drohne & 360°-Rundgang | ImmoReady','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Liegenschaften in Zürich, Aargau und Zug.'],
   rel:['verkauf','raeumung','reinigung']}
 };
 var ORDER=['hauswartung','sanitaer','gartenunterhalt','reinigung','raeumung','leerstand','verkauf','fotografie'];
@@ -395,7 +395,7 @@ function renderService(key){
   var d=S[key], h='';
   h+='<section class="phead"><div class="wrap"><div>';
   h+='<p class="crumbs mono"><a href="#start">Start</a><span>/</span><a href="#leistungen">Leistungen</a><span>/</span><span>'+esc(d.name)+'</span></p>';
-  h+='<p class="k" style="margin-top:22px"><i class="ico" data-icon="'+(SICON[key]||'house')+'"></i><span class="mono">'+esc(d.name)+' · Zürich &amp; Aargau</span></p>';
+  h+='<p class="k" style="margin-top:22px"><i class="ico" data-icon="'+(SICON[key]||'house')+'"></i><span class="mono">'+esc(d.name)+' · Zürich, Aargau &amp; Zug</span></p>';
   h+='<h1>'+esc(d.h1).replace(/(\S+\s\S+)$/,'<b>$1</b>')+'</h1><p class="lead" style="color:#DAD8D0;max-width:46ch">'+esc(d.intro)+'</p>';
   h+='<div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#offerte" data-pre="'+key+'" data-mode="'+(d.mode||'')+'">'+esc(d.cta)+' <i class="a" aria-hidden="true"></i></a>';
   h+='<a class="btn ghost on-dark" href="#umfang-'+key+'">Leistungsumfang <i class="a" aria-hidden="true"></i></a></div></div>';
@@ -446,20 +446,20 @@ function fixOverview(){document.querySelectorAll('#overviewList a').forEach(func
 
 /* ---------------- Seitentitel ---------------- */
 var META={
- start:['ImmoReady – Hauswartung & Immobilienservice | Regensdorf, Zürich, Aargau','Familienbetrieb aus Regensdorf: Hauswartung, Sanitär-Unterhalt, Gartenpflege, Treppenhaus- und Umzugsreinigung, Räumung und Leerstand in Zürich und Aargau.'],
- hauswartung:['Hauswartung in Zürich und Aargau | ImmoReady','Hauswartung für Wohnliegenschaften: Kontrollrundgänge, Treppenhaus, Umgebung und kleinere Unterhaltsarbeiten – persönlich betreut aus Regensdorf.'],
- sanitaer:['Sanitär & Unterhalt | ImmoReady','Tropfende Armatur, undichter Siphon, Spülkasten: Wir klären kleinere Sanitär- und Unterhaltsarbeiten in Zürich und Aargau. Kein Notdienst.'],
- gartenunterhalt:['Gartenunterhalt und Gartenpflege | ImmoReady','Gartenpflege für Wohnliegenschaften in Zürich und Aargau: Rasen, Hecken, Beete und Umgebung – regelmässig oder einmalig.'],
- reinigung:['Reinigung: Treppenhaus, Unterhalt, Umzug | ImmoReady','Treppenhaus- und Unterhaltsreinigung, Grundreinigung sowie Umzugs- und Endreinigung bei der Wohnungsübergabe in Zürich und Aargau.'],
- raeumung:['Räumung & Aufbereitung | ImmoReady','Wohnungen, Keller und Estrich räumen, entsorgen und für Vermietung oder Verkauf aufbereiten – in Zürich und Aargau.'],
- leerstand:['Leerstandsmanagement | ImmoReady','Leere Wohnungen und Liegenschaften betreuen, kontrollieren und für die Wiedervermietung aufbereiten – in Zürich und Aargau.'],
- verkauf:['Vermarktung & Vermittlung | ImmoReady','Unterstützung bei Vermarktung und Vermittlung von Wohnungen und Liegenschaften in Zürich und Aargau.'],
- fotografie:['Immobilienpräsentation: Fotos, Drohne, 360° | ImmoReady','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Inserate in Zürich und Aargau.'],
- leistungen:['Leistungen rund um Ihre Liegenschaft | ImmoReady','Hauswartung, Sanitär & Unterhalt, Gartenunterhalt, Reinigung, Räumung, Leerstandsmanagement und Vermarktung in Zürich und Aargau.'],
- verwaltungen:['Liegenschaftsbetreuung für Verwaltungen | ImmoReady','Hauswartung, Garten, Reinigung und Unterhalt für kleine und mittlere Wohnliegenschaften – ein Ansprechpartner für Verwaltungen in Zürich und Aargau.'],
- ueber:['Über ImmoReady – Ardit Gashi | ImmoReady','ImmoReady ist ein Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich und Aargau. Ansprechpartner: Ardit Gashi, Fachmann Betriebsunterhalt EFZ.'],
+ start:['ImmoReady – Hauswartung & Immobilienservice | Zürich, Aargau, Zug','Familienbetrieb aus Regensdorf: Hauswartung, Sanitär-Unterhalt, Gartenpflege, Treppenhaus- und Umzugsreinigung, Räumung und Leerstand in Zürich, Aargau und Zug.'],
+ hauswartung:['Hauswartung in Zürich, Aargau und Zug | ImmoReady','Hauswartung für Wohnliegenschaften: Kontrollrundgänge, Treppenhaus, Umgebung und kleinere Unterhaltsarbeiten – persönlich betreut aus Regensdorf.'],
+ sanitaer:['Sanitär & Unterhalt | ImmoReady','Tropfende Armatur, undichter Siphon, Spülkasten: Wir klären kleinere Sanitär- und Unterhaltsarbeiten in Zürich, Aargau und Zug. Kein Notdienst.'],
+ gartenunterhalt:['Gartenunterhalt und Gartenpflege | ImmoReady','Gartenpflege für Wohnliegenschaften in Zürich, Aargau und Zug: Rasen, Hecken, Beete und Umgebung – regelmässig oder einmalig.'],
+ reinigung:['Reinigung: Treppenhaus, Unterhalt, Umzug | ImmoReady','Treppenhaus- und Unterhaltsreinigung, Grundreinigung sowie Umzugs- und Endreinigung bei der Wohnungsübergabe in Zürich, Aargau und Zug.'],
+ raeumung:['Räumung & Aufbereitung | ImmoReady','Wohnungen, Keller und Estrich räumen, entsorgen und für Vermietung oder Verkauf aufbereiten – in Zürich, Aargau und Zug.'],
+ leerstand:['Leerstandsmanagement | ImmoReady','Leere Wohnungen und Liegenschaften betreuen, kontrollieren und für die Wiedervermietung aufbereiten – in Zürich, Aargau und Zug.'],
+ verkauf:['Vermarktung & Vermittlung | ImmoReady','Unterstützung bei Vermarktung und Vermittlung von Wohnungen und Liegenschaften in Zürich, Aargau und Zug.'],
+ fotografie:['Immobilienpräsentation: Fotos, Drohne, 360° | ImmoReady','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Inserate in Zürich, Aargau und Zug.'],
+ leistungen:['Leistungen rund um Ihre Liegenschaft | ImmoReady','Hauswartung, Sanitär & Unterhalt, Gartenunterhalt, Reinigung, Räumung, Leerstandsmanagement und Vermarktung in Zürich, Aargau und Zug.'],
+ verwaltungen:['Liegenschaftsbetreuung für Verwaltungen | ImmoReady','Hauswartung, Garten, Reinigung und Unterhalt für kleine und mittlere Wohnliegenschaften – ein Ansprechpartner für Verwaltungen in Zürich, Aargau und Zug.'],
+ ueber:['Über ImmoReady – Ardit Gashi | ImmoReady','ImmoReady ist ein Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug. Ansprechpartner: Ardit Gashi, Fachmann Betriebsunterhalt EFZ.'],
  offerte:['Offerte anfragen | ImmoReady','Unverbindliche Offerte für Hauswartung, Sanitär, Garten, Reinigung, Räumung oder Vermarktung anfragen – mit einem kurzen Formular, unverbindlich und kostenlos.'],
- kontakt:['Kontakt | ImmoReady','ImmoReady erreichen: Telefon 076 340 44 01, E-Mail info.immoready@gmail.com. Einsatzgebiet Zürich und Aargau.'],
+ kontakt:['Kontakt | ImmoReady','ImmoReady erreichen: Telefon 076 340 44 01, E-Mail info.immoready@gmail.com. Einsatzgebiet Zürich, Aargau und Zug.'],
  impressum:['Impressum | ImmoReady','Impressum von ImmoReady.'],
  datenschutz:['Datenschutz | ImmoReady','Datenschutzerklärung von ImmoReady.'],
  umsetzung:['Umsetzungsmappe | ImmoReady Relaunch','Interne Übergabe zum Relaunch.']

@@ -374,9 +374,9 @@ def seo_head(d):
     url = seo.get('canonical')
     if not url:
         return ''
-    title = 'ImmoReady – Hauswartung & Immobilienservice | Regensdorf, Zürich, Aargau'
+    title = 'ImmoReady – Hauswartung & Immobilienservice | Zürich, Aargau, Zug'
     desc = ('Familienbetrieb aus Regensdorf: Hauswartung, Sanitär-Unterhalt, Gartenpflege, Treppenhaus- und Umzugsreinigung, '
-            'Räumung und Leerstand in Zürich und Aargau.')
+            'Räumung und Leerstand in Zürich, Aargau und Zug.')
     img = seo.get('ogImage', 'assets/img/hero.jpg')
     street, place = [x.strip() for x in c['address'].split(',', 1)] if not UNSPEC(c['address']) else ('', '')
     ld = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': f['brand'], 'url': url,

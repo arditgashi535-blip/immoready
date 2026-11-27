@@ -1,6 +1,6 @@
 // t24 – Fertigstellung Inhalte (Masterprompt «Familienbetrieb»)
 //  · WSF aus aktuellen Inhalten, Metadaten und Builds entfernt (sichtbarer Text, Titel, Beschreibungen, rise.json)
-//  · eigenständiger Abschnitt «Einsatzgebiet» entfernt; Zürich und Aargau im Einstieg, Kontakt und Footer
+//  · eigenständiger Abschnitt «Einsatzgebiet» entfernt; Zürich, Aargau und Zug im Einstieg, Kontakt und Footer
 //  · Startseite in der verlangten Reihenfolge; Rundgang optional (Abschnitt 6), h1 im Foto-Einstieg
 //  · Familienbetrieb auf Start- und Über-uns-Seite; Ardit Gashi sichtbar, kein künstliches Porträt
 //  · Karrierebanner: mailto mit Betreff, Hinweis auf E-Mail-Programm, keine Stellen, nicht im Offertformular; Footer-Link
@@ -57,9 +57,9 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
   ok(st.secs.indexOf('anfrage') > st.secs.indexOf('karriere') && st.secs[st.secs.length - 1] === 'anfrage', 'Häufige Fragen und Kontakt/Offerte am Schluss');
   ok(!st.region && !/Einsatzgebiet/.test(st.secs.join()), 'eigenständiger Abschnitt «Einsatzgebiet» entfernt');
   ok(JSON.stringify(st.nums) === JSON.stringify(['01', '02', '03', '04', '05', '06', '07']), 'Nummerierung lückenlos 01–07 (' + st.nums.join(',') + ')');
-  ok(/Zürich und Aargau/.test(st.hero) && /Zürich/.test(st.foot) && /Aargau/.test(st.foot) && /Zürich und Aargau/.test(st.finale), 'Zürich und Aargau kompakt im Einstieg, Kontaktbereich und Footer');
+  ok(/Zürich, Aargau und Zug/.test(st.hero) && /Zürich/.test(st.foot) && /Aargau/.test(st.foot) && /Zürich, Aargau und Zug/.test(st.finale), 'Zürich, Aargau und Zug kompakt im Einstieg, Kontaktbereich und Footer');
   ok(st.h1.length === 1 && st.h1[0] === 'einstieg', 'genau eine h1, im Foto-Einstieg');
-  ok(/Ihre Liegenschaft\.\s*Unsere Verantwortung\./.test(st.hero) && /Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich und Aargau\./.test(st.hero) && /Offerte anfragen/.test(st.hero) && /Gebäude entdecken/.test(st.hero), 'Einstieg mit Überschrift, Beschreibung und zwei Aktionen');
+  ok(/Ihre Liegenschaft\.\s*Unsere Verantwortung\./.test(st.hero) && /Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug\./.test(st.hero) && /Offerte anfragen/.test(st.hero) && /Gebäude entdecken/.test(st.hero), 'Einstieg mit Überschrift, Beschreibung und zwei Aktionen');
   const tour = await p.evaluate(() => { const r = document.getElementById('reise'); return { h: r.querySelector('#h-hero').textContent, tag: r.querySelector('.jr-tag').textContent, skip: r.querySelector('.jr-skip-a').getAttribute('href') }; });
   ok(/Leistungen am Gebäude entdecken/.test(tour.h) && /Illustrative Visualisierung/.test(tour.tag) && tour.skip === '#ablauf', 'Rundgang: «Leistungen am Gebäude entdecken», als Illustration gekennzeichnet, «Tour überspringen» führt zum Ablauf');
 

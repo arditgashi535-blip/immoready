@@ -1,5 +1,5 @@
 // t25 – Premium-Durchgang «realistische 3D-Gebäudereise»
-//  · Einstieg: Überschrift, Beschreibung, «Offerte anfragen» und «Gebäude entdecken» (→ Rundgang), Zürich und Aargau sichtbar
+//  · Einstieg: Überschrift, Beschreibung, «Offerte anfragen» und «Gebäude entdecken» (→ Rundgang), Zürich, Aargau und Zug sichtbar
 //  · «Gebäude entdecken» startet den 3D-Rundgang erst beim Erreichen (verzögerter Start), das Foto ist sofort da
 //  · Aktionen: sichtbare .btn mind. 48 px hoch; dekorative Pfeile aria-hidden; Navigation als Link, Aktion als Button
 //  · Hover-Rückmeldung nur mit feinem Zeiger, ohne Verschiebung (kein Magnet-Effekt); bei «Bewegung reduzieren» keine Transformation
@@ -28,7 +28,7 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
         jr: !!window.__jr, h1n: document.querySelectorAll('[data-page="start"] h1').length, h1all: [...document.querySelectorAll('[data-page]')].map(pg => pg.querySelectorAll('h1').length) };
     });
     ok(/^Ihre Liegenschaft\. Unsere Verantwortung\.$/i.test(h.h1), 'h1 «Ihre Liegenschaft. Unsere Verantwortung.» (' + h.h1 + ')');
-    ok(h.sub === 'Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich und Aargau.', 'Beschreibung wie vorgegeben, Zürich und Aargau im Einstieg');
+    ok(h.sub === 'Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug.', 'Beschreibung wie vorgegeben, Zürich, Aargau und Zug im Einstieg');
     ok(h.a.length === 2 && h.a[0][0] === 'Offerte anfragen' && h.a[0][1] === '#offerte' && h.a[1][0] === 'Gebäude entdecken' && h.a[1][1] === '#reise', 'Aktionen «Offerte anfragen» → #offerte, «Gebäude entdecken» → #reise');
     ok(h.h1n === 1 && h.h1all.every(n => n <= 1), 'genau eine h1 auf der Startseite, höchstens eine je Seite');
     ok(!h.jr, 'Rundgang beim Laden noch nicht gestartet (3D erst bei Annäherung)');

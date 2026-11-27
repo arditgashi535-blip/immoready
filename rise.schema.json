@@ -136,7 +136,8 @@
           "items": {
             "enum": [
               "Zürich",
-              "Aargau"
+              "Aargau",
+              "Zug"
             ]
           },
           "uniqueItems": true

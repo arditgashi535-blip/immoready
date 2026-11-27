@@ -20,7 +20,7 @@
     "role": "Inhaber",
     "qualifications": ["Fachmann Betriebsunterhalt EFZ"],
     "businessType": "Familienbetrieb",
-    "area": ["Zürich", "Aargau"],
+    "area": ["Zürich", "Aargau", "Zug"],
     "company": {
       "status": "einzelunternehmen",
       "statusNote": "Livegang als Einzelunternehmen (Entscheid und Angaben des Inhabers, 08.11.2026). GmbH weiterhin geplant; öffentlich erst als GmbH auftreten, wenn die Eintragung bestätigt ist. Bis dahin keine Rechtsform «GmbH» nennen.",
@@ -67,7 +67,7 @@
     "canonical": "https://headless-nvjfhfnkngv-infoimmoready-140d.wix-site-host.com/",
     "canonicalAfterDomainSwitch": "https://www.immoready.ch/",
     "ogImage": "assets/img/hero.jpg",
-    "areaServed": ["Kanton Zürich", "Kanton Aargau"],
+    "areaServed": ["Kanton Zürich", "Kanton Aargau", "Kanton Zug"],
     "note": "canonical beim Domainwechsel auf canonicalAfterDomainSwitch setzen (docs/DOMAINWECHSEL.md)"
   },
   "legal": {
