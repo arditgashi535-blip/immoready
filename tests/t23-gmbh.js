@@ -43,7 +43,16 @@ const visible = () => document.body.innerText.replace(/­/g, '');
   const RD = fs.mkdtempSync(path.join(require('os').tmpdir(), 'ir-release-'));
   const rb = spawnSync('python3', ['build.py', '--release'], { cwd: ROOT, encoding: 'utf8', env: Object.assign({}, process.env, { IR_DIST: RD }) });
   const lc = spawnSync('python3', ['tools/rise.py', '--launch'], { cwd: ROOT, encoding: 'utf8' });
-  const ready = lc.status === 0;
+  /* Cinematic Final: Freigabe je Release. Ohne neue Freigabe entsteht nur ein Kandidat (prüfbar), veröffentlichen ist gesperrt. */
+  const RISEJ = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
+  const approved = !!(RISEJ.release && RISEJ.release.approved && RISEJ.release.approvedOn);
+  const cdn = spawnSync('python3', ['tools/cdn-release.py', '0'.repeat(40)], { cwd: ROOT, encoding: 'utf8' });
+  if (!approved) {
+    ok(lc.status !== 0 && /Release «[a-z0-9-]+» nicht ausdrücklich freigegeben/.test(lc.stdout + lc.stderr), 'Launch-Prüfung: neues Release nicht freigegeben – die frühere Livegang-Freigabe gilt nicht');
+    ok(rb.status === 0 && /Release-KANDIDAT/.test(rb.stdout), 'Release-Kandidat wird gebaut und ist als nicht freigegeben gekennzeichnet');
+    ok(cdn.status !== 0 && /keine CDN-Fassung ohne Freigabe/.test(cdn.stdout + cdn.stderr) && !fs.existsSync(path.join(ROOT, 'dist-release/cdn')), 'Veröffentlichungsdateien (CDN-Fassung) werden ohne Freigabe nicht erzeugt');
+  } else ok(lc.status === 0, 'Launch-Prüfung: Release freigegeben');
+  const ready = rb.status === 0;
   if (ready) {
     ok(rb.status === 0, 'Release-Build läuft durch (Freigabe vorhanden)' + (rb.status ? ': ' + (rb.stdout + rb.stderr).slice(-300) : ''));
     const rs = fs.readFileSync(path.join(RD, 'site/index.html'), 'utf8'), rj = fs.readFileSync(path.join(RD, 'site/site.js'), 'utf8');

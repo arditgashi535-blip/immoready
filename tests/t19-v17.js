@@ -72,7 +72,7 @@ const launch = () => chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executa
     ok(f.over.length === 0 && f.cols === (w < 375 ? 1 : 2), `${w} px: Leistungskarten ${f.cols}-spaltig, kein Text läuft über${f.over.length ? ' (' + f.over.join(', ') + ')' : ''}`);
     ok(f.seg.length === 2 && Math.min(...f.seg) >= 44 && f.formFirst, `${w} px: «Einmalig / Regelmässig» als Segmentwahl (${f.seg.map(Math.round).join('/')} px), Formular vor den Kontaktangaben`);
     // ganze Karte klickbar (Klick auf den Text), ausgewählter Zustand sichtbar
-    await p.locator('#fs_leistung .opt', { hasText: 'Immobilien' }).click({ position: { x: 40, y: 12 } });
+    await p.locator('#fs_leistung .opt', { hasText: 'Fotografie' }).click({ position: { x: 40, y: 12 } });
     await p.locator('.opts.seg .opt', { hasText: 'Regelmässig' }).click(); await p.waitForTimeout(450);
     const sel = await p.evaluate(() => ({ l: document.querySelector('input[name="leistung"]:checked')?.value, a: document.querySelector('input[name="auftrag"]:checked')?.value,
       bg: getComputedStyle(document.querySelector('input[name="auftrag"]:checked + span')).backgroundColor }));

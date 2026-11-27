@@ -29,7 +29,7 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
     });
     ok(/^Ihre Liegenschaft\. Unsere Verantwortung\.$/i.test(h.h1), 'h1 «Ihre Liegenschaft. Unsere Verantwortung.» im Gebäude-Einstieg (' + h.h1 + ')');
     ok(h.first === 'reise' && !h.hero && h.img, 'erster Bildschirm = interaktives Gebäude (Stationsbild sofort geladen), kein vorgelagertes Foto');
-    ok(h.a.length === 2 && h.a[0][0] === 'Gebäude betreten' && h.a[1][0] === 'Leistung direkt wählen' && h.a[1][1] === '#leistungswelt', 'Aktionen «Gebäude betreten» und «Leistung direkt wählen» → #leistungswelt');
+    ok(h.a.length === 2 && h.a[0][0] === 'Gebäude betreten' && h.a[1][0] === 'Für Verwaltungen' && h.a[1][1] === '#verwaltungen', 'Aktionen «Gebäude betreten» und «Für Verwaltungen»');
     ok(h.h1n === 1 && h.h1all.every(n => n <= 1), 'genau eine h1 auf der Startseite, höchstens eine je Seite');
     /* 2 Aktionen */
     const btn = await p.evaluate(() => {
@@ -60,7 +60,7 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
     const nav = await p.evaluate(() => [...document.querySelectorAll('#reise .jr-nav button')].map(b => b.textContent.trim()));
     ok(st.length === 6 && nav.length === 6, '6 Stationen, 6 Navigationspunkte');
     ok(st.every(s => s.h.trim() && s.k.trim()), 'jede Station mit Überzeile und Titel');
-    ok(/ImmoReady/.test(st[0].k), 'Station 1: Einstieg mit Marke');
+    ok(/Professionelle Liegenschaftsbetreuung/.test(st[0].k), 'Station 1: Überzeile «Professionelle Liegenschaftsbetreuung»');
     ok(st[2].pre.includes('hauswartung') && st[2].pre.includes('technik'), 'Eingang/Treppenhaus: Hauswartung und technischer Unterhalt anfragbar');
     ok(['aufbereitung', 'renovation'].every(k => st[3].pre.includes(k)) && !st.flatMap(x => x.pre).some(k => /reinigung|raeumung|leerstand/.test(k)), 'Wohnung: Immobilienaufbereitung, Reparaturen; gestrichene Leistungen nirgends');
     ok(st[4].pre.includes('sanitaer'), 'Bad: Sanitär');

@@ -1,8 +1,30 @@
-# Higgsfield – Produktionsliste «Cinematic» (zur einmaligen Freigabe)
+# Higgsfield – Produktionsübersicht «Cinematic Final»
 
-Stand 27.11.2026. **Nichts generiert.** Der Higgsfield-Konnektor dieser Arbeitsumgebung kann laut eigener Beschreibung nur lesen
-(«This connector cannot generate media»). Geprüft: Guthaben **10 Credits**, Plan **ultra**, bisher **0 Generierungen**.
-Ersetzt und erweitert `docs/HIGGSFIELD-PROMPTS.md`.
+Stand 27.11.2026. **Erzeugte Assets: 0 · verbrauchte Credits: 0.** Die visuelle Produktion ist **nicht abgeschlossen**.
+
+## Blocker und geprüfte Wege
+
+| Weg | Ergebnis der Prüfung |
+|---|---|
+| 1 Higgsfield-Konnektor | Werkzeuge: `models_list`, `models_get`, `balance`, `show_generations`, `list_workspaces`, `workspace_select`, Import eines vorhandenen Videos. **Kein Werkzeug zum Generieren** (Eigenbeschreibung: «cannot generate media»). Guthaben 10 Credits, Plan ultra, 0 bisherige Generierungen |
+| 2 Offizielle Schnittstelle | `higgsfield.ai` und `docs.higgsfield.ai` sind aus dieser Arbeitsumgebung nicht erreichbar (Netzfreigabe fehlt). API-Nutzung wäre möglicherweise getrennt vom Abo zu bezahlen – nicht prüfbar, deshalb nicht verfolgt |
+| 3 Claude in Chrome (**gewählter Weg**) | Braucht Ihren verbundenen Computer. Stand: **kein Computer verbunden** (mehrfach geprüft). Nötige Aktion: Claude-Desktop-App → Einstellungen → Claude Code → Remote Control einschalten, in Chrome bei Higgsfield anmelden, dann Bescheid geben |
+| 4 Manuelle Produktion | Vorbereitet: `docs/higgsfield-paket/` mit 7 Referenzbildern und `AUFTRAEGE.md` (32 nummerierte Aufträge mit Modell, Einstellungen, Prompt, Zieldatei) |
+
+**Unlimited:** `seedance_2_5` und `gpt_image_2_6` tragen im Katalog `supports_unlim`. Ob ein Auftrag wirklich 0 Credits kostet, zeigt nur
+die Higgsfield-Oberfläche vor dem Start – das ist bei jedem Auftrag zu prüfen (sonst nicht starten).
+
+## Was technisch bereitsteht (ohne weitere Programmierung)
+
+- **Medienrundgang**: Sobald zu allen 7 Bereichen `assets/tour-media/<bereich>.jpg` und `<bereich>-hoch.jpg` vorliegen, ersetzt er
+  beim nächsten `python3 build.py` automatisch den 3D-Rundgang (Bereiche: aussen, garten, eingang, treppenhaus, wohnung, bad, technik).
+  Übergangsvideos `assets/tour-media/<von>-<nach>.mp4` werden automatisch abgespielt (überspringbar). Geprüft mit Prüfbildern: t35.
+- **Wasserhahn / Technikraum**: `assets/media/sanitaer.mp4` (+ `sanitaer-repariert.jpg`) und `assets/media/technik.mp4` ersetzen
+  Foto bzw. Schema; die programmierte Tropfenanimation entfällt dann (kein doppelter Tropfen).
+- **Leistungsbilder**: `assets/photos/<id>.jpg` ersetzt das Canva-Bild; Stand je Fläche: `docs/cinematic/BILDER.md`
+  (`python3 tools/bild-inventar.py`, heute 16 offen).
+
+Die folgenden Abschnitte sind die ursprüngliche Planung (Prompts und Parameter); massgebend für die Produktion ist `docs/higgsfield-paket/AUFTRAEGE.md`.
 
 ## Kosten
 

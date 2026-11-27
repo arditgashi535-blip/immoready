@@ -266,9 +266,11 @@ def photos(h):
     ph = json.loads(h[i + 7:j + 1])
     alt, pos, tag, src = {}, {}, {}, {}
     for sl in PHOTOS:
-        real = sl['status'] in ('eigen', 'stock') and not sl['file'].startswith('[') and os.path.exists(sl['file'])
+        # Datei aus rise.json oder – für KI-Bilder aus Higgsfield – assets/photos/<id>.jpg; KI-Bilder behalten die Kennzeichnung
+        fn = sl['file'] if not sl['file'].startswith('[') else os.path.join('assets/photos', sl['id'] + '.jpg')
+        real = sl['status'] in ('eigen', 'stock', 'ki-symbolbild') and os.path.exists(fn) and (sl['status'] != 'ki-symbolbild' or 'Higgsfield' in sl.get('source', ''))
         if real:
-            ph[sl['id']] = _photo_uri(sl['file'])
+            ph[sl['id']] = _photo_uri(fn)
         elif sl.get('interim'):
             ph[sl['id']] = ph[sl['interim']]
         else:
@@ -278,7 +280,7 @@ def photos(h):
             pos[sl['id']] = sl['pos']
         else:
             src[sl['id']] = sl['interim']
-        tag[sl['id']] = '' if (real and sl['status'] == 'eigen') else ('Symbolbild' if real else 'Symbolbild (KI)')
+        tag[sl['id']] = '' if (real and sl['status'] == 'eigen') else ('Symbolbild' if (real and sl['status'] == 'stock') else 'Symbolbild (KI)')
     return (h[:i] + 'var PH=' + json.dumps(ph) + ';var PHSLOT=' + json.dumps({'alt': alt, 'pos': pos, 'tag': tag, 'src': src}, ensure_ascii=False) + h[j + 1:])
 
 

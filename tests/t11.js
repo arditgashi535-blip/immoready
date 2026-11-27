@@ -9,7 +9,7 @@ ok(pre[0]&&pre[1]>0&&pre[2]==='visible'&&pre[3]===6,'Standbild, Überschrift und
 /* Fertigstellung: Der Rundgang ist Abschnitt 6 der Startseite; die 3D-Szene startet, sobald er in den Sichtbereich kommt (blockiert den Seitenstart nicht) */
 await p.waitForTimeout(2500);
 const lz=await p.evaluate(()=>({jr:!!window.__jr,ready:document.getElementById('reise').classList.contains('jr-ready'),top:Math.round(document.getElementById('reise').getBoundingClientRect().top),vh:innerHeight}));
-ok(!lz.jr&&!lz.ready&&lz.top>lz.vh*2.5,'Seitenstart ohne 3D-Last: Szene startet nicht, solange der Rundgang weit unterhalb liegt '+JSON.stringify(lz));
+ok(lz.top<lz.vh*0.5,'Gebäude ist der erste Bildschirm (Cinematic): Rundgang beginnt direkt unter dem Kopf, 3D startet ohne Ladebildschirm '+JSON.stringify(lz));
 await p.evaluate(()=>document.getElementById('reise').scrollIntoView({block:'start',behavior:'instant'}));
 await p.waitForFunction(()=>window.__jr===true&&document.getElementById('reise').classList.contains('jr-ready'),null,{timeout:60000}).catch(()=>{});
 ok(await p.evaluate(()=>window.__jr===true&&document.getElementById('reise').classList.contains('jr-ready')),'3D-Szene gestartet (WebGL), sobald der Rundgang sichtbar ist');
@@ -35,7 +35,7 @@ await p.waitForTimeout(WI.idleMs+1500);const i0=await p.evaluate(()=>window.__ra
 await at(0.02,300);await p.click('.jr-nav button[data-go="4"]');ok(await stIs('bad',15000),'Stationsnavigation (Maus): Sprung zum Bad');await p.waitForTimeout(1500);
 await p.focus('.jr-nav button[data-go="1"]');await p.keyboard.press('Enter');ok(await stIs('garten',15000),'Stationsnavigation (Tastatur): Sprung zum Garten');await p.waitForTimeout(1500);
 await at(0.02,300);await stIs('aussen');await p.click('.jr-st0 [data-go="1"]');ok(await stIs('garten',15000),'«Gebäude entdecken» startet die Fahrt');await p.waitForTimeout(1500);
-await at(0.3,600);await p.click('.jr-skip-a');let sk=true;try{await p.waitForFunction(()=>{const r=document.getElementById('ablauf').getBoundingClientRect();return r.top<innerHeight*0.6&&r.bottom>0},null,{timeout:15000})}catch(e){sk=false}ok(sk,'«Tour überspringen» führt zum nächsten Abschnitt (Ablauf) und überspringt die Fahrt');await p.waitForTimeout(1500);
+await at(0.3,600);await p.click('.jr-skip-a');let sk=true;try{await p.waitForFunction(()=>{const r=document.getElementById('leistungswelt').getBoundingClientRect();return r.top<innerHeight*0.6&&r.bottom>0},null,{timeout:15000})}catch(e){sk=false}ok(sk,'«Tour überspringen» führt zum nächsten Abschnitt (Leistungen) und überspringt die Fahrt');await p.waitForTimeout(1500);
 await at(0.59,100);await stIs('wohnung');await p.waitForTimeout(500);await p.click('.jr-st.on [data-choice="renovation"]');await p.waitForTimeout(200);await p.click('.jr-st.on .btn[data-pre]');await p.waitForTimeout(500);ok(await p.evaluate(()=>location.hash==='#offerte'&&document.getElementById('leistung_renovation').checked),'Station «Wohnung» → Anfrage mit vorgewählter Renovation');
 await p.evaluate(()=>{location.hash='start'});await p.waitForTimeout(500);
 await p.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'}));await p.waitForTimeout(1200);const m0=await p.evaluate(()=>window.__rafN);await p.waitForTimeout(1000);const m1=await p.evaluate(()=>window.__rafN);ok(m1-m0<=2,'Szene pausiert ausserhalb des Sichtbereichs');

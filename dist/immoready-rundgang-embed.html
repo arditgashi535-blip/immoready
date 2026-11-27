@@ -2147,8 +2147,8 @@ body.hdr-compact .hdr{background:var(--ivory)}
 .partner-list li{padding:16px 0 16px 28px;border-bottom:1px solid var(--line-d);color:var(--ivory);position:relative}
 .partner-list li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--lime)}
 @media (max-width:860px){.partner-grid{grid-template-columns:minmax(0,1fr)}}
-.fseo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.82rem}.fseo a{color:var(--stone-d);text-decoration:none}.fseo a:hover{color:var(--ivory)}
-.fpartner{margin-top:18px;font-size:.88rem;color:var(--stone-d)}.fpartner a{color:var(--ivory)}
+.fseo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.82rem}.fseo a{color:var(--stone);text-decoration:underline;text-underline-offset:3px}.fseo a:hover{color:var(--ink)}
+.fpartner{margin-top:18px;font-size:.88rem;color:var(--stone)}.fpartner a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* Seite «Für Verwaltungen» */
 .vt{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
 .vt li{display:grid;gap:6px;padding:20px 0;border-top:1px solid var(--line)}
@@ -2222,6 +2222,7 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
   .jr-static .jr-st0 .hx-kicker{margin-bottom:6px}
   .jr-static .jr-st0 .hx-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
   .jr-static .jr-st0 .hx-ctas .btn{justify-content:center;padding-inline:12px;min-height:48px}
+  @media (max-width:359px){.jr-static .jr-st0 .hx-ctas,.mt-acts{grid-template-columns:minmax(0,1fr)}}
 }
 
 /* ===================== Medienrundgang (.mt) – fotorealistische Bilder, Übergangsvideos, Hotspots ===================== */

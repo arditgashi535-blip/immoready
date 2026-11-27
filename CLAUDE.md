@@ -72,6 +72,15 @@ Technikraum als gekennzeichnete Schema-Illustration, Vorher-Nachher-Regler (Wohn
 Nur sichtbar = aktiv (IntersectionObserver), «Bewegung reduzieren» = ruhig. Higgsfield-Produktion: `docs/HIGGSFIELD-PRODUKTION.md`.
 SEO-Seiten (Release): `tools/seo-pages.py`, 7 Leistungsseiten, keine Standortseiten. Bericht: `IMMOREADY_OPTIMIZATION_REPORT.md`.
 
+**Cinematic Final (27.11.2026):** Freigabe je Release in `rise.json → release` (`release_check`; `--launch` und `tools/cdn-release.py`
+sperren, `build.py --release` baut nur den Kandidaten). `dist-release/cdn/` ist nicht mehr im Repo (Live-Stand 09.11.:
+`docs/rollback/live-2026-11-09/`); Konsistenz: `python3 tools/release-check.py`. **Medienrundgang** `src/tour/tour-media.js` +
+`rise.json → tour.media` (`media_files`, `media_markup`): ersetzt den 3D-Rundgang, sobald zu allen 7 Szenen
+`assets/tour-media/<key>.jpg` und `-hoch.jpg` vorliegen (Übergänge `<von>-<nach>.mp4`); `IR_MEDIA`/`IR_NO_MEDIA`/`IR_LIVEMEDIA` für Tests.
+Videos der Leistungen: `assets/media/sanitaer|technik.mp4` (`LIVEV`). Higgsfield-Bilder: `assets/photos/<id>.jpg` + `source` «Higgsfield …».
+Verwaltungsformular `buildVw()` in `p3c` (`#verwaltungsanfrage`). Stand der Bilder: `python3 tools/bild-inventar.py`;
+Produktionspaket: `python3 tools/higgsfield-paket.py`. Prüfung: t35.
+
 **Premium (16.10.2026):** Einstieg «Ihre Liegenschaft. / Unsere Verantwortung.», «Gebäude entdecken» → `#reise`. Tokens `--page-max/--page-gutter/--space-section/--radius-media/--dur-*` (Schicht «V14 Premium» in `p1`; `--max`/`--gut` zeigen darauf). Aktionen ≥ 48 px, Hover nur als Schatten (keine Verschiebung). Pixelbudget im Kern (`opts.maxPixels`, 2 Mio.). Videos «Im Alltag» vor `#reise` aus `rise.json → assets.videos` (`videos_markup`, nur mit Datei öffentlich, Stock = «Symbolvideo» mit Nachweis). Aufnahme: `npm run aufnahme`, Abnahme: `node tools/abnahme-premium.js` + `python3 tools/abnahme-premium-collage.py`. Prüfbuild in anderem Ordner: `IR_RISE=<json> IR_DIST=<ordner> python3 build.py`.
 
 **Korrektur 3D-Reise (16.10.2026):** Route seit V17 unverändert zusammenhängend (jetzt 32 Stützpunkte: neuer Schwenk p 0,405 auf den
