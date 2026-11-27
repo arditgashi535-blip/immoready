@@ -392,9 +392,9 @@ def seo_head(d):
     url = seo.get('canonical')
     if not url:
         return ''
-    title = 'ImmoReady – Hauswartung & Immobilienservice | Zürich, Aargau, Zug'
-    desc = ('Familienbetrieb aus Regensdorf: Hauswartung, Sanitär-Unterhalt, Gartenpflege, Treppenhaus- und Umzugsreinigung, '
-            'Räumung und Leerstand in Zürich, Aargau und Zug.')
+    title = 'ImmoReady – Hauswartung & Liegenschaftsbetreuung | Zürich, Aargau, Zug'
+    desc = ('Hauswartung, technischer Gebäudeunterhalt, Gartenunterhalt, Sanitärarbeiten, Kleinreparaturen und Immobilienaufbereitung '
+            'für Verwaltungen und Eigentümer in Zürich, Aargau und Zug.')
     img = seo.get('ogImage', 'assets/img/hero.jpg')
     street, place = [x.strip() for x in c['address'].split(',', 1)] if not UNSPEC(c['address']) else ('', '')
     ld = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': f['brand'], 'url': url,
@@ -409,7 +409,9 @@ def seo_head(d):
     tags = ['<link rel="canonical" href="%s">' % _e(url),
             # Startbild früh laden: Verbindung zum Auslieferungsnetz vorab öffnen, Bild mit Handy-Variante vorladen
             '<link rel="preconnect" href="https://cdn.jsdelivr.net">',
-            '<link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero.webp 1200w" imagesizes="100vw" fetchpriority="high">', 
+            # Einstieg = erstes Stationsbild des Gebäudes (quer bzw. hoch), sofort sichtbar, 3D lädt erst danach
+            '<link rel="preload" as="image" href="assets/tour/station-01-aussen.webp" media="(min-width:701px)" fetchpriority="high">',
+            '<link rel="preload" as="image" href="assets/tour/station-01-aussen-hoch.webp" media="(max-width:700px)" fetchpriority="high">',
             '<meta property="og:type" content="website">', '<meta property="og:locale" content="de_CH">',
             '<meta property="og:site_name" content="ImmoReady">',
             '<meta property="og:title" content="%s">' % _e(title), '<meta property="og:description" content="%s">' % _e(desc),
@@ -498,6 +500,8 @@ def _cta(c, inline_arrow, small):
         return '<a class="btn ghost" href="#reise" data-go="%d">%s %s</a>' % (c['goTo'], _e(c['label']), a)
     if c.get('contact'):
         return '<a class="btn ghost" href="#kontakt" data-contact>%s %s</a>' % (_e(c['label']), a)
+    if c.get('href'):  # normale Seitenverknüpfung (z. B. «Für Verwaltungen», «Leistung direkt wählen»)
+        return '<a class="btn%s" href="%s">%s %s</a>' % (' ghost' if c.get('ghost') else '', _e(c['href']), _e(c['label']), a)
     cls = 'btn' + ('' if c.get('primary') or not small else ' sm') + (' ghost' if c.get('ghost') else '')
     attrs = ' data-primary' if c.get('primary') else ''
     if c.get('service'):
@@ -510,10 +514,10 @@ def _cta(c, inline_arrow, small):
 def _cmp(s, t):
     """Vergleich «Vorher / Nachher» und Regler «Reinigungsfortschritt» (Tastatur und Touch, kein Autoplay)."""
     lab = ', '.join(z['label'] for z in t['cleaning']['zones'] if z['st'] == s['key'])
-    return ('<div class="jr-cmp" role="group" aria-label="Reinigung vergleichen: %s">'
+    return ('<div class="jr-cmp" role="group" aria-label="Zustand vergleichen: %s">'
             '<button type="button" class="jr-cmpb" data-cmp="0" aria-pressed="false">Vorher</button>'
             '<button type="button" class="jr-cmpb" data-cmp="1" aria-pressed="false">Nachher</button>'
-            '<label class="jr-cmpr"><span>Reinigungsfortschritt</span><input type="range" min="0" max="100" step="5" value="100" data-cmpr></label>'
+            '<label class="jr-cmpr"><span>Pflegefortschritt</span><input type="range" min="0" max="100" step="5" value="100" data-cmpr></label>'
             '<p class="jr-cmpn">Illustration eines Arbeitsablaufs, kein Kundenergebnis.</p></div>') % _e(lab)
 
 
@@ -555,8 +559,9 @@ def tour_markup(d, still_src, inline_arrow=False, page=True, vorher_src=None):
                    'if(s||(m&&!window.IR_EMBED))r.classList.add("jr-static");else{r.classList.add("jr-live");if(window.IR_EMBED)r.classList.add("jr-button");}}catch(e){}})(document.currentScript.parentNode);</script>')
     out += ['<div class="jr-sticky">', '<div class="jr-stage">']
     for i, s in enumerate(st):
-        out.append('<picture class="jr-pic"><source media="(max-width:700px)" srcset="%s"><img class="jr-still%s" data-n="%s" src="%s" alt="Illustrative Visualisierung: %s – kein Referenzobjekt" width="1440" height="900" decoding="async"></picture>'
-                   % (still_src(i, s, True), ' on' if i == 0 else '', _e(s['still']), still_src(i, s, False), _e(s['stillAlt'])))
+        out.append('<picture class="jr-pic"><source media="(max-width:700px)" srcset="%s"><img class="jr-still%s" data-n="%s" src="%s" alt="Illustrative Visualisierung: %s – kein Referenzobjekt" width="1440" height="900" decoding="async"%s></picture>'
+                   % (still_src(i, s, True), ' on' if i == 0 else '', _e(s['still']), still_src(i, s, False), _e(s['stillAlt']),
+                      ' fetchpriority="high"' if i == 0 else ' fetchpriority="low"'))
     k = len(st)
     for s in st:
         for j, dt in enumerate(s.get('details', [])):
@@ -599,9 +604,11 @@ def tour_markup(d, still_src, inline_arrow=False, page=True, vorher_src=None):
             l1 = parts[0] + ('.' if not parts[0].endswith('.') else '')
             l2 = ' '.join(parts[1:])
             out.append('<div class="jr-st jr-st0 hx-copy on" data-k="%s"><p class="mono hx-kicker">%s</p>' % (s['key'], _e(s['kicker'])))
-            # Rundgang ist ein optionaler Abschnitt der Seite (Abschnitt 6) – die Seitenüberschrift h1 steht im Foto-Einstieg
+            # Cinematic (27.11.2026): Das Gebäude ist der Einstieg der Seite – der Titel der ersten Station ist die h1 der Startseite
+            # (in der Komponente bleibt es h2, weil die Komponente in fremde Seiten eingebettet wird).
             l2h = '<span class="ln"><span style="--d:.2s"><b>%s</b></span></span>' % _e(l2) if l2 else ''
-            out.append('<h2 id="h-hero" class="hx-title"><span class="ln"><span style="--d:.1s">%s</span></span>%s</h2>' % (_e(l1), l2h))
+            hx = 'h1' if page else 'h2'
+            out.append('<%s id="h-hero" class="hx-title"><span class="ln"><span style="--d:.1s">%s</span></span>%s</%s>' % (hx, _e(l1), l2h, hx))
             out.append('<p class="hx-sub">%s</p>' % _e(s['text']))
             out.append('<div class="hx-ctas hx-in">%s</div></div>' % ''.join(_cta(c, inline_arrow, False) for c in s['ctas']))
         elif i == len(st) - 1:
@@ -634,7 +641,7 @@ def tour_markup(d, still_src, inline_arrow=False, page=True, vorher_src=None):
     out.append('<nav class="jr-nav" aria-label="Stationen des Rundgangs"><ol>%s</ol><div class="jr-bar" aria-hidden="true"><i></i></div></nav>' % nav)
     if page:
         out.append('<p class="jr-3d-note" role="status" hidden></p>')
-        out.append('<div class="jr-skip"><div class="jr-demo" role="group" aria-label="Demo-Rundlauf"><button type="button" class="jr-db" data-demo="toggle" aria-pressed="false"><span>Demo-Rundlauf starten</span></button><button type="button" class="jr-db" data-demo="stop" hidden>Beenden</button></div><button type="button" class="jr-viewb" data-view aria-pressed="false">Details ansehen</button><div class="jr-light" role="group" aria-label="Licht der Visualisierung"><button type="button" class="jr-lb" data-light="tag" aria-pressed="true">Tageslicht</button><button type="button" class="jr-lb" data-light="nacht" aria-pressed="false">Dämmerung</button></div><button type="button" class="jr-3d-btn" data-3d hidden aria-pressed="false"><span>3D-Ansicht starten</span></button><a href="#ablauf" class="jr-skip-a">Tour überspringen %s</a><a href="#offerte" class="jr-skip-o">Offerte anfragen</a></div>' % a)
+        out.append('<div class="jr-skip"><div class="jr-demo" role="group" aria-label="Demo-Rundlauf"><button type="button" class="jr-db" data-demo="toggle" aria-pressed="false"><span>Demo-Rundlauf starten</span></button><button type="button" class="jr-db" data-demo="stop" hidden>Beenden</button></div><button type="button" class="jr-viewb" data-view aria-pressed="false">Details ansehen</button><div class="jr-light" role="group" aria-label="Licht der Visualisierung"><button type="button" class="jr-lb" data-light="tag" aria-pressed="true">Tageslicht</button><button type="button" class="jr-lb" data-light="nacht" aria-pressed="false">Dämmerung</button></div><button type="button" class="jr-3d-btn" data-3d hidden aria-pressed="false"><span>3D-Ansicht starten</span></button><a href="#leistungswelt" class="jr-skip-a">Tour überspringen %s</a><a href="#offerte" class="jr-skip-o">Offerte anfragen</a></div>' % a)
     else:
         out.append('<p class="jr-3d-note" role="status" hidden></p>')
         out.append('<div class="jr-skip"><div class="jr-demo" role="group" aria-label="Demo-Rundlauf"><button type="button" class="jr-db" data-demo="toggle" aria-pressed="false"><span>Demo-Rundlauf starten</span></button><button type="button" class="jr-db" data-demo="stop" hidden>Beenden</button></div><button type="button" class="jr-viewb" data-view aria-pressed="false">Details ansehen</button><div class="jr-light" role="group" aria-label="Licht der Visualisierung"><button type="button" class="jr-lb" data-light="tag" aria-pressed="true">Tageslicht</button><button type="button" class="jr-lb" data-light="nacht" aria-pressed="false">Dämmerung</button></div><button type="button" class="jr-3d-btn" data-3d hidden aria-pressed="false"><span>3D-Ansicht starten</span></button><button type="button" class="jr-skip-a" data-skip>Tour überspringen %s</button><a href="#offerte" class="jr-skip-o">Offerte anfragen</a></div>' % a)

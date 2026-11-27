@@ -58,13 +58,13 @@
     "serviceKey": {
       "enum": [
         "hauswartung",
+        "technik",
         "sanitaer",
+        "renovation",
         "gartenunterhalt",
-        "reinigung",
-        "raeumung",
-        "leerstand",
-        "verkauf",
-        "fotografie"
+        "aufbereitung",
+        "fotografie",
+        "verkauf"
       ]
     },
     "noEszett": {
@@ -278,6 +278,9 @@
           "priority": {
             "type": "integer",
             "minimum": 1
+          },
+          "wixKey": {
+            "type": "string"
           }
         }
       }
@@ -470,6 +473,10 @@
                     },
                     "ghost": {
                       "type": "boolean"
+                    },
+                    "href": {
+                      "type": "string",
+                      "pattern": "^#[a-z]+$"
                     }
                   }
                 }

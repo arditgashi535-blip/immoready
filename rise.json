@@ -80,19 +80,13 @@
   },
   "services": [
     {"key": "hauswartung", "label": "Hauswartung", "priority": 1, "route": "#hauswartung"},
-    {
-      "key": "sanitaer",
-      "label": "Sanitär & Unterhalt",
-      "priority": 2,
-      "route": "#sanitaer",
-      "note": "Detailumfang noch zu bestätigen; nicht bestätigte Einzelleistungen öffentlich ausgeblendet"
-    },
-    {"key": "gartenunterhalt", "label": "Gartenunterhalt", "priority": 3, "route": "#gartenunterhalt"},
-    {"key": "reinigung", "label": "Reinigung", "priority": 4, "route": "#reinigung"},
-    {"key": "raeumung", "label": "Räumung & Aufbereitung", "priority": 5, "route": "#raeumung"},
-    {"key": "leerstand", "label": "Leerstandsmanagement", "priority": 6, "route": "#leerstand"},
-    {"key": "verkauf", "label": "Vermarktung & Vermittlung", "priority": 7, "route": "#verkauf"},
-    {"key": "fotografie", "label": "Immobilienpräsentation (Fotografie, Drohne, 360°)", "priority": 8, "route": "#fotografie"}
+    {"key": "technik", "label": "Technischer Gebäudeunterhalt & Facility Management", "priority": 2, "route": "#technik"},
+    {"key": "sanitaer", "label": "Sanitärarbeiten", "priority": 3, "route": "#sanitaer", "note": "Detailumfang noch zu bestätigen; nicht bestätigte Einzelleistungen öffentlich ausgeblendet"},
+    {"key": "renovation", "label": "Kleinreparaturen & Renovationen", "priority": 4, "route": "#renovation"},
+    {"key": "gartenunterhalt", "label": "Gartenunterhalt", "priority": 5, "route": "#gartenunterhalt"},
+    {"key": "aufbereitung", "label": "Immobilienaufbereitung", "priority": 6, "route": "#aufbereitung", "wixKey": "raeumung"},
+    {"key": "fotografie", "label": "Immobilienpräsentation (Fotografie, Drohne, 360°)", "priority": 7, "route": "#fotografie"},
+    {"key": "verkauf", "label": "Bewertung & Vermittlung", "priority": 8, "route": "#verkauf"}
   ],
   "pages": {
     "previewRoutes": ["#start", "#leistungen", "#verwaltungen", "#ueber", "#kontakt", "#offerte", "#impressum", "#datenschutz", "#umsetzung"],
@@ -141,12 +135,12 @@
     "photos": {
       "_note": "Bildflächen der Website. status: ki-symbolbild (Übergang, ersetzen) | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage). Datei unter assets/photos/<id>.jpg; build.py verwendet sie automatisch statt des Übergangsbildes.",
       "slots": [
-        {"id": "hero", "motive": "Glaubwürdige Schweizer Wohnliegenschaft (Mehrfamilienhaus, Aussenansicht, Tageslicht)", "use": "Einstieg Startseite, Vermarktung", "alt": "Gepflegtes Mehrfamilienhaus mit Umgebung", "pos": "50% 50%", "status": "ki-symbolbild", "interim": "hero", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
+        {"id": "hero", "motive": "Glaubwürdige Schweizer Wohnliegenschaft (Mehrfamilienhaus, Aussenansicht, Tageslicht)", "use": "Bewertung & Vermittlung, Vorschaubild (Open Graph)", "alt": "Gepflegtes Mehrfamilienhaus mit Umgebung", "pos": "50% 50%", "status": "ki-symbolbild", "interim": "hero", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
         {"id": "hauswartung", "motive": "Hauswartung bei der Arbeit (Kontrollrundgang, Treppenhaus oder Technikraum)", "use": "Schwerpunkt Hauswartung", "alt": "Hauswartung im Treppenhaus einer Wohnliegenschaft", "pos": "40% 50%", "status": "ki-symbolbild", "interim": "treppe", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "sanitaer", "motive": "Tatsächliche Sanitärarbeit (Armatur, Siphon oder Spülkasten, Hände mit Werkzeug)", "use": "Sanitär & Unterhalt", "alt": "Arbeit an einer Waschtischarmatur", "pos": "38% 50%", "status": "ki-symbolbild", "interim": "sanitaer", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
+        {"id": "sanitaer", "motive": "Tatsächliche Sanitärarbeit (Armatur, Siphon oder Spülkasten, Hände mit Werkzeug)", "use": "Sanitärarbeiten (mit animierten Tropfen)", "alt": "Arbeit an einer Waschtischarmatur", "pos": "38% 50%", "status": "ki-symbolbild", "interim": "sanitaer", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
         {"id": "garten", "motive": "Gepflegter Garten einer Wohnliegenschaft (Hecke, Rasen, Weg)", "use": "Gartenunterhalt", "alt": "Gepflegte Hecke und Rasen bei einer Wohnliegenschaft", "pos": "40% 55%", "status": "ki-symbolbild", "interim": "garten", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "reinigung", "motive": "Reinigung eines Treppenhauses (Boden nass gewischt, Geländer)", "use": "Reinigung, Räumung & Aufbereitung", "alt": "Gereinigter, heller Wohnraum", "pos": "50% 55%", "status": "ki-symbolbild", "interim": "raum", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "eingang", "motive": "Hauseingang einer Wohnliegenschaft (Briefkästen, Vordach)", "use": "Leerstand, Leistungsübersicht", "alt": "Gepflegter Hauseingang einer Wohnliegenschaft", "pos": "50% 45%", "status": "ki-symbolbild", "interim": "eingang", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
+        {"id": "reinigung", "motive": "Aufbereitete, leere Wohnung mit Tageslicht (bereit für Vermietung oder Fotos)", "use": "Immobilienaufbereitung", "alt": "Aufbereiteter, heller Wohnraum", "pos": "50% 55%", "status": "ki-symbolbild", "interim": "raum", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
+        {"id": "eingang", "motive": "Hauseingang einer Wohnliegenschaft (Briefkästen, Vordach)", "use": "Kleinreparaturen & Renovationen, Leistungsübersicht", "alt": "Gepflegter Hauseingang einer Wohnliegenschaft", "pos": "50% 45%", "status": "ki-symbolbild", "interim": "eingang", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
         {"id": "luft", "motive": "Luftaufnahme einer Wohnliegenschaft (eigene Drohnenaufnahme)", "use": "Immobilienpräsentation", "alt": "Luftaufnahme einer Wohnüberbauung", "pos": "55% 50%", "status": "ki-symbolbild", "interim": "luft", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
         {"id": "karriere", "motive": "Arbeitsmotiv für den Karrierebereich (Werkzeug, Arbeitskleidung, Liegenschaft – ohne erkennbare fremde Personen als Mitarbeitende)", "use": "Karrierebanner", "alt": "Werkzeug und Arbeitsmaterial für den Liegenschaftsunterhalt", "pos": "50% 50%", "status": "ki-symbolbild", "interim": "treppe", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
         {"id": "portraet", "motive": "Echtes Porträt von Ardit Gashi bzw. Familienfoto (nur eigenes Foto, kein Stock- oder KI-Bild)", "use": "Familienbetrieb und Ansprechpartner", "alt": "Ardit Gashi, ImmoReady", "pos": "50% 30%", "status": "fehlt", "interim": null, "file": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"}
@@ -156,9 +150,9 @@
       "_note": "Kurze Clips zum Rundgang (Abschnitt «Im Alltag», direkt vor #reise). status: fehlt | stock (Fremdvideo mit dokumentierter Nutzungsgrundlage: file, source, sourceId, license, credit) | eigen. Datei assets/videos/<id>.mp4 (H.264) oder .webm (VP9), stumm, ≤ 12 s, ≤ 4 MB, Standbild optional assets/videos/<id>.jpg. Öffentlich erscheint ein Clip erst mit Datei; Kennzeichnung «Symbolvideo» bei Stock. Keine Personen als eigene Mitarbeitende, keine Objekte als Referenz.",
       "slots": [
         {"id": "garten", "station": 1, "service": "gartenunterhalt", "motive": "Gartenpflege an einer Wohnliegenschaft: Hecke schneiden oder Rasen mähen, ohne erkennbare Gesichter", "title": "Gartenunterhalt", "alt": "Symbolvideo: Heckenschnitt an einer Wohnliegenschaft", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
-        {"id": "treppenhaus", "station": 2, "service": "reinigung", "motive": "Reinigung eines Treppenhauses: Boden wischen, Handlauf abwischen", "title": "Treppenhaus und Reinigung", "alt": "Symbolvideo: Reinigung eines Treppenhauses", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
-        {"id": "wohnung", "station": 3, "service": "raeumung", "motive": "Leere, helle Wohnung nach Räumung oder Reinigung, ruhige Kamerafahrt", "title": "Wohnung bereit machen", "alt": "Symbolvideo: leere, gereinigte Wohnung", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
-        {"id": "sanitaer", "station": 4, "service": "sanitaer", "motive": "Nahaufnahme: Hände mit Werkzeug an Waschtischarmatur oder Siphon", "title": "Sanitär und Unterhalt", "alt": "Symbolvideo: Arbeit an einer Waschtischarmatur", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"}
+        {"id": "treppenhaus", "station": 2, "service": "hauswartung", "motive": "Gepflegtes Treppenhaus mit Tageslicht, Kontrollrundgang der Hauswartung", "title": "Hauswartung im Treppenhaus", "alt": "Symbolvideo: gepflegtes Treppenhaus einer Wohnliegenschaft", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
+        {"id": "wohnung", "station": 3, "service": "aufbereitung", "motive": "Leere, helle Wohnung nach der Aufbereitung, ruhige Kamerafahrt", "title": "Wohnung aufbereitet", "alt": "Symbolvideo: aufbereitete, leere Wohnung", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
+        {"id": "sanitaer", "station": 4, "service": "sanitaer", "motive": "Nahaufnahme: Hände mit Werkzeug an Waschtischarmatur oder Siphon", "title": "Sanitärarbeiten", "alt": "Symbolvideo: Arbeit an einer Waschtischarmatur", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"}
       ]
     }
   },
@@ -177,11 +171,12 @@
         "nav": "Gebäude",
         "range": [0, 0.15],
         "hold": 0.03,
-        "kicker": "Station 1 · Gesamtansicht · Illustration",
-        "title": "Leistungen am Gebäude entdecken.",
-        "text": "Ein illustratives Mehrfamilienhaus zeigt, wo wir unterstützen: vom Garten über Eingang und Treppenhaus bis in die Wohnung und ins Bad. Wählen Sie eine Station oder überspringen Sie den Rundgang.",
+        "kicker": "ImmoReady · Zürich · Aargau · Zug",
+        "title": "Ihre Liegenschaft. Unsere Verantwortung.",
+        "text": "Treten Sie ein: Garten, Eingang, Wohnung, Bad – entdecken Sie, wo ImmoReady Ihre Liegenschaft betreut.",
         "ctas": [
-          {"label": "Rundgang starten", "goTo": 1}
+          {"label": "Gebäude betreten", "goTo": 1},
+          {"label": "Leistung direkt wählen", "href": "#leistungswelt", "ghost": true}
         ],
         "still": "station-01-aussen",
         "stillAlt": "Wohnblock in der blauen Stunde mit Garten"
@@ -210,10 +205,10 @@
         "hold": 0.44,
         "kicker": "Station 3 · Eingang & Treppenhaus",
         "title": "Hauswartung, die den Überblick behält.",
-        "text": "Hauswartung und Reinigung für Eingang, Treppenhaus und allgemeine Flächen, abgestimmt auf Ihre Liegenschaft.",
+        "text": "Hauswartung für Eingang, Treppenhaus und allgemeine Flächen – und hinter den Türen zu Keller und Technikraum der technische Gebäudeunterhalt, abgestimmt auf Ihre Liegenschaft.",
         "ctas": [
           {"label": "Hauswartung anfragen", "service": "hauswartung", "mode": "laufend"},
-          {"label": "Reinigung anfragen", "service": "reinigung", "ghost": true}
+          {"label": "Technischen Unterhalt anfragen", "service": "technik", "ghost": true}
         ],
         "hotspots": [{"label": "Hauswartung", "service": "hauswartung", "at": [1.7, 1.55, 1.6]}],
         "still": "station-03-eingang",
@@ -229,27 +224,21 @@
         "title": "Bereit für den nächsten Schritt.",
         "text": "Wählen Sie, wobei wir Sie unterstützen können:",
         "ctas": [],
-        "hotspots": [{"label": "Reinigung", "service": "reinigung", "at": [7.9, 0.8, 0.6]}],
+        "hotspots": [{"label": "Immobilienaufbereitung", "service": "aufbereitung", "at": [7.9, 0.8, 0.6]}],
         "still": "station-04-wohnung",
         "stillAlt": "Wohnraum mit Küche, Sideboard und Leuchten am Abend",
         "choices": [
           {
-            "service": "reinigung",
-            "label": "Reinigung",
-            "text": "Wohnungen vor oder nach einem Umzug, Treppenhäuser und Gemeinschaftsflächen – regelmässig oder einmalig.",
-            "cta": "Reinigung anfragen"
+            "service": "aufbereitung",
+            "label": "Immobilienaufbereitung",
+            "text": "Wir bereiten Wohnungen nach vereinbartem Umfang für die nächste Vermietung, den Verkauf oder Fotos vor – aus einer Hand koordiniert.",
+            "cta": "Aufbereitung anfragen"
           },
           {
-            "service": "raeumung",
-            "label": "Räumung & Aufbereitung",
-            "text": "Wir räumen, entsorgen und bereiten die Räume nach vereinbartem Umfang für die Vermietung oder den Verkauf vor.",
-            "cta": "Räumung anfragen"
-          },
-          {
-            "service": "leerstand",
-            "label": "Leerstandsmanagement",
-            "text": "Vereinbarte Kontrollgänge und Zustandsmeldungen, solange eine Wohnung leer steht.",
-            "cta": "Leerstandsbetreuung anfragen"
+            "service": "renovation",
+            "label": "Kleinreparaturen & Renovationen",
+            "text": "Kleinere Reparaturen und Renovationsarbeiten führen wir selbst aus; grössere koordinieren wir mit geeigneten Fachbetrieben.",
+            "cta": "Reparatur anfragen"
           }
         ]
       },
@@ -260,7 +249,7 @@
         "range": [0.63, 0.8],
         "hold": 0.73,
         "kicker": "Station 5 · Badezimmer",
-        "title": "Sanitär und Unterhalt. Sorgfältig bis ins Detail.",
+        "title": "Sanitärarbeiten. Sorgfältig bis ins Detail.",
         "text": "Beschreiben Sie uns Ihr Anliegen. Wir klären den passenden Leistungsumfang mit Ihnen.",
         "ctas": [
           {"label": "Sanitäranfrage stellen", "service": "sanitaer"}
@@ -280,11 +269,11 @@
         "range": [0.8, 1.0],
         "hold": 1.0,
         "kicker": "Station 6 · Gesamtansicht",
-        "title": "Eine Immobilie. Viele Aufgaben. Ein Ansprechpartner.",
-        "text": "Erzählen Sie uns von Ihrem Objekt oder Ihrem Auftrag. Wir besprechen mit Ihnen die passende Unterstützung.",
+        "title": "Eine Liegenschaft. Viele Aufgaben. Ein Partner.",
+        "text": "Für Verwaltungen und Eigentümer: Wir übernehmen Betreuung, Unterhalt und Koordination Ihrer Liegenschaft – mit einem zentralen Ansprechpartner.",
         "ctas": [
           {"label": "Offerte anfragen", "service": null, "primary": true},
-          {"label": "Kontakt aufnehmen", "contact": true},
+          {"label": "Für Verwaltungen", "href": "#verwaltungen", "ghost": true}, {"label": "Kontakt aufnehmen", "contact": true},
           {"label": "Tour erneut starten", "goTo": 0}
         ],
         "still": "station-06-zurueck",

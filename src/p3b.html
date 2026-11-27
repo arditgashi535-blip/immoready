@@ -16,7 +16,7 @@ var HY=(function(){var W={'Leerstandsmanagement':'Leer-stands-manage-ment','Immo
  'mehrwertsteuerpflichtig':'mehrwertsteuer-pflichtig','Grundreinigung':'Grund-reinigung','Hauswartung':'Haus-wartung','Vermarktung':'Ver-marktung','Vermittlung':'Ver-mittlung',
  'Koordinationsaufwand':'Koordinations-aufwand','Wohnungsabnahme':'Wohnungs-abnahme','Unterhaltsarbeiten':'Unterhalts-arbeiten','Gesamtansicht':'Gesamt-ansicht',
  'Unterhaltsreinigung':'Unterhalts-reinigung','Treppenhausreinigung':'Treppen-haus-reinigung','Treppenhaus':'Treppen-haus','Treppenhäuser':'Treppen-häuser','Kompletträumung':'Komplett-räumung','Mehrfamilienhäuser':'Mehrfamilien-häuser',
- 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
+ 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Gebäudeunterhalt':'Gebäude-unterhalt','Liegenschaftsbetreuung':'Liegenschafts-betreuung','Immobilienverwaltungen':'Immobilien-verwaltungen','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
  var re=new RegExp(Object.keys(W).sort(function(a,b){return b.length-a.length;}).join('|'),'g'),SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|CODE|PRE)$/;
  function txt(n){var t=n.data;if(t.length<11)return;var u=t.replace(re,function(w){return W[w].replace(/-/g,'­');});if(u!==t)n.data=u;}
  function run(root){if(!root)return;if(root.nodeType===3){if(!SK.test(root.parentNode&&root.parentNode.nodeName||''))txt(root);return;}if(root.nodeType!==1||SK.test(root.nodeName))return;
@@ -29,14 +29,14 @@ var HY=(function(){var W={'Leerstandsmanagement':'Leer-stands-manage-ment','Immo
 /* Welche Angaben helfen bei einer Anfrage (je Leistung) – nur Angaben, keine Versprechen */
 var INFO={
  hauswartung:['Ort und Adresse der Liegenschaft','Anzahl Wohnungen und Hauseingänge','Welche Arbeiten regelmässig anfallen (z. B. Treppenhaus, Umgebung, Kontrollgänge)','Gewünschter Rhythmus und Starttermin'],
+ technik:['Ort und Art der Liegenschaft','Vorhandene Anlagen (Heizung, Lüftung, Lift) und bestehende Serviceverträge','Gewünschte Kontrollintervalle','Ansprechperson und Zugang zum Technikraum'],
  sanitaer:['Was defekt ist und wo (Bad, Küche, WC)','Ein oder zwei Fotos der Armatur, des Siphons oder des Spülkastens','Marke oder Typ, falls bekannt','Bei Mietwohnungen: ob die Verwaltung informiert ist'],
+ renovation:['Was beschädigt ist und wo','Ein oder zwei Fotos','Ungefähre Fläche bei Malerarbeiten','Gewünschter Termin'],
  gartenunterhalt:['Ort und ungefähre Grösse der Fläche','Was zu tun ist: Rasen, Hecken, Rabatten, Laub','Einmalig oder regelmässig über das Jahr','Fotos des heutigen Zustands'],
- reinigung:['Art der Reinigung: Unterhalt, Treppenhaus, Umzug oder Grundreinigung','Objekt und Grösse (Zimmer oder Fläche)','Gewünschter Termin oder Rhythmus','Zugang und Schlüssel'],
- raeumung:['Was geräumt werden soll: Wohnung, Keller, Estrich','Ungefähre Menge, am besten mit Fotos','Stockwerk, Lift und Zufahrt','Gewünschter Termin'],
- leerstand:['Objekt und Ort','Voraussichtliche Dauer des Leerstands','Gewünschte Kontrollen und Häufigkeit','Ansprechperson und Schlüsselübergabe'],
+ aufbereitung:['Objektart, Grösse und Ort','Heutiger Zustand, am besten mit Fotos','Ziel: Verkauf, Neuvermietung oder Fotos','Gewünschter Übergabetermin'],
  verkauf:['Objektart, Ort und ungefähre Grösse','Ob Sie verkaufen oder vermitteln möchten','Gewünschter Zeitpunkt','Vorhandene Unterlagen wie Grundriss oder Fotos'],
  fotografie:['Objektart und Ort','Gewünschte Aufnahmen: Fotos, Drohne oder 360°-Rundgang','Verwendungszweck, z. B. Inserat oder Dokumentation','Gewünschter Termin'] };
-var SICON={hauswartung:'house',sanitaer:'drop',gartenunterhalt:'leaf',reinigung:'clean',raeumung:'box',leerstand:'key',verkauf:'tag',fotografie:'camera'};
+var SICON={hauswartung:'house',technik:'key',sanitaer:'drop',renovation:'box',gartenunterhalt:'leaf',aufbereitung:'clean',verkauf:'tag',fotografie:'camera'};
 function renderService(key){
   var d=S[key], h='';
   h+='<section class="phead"><div class="wrap"><div>';
@@ -92,19 +92,11 @@ function fixOverview(){document.querySelectorAll('#overviewList a').forEach(func
 
 /* ---------------- Seitentitel ---------------- */
 var META={
- start:['ImmoReady – Hauswartung & Immobilienservice | Zürich, Aargau, Zug','Familienbetrieb aus Regensdorf: Hauswartung, Sanitär-Unterhalt, Gartenpflege, Treppenhaus- und Umzugsreinigung, Räumung und Leerstand in Zürich, Aargau und Zug.'],
- hauswartung:['Hauswartung in Zürich, Aargau und Zug | ImmoReady','Hauswartung für Wohnliegenschaften: Kontrollrundgänge, Treppenhaus, Umgebung und kleinere Unterhaltsarbeiten – persönlich betreut aus Regensdorf.'],
- sanitaer:['Sanitär & Unterhalt | ImmoReady','Tropfende Armatur, undichter Siphon, Spülkasten: Wir klären kleinere Sanitär- und Unterhaltsarbeiten in Zürich, Aargau und Zug. Kein Notdienst.'],
- gartenunterhalt:['Gartenunterhalt und Gartenpflege | ImmoReady','Gartenpflege für Wohnliegenschaften in Zürich, Aargau und Zug: Rasen, Hecken, Beete und Umgebung – regelmässig oder einmalig.'],
- reinigung:['Reinigung: Treppenhaus, Unterhalt, Umzug | ImmoReady','Treppenhaus- und Unterhaltsreinigung, Grundreinigung sowie Umzugs- und Endreinigung bei der Wohnungsübergabe in Zürich, Aargau und Zug.'],
- raeumung:['Räumung & Aufbereitung | ImmoReady','Wohnungen, Keller und Estrich räumen, entsorgen und für Vermietung oder Verkauf aufbereiten – in Zürich, Aargau und Zug.'],
- leerstand:['Leerstandsmanagement | ImmoReady','Leere Wohnungen und Liegenschaften betreuen, kontrollieren und für die Wiedervermietung aufbereiten – in Zürich, Aargau und Zug.'],
- verkauf:['Vermarktung & Vermittlung | ImmoReady','Unterstützung bei Vermarktung und Vermittlung von Wohnungen und Liegenschaften in Zürich, Aargau und Zug.'],
- fotografie:['Immobilienpräsentation: Fotos, Drohne, 360° | ImmoReady','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Inserate in Zürich, Aargau und Zug.'],
- leistungen:['Leistungen rund um Ihre Liegenschaft | ImmoReady','Hauswartung, Sanitär & Unterhalt, Gartenunterhalt, Reinigung, Räumung, Leerstandsmanagement und Vermarktung in Zürich, Aargau und Zug.'],
- verwaltungen:['Liegenschaftsbetreuung für Verwaltungen | ImmoReady','Hauswartung, Garten, Reinigung und Unterhalt für kleine und mittlere Wohnliegenschaften – ein Ansprechpartner für Verwaltungen in Zürich, Aargau und Zug.'],
- ueber:['Über ImmoReady – Ardit Gashi | ImmoReady','ImmoReady ist ein Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug. Ansprechpartner: Ardit Gashi, Fachmann Betriebsunterhalt EFZ.'],
- offerte:['Offerte anfragen | ImmoReady','Unverbindliche Offerte für Hauswartung, Sanitär, Garten, Reinigung, Räumung oder Vermarktung anfragen – mit einem kurzen Formular, unverbindlich und kostenlos.'],
+ start:['ImmoReady – Hauswartung & Liegenschaftsbetreuung | Zürich, Aargau, Zug','Hauswartung, technischer Gebäudeunterhalt, Gartenunterhalt, Sanitärarbeiten, Kleinreparaturen und Immobilienaufbereitung für Verwaltungen und Eigentümer in Zürich, Aargau und Zug.'],
+ leistungen:['Leistungen rund um Ihre Liegenschaft | ImmoReady','Hauswartung, technischer Gebäudeunterhalt, Sanitärarbeiten, Kleinreparaturen, Gartenunterhalt, Immobilienaufbereitung, Präsentation und Vermittlung in Zürich, Aargau und Zug.'],
+ verwaltungen:['Liegenschaftsbetreuung für Immobilienverwaltungen | ImmoReady','Objektbetreuung, technischer Unterhalt und Komplettbetreuung für Immobilienverwaltungen in Zürich, Aargau und Zug – ein zentraler Ansprechpartner, Pauschalangebote, Rahmenverträge.'],
+ ueber:['Über ImmoReady | Liegenschaftsbetreuung Zürich, Aargau, Zug','ImmoReady betreut Liegenschaften für Verwaltungen und Eigentümer: zuverlässig, dokumentiert und mit modernen digitalen Abläufen.'],
+ offerte:['Offerte anfragen | ImmoReady','Unverbindliche Offerte für Hauswartung, technischen Unterhalt, Sanitär, Reparaturen, Garten oder Aufbereitung anfragen – kurzes Formular, kostenlos.'],
  kontakt:['Kontakt | ImmoReady','ImmoReady erreichen: Telefon 076 340 44 01, E-Mail info.immoready@gmail.com. Einsatzgebiet Zürich, Aargau und Zug.'],
  impressum:['Impressum | ImmoReady','Impressum von ImmoReady.'],
  datenschutz:['Datenschutz | ImmoReady','Datenschutzerklärung von ImmoReady.'],
@@ -120,6 +112,7 @@ function show(page){
 }
 function route(){
   var h=(location.hash||'').replace('#','')||'start', page, target=null;
+  if(ALIAS[h]){try{history.replaceState(null,'','#'+ALIAS[h]);}catch(e){}h=ALIAS[h];}
   if(S[h]){page='leistung';renderService(h);}
   else if(PAGES.indexOf(h)>-1){page=h;}
   else {var el=document.getElementById(h);
@@ -167,7 +160,7 @@ mnav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenus();
 /* Vorauswahl aus Links */
 var preset=null;
 document.addEventListener('click',function(e){var a=e.target.closest('a[href="#offerte"]');if(!a)return;
-  preset={leistung:a.dataset.pre||'',mode:a.dataset.mode||'',kunde:a.dataset.kunde||''};
+  preset={leistung:a.dataset.pre||'',mode:a.dataset.mode||'',kunde:a.dataset.kunde||'',anliegen:a.dataset.anliegen||''};
   if(location.hash==='#offerte'){applyPreset();window.scrollTo(0,0);}
 });
 

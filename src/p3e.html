@@ -1,14 +1,14 @@
 
 /* ---------------- V5: Interaktive Leistungsübersicht ---------------- */
 var SX=[
- ['hauswartung','house','Hauswartung','Regelmässige Liegenschaftsbetreuung: Kontrollrundgänge, gemeinschaftliche Bereiche und vereinbarte Unterhaltsarbeiten – mit festem Ansprechpartner.','entrance2','Betreuung anfragen','laufend'],
- ['sanitaer','drop','Sanitär & Unterhalt','Kleinere Sanitärarbeiten und Reparaturen in Bad und Küche. Weitergehende Facharbeiten koordinieren wir nach Absprache.','faucet2','Sanitäranfrage stellen','einzel'],
- ['gartenunterhalt','leaf','Gartenunterhalt','Rasenpflege, Hecken- und Strauchschnitt, Rabattenpflege, Laubarbeiten und Entsorgung des Grünabfalls.','garden2','Gartenarbeiten anfragen',''],
- ['reinigung','clean','Reinigung','Unterhalts-, Treppenhaus-, Grund- und Umzugsreinigung nach vereinbartem Umfang.','stair2','Reinigung anfragen',''],
- ['raeumung','box','Räumung & Aufbereitung','Räumung, Entsorgung, Reinigung und Vorbereitung von Wohnungen und Häusern für Verkauf oder Vermietung.','room','Räumung anfragen','einzel'],
- ['leerstand','key','Leerstandsmanagement','Vereinbarte Kontrollgänge, Zustandsmeldungen und Betreuung leerstehender Immobilien.','keys2','Betreuung anfragen','laufend'],
- ['verkauf','tag','Vermarktung, Bewertung & Vermittlung','Persönliche Begleitung bei Verkauf und Vermittlung sowie Immobilienbewertung im Gespräch.','sale','Gespräch anfragen',''],
- ['fotografie','camera','Fotografie, Drohne & 360°','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Inserat, Verkauf oder Dokumentation.','aerial','Aufnahmen anfragen','']
+ ['hauswartung','house','Hauswartung','Regelmässige Objektbetreuung: Kontrollrundgänge, Treppenhaus und allgemeine Flächen, Aussenpflege und vereinbarte Unterhaltsarbeiten – mit festem Ansprechpartner.','stair2','Betreuung anfragen','laufend'],
+ ['technik','key','Technischer Gebäudeunterhalt','Haustechnik im Blick: technische Kontrollgänge, Störungsmeldungen, kleinere Arbeiten und Koordination der Servicefirmen – Facility Management aus einer Hand.','tech','Technik besprechen','laufend'],
+ ['sanitaer','drop','Sanitärarbeiten','Tropfende Armatur, Siphon oder Spülkasten: kleinere Sanitärarbeiten in Bad und Küche. Weitergehende Facharbeiten koordinieren wir.','drip','Sanitäranfrage stellen','einzel'],
+ ['renovation','box','Kleinreparaturen & Renovationen','Türen, Beschläge, Fugen, Malerarbeiten in kleinem Umfang – und die Koordination grösserer Renovationen.','renov','Reparatur anfragen','einzel'],
+ ['gartenunterhalt','leaf','Gartenunterhalt','Rasen, Hecken und Sträucher, Rabatten und Laub – nach Pflegeplan über das Jahr oder als einzelner Einsatz.','wind','Gartenarbeiten anfragen',''],
+ ['aufbereitung','clean','Immobilienaufbereitung','Wohnungen und Häuser bereit machen für Verkauf, Neuvermietung oder Fotos – instand gestellt und aufbereitet.','ba','Aufbereitung anfragen','einzel'],
+ ['fotografie','camera','Fotografie, Drohne & 360°','Immobilienfotos, Drohnenaufnahmen und 360°-Rundgänge für Inserat, Verkauf oder Dokumentation.','aerial','Aufnahmen anfragen',''],
+ ['verkauf','tag','Bewertung & Vermittlung','Einschätzung des Werts nach Besichtigung und persönliche Begleitung beim Verkauf oder der Vermittlung.','sale','Gespräch anfragen','']
 ];
 function renderSX(){var root=document.getElementById('svcx');if(!root)return;
   var N=SX.length,pad=function(n){return (n<10?'0':'')+n;};
@@ -18,7 +18,7 @@ function renderSX(){var root=document.getElementById('svcx');if(!root)return;
     st+='<div class="sx-layer'+(i===0?' on':'')+'" data-i="'+i+'" aria-hidden="true"><div class="illu" data-illu="'+d[4]+'"></div></div>';
     rail+='<li class="sx-card" data-i="'+i+'" ><div class="sx-cimg"><div class="illu" data-illu="'+d[4]+'"></div></div><div class="sx-cb"><span class="n">'+pad(i+1)+'</span><h3><i class="ico" data-icon="'+d[1]+'"></i>'+esc(d[2])+'</h3><p>'+esc(d[3])+'</p><div class="acts"><a class="btn sm" href="#offerte" data-pre="'+d[0]+'" data-mode="'+d[6]+'">'+esc(d[5])+' <i class="a" aria-hidden="true"></i></a><a class="tlink" href="#'+d[0]+'">Details <i class="a" aria-hidden="true"></i></a></div></div></li>';
   });
-  l+='<li class="sx-ind" aria-hidden="true" role="presentation"></li></ul>';st+='<span class="sx-tag" id="sxTag" aria-hidden="true">'+esc(SX[0][2])+'</span><span class="sx-count" aria-hidden="true"><b id="sxNum">01</b> / '+pad(N)+'</span><figcaption class="review-only">Symbolbilder (KI-generiert mit Canva)</figcaption></figure><div class="sx-detail" id="sxDetail" aria-live="polite"></div></div>';
+  l+='<li class="sx-ind" aria-hidden="true" role="presentation"></li></ul>';st+='<span class="sx-tag" id="sxTag" aria-hidden="true">'+esc(SX[0][2])+'</span><span class="sx-count" aria-hidden="true"><b id="sxNum">01</b> / '+pad(N)+'</span><figcaption class="review-only">Symbolbilder (KI-generiert mit Canva) und programmierte Illustrationen; Higgsfield-Medien ersetzen sie nach Freigabe</figcaption></figure><div class="sx-detail" id="sxDetail" aria-live="polite"></div></div>';
   var mob='<ul class="sx-mob" role="list">'+rail+'</ul>';
   root.innerHTML=l+st+mob;paintArrows(root);paintIcons(root);
   var cur=-1;

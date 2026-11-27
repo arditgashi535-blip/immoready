@@ -2,7 +2,7 @@
 // Bisher erzeugte erst site.js die <img>-Elemente: Das Startbild (grösstes Element) konnte erst nach Laden und Ausführen
 // des Skripts beginnen zu laden, und ohne JavaScript gab es keine Bilder. Das Skript füllt nur leere Bildflächen
 // (paintIllus: «if(!el.firstChild)»), vorgerenderte Flächen bleiben also unverändert.
-// Nur Fotos (img.ph) im Abschnitt data-page="start"; das erste (Startbild) mit fetchpriority="high", alle weiteren lazy.
+// Nur Fotos (img.ph) im Abschnitt data-page="start", alle lazy: Seit dem Cinematic-Umbau ist das Gebäude (Stationsbild) der Einstieg.
 // Aufruf: node tools/prerender-illus.js dist-release/site/index.html   (build.py --release ruft das selbst auf)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -15,7 +15,7 @@ const fs = require('fs'), path = require('path');
   await p.goto('file://' + file + '#start', { waitUntil: 'load' }); await p.waitForTimeout(800);
   const filled = await p.evaluate(() => [...document.querySelectorAll('[data-page="start"] [data-illu]')].map(el => ({ k: el.getAttribute('data-illu'), h: el.innerHTML })));
   await b.close();
-  let n = 0, first = true;
+  let n = 0, first = false;
   const seen = {};
   html = html.replace(/<div class="illu" data-illu="([a-z0-9]+)"><\/div>/g, (m, k, off) => {
     const start = html.indexOf('data-page="start"'), end = html.indexOf('data-page="leistung"');

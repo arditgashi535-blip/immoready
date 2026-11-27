@@ -239,7 +239,7 @@ def photos(h):
 
 
 html = videos(photos(html))
-html = html.replace('{{LOGOO}}', b64('assets/logo_orig.png', 'image/png')).replace('{{FAV}}', b64('assets/fav.png', 'image/png'))
+html = html.replace('{{RSLOGO}}', b64('assets/partner/readystudio-white.svg', 'image/svg+xml')).replace('{{LOGOO}}', b64('assets/logo_orig.png', 'image/png')).replace('{{FAV}}', b64('assets/fav.png', 'image/png'))
 html = html.replace('window.IR_RISE={{CFG}};', 'window.IR_RISE=' + CFG_JS + ';', 1)
 assert '{{' not in html, 'Platzhalter übrig: ' + html[html.index('{{'):html.index('{{') + 40]
 # Texturen und Lichtdaten ans Ende: Text, Standbild und Bedienung sind vorher vollständig geladen
@@ -314,7 +314,7 @@ def build_site():
     h = h.replace('<!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->',
                   tour_markup(RISE, lambda i, s, portrait: 'assets/tour/' + os.path.basename(PORTRAIT_FILES[i] if portrait else STILL_FILES[i]),
                               vorher_src=lambda n, pt: 'assets/tour/' + os.path.basename(VORHER[(n, pt)]) if (n, pt) in VORHER else None))
-    h = videos(photos(firm(h.replace('/*{{TOUR_CORE}}*/', CORE))), site=True).replace('{{LOGOO}}', 'assets/logo_orig.png').replace('{{FAV}}', 'assets/fav.png')
+    h = videos(photos(firm(h.replace('/*{{TOUR_CORE}}*/', CORE))), site=True).replace('{{LOGOO}}', 'assets/logo_orig.png').replace('{{RSLOGO}}', 'assets/partner/readystudio-white.svg').replace('{{FAV}}', 'assets/fav.png')
     h = h.replace('window.IR_RISE={{CFG}};', 'window.IR_RISE=' + CFG_JS + ';', 1)
     i = h.index('var PH=')
     j = h.index('};', i)
@@ -367,6 +367,8 @@ def build_site():
         if not v['poster'].startswith('[') and os.path.exists(v['poster']):
             shutil.copy(v['poster'], out + 'assets/videos/')
     shutil.copy('assets/logo_orig.png', out + 'assets/')
+    os.makedirs(out + 'assets/partner', exist_ok=True)
+    shutil.copy('assets/partner/readystudio-white.svg', out + 'assets/partner/')
     shutil.copy('assets/fav.png', out + 'assets/')
     tot = sum(os.path.getsize(os.path.join(r, x)) for r, _, fs in os.walk(out) for x in fs)
     print('Produktionsform dist/site/: index.html %d Bytes, site.css %d, site.js %d, gesamt %d Bytes' % (

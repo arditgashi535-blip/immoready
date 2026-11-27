@@ -18,13 +18,13 @@
         <button type="button" aria-expanded="false" aria-controls="ddLeistungen" id="ddBtn">Leistungen <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <div class="dd-panel" id="ddLeistungen" hidden>
           <a href="#hauswartung"><span class="mono">01</span><span>Hauswartung</span></a>
-          <a href="#sanitaer"><span class="mono">02</span><span>Sanitär &amp; Unterhalt</span></a>
-          <a href="#gartenunterhalt"><span class="mono">03</span><span>Gartenunterhalt</span></a>
-          <a href="#reinigung"><span class="mono">04</span><span>Reinigung</span></a>
-          <a href="#raeumung"><span class="mono">05</span><span>Räumung &amp; Aufbereitung</span></a>
-          <a href="#leerstand"><span class="mono">06</span><span>Leerstandsmanagement</span></a>
-          <a href="#verkauf"><span class="mono">07</span><span>Vermarktung &amp; Vermittlung</span></a>
-          <a href="#fotografie"><span class="mono">08</span><span>Immobilienpräsentation</span></a>
+          <a href="#technik"><span class="mono">02</span><span>Technischer Gebäudeunterhalt</span></a>
+          <a href="#sanitaer"><span class="mono">03</span><span>Sanitärarbeiten</span></a>
+          <a href="#renovation"><span class="mono">04</span><span>Kleinreparaturen &amp; Renovationen</span></a>
+          <a href="#gartenunterhalt"><span class="mono">05</span><span>Gartenunterhalt</span></a>
+          <a href="#aufbereitung"><span class="mono">06</span><span>Immobilienaufbereitung</span></a>
+          <a href="#fotografie"><span class="mono">07</span><span>Fotografie, Drohne &amp; 360°</span></a>
+          <a href="#verkauf"><span class="mono">08</span><span>Bewertung &amp; Vermittlung</span></a>
           <a href="#leistungen"><span class="mono">→</span><span>Alle Leistungen im Überblick</span></a>
         </div>
       </div>
@@ -50,13 +50,13 @@
   <ul>
     <li><a href="#leistungen">Leistungen <span>→</span></a></li>
     <li class="sub"><a href="#hauswartung">Hauswartung</a></li>
-    <li class="sub"><a href="#sanitaer">Sanitär &amp; Unterhalt</a></li>
+    <li class="sub"><a href="#technik">Technischer Gebäudeunterhalt</a></li>
+    <li class="sub"><a href="#sanitaer">Sanitärarbeiten</a></li>
+    <li class="sub"><a href="#renovation">Kleinreparaturen &amp; Renovationen</a></li>
     <li class="sub"><a href="#gartenunterhalt">Gartenunterhalt</a></li>
-    <li class="sub"><a href="#reinigung">Reinigung</a></li>
-    <li class="sub"><a href="#raeumung">Räumung &amp; Aufbereitung</a></li>
-    <li class="sub"><a href="#leerstand">Leerstandsmanagement</a></li>
-    <li class="sub"><a href="#verkauf">Vermarktung &amp; Vermittlung</a></li>
-    <li class="sub"><a href="#fotografie">Immobilienpräsentation</a></li>
+    <li class="sub"><a href="#aufbereitung">Immobilienaufbereitung</a></li>
+    <li class="sub"><a href="#fotografie">Fotografie, Drohne &amp; 360°</a></li>
+    <li class="sub"><a href="#verkauf">Bewertung &amp; Vermittlung</a></li>
     <li><a href="#verwaltungen">Für Verwaltungen <span>→</span></a></li>
     <li><a href="#ueber">Über ImmoReady <span>→</span></a></li>
     <li><a href="#kontakt">Kontakt <span>→</span></a></li>
@@ -72,50 +72,61 @@
 <!-- =================== STARTSEITE =================== -->
 <div data-page="start">
 
-  <!-- 1 Einstieg: Foto und klare Aussage (Bildfläche «hero» aus rise.json → assets.photos) -->
-  <section class="hero3" id="einstieg" aria-labelledby="h-start">
-    <figure class="hero3-media"><div class="illu" data-illu="house"></div></figure>
-    <div class="wrap hero3-copy">
-      <p class="mono hero3-kicker">ImmoReady · Immobilienservice</p>
-      <h1 id="h-start" class="hero3-title">Ihre Liegenschaft.<br><b>Unsere Verantwortung.</b></h1>
-      <p class="hero3-sub">Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug.</p>
-      <div class="hero3-ctas">
-        <a class="btn sand" href="#offerte">Offerte anfragen <i class="a" aria-hidden="true"></i></a>
-        <a class="btn ghost" href="#reise">Gebäude entdecken <i class="a" aria-hidden="true"></i></a>
-      </div>
-      <ul class="hero3-facts" aria-label="Kurz zusammengefasst">
-        <li>Persönlicher Ansprechpartner</li><li>Einzelaufträge und regelmässige Betreuung</li><li>Kantone Zürich, Aargau und Zug</li>
-      </ul>
-    </div>
-  </section>
+  <!-- 1 Einstieg: das interaktive Mehrfamilienhaus (rise.json → tour), Titel der ersten Station = h1. Kein vorgelagertes Foto. -->
+  <!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->
 
-  <!-- 2 Leistungsübersicht -->
+  <!-- 2 Leistungsübersicht (normale, indexierbare Links zu allen Leistungen) -->
   <section class="sec sx" id="leistungswelt" aria-labelledby="h-sx">
     <div class="wrap">
       <div class="sx-top">
         <p class="num reveal"><span>01</span>Leistungen</p>
-        <h2 class="display reveal" id="h-sx">Acht Leistungen. <b>Ein Ansprechpartner.</b></h2>
+        <h2 class="display reveal" id="h-sx">Acht Leistungen. <b>Ein Partner.</b></h2>
       </div>
       <div class="sx-grid" id="svcx"></div>
+      <nav class="sx-links" aria-label="Alle Leistungen">
+        <a href="#hauswartung">Hauswartung</a><a href="#technik">Technischer Gebäudeunterhalt</a><a href="#sanitaer">Sanitärarbeiten</a><a href="#renovation">Kleinreparaturen &amp; Renovationen</a><a href="#gartenunterhalt">Gartenunterhalt</a><a href="#aufbereitung">Immobilienaufbereitung</a><a href="#fotografie">Fotografie, Drohne &amp; 360°</a><a href="#verkauf">Bewertung &amp; Vermittlung</a>
+      </nav>
     </div>
   </section>
 
-  <!-- 3 Hauswartung als Schwerpunkt -->
+  <!-- 3 Für Immobilienverwaltungen (wichtigster Kundenbereich) -->
+  <section class="sec vw" id="fuer-verwaltungen" aria-labelledby="h-vw">
+    <div class="wrap">
+      <div class="vw-head">
+        <div>
+          <p class="num reveal"><span>02</span>Für Immobilienverwaltungen</p>
+          <h2 class="display reveal" id="h-vw">Ein Partner für <b>die ganze Liegenschaft.</b></h2>
+        </div>
+        <p class="lead reveal">Wir entlasten die Bewirtschaftung: ein zentraler Ansprechpartner, planbare Unterhaltskosten als Pauschale und eine Betreuung, die Ihre Liegenschaften langfristig im Wert hält.</p>
+      </div>
+      <ol class="pk reveal">
+        <li><span class="pk-n">A</span><h3>Objektbetreuung</h3><p>Regelmässige Hauswartung und allgemeiner Liegenschaftsunterhalt nach vereinbartem Plan.</p><a class="tlink" href="#verwaltungen" data-concept="objekt">Mehr dazu <i class="a" aria-hidden="true"></i></a></li>
+        <li><span class="pk-n">B</span><h3>Technische Betreuung</h3><p>Gebäudetechnik im Blick, Kleinreparaturen, Sanitärkoordination und technischer Unterhalt.</p><a class="tlink" href="#verwaltungen" data-concept="technik">Mehr dazu <i class="a" aria-hidden="true"></i></a></li>
+        <li><span class="pk-n">C</span><h3>Individuelle Komplettbetreuung</h3><p>Die passende Kombination für Ihre Liegenschaft – oder Ihr ganzes Portfolio.</p><a class="tlink" href="#verwaltungen" data-concept="komplett">Mehr dazu <i class="a" aria-hidden="true"></i></a></li>
+      </ol>
+      <div class="row-ctas reveal">
+        <a class="btn" href="#offerte" data-pre="hauswartung" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Liegenschaft betreuen lassen">Liegenschaft betreuen lassen <i class="a" aria-hidden="true"></i></a>
+        <a class="btn ghost" href="#verwaltungen">Alle Vorteile für Verwaltungen <i class="a" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Hauswartung als Schwerpunkt -->
   <section class="sec hw" id="leistungen-start" aria-labelledby="h-hw">
     <div class="wrap hw-grid">
       <div class="hw-head">
-        <p class="num reveal"><span>02</span>Hauswartung</p>
+        <p class="num reveal"><span>03</span>Hauswartung</p>
         <h2 class="display reveal" id="h-hw">Damit Ihre Liegenschaft <b>im Alltag funktioniert.</b></h2>
       </div>
       <figure class="hw-media mask"><div class="mask-in"><div class="illu" data-illu="stair2"></div></div></figure>
       <div class="hw-body">
-        <p class="lead reveal">Für Eigentümerinnen und Eigentümer, Stockwerkeigentümergemeinschaften und Verwaltungen kleinerer und mittlerer Wohnliegenschaften. Wir legen mit Ihnen fest, was regelmässig zu tun ist – und Sie wissen, wer sich darum kümmert.</p>
+        <p class="lead reveal">Für Immobilienverwaltungen, Stockwerkeigentümergemeinschaften und Eigentümer von Mehrfamilienhäusern. Wir legen mit Ihnen fest, was regelmässig zu tun ist – und Sie wissen, wer sich darum kümmert.</p>
         <ol class="hw-list reveal">
           <li><span>01</span><b>Vereinbarte Kontrollrundgänge</b><em>Treppenhaus, Keller, Waschküche, Technikräume und Umgebung im vereinbarten Rhythmus</em></li>
-          <li><span>02</span><b>Gemeinschaftliche Bereiche</b><em>Eingang, Treppenhaus und Nebenräume betreuen</em></li>
-          <li><span>03</span><b>Reinigung und Umgebungspflege</b><em>nach Auftrag – von der Treppenhausreinigung bis zum Rasenschnitt</em></li>
+          <li><span>02</span><b>Allgemeine Flächen gepflegt</b><em>Eingang, Treppenhaus und Nebenräume nach Plan</em></li>
+          <li><span>03</span><b>Aussenraum</b><em>Rasen, Hecken und Wege nach Pflegeplan über das Jahr</em></li>
           <li><span>04</span><b>Kleinere Unterhaltsarbeiten</b><em>wie vereinbart; Grösseres besprechen wir vorher mit Ihnen</em></li>
-          <li><span>05</span><b>Rückmeldung bei Mängeln</b><em>Was uns auffällt, melden wir nachvollziehbar, bei Bedarf mit Foto</em></li>
+          <li><span>05</span><b>Dokumentierte Rückmeldung</b><em>Was uns auffällt, melden wir nachvollziehbar – mit Foto</em></li>
         </ol>
         <div class="row-ctas reveal">
           <a class="btn" href="#offerte" data-pre="hauswartung" data-mode="laufend">Hauswartung anfragen <i class="a" aria-hidden="true"></i></a>
@@ -125,56 +136,69 @@
     </div>
   </section>
 
-  <!-- 4 Sanitär und Unterhalt -->
+  <!-- 5 Sanitärarbeiten: Armatur mit animierten Tropfen (Klick: Zustand nach der Reparatur) -->
   <section class="sani2" id="sanitaer-start" aria-labelledby="h-sani">
     <div class="sani2-grid">
-      <figure class="sani2-media mask"><div class="mask-in"><div class="illu" data-illu="faucet2"></div></div></figure>
+      <figure class="sani2-media mask"><div class="mask-in"><div class="illu" data-illu="drip"></div></div></figure>
       <div class="sani2-copy">
-        <p class="num reveal"><span>03</span>Sanitär &amp; Unterhalt</p>
-        <h2 class="display reveal" id="h-sani">Kleine Mängel <b>sorgfältig angehen.</b></h2>
-        <p class="lead reveal">Eine tropfende Armatur, ein undichter Siphon oder ein Problem am Spülkasten? Schildern Sie uns Ihr Anliegen, gerne mit Foto. Wir klären, welche Arbeiten wir übernehmen können und welcher Leistungsumfang sinnvoll ist.</p>
+        <p class="num reveal"><span>04</span>Sanitärarbeiten</p>
+        <h2 class="display reveal" id="h-sani">Jeder Tropfen <b>zählt.</b></h2>
+        <p class="lead reveal">Eine tropfende Armatur, ein undichter Siphon oder ein Problem am Spülkasten? Schildern Sie uns Ihr Anliegen, gerne mit Foto. Wir klären, welche Arbeiten wir übernehmen und welcher Umfang sinnvoll ist.</p>
         <div class="row-ctas reveal">
           <a class="btn sand" href="#offerte" data-pre="sanitaer" data-mode="einzel">Sanitäranfrage stellen <i class="a" aria-hidden="true"></i></a>
-          <a class="tlink light" href="#sanitaer">Mehr zu Sanitär <i class="a" aria-hidden="true"></i></a>
+          <a class="tlink light" href="#sanitaer">Mehr zu Sanitärarbeiten <i class="a" aria-hidden="true"></i></a>
         </div>
         <p class="fine reveal">Kein Notdienst: Bei einem akuten Wasserschaden wenden Sie sich bitte an einen Sanitär-Notdienst oder an Ihre Verwaltung.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5 Familienbetrieb und Ansprechpartner -->
-  <section class="sec paper" id="familienbetrieb" aria-labelledby="h-person">
-    <div class="wrap person">
-      <aside class="vcard reveal" aria-label="Kontakt Ardit Gashi">
-        <span class="mono muted">Ihr Ansprechpartner</span>
-        <b class="vn">Ardit Gashi</b>
-        <span class="muted">ImmoReady · Zürich, Aargau &amp; Zug</span>
-        <ul class="vq"><li><i data-icon="check"></i>Fachmann Betriebsunterhalt EFZ</li><!--{{INSURANCE}}--><li><i data-icon="check"></i>Eigene Kipperfahrzeuge und Geräte</li></ul>
-        <div class="vc"><a href="tel:+41763404401"><i data-icon="phone"></i>076 340 44 01</a><a href="mailto:info.immoready@gmail.com"><i data-icon="mail"></i>info.immoready<wbr>@gmail.com</a></div>
-        <p class="review-only vnote">Platz für ein echtes Porträt oder Familienfoto (rise.json → assets.photos «portraet») – kein Stock- oder KI-Bild.</p>
-      </aside>
+  <!--{{TOUR_VIDEOS}}-->
+
+  <!-- 6 Über ImmoReady – kompakt, Marke statt Person -->
+  <section class="sec paper about" id="ueber-immoready" aria-labelledby="h-about">
+    <div class="wrap about-grid">
       <div>
-        <p class="num reveal"><span>04</span>Familienbetrieb</p>
-        <h2 class="display reveal" id="h-person">Ein Familienbetrieb. <b>Persönlich für Sie da.</b></h2>
-        <div class="prose reveal" style="margin-top:28px">
-          <p>ImmoReady unterstützt Eigentümer und Verwaltungen bei der Betreuung ihrer Immobilien in Zürich, Aargau und Zug. Als Familienbetrieb legen wir Wert auf persönliche Absprachen, sorgfältige Arbeit und einen klar vereinbarten Leistungsumfang. Ob regelmässige Betreuung oder einzelner Auftrag – wir besprechen mit Ihnen, welche Unterstützung Sie benötigen.</p>
-          <p>Ihr Ansprechpartner ist Ardit Gashi, Fachmann Betriebsunterhalt EFZ. Sie sprechen mit ihm direkt – von der ersten Anfrage über die Offerte bis zur Ausführung.</p>
-        </div>
-        <div class="row-ctas reveal" style="margin-top:32px">
-          <a class="tlink" href="#ueber">Mehr über uns <i class="a" aria-hidden="true"></i></a>
-        </div>
+        <p class="num reveal"><span>05</span>Über ImmoReady</p>
+        <h2 class="display reveal" id="h-about">Liegenschaften <b>in guten Händen.</b></h2>
+        <p class="lead reveal">ImmoReady betreut, unterhält und bereitet Immobilien in Zürich, Aargau und Zug auf – für Verwaltungen, Eigentümer und Unternehmen.</p>
+        <a class="tlink reveal" href="#ueber">Mehr über ImmoReady <i class="a" aria-hidden="true"></i></a>
       </div>
+      <ul class="about-list reveal">
+        <li><b>Qualitätsanspruch</b><span>Sorgfältige Arbeit nach klar vereinbartem Leistungsumfang.</span></li>
+        <li><b>Arbeitsweise</b><span>Besichtigen, Pauschalofferte, ausführen, dokumentieren.</span></li>
+        <li><b>Zuverlässigkeit</b><span>Vereinbarte Einsätze finden statt – Abweichungen melden wir sofort.</span></li>
+        <li><b>Zusammenarbeit</b><span>Ein Ansprechpartner für Eigentümer und Verwaltungen.</span></li>
+        <li><b>Digitale Abläufe</b><span>Anfragen, Rückmeldungen und Fotodokumentation digital – gemeinsam mit ReadyStudio.</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- 6 Optionaler Gebäuderundgang (illustrativ) -->
-  <!--{{TOUR_VIDEOS}}-->
-  <!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->
+  <!-- 7 Digitaler Technologiepartner ReadyStudio -->
+  <section class="sec dark partner" id="readystudio" aria-labelledby="h-rs">
+    <div class="wrap partner-grid">
+      <div>
+        <p class="num reveal"><span>06</span>Digitaler Technologiepartner</p>
+        <h2 class="display reveal" id="h-rs">Immobilienkompetenz trifft <b>digitale Innovation.</b></h2>
+        <p class="lead reveal">ImmoReady verbindet professionelle Immobiliendienstleistungen mit digitalen Lösungen von ReadyStudio – vom interaktiven Gebäude auf dieser Website bis zu klaren digitalen Abläufen im Auftrag.</p>
+        <a class="partner-logo reveal" href="https://readystudio.ch" target="_blank" rel="noopener" aria-label="ReadyStudio – Website öffnen (neues Fenster)"><img data-partner-logo alt="ReadyStudio" width="1200" height="230" loading="lazy"><span>readystudio.ch ↗</span></a>
+      </div>
+      <ul class="partner-list reveal">
+        <li>Digitale Geschäftsprozesse</li>
+        <li>Moderne Kundenkommunikation</li>
+        <li>Automatisierte administrative Abläufe</li>
+        <li>Digitale Auftragsverwaltung</li>
+        <li>Professionelle Immobilienvisualisierung</li>
+        <li>Individuelle Softwarelösungen</li>
+        <li>Digitale Immobilienpräsentationen</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- 7 Ablauf -->
   <section class="sec" id="ablauf" aria-labelledby="h-steps">
     <div class="wrap">
-      <p class="num reveal"><span>05</span>Zusammenarbeit</p>
+      <p class="num reveal"><span>07</span>Zusammenarbeit</p>
       <h2 class="display reveal" id="h-steps" style="max-width:16ch">So läuft eine <b>Zusammenarbeit.</b></h2>
       <ol class="steps reveal">
         <li><span class="n">1</span><b>Anfrage</b><span class="muted">Per Formular, Telefon oder E-Mail – Fotos helfen bei der Einschätzung.</span></li>
@@ -189,7 +213,7 @@
       <div class="contract reveal">
         <div>
           <h3>Laufende Betreuung zum Monatspreis</h3>
-          <p class="muted">Hauswartung, Reinigung und Gartenunterhalt bieten wir auch als Betreuungsvertrag an: Leistungsumfang und Intervall legen wir gemeinsam fest, Sie bezahlen eine feste Monatspauschale.</p>
+          <p class="muted">Hauswartung, technischen Unterhalt und Gartenunterhalt bieten wir auch als Betreuungsvertrag an: Leistungsumfang und Intervall legen wir gemeinsam fest, Sie bezahlen eine feste Monatspauschale.</p>
         </div>
         <a class="btn" href="#offerte" data-pre="hauswartung">Betreuung anfragen</a>
       </div>
@@ -206,11 +230,11 @@
   <section class="sec paper" aria-labelledby="h-faq">
     <div class="wrap faqwrap">
       <div>
-        <p class="num reveal"><span>07</span>Häufige Fragen</p>
+        <p class="num reveal"><span>09</span>Häufige Fragen</p>
         <h2 class="display reveal" id="h-faq">Kurz <b>beantwortet.</b></h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Übernehmen Sie einmalige Aufträge oder nur regelmässige Betreuung? <span class="pm"></span></summary><p>Beides. Sie können einen einzelnen Auftrag anfragen, etwa eine Reparatur, eine Räumung oder einen Heckenschnitt, oder eine Liegenschaft regelmässig betreuen lassen.</p></details>
+        <details><summary>Übernehmen Sie einmalige Aufträge oder nur regelmässige Betreuung? <span class="pm"></span></summary><p>Beides. Sie können einen einzelnen Auftrag anfragen, etwa eine Reparatur, eine Wohnungsaufbereitung oder einen Heckenschnitt, oder eine Liegenschaft regelmässig betreuen lassen.</p></details>
         <details><summary>Welche Angaben brauchen Sie für eine Offerte? <span class="pm"></span></summary><p>Die gewünschte Leistung, den Ort und eine kurze Beschreibung. Hilfreich sind die Objektart, die ungefähre Grösse oder Fläche und ein paar Fotos.</p></details>
         <details><summary>Kommen Sie für eine Besichtigung vorbei? <span class="pm"></span></summary><p>Wenn sich der Umfang aus Beschreibung und Fotos nicht zuverlässig einschätzen lässt, vereinbaren wir eine Besichtigung vor Ort. Bei einer regelmässigen Betreuung gehört sie in der Regel dazu.</p></details>
         <details><summary>In welchem Gebiet sind Sie tätig? <span class="pm"></span></summary><p>In den Kantonen Zürich, Aargau und Zug. Ob Ihr Objekt in unserem Gebiet liegt, klären wir gern bei Ihrer Anfrage.</p></details>
@@ -228,13 +252,13 @@
       <div class="fchips reveal" role="group" aria-label="Leistung wählen und Anfrage beginnen">
         <span class="fchips-l">Womit dürfen wir beginnen?</span>
         <a class="fchip" href="#offerte" data-pre="hauswartung" style="--i:0">Hauswartung</a>
-        <a class="fchip" href="#offerte" data-pre="sanitaer" style="--i:1">Sanitär &amp; Unterhalt</a>
-        <a class="fchip" href="#offerte" data-pre="gartenunterhalt" style="--i:2">Gartenunterhalt</a>
-        <a class="fchip" href="#offerte" data-pre="reinigung" style="--i:3">Reinigung</a>
-        <a class="fchip" href="#offerte" data-pre="raeumung" style="--i:4">Räumung &amp; Aufbereitung</a>
-        <a class="fchip" href="#offerte" data-pre="leerstand" style="--i:5">Leerstand</a>
-        <a class="fchip" href="#offerte" data-pre="verkauf" style="--i:6">Vermarktung &amp; Vermittlung</a>
-        <a class="fchip" href="#offerte" data-pre="fotografie" style="--i:7">Fotografie &amp; Drohne</a>
+        <a class="fchip" href="#offerte" data-pre="technik" style="--i:1">Technischer Unterhalt</a>
+        <a class="fchip" href="#offerte" data-pre="sanitaer" style="--i:2">Sanitärarbeiten</a>
+        <a class="fchip" href="#offerte" data-pre="renovation" style="--i:3">Reparaturen &amp; Renovationen</a>
+        <a class="fchip" href="#offerte" data-pre="gartenunterhalt" style="--i:4">Gartenunterhalt</a>
+        <a class="fchip" href="#offerte" data-pre="aufbereitung" style="--i:5">Immobilienaufbereitung</a>
+        <a class="fchip" href="#offerte" data-pre="fotografie" style="--i:6">Fotografie &amp; Drohne</a>
+        <a class="fchip" href="#offerte" data-pre="verkauf" style="--i:7">Bewertung &amp; Vermittlung</a>
       </div>
       <div class="finale-bar reveal">
         <a class="btn sand big fcta" href="#offerte" data-toform data-primary>Offerte anfragen <span class="fcta-c" aria-hidden="true"><i class="a" aria-hidden="true"></i></span></a>
@@ -243,7 +267,7 @@
       </div>
       <div class="cgrid">
         <div class="reveal" style="display:grid;gap:18px;align-content:start">
-          <p style="color:var(--stone-d);font-size:.95rem">ImmoReady · Ardit Gashi<br>Einsatzgebiet Zürich, Aargau und Zug</p>
+          <p style="color:var(--stone-d);font-size:.95rem">ImmoReady<br>Einsatzgebiet Zürich, Aargau und Zug</p>
           <p style="color:var(--stone-d);font-size:.95rem">Lieber im Gespräch? <a href="https://www.immoready.ch/book-online" target="_blank" rel="noopener" style="color:#fff">Termin buchen ↗</a></p>
         </div>
         <div id="formSlotHome"></div>
@@ -275,35 +299,78 @@
     <div class="wrap">
       <div>
         <p class="crumbs mono"><a href="#start">Start</a><span>/</span><span>Für Verwaltungen</span></p>
-        <h1>Ein Ansprechpartner. <b>Weniger Koordi&shy;nations&shy;aufwand.</b></h1>
-        <p class="lead" style="color:#DAD8D0">Für Immobilienverwaltungen, Eigentümerschaften und Stockwerkeigentümer&shy;gemeinschaften mit kleinen und mittleren Wohnliegenschaften in Zürich, Aargau und Zug.</p>
+        <h1>Ihr Partner für <b>Liegenschaften, die einfach funktionieren.</b></h1>
+        <p class="lead" style="color:#DAD8D0">Für Immobilienverwaltungen in Zürich, Aargau und Zug: Wir übernehmen Objektbetreuung, technischen Unterhalt und die Koordination der Arbeiten – mit einem zentralen Ansprechpartner und planbaren Pauschalen.</p>
         <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn" href="#offerte" data-pre="hauswartung" data-mode="laufend" data-kunde="verwaltung">Liegenschaftsbetreuung besprechen <i class="a" aria-hidden="true"></i></a>
+          <a class="btn" href="#offerte" data-pre="hauswartung" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Liegenschaft betreuen lassen">Liegenschaft betreuen lassen <i class="a" aria-hidden="true"></i></a>
+          <a class="btn ghost on-dark" href="#offerte" data-pre="mehrere" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Portfolio besprechen">Portfolio besprechen <i class="a" aria-hidden="true"></i></a>
         </div>
       </div>
-      <figure class="fig"><div class="illu" data-illu="facade2"></div><figcaption class="review-only">Bildplatzhalter · Wohnüberbauung</figcaption></figure>
+      <figure class="fig"><div class="illu" data-illu="facade2"></div></figure>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <p class="mono eyebrow">Was Verwaltungen gewinnen</p>
+      <h2 class="h2" style="max-width:20ch">Weniger Koordination. <b>Mehr Planbarkeit.</b></h2>
+      <ul class="vt">
+        <li><b>Ein zentraler Ansprechpartner</b><span>Für alle Arbeiten an der Liegenschaft – ohne Ticketsystem und wechselnde Kontakte.</span></li>
+        <li><b>Weniger Koordinationsaufwand</b><span>Wir stimmen Hauswartung, Technik, Garten und Fachfirmen untereinander ab.</span></li>
+        <li><b>Planbare Unterhaltskosten</b><span>Laufende Leistungen als feste Monatspauschale, Einzelarbeiten als Pauschalofferte.</span></li>
+        <li><b>Individuelle Pauschalangebote</b><span>Kalkuliert für Ihr Objekt nach der Besichtigung – keine Stundenabrechnung.</span></li>
+        <li><b>Regelmässige Objektbetreuung</b><span>Kontrollrundgänge und Pflege im vereinbarten Rhythmus.</span></li>
+        <li><b>Technischer Gebäudeunterhalt</b><span>Anlagen im Blick, Störungen früh erkannt, Servicefirmen koordiniert.</span></li>
+        <li><b>Koordination verschiedener Dienstleistungen</b><span>Ein Auftrag statt vieler Einzelaufträge.</span></li>
+        <li><b>Digitale Auftragsdokumentation</b><span>Aufträge, Rückmeldungen und Abschlüsse nachvollziehbar festgehalten.</span></li>
+        <li><b>Transparente Kommunikation</b><span>Klare Rückmeldungen, bevor Sie danach fragen müssen.</span></li>
+        <li><b>Fotodokumentation</b><span>Mängel und erledigte Arbeiten mit Fotos belegt.</span></li>
+        <li><b>Individuelle Rahmenverträge</b><span>Ein Vertrag für mehrere Liegenschaften und wiederkehrende Leistungen.</span></li>
+        <li><b>Entlastung der Bewirtschaftung</b><span>Ihr Team gewinnt Zeit für Mieter und Eigentümer.</span></li>
+        <li><b>Langfristige Werterhaltung</b><span>Regelmässiger Unterhalt verhindert, dass kleine Mängel gross werden.</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec paper" id="konzepte">
+    <div class="wrap">
+      <p class="mono eyebrow">Drei Angebotskonzepte</p>
+      <h2 class="h2" style="max-width:22ch">Individuell kalkuliert. <b>Pauschal angeboten.</b></h2>
+      <div class="ak">
+        <article id="konzept-objekt"><span class="pk-n">A</span><h3>Objektbetreuung</h3><p>Regelmässige Hauswartung und allgemeiner Liegenschaftsunterhalt.</p>
+          <ul><li>Kontrollrundgänge im vereinbarten Rhythmus</li><li>Treppenhaus, allgemeine Flächen und Aussenraum</li><li>Kleinere Unterhaltsarbeiten</li><li>Mängelmeldungen mit Foto</li></ul>
+          <p class="ak-p">Monatspauschale je Liegenschaft</p><a class="btn sm" href="#offerte" data-pre="hauswartung" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Objektbetreuung anfragen">Objektbetreuung anfragen <i class="a" aria-hidden="true"></i></a></article>
+        <article id="konzept-technik"><span class="pk-n">B</span><h3>Technische Betreuung</h3><p>Gebäudetechnik, Kleinreparaturen, Sanitärkoordination und technischer Unterhalt.</p>
+          <ul><li>Technische Kontrollgänge und Protokolle</li><li>Kleinreparaturen und kleinere Sanitärarbeiten</li><li>Koordination von Servicefirmen</li><li>Zustandsberichte als Budgetgrundlage</li></ul>
+          <p class="ak-p">Monatspauschale nach Anlagen und Intervall</p><a class="btn sm" href="#offerte" data-pre="technik" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Technische Betreuung anfragen">Technische Betreuung anfragen <i class="a" aria-hidden="true"></i></a></article>
+        <article id="konzept-komplett"><span class="pk-n">C</span><h3>Individuelle Komplett&shy;betreuung</h3><p>Auf die Liegenschaft zugeschnittene Kombination verschiedener Dienstleistungen.</p>
+          <ul><li>Objektbetreuung und Technik kombiniert</li><li>Gartenunterhalt nach Pflegeplan</li><li>Aufbereitung bei Mieterwechsel</li><li>Ein Rahmenvertrag für mehrere Liegenschaften</li></ul>
+          <p class="ak-p">Individuelle Pauschale, auf Wunsch als Rahmenvertrag</p><a class="btn sm" href="#offerte" data-pre="mehrere" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Individuelles Unterhaltskonzept anfragen">Unterhaltskonzept anfragen <i class="a" aria-hidden="true"></i></a></article>
+      </div>
+      <p class="fine" style="margin-top:24px;color:var(--stone)">Preise kalkulieren wir nach der Besichtigung für jedes Objekt einzeln. Wir veröffentlichen keine Pauschalpreise, weil Grösse, Zustand und Anforderungen jeder Liegenschaft verschieden sind.</p>
     </div>
   </section>
   <section class="sec">
     <div class="wrap side-l">
-      <div><p class="mono eyebrow">Was Sie erwarten können</p><h2 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.8rem)">Abgestimmt auf Ihr Portfolio.</h2></div>
-      <div class="scope" style="margin-top:0">
-        <div><b>Kleine und mittlere Wohnliegenschaften</b><p>Mehrfamilienhäuser und Stockwerkeigentum, bei denen ein persönlicher Dienstleister mehr bringt als eine grosse Organisation.</p></div>
-        <div><b>Abgestimmter Leistungsumfang</b><p>Für jedes Objekt halten wir fest, was in welchen Abständen erledigt wird. Änderungen besprechen wir direkt.</p></div>
-        <div><b>Persönlicher Kontakt</b><p>Sie erreichen Ardit Gashi direkt per Telefon oder E-Mail – ohne Ticketsystem und ohne wechselnde Ansprechpartner.</p></div>
-        <div><b>Mehrere Leistungen kombiniert</b><p>Hauswartung, Garten, Reinigung und kleinerer Unterhalt aus einer Hand. Das spart Ihnen Abstimmung zwischen mehreren Firmen.</p></div>
-        <div><b>Rückmeldung zu Auffälligkeiten</b><p>Was wir beim Rundgang feststellen, melden wir nachvollziehbar und bei Bedarf mit Foto. Sie entscheiden über das weitere Vorgehen.</p></div>
-        <div><b>Koordination mit Fachfirmen</b><p>Nach Vereinbarung organisieren wir Zugang und Termine für Fachfirmen und sind vor Ort Ansprechpartner.</p></div>
+      <div><p class="mono eyebrow">Mehrere Liegenschaften</p><h2 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.8rem)">Vom Einzelobjekt <b>zum Portfolio.</b></h2></div>
+      <div>
+        <ol class="vw-steps">
+          <li><b>Portfolio besprechen</b><span>Objekte, Anforderungen und bestehende Pflichtenhefte.</span></li>
+          <li><b>Objekte besichtigen</b><span>Unverbindlich und vor jeder Offerte.</span></li>
+          <li><b>Unterhaltskonzept &amp; Pauschalofferte</b><span>Leistungen, Intervalle und Preis je Objekt.</span></li>
+          <li><b>Rahmenvertrag</b><span>Einheitliche Bedingungen für alle Liegenschaften.</span></li>
+          <li><b>Betreuung mit Dokumentation</b><span>Regelmässige Rückmeldungen, Fotos und Ansprechpartner.</span></li>
+        </ol>
       </div>
     </div>
   </section>
-  <section class="sec paper">
-    <div class="wrap side-l">
-      <div><p class="mono eyebrow">Mehrere Objekte</p><h2 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.8rem)">Mehrere Liegen&shy;schaften in einer Anfrage.</h2></div>
-      <div class="prose">
-        <p>Listen Sie im Anfrageformular unter «Beschreibung» die Objekte mit Adresse und ungefährer Anzahl Wohnungen kurz auf. Eine Objektliste können Sie auch per E-Mail senden.</p>
-        <p>Wir melden uns, um die Anforderungen durchzugehen, und besichtigen die Objekte vor der Offerte.</p>
-        <div style="margin-top:28px"><a class="btn inkb" href="#offerte" data-pre="hauswartung" data-mode="laufend" data-kunde="verwaltung">Liegenschaftsbetreuung besprechen <i class="a" aria-hidden="true"></i></a></div>
+  <section class="sec dark">
+    <div class="wrap">
+      <h2 class="h2" style="max-width:20ch">Sprechen wir über <b>Ihre Liegenschaften.</b></h2>
+      <div class="vw-ctas">
+        <a class="btn" href="#offerte" data-pre="hauswartung" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Liegenschaft betreuen lassen">Liegenschaft betreuen lassen <i class="a" aria-hidden="true"></i></a>
+        <a class="btn ghost" href="#offerte" data-pre="mehrere" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Unverbindliche Objektbesichtigung vereinbaren">Unverbindliche Objektbesichtigung vereinbaren <i class="a" aria-hidden="true"></i></a>
+        <a class="btn ghost" href="#offerte" data-pre="mehrere" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Individuelles Unterhaltskonzept anfragen">Individuelles Unterhaltskonzept anfragen <i class="a" aria-hidden="true"></i></a>
+        <a class="btn ghost" href="#offerte" data-pre="mehrere" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Rahmenvertrag anfragen">Rahmenvertrag anfragen <i class="a" aria-hidden="true"></i></a>
+        <a class="btn ghost" href="#offerte" data-pre="mehrere" data-mode="laufend" data-kunde="verwaltung" data-anliegen="Portfolio besprechen">Portfolio besprechen <i class="a" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -312,57 +379,39 @@
       <div><p class="mono eyebrow">Fragen von Verwaltungen</p><h2 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.8rem)">Gut zu wissen.</h2></div>
       <div class="faq">
         <details><summary>Wie wird der Leistungsumfang festgelegt? <span class="pm"></span></summary><p>Nach einer Besichtigung erstellen wir eine Offerte mit den vereinbarten Arbeiten und Intervallen pro Objekt. Bestehende Pflichtenhefte nehmen wir gern als Grundlage.</p></details>
-        <details><summary>Wie erhalten wir Rückmeldungen? <span class="pm"></span></summary><p>Festgestellte Mängel und Auffälligkeiten melden wir per E-Mail, bei Bedarf mit Fotos. Die Form der Rückmeldung stimmen wir mit Ihnen ab.</p></details>
+        <details><summary>Wie werden die Preise berechnet? <span class="pm"></span></summary><p>Pauschal: Laufende Leistungen als Monatspauschale, Einzelaufträge als Pauschalofferte oder nach Aufwand mit Kostendach. Die Offerte ist 30 Tage gültig.</p></details>
+        <details><summary>Wie erhalten wir Rückmeldungen? <span class="pm"></span></summary><p>Festgestellte Mängel und erledigte Arbeiten melden wir per E-Mail mit Fotos. Die Form der Rückmeldung stimmen wir mit Ihnen ab.</p></details>
         <details><summary>Arbeiten Sie mit unseren bestehenden Fachfirmen zusammen? <span class="pm"></span></summary><p>Ja. Nach Vereinbarung koordinieren wir Termine und Zugang mit den Fachfirmen, mit denen Sie bereits zusammenarbeiten.</p></details>
+        <details><summary>Bieten Sie einen Notdienst an? <span class="pm"></span></summary><p>Nein. Für akute Notfälle wie Wasserschäden wenden Sie sich an einen Notdienst. Wir übernehmen die geplante Betreuung und den Unterhalt.</p></details>
       </div>
     </div>
   </section>
 </div>
 
-<!-- =================== ÜBER IMMOREADY =================== -->
+<!-- =================== ÜBER IMMOREADY (kompakt, unternehmensorientiert) =================== -->
 <div data-page="ueber" hidden>
   <section class="phead">
     <div class="wrap" style="grid-template-columns:1fr">
       <div>
         <p class="crumbs mono"><a href="#start">Start</a><span>/</span><span>Über ImmoReady</span></p>
-        <h1 style="max-width:16ch">Ein Familienbetrieb. Persönlich geführt.</h1>
-        <p class="lead" style="color:#DAD8D0;max-width:52ch">ImmoReady betreut und unterhält Immobilien in Zürich, Aargau und Zug. Als Familienbetrieb setzen wir auf persönliche Absprachen und einen klar vereinbarten Leistungsumfang – mit Ardit Gashi als direktem Ansprechpartner.</p>
+        <h1 style="max-width:18ch">Liegenschaften <b>in guten Händen.</b></h1>
+        <p class="lead" style="color:#DAD8D0;max-width:56ch">ImmoReady betreut, unterhält und bereitet Immobilien in Zürich, Aargau und Zug auf. Für Immobilienverwaltungen, Eigentümer und Unternehmen – zuverlässig, dokumentiert und mit modernen digitalen Abläufen.</p>
       </div>
     </div>
   </section>
   <section class="sec">
-    <div class="wrap person" style="color:var(--ink)">
-      <aside class="vcard" aria-label="Kontakt Ardit Gashi">
-        <span class="mono muted">Ihr Ansprechpartner</span>
-        <b class="vn">Ardit Gashi</b>
-        <span class="muted">ImmoReady · Zürich, Aargau &amp; Zug</span>
-        <ul class="vq"><li><i data-icon="check"></i>Fachmann Betriebsunterhalt EFZ</li><!--{{INSURANCE}}--><li><i data-icon="check"></i>Eigene Kipperfahrzeuge und Geräte</li></ul>
-        <div class="vc"><a href="tel:+41763404401"><i data-icon="phone"></i>076 340 44 01</a><a href="mailto:info.immoready@gmail.com"><i data-icon="mail"></i>info.immoready<wbr>@gmail.com</a></div>
-        <p class="review-only vnote">Platz für ein echtes Porträt oder Familienfoto (rise.json → assets.photos «portraet») – kein Stock- oder KI-Bild.</p>
-      </aside>
-      <div>
-        <p class="mono eyebrow">Ardit Gashi · Ihr Ansprechpartner</p>
-        <h2 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.8rem)">Wer Liegenschaften betreut, muss Technik, Menschen und Abläufe verstehen.</h2>
-        <div class="prose" style="margin-top:24px">
-          <p>Ardit Gashi hat seine Grundbildung als Fachmann Betriebsunterhalt EFZ abgeschlossen. Als Familienbetrieb nehmen wir uns Zeit für Ihre Anliegen und sagen offen, was wir übernehmen können und was nicht.</p>
-          <p>In früheren Anstellungen hat er Wohnliegenschaften operativ betreut, technischen Unterhalt ausgeführt und Arbeiten von Fachfirmen koordiniert. Diese Erfahrung bringt er heute in ImmoReady ein.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="sec dark">
     <div class="wrap">
-      <p class="mono eyebrow" style="color:var(--lime)">So arbeiten wir</p>
-      <h2 class="h2" style="max-width:18ch">Vier Grundsätze, die Sie im Alltag merken.</h2>
-      <ol class="steps" style="border-color:var(--line-d)">
-        <li style="border-color:var(--line-d)"><span class="n" style="color:var(--stone-d)">1</span><b>Klarer Umfang</b><span class="muted">Was wir übernehmen, steht in der Offerte. So wissen beide Seiten, was vereinbart ist.</span></li>
-        <li style="border-color:var(--line-d)"><span class="n" style="color:var(--stone-d)">2</span><b>Direkter Draht</b><span class="muted">Sie sprechen mit der Person, die Ihr Objekt kennt – nicht mit einer Zentrale.</span></li>
-        <li style="border-color:var(--line-d)"><span class="n" style="color:var(--stone-d)">3</span><b>Melden statt übersehen</b><span class="muted">Auffälligkeiten teilen wir Ihnen mit, damit Sie früh entscheiden können.</span></li>
-        <li style="border-color:var(--line-d)"><span class="n" style="color:var(--stone-d)">4</span><b>Sauberer Abschluss</b><span class="muted">Nach jedem Einsatz hinterlassen wir den Arbeitsort aufgeräumt.</span></li>
-      </ol>
+      <ul class="about-list about-wide">
+        <li><b>Was wir leisten</b><span>Hauswartung, technischer Gebäudeunterhalt, Sanitärarbeiten, Kleinreparaturen, Gartenunterhalt und Immobilienaufbereitung – auf Wunsch aus einer Hand.</span></li>
+        <li><b>Qualitätsanspruch</b><span>Sorgfältige Arbeit nach klar vereinbartem Umfang. Was in der Offerte steht, wird erledigt.</span></li>
+        <li><b>Arbeitsweise</b><span>Anfrage prüfen, besichtigen, Pauschalofferte, ausführen, dokumentieren.</span></li>
+        <li><b>Zuverlässigkeit</b><span>Vereinbarte Einsätze finden statt. Abweichungen melden wir, bevor Sie danach fragen.</span></li>
+        <li><b>Zusammenarbeit</b><span>Ein Ansprechpartner für Eigentümer und Verwaltungen, abgestimmt mit Ihren Fachfirmen.</span></li>
+        <li><b>Digitale Prozesse</b><span>Anfragen, Rückmeldungen und Fotodokumentation digital – mit unserem Technologiepartner ReadyStudio.</span></li>
+      </ul>
     </div>
   </section>
-  <section class="sec"><div class="wrap cta-band"><h2>Lernen wir uns kennen.</h2><div class="acts"><a class="btn inkb" href="#offerte">Offerte anfragen <i class="a" aria-hidden="true"></i></a><a class="btn ghost" href="https://www.immoready.ch/booking-calendar/kostenloses-beratungsgespräch-2" target="_blank" rel="noopener">Beratungsgespräch buchen ↗</a></div></div></section>
+  <section class="sec"><div class="wrap cta-band"><h2>Lernen wir uns kennen.</h2><div class="acts"><a class="btn inkb" href="#offerte">Offerte anfragen <i class="a" aria-hidden="true"></i></a><a class="btn ghost" href="#verwaltungen">Für Verwaltungen <i class="a" aria-hidden="true"></i></a></div></div></section>
 </div>
 
 <!-- =================== KONTAKT / OFFERTE =================== -->
@@ -491,12 +540,13 @@
     <div class="cols">
       <div style="display:grid;gap:14px;align-content:start">
         <a href="#start" aria-label="ImmoReady – zur Startseite" style="justify-self:start"><img class="flogo" data-logo alt="ImmoReady – einfach bereit" width="762" height="578"></a>
-        <p style="max-width:34ch">Familienbetrieb für Hauswartung, Unterhalt und Immobilienservice in Zürich, Aargau und Zug.</p>
+        <p style="max-width:34ch">Hauswartung, technischer Gebäudeunterhalt und Liegenschaftsbetreuung in Zürich, Aargau und Zug.</p>
         <p><a href="tel:+41763404401">076 340 44 01</a><br><a href="mailto:info.immoready@gmail.com">info.immoready<wbr>@gmail.com</a></p>
       </div>
-      <div><h4>Leistungen</h4><ul><li><a href="#hauswartung">Hauswartung</a></li><li><a href="#sanitaer">Sanitär &amp; Unterhalt</a></li><li><a href="#gartenunterhalt">Gartenunterhalt</a></li><li><a href="#reinigung">Reinigung</a></li><li><a href="#raeumung">Räumung &amp; Aufbereitung</a></li><li><a href="#leerstand">Leerstandsmanagement</a></li><li><a href="#verkauf">Vermarktung &amp; Vermittlung</a></li><li><a href="#fotografie">Immobilienpräsentation</a></li></ul></div>
+      <div><h4>Leistungen</h4><ul><li><a href="#hauswartung">Hauswartung</a></li><li><a href="#technik">Technischer Gebäudeunterhalt</a></li><li><a href="#sanitaer">Sanitärarbeiten</a></li><li><a href="#renovation">Kleinreparaturen &amp; Renovationen</a></li><li><a href="#gartenunterhalt">Gartenunterhalt</a></li><li><a href="#aufbereitung">Immobilienaufbereitung</a></li><li><a href="#fotografie">Fotografie, Drohne &amp; 360°</a></li><li><a href="#verkauf">Bewertung &amp; Vermittlung</a></li></ul></div>
       <div><h4>ImmoReady</h4><ul><li><a href="#verwaltungen">Für Verwaltungen</a></li><li><a href="#ueber">Über ImmoReady</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#karriere">Karriere</a></li><li><a href="#offerte">Offerte anfragen</a></li><li><a href="https://www.immoready.ch/book-online" target="_blank" rel="noopener">Termin buchen ↗</a></li></ul></div>
       <div><h4>Rechtliches</h4><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li></ul>
+        <p class="fpartner">Digitaler Technologiepartner: <a href="https://readystudio.ch" target="_blank" rel="noopener">ReadyStudio ↗</a></p>
         <p class="review-only" style="margin-top:16px;font-size:.82rem;color:var(--stone-d)">Social-Media-Links erst mit echten Profiladressen einblenden.</p></div>
     </div>
     <div class="base"><span>© <span id="yr">2026</span> <!--{{FIRM_FOOTER}}--></span><span>Zürich · Aargau · Zug</span></div>

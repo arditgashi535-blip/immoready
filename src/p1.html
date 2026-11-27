@@ -1,6 +1,6 @@
-<title>ImmoReady – Hauswartung &amp; Immobilienservice | Zürich, Aargau, Zug</title>
+<title>ImmoReady – Hauswartung &amp; Liegenschaftsbetreuung | Zürich, Aargau, Zug</title>
 <link rel="icon" type="image/png" href="{{FAV}}">
-<meta name="description" content="Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug – dazu Garten, Reinigung, Räumung und Vermarktung. Persönlich betreut.">
+<meta name="description" content="Hauswartung, technischer Gebäudeunterhalt, Gartenunterhalt, Sanitärarbeiten, Kleinreparaturen und Immobilienaufbereitung für Verwaltungen und Eigentümer in Zürich, Aargau und Zug.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap">
@@ -231,6 +231,7 @@ body:not(.review) .person{grid-template-columns:minmax(0,1fr)}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(odd){padding-left:0;border-left:0}.steps li:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}.steps li:nth-child(n+3){border-top:1px solid var(--line)}}
 .contract{margin-top:clamp(32px,4vw,48px);padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius-media,14px);background:var(--paper);display:flex;gap:20px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .refs{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}.ref{background:#fff;border:1px solid var(--line);border-radius:var(--radius-media,14px);overflow:hidden}.ref img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.ref>div{padding:20px}.ref h3{margin:6px 0 8px}
+.anl{display:flex;align-items:center;gap:10px;margin:0 0 4px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--paper);font-weight:600;width:fit-content;max-width:100%}.anl button{width:32px;height:32px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:1.1rem;line-height:1}
 .contract>div{flex:1 1 320px;min-width:0}.contract h3{margin:0 0 8px;font-size:1.25rem}.contract p{margin:0;max-width:62ch}
 @media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(n){padding-left:0;border-left:0;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}}
 
@@ -2106,4 +2107,91 @@ body.hdr-compact .hdr{background:var(--ivory)}
 /* Wix-Headless-Hinweis («Built on Wix Headless», kostenloser Plan) über die mobile Kontaktleiste schieben, damit «Offerte» bedienbar bleibt.
    Der Hinweis bleibt sichtbar; er wird nicht ausgeblendet. */
 @media (max-width:760px){body.has-mbar #wixheadless-banner-container{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}}
+
+/* ===================== Cinematic (27.11.2026): Gebäude als Einstieg, Verwaltungen, Partner, lebendige Medien ===================== */
+/* Einstieg: der Rundgang steht direkt unter dem Kopf – keine vorgelagerte Bildsektion */
+[data-page="start"]>#reise:first-child{margin-top:0}
+.sx-links{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:clamp(28px,4vw,44px);padding-top:20px;border-top:1px solid var(--line)}
+.sx-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink);transition:border-color var(--dur-fast,160ms) var(--ease),box-shadow var(--dur-base,280ms) var(--ease)}
+.sx-links a:hover,.sx-links a:focus-visible{border-color:var(--sand-d);box-shadow:var(--shadow)}
+/* Verwaltungen (Startseite) */
+.vw-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);align-items:end}
+.vw-head .lead{max-width:46ch}
+.pk{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.pk li{padding:28px clamp(16px,2.4vw,32px) 8px 0;display:grid;gap:12px;align-content:start}
+.pk li+li{padding-left:clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
+.pk h3{font-size:clamp(1.25rem,1.8vw,1.55rem);font-weight:650;font-stretch:110%;line-height:1.15}
+.pk p{color:var(--stone)}
+.pk-n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--sand-d);color:#7E6343;font-weight:600;font-size:.95rem}
+.vw .row-ctas{margin-top:clamp(28px,4vw,44px)}
+@media (max-width:860px){.vw-head{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:minmax(0,1fr)}.pk li,.pk li+li{padding-left:0;border-left:0}.pk li+li{border-top:1px solid var(--line)}}
+/* Über ImmoReady (kompakt) */
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:start}
+.about-grid .lead{margin:18px 0 22px;max-width:40ch}
+.about-list{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.about-list li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.about-list b{font-weight:650}.about-list span{color:var(--stone)}
+.about-wide{max-width:980px}
+@media (max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr)}.about-list li{grid-template-columns:minmax(0,1fr)}}
+/* Technologiepartner */
+.partner{background:var(--graphite)}
+.partner-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:center}
+.partner .display{color:var(--ivory)}.partner .lead{color:var(--stone-d);margin-top:18px;max-width:50ch}
+.partner .num{color:var(--stone-d)}
+.partner-logo{display:inline-grid;gap:10px;margin-top:32px;text-decoration:none;color:var(--stone-d);font-size:.9rem;padding:14px 0}
+.partner-logo img{width:min(280px,70vw);height:auto;opacity:.92;transition:opacity var(--dur-base,280ms) var(--ease)}
+.partner-logo:hover img,.partner-logo:focus-visible img{opacity:1}
+.partner-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.partner-list li{padding:16px 0 16px 28px;border-bottom:1px solid var(--line-d);color:var(--ivory);position:relative}
+.partner-list li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--lime)}
+@media (max-width:860px){.partner-grid{grid-template-columns:minmax(0,1fr)}}
+.fpartner{margin-top:18px;font-size:.88rem;color:var(--stone-d)}.fpartner a{color:var(--ivory)}
+/* Seite «Für Verwaltungen» */
+.vt{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+.vt li{display:grid;gap:6px;padding:20px 0;border-top:1px solid var(--line)}
+.vt b{font-weight:650}.vt span{color:var(--stone);font-size:.98rem}
+@media (max-width:980px){.vt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.vt{grid-template-columns:minmax(0,1fr)}}
+.ak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(32px,4vw,56px)}
+.ak article{background:#fff;border:1px solid var(--line);border-radius:var(--radius-media,14px);padding:clamp(22px,2.6vw,32px);display:grid;gap:12px;align-content:start;scroll-margin-top:calc(var(--hdrh,90px) + 16px)}
+.ak h3{font-size:1.35rem;font-weight:650;font-stretch:110%}
+.ak p{color:var(--stone)}
+.ak ul{margin:4px 0;padding-left:1.1em;display:grid;gap:6px}
+.ak .ak-p{font-weight:600;color:#7E6343;margin-top:6px}
+.ak .btn{justify-self:start;margin-top:6px}
+.ak article:target{border-color:var(--sand-d);box-shadow:var(--shadow)}
+@media (max-width:980px){.ak{grid-template-columns:minmax(0,1fr)}}
+.vw-steps{list-style:none;margin:0;padding:0;counter-reset:v;border-top:1px solid var(--line)}
+.vw-steps li{counter-increment:v;display:grid;grid-template-columns:3rem minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.vw-steps li::before{content:counter(v,decimal-leading-zero);grid-row:span 2;color:#7E6343;font-weight:600;font-variant-numeric:tabular-nums}
+.vw-steps span{color:var(--stone)}
+.vw-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.vw-ctas .btn{min-height:48px}
+/* Lebendige Medien: gemeinsame Hülle (Bild/Video + Zeichenfläche + Kennzeichnung + Bedienung) */
+.live{position:absolute;inset:0;overflow:hidden;background:#1d1c1b}
+.live>img,.live>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.live canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live-tag{position:absolute;left:12px;bottom:12px;z-index:3;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(37,35,33,.72);color:#F3EDE6}
+.live-btn{position:absolute;right:12px;bottom:12px;z-index:3;min-height:44px;padding:10px 16px;border-radius:999px;border:0;background:rgba(252,248,245,.94);color:var(--ink);font-weight:600;font-size:.88rem;cursor:pointer;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}
+.live-btn:focus-visible{outline:3px solid var(--sand-d);outline-offset:2px}
+.live-state{position:absolute;left:12px;top:12px;z-index:3;font-size:.78rem;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(252,248,245,.9);color:var(--ink)}
+/* Wind im Garten: Verzerrung nur auf der Pflanzenebene (Maske), sehr gering */
+.live-wind .wl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Drohnenflug: langsame Kamerabewegung */
+.live-aerial>img{transform-origin:55% 50%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.04) translate(-1.2%,.6%)}to{transform:scale(1.1) translate(1.4%,-.8%)}}
+/* Vorher-Nachher (Aufbereitung, Renovation) */
+.live-ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.live-ba .ba-line{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:#FCF8F5;z-index:2;box-shadow:0 0 14px rgba(0,0,0,.35);pointer-events:none}
+.live-ba .ba-line::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#FCF8F5;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.live-ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:2}
+.live-ba input[type=range]:focus-visible~.ba-line::after{outline:3px solid var(--sand-d);outline-offset:3px}
+.live-ba .lab{position:absolute;top:12px;z-index:3;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(37,35,33,.72);color:#F3EDE6;pointer-events:none}
+.live-ba .lab.l{left:12px}.live-ba .lab.r{right:12px}
+.live-ba .before.worn{filter:sepia(.32) saturate(.72) brightness(.84) contrast(.94)}
+.live-ba .grime{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 30% 30%,rgba(90,72,48,.18),transparent 70%),radial-gradient(ellipse 40% 30% at 78% 62%,rgba(70,58,40,.16),transparent 70%),linear-gradient(180deg,rgba(60,50,38,.05),rgba(60,50,38,.16))}
+/* Technikraum: programmierte Anlagenansicht */
+.live-tech{background:linear-gradient(160deg,#2d2b29 0%,#1f1e1d 100%)}
+.live-tech svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.live-aerial>img{animation:none;transform:scale(1.05)}}
 </style>

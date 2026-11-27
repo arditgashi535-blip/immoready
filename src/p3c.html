@@ -1,6 +1,6 @@
 
 /* ---------------- Offertanfrage (einfach, eine Seite) ---------------- */
-var LEIST=[['hauswartung','Hauswartung'],['sanitaer','Sanitär & Unterhalt'],['gartenunterhalt','Gartenunterhalt'],['reinigung','Reinigung'],['raeumung','Räumung & Aufbereitung'],['leerstand','Leerstand'],['verkauf','Vermarktung & Vermittlung'],['fotografie','Immobilien­präsentation'],['mehrere','Mehrere / noch unklar']];
+var LEIST=[['hauswartung','Hauswartung'],['technik','Technischer Gebäudeunterhalt'],['sanitaer','Sanitärarbeiten'],['renovation','Kleinreparaturen & Renovationen'],['gartenunterhalt','Gartenunterhalt'],['aufbereitung','Immobilien\u00adaufbereitung'],['fotografie','Fotografie, Drohne & 360°'],['verkauf','Bewertung & Vermittlung'],['mehrere','Mehrere / noch unklar']];
 function radios(name,list,type,cls){return '<div class="opts'+(cls?' '+cls:'')+'">'+list.map(function(o){var id=name+'_'+o[0];return '<label class="opt" for="'+id+'"><input type="'+(type||'radio')+'" id="'+id+'" name="'+name+'" value="'+o[0]+'"><span>'+esc(o[1])+'</span></label>';}).join('')+'</div>';}
 function fld(id,label,input,cls,hint){return '<div class="f '+(cls||'')+'"><label for="'+id+'">'+label+'</label>'+(hint?'<span class="hint" id="'+id+'_h" style="margin:0">'+hint+'</span>':'')+input+'<span class="err" id="'+id+'_e" aria-live="polite"></span></div>';}
 function txt(id,type,attrs){return '<input type="'+(type||'text')+'" id="'+id+'" name="'+id+'" '+(attrs||'')+'>';}
@@ -10,8 +10,11 @@ var OBJ=[['','Bitte wählen'],['wohnung','Wohnung'],['efh','Einfamilienhaus'],['
 var INTV=[['','Bitte wählen'],['woechentlich','Wöchentlich'],['zweiwoechentlich','Alle zwei Wochen'],['monatlich','Monatlich'],['saisonal','Saisonal / nach Absprache']];
 function sel(id,list){return '<select id="'+id+'" name="'+id+'">'+list.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>';}).join('')+'</select>';}
 function lbl(list,v){var o=list.filter(function(x){return x[0]===v&&v;})[0];return o?o[1]:'';}
-function objLines(){var L=[],o=lbl(OBJ,val('objektart')),g=val('groesse'),i=val('auftrag')==='laufend'?lbl(INTV,val('intervall')):'',t=val('termin');
-  if(o)L.push('Objektart: '+o);if(g)L.push('Grösse: '+g);if(i)L.push('Intervall: '+i);if(t)L.push('Wunschtermin: '+t);return L;}
+/* Das Wix-Formular «Offertanfragen» kennt nur die bisherigen Leistungsschlüssel (feste Auswahl). Neue Leistungen werden kompatibel
+   übermittelt; der genaue Leistungsname steht in der ersten Zeile der Beschreibung. Nach Freigabe: Auswahl in Wix erweitern, Zuordnung entfernen. */
+var WIXKEY={aufbereitung:'raeumung',technik:'mehrere',renovation:'mehrere'};
+function objLines(){var L=[],lk=val('leistung'),o=lbl(OBJ,val('objektart')),an=val('anliegen'),g=val('groesse'),i=val('auftrag')==='laufend'?lbl(INTV,val('intervall')):'',t=val('termin');
+  if(WIXKEY[lk])L.push('Leistung: '+lbl(LEIST,lk).replace(/\u00ad/g,''));if(an)L.push('Anliegen: '+an);if(o)L.push('Objektart: '+o);if(g)L.push('Grösse: '+g);if(i)L.push('Intervall: '+i);if(t)L.push('Wunschtermin: '+t);return L;}
 function fullText(){var L=objLines();return (L.length?'['+L.join(' · ')+']\n':'')+val('beschreibung');}
 function buildForm(){
   var h='<form id="qf" class="form" novalidate aria-labelledby="qfTitle"><h2 class="sr" id="qfTitle">Offertanfrage</h2>';
@@ -19,6 +22,7 @@ function buildForm(){
   h+='<div class="failbox" id="failbox" role="alert" hidden><b>Ihre Anfrage konnte nicht gesendet werden.</b><br><span id="failWhy"></span>Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns an: 076 340 44 01.</div>';
   h+='<div class="errsum" id="errsum" tabindex="-1" hidden><b>Bitte prüfen Sie folgende Angaben:</b><ul></ul></div>';
   h+='<div class="fgroup"><h3><span>01</span>Ihr Anliegen</h3>';
+  h+='<input type="hidden" id="anliegen" name="anliegen"><p class="anl" id="anlNote" hidden><span id="anlText"></span><button type="button" id="anlX" aria-label="Anliegen entfernen">×</button></p>';
   h+='<fieldset id="fs_leistung" aria-describedby="leistung_e" style="margin:0"><legend class="lbl" style="font-size:.95rem">Welche Leistung benötigen Sie?</legend>'+radios('leistung',LEIST)+'<span class="err" id="leistung_e" aria-live="polite"></span></fieldset>';
   h+='<fieldset style="margin:0"><legend class="lbl" style="font-size:.95rem">Einmaliger Auftrag oder regelmässige Betreuung?'+OPT+'</legend>'+radios('auftrag',[['einzel','Einmalig'],['laufend','Regelmässig']],'radio','seg')+'</fieldset></div>';
   h+='<div class="fgroup"><h3><span>02</span>Ihr Objekt</h3><div class="fields">';
@@ -53,7 +57,7 @@ var WIXT=null;
 function wixToken(c){if(WIXT&&WIXT.exp>Date.now())return Promise.resolve(WIXT.t);
   return fetchT('https://www.wixapis.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:c.clientId,grantType:'anonymous'})},15000)
     .then(function(r){if(!r.ok)throw xerr('server');return r.json();}).then(function(j){if(!j||!j.access_token)throw xerr('server');WIXT={t:j.access_token,exp:Date.now()+((j.expires_in||3600)-60)*1000};return WIXT.t;});}
-function sendWixForm(c){var b=payload(),sub={leistung:b.leistung,ort:b.ort,beschreibung:b.beschreibung,name:b.name,email:b.email};
+function sendWixForm(c){var b=payload(),sub={leistung:WIXKEY[b.leistung]||b.leistung,ort:b.ort,beschreibung:b.beschreibung,name:b.name,email:b.email};
   if(b.auftrag)sub.auftrag=b.auftrag;if(b.tel)sub.tel=b.tel;
   return wixToken(c).then(function(t){return fetchT('https://www.wixapis.com/form-submission-service/v4/submissions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:t},body:JSON.stringify({submission:{formId:c.formId,submissions:sub}})},20000);})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){var s=j&&j.submission;
@@ -77,10 +81,12 @@ var FAILTXT={network:'Keine Verbindung zum Server – bitte prüfen Sie Ihre Int
 function $(id){return document.getElementById(id);}
 function val(name){var f=$('qf');var el=f.elements[name];if(!el)return '';if(el instanceof RadioNodeList){var o='';Array.prototype.forEach.call(el,function(x){if(x.checked)o=x.value;});return o;}if(el.type==='checkbox')return el.checked;return (el.value||'').trim();}
 function setRadio(name,v){var el=$('qf')&&$('qf').querySelector('input[name="'+name+'"][value="'+v+'"]');if(el)el.checked=true;}
+function setAnl(t){var i=$('anliegen');if(!i)return;i.value=t;$('anlText').textContent=t?'Anliegen: '+t:'';$('anlNote').hidden=!t;}
 function applyPreset(){if(!$('qf'))buildForm();if(!preset)return;
   if(!$('result').hidden){$('result').hidden=true;$('qf').hidden=false;}
   if(preset.leistung)setRadio('leistung',preset.leistung);
   if(preset.mode)setRadio('auftrag',preset.mode);
+  setAnl(preset.anliegen||'');
   
   preset=null;}
 function setErr(id,msg,focusEl){var e=$(id+'_e');if(e)e.textContent=msg||'';var inp=$(id)||$('fs_'+id);if(inp){if(msg)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid');}return msg?{id:id,msg:msg}:null;}
@@ -109,6 +115,7 @@ function summary(){var l=LEIST.filter(function(x){return x[0]===val('leistung');
   L.push('E-Mail: '+val('email'));if(val('tel'))L.push('Telefon: '+val('tel'));
   return L.join('\n');}
 function wireForm(){var f=$('qf');
+  $('anlX').addEventListener('click',function(){setAnl('');});
   f.addEventListener('change',function(e){if(e.target.name==='auftrag'){var iv=$('f_intervall');if(iv)iv.hidden=val('auftrag')!=='laufend';}if(e.target.name&&$(e.target.name+'_e'))setErr(e.target.name,'');});
   f.addEventListener('input',function(e){var id=e.target.id;if($(id+'_e')&&$(id+'_e').textContent)setErr(id,'');});
   $('errsum').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var id=a.dataset.f;var el=$(id)||f.querySelector('input[name="'+id+'"]');if(el)el.focus();});
