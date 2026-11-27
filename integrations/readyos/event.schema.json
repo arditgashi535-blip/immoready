@@ -157,6 +157,12 @@
             "string",
             "null"
           ]
+        },
+        "verwaltung": {
+          "type": [
+            "object",
+            "null"
+          ]
         }
       }
     },

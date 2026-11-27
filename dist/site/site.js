@@ -359,8 +359,15 @@ Object.keys(MAP).forEach(function(k){ILLU[k]=function(){return photo(MAP[k]);};}
    gekennzeichnete Illustration. Liegt später ein freigegebenes Video vor (assets/videos/<slot>.mp4, rise.json → assets.videos),
    ersetzt es die Animation. Läuft nur, solange sichtbar; bei «Bewegung reduzieren» ruhig (Zustände bleiben bedienbar). ---- */
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* Higgsfield-Videos der Leistungen (build.py → assets/media/): sanitaer.mp4|webm + sanitaer-repariert.jpg, technik.mp4|webm + technik.jpg.
+   Liegt ein Video vor, ersetzt es Foto und programmierte Animation (kein doppelter Tropfen). */
+var LIVEV={};
+function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
-ILLU.drip=function(){return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
+ILLU.drip=function(){var V=LIVEV.sanitaer;
+  if(V)return liveBox('dripv',liveVideo(V,'Symbolvideo: Wassertropfen fällt von einer Armatur ins Waschbecken')+(V.fixed?'<img class="phx dv-fixed" src="'+V.fixed+'" alt="Armatur nach der Reparatur, ohne Tropfen (illustrative KI-Visualisierung)" loading="lazy" hidden>':''),
+    '<span class="live-tag">Symbolvideo (KI)</span><span class="live-state" aria-live="polite">Armatur tropft</span>'+(V.fixed?'<button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>':''));
+  return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
 ILLU.drip2=ILLU.drip;ILLU.faucet=ILLU.drip;ILLU.faucet2=ILLU.drip;
 ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="wl"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
 ILLU.garden=ILLU.wind;ILLU.garden2=ILLU.wind;
@@ -373,6 +380,7 @@ ILLU.ba=function(){return liveBox('ba','<div class="lay before" data-still="stat
 ILLU.room=ILLU.ba;
 var techN=0;
 ILLU.tech=function(){var q='t'+(++techN);
+  if(LIVEV.technik)return liveBox('techv',liveVideo(LIVEV.technik,'Symbolvideo: Technikraum mit Wärmepumpe, Speicher und Umwälzpumpen'),'<span class="live-tag">Symbolvideo (KI) · kein Referenzobjekt</span>');
   var s='<svg viewBox="0 0 800 600" role="img" aria-label="Schematische Darstellung eines Technikraums: Wärmeerzeuger, Speicher, Umwälzpumpe und Betriebsanzeige">';
   s+='<defs><linearGradient id="'+q+'G" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4744"/><stop offset=".45" stop-color="#6a6560"/><stop offset="1" stop-color="#3e3b38"/></linearGradient>'
     +'<linearGradient id="'+q+'W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2d2b"/><stop offset="1" stop-color="#232120"/></linearGradient>'
@@ -409,12 +417,17 @@ ILLU.keys=ILLU.tech;ILLU.keys2=ILLU.tech;
 var LIVE=[];
 function liveInit(root){(root||document).querySelectorAll('.live[data-live]:not([data-on])').forEach(function(el){el.setAttribute('data-on','1');
   var k=el.getAttribute('data-live'),c={el:el,k:k,vis:false,t0:0};
-  if(k==='drip')dripSetup(c);else if(k==='wind')windSetup(c);else if(k==='tech')techSetup(c);else if(k==='ba')baSetup(c);
+  if(k==='dripv'||k==='techv')videoSetup(c);else if(k==='drip')dripSetup(c);else if(k==='wind')windSetup(c);else if(k==='tech')techSetup(c);else if(k==='ba')baSetup(c);
   if(c.frame){LIVE.push(c);if(liveIO)liveIO.observe(el);else c.vis=true;}});
   liveKick();}
 var liveIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){LIVE.forEach(function(c){if(c.el===e.target)c.vis=e.isIntersecting;});});liveKick();},{rootMargin:'80px'}):null;
 var liveRaf=0,liveLast=0;
 function liveShown(c){if(!c.vis)return false;var ly=c.el.closest('.sx-layer');if(ly&&!ly.classList.contains('on'))return false;return !document.hidden&&c.el.offsetParent!==null;}
+/* Video-Schleife: lädt und spielt nur im Sichtbereich; «Nach der Reparatur» zeigt das zweite Bild und hält das Video an */
+function videoSetup(c){var el=c.el,v=el.querySelector('video'),btn=el.querySelector('.live-btn'),fx=el.querySelector('.dv-fixed'),st=el.querySelector('.live-state'),fixed=false,loaded=false;
+  function sync(){var on=liveShown(c)&&!fixed&&!RM;if(on){if(!loaded){loaded=true;[].forEach.call(v.querySelectorAll('source[data-src]'),function(s){s.src=s.getAttribute('data-src');});v.load();}var p=v.play();if(p&&p.catch)p.catch(function(){});}else{try{v.pause();}catch(e){}}}
+  c.frame=function(){sync();};c.idle=sync;
+  if(btn)btn.addEventListener('click',function(){fixed=!fixed;fx.hidden=!fixed;btn.setAttribute('aria-pressed',String(fixed));btn.textContent=fixed?'Vor der Reparatur':'Nach der Reparatur';if(st)st.textContent=fixed?'Dicht – nach der Reparatur':'Armatur tropft';sync();});}
 function liveKick(){if(!liveRaf&&!RM)liveRaf=requestAnimationFrame(liveTick);}
 function liveTick(t){liveRaf=0;var any=false;var dt=Math.min(.05,(t-(liveLast||t))/1000);liveLast=t;
   LIVE.forEach(function(c){if(liveShown(c)){any=true;c.frame(t/1000,dt);}else c.idle&&c.idle();});
@@ -619,6 +632,7 @@ function route(){
   var m=META[S[h]?h:page]||META.start; document.title=m[0];
   var md=document.querySelector('meta[name=description]'); if(md)md.setAttribute('content',m[1]);
   if(page==='offerte')applyPreset();
+  if(page==='verwaltungen')buildVw();
   if(page==='umsetzung')renderUmsetzung();
   document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var t=a.getAttribute('href').slice(1);if(t===key||(page==='leistung'&&t==='leistungen'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   closeMenus();
@@ -805,12 +819,64 @@ var WIXT=null;
 function wixToken(c){if(WIXT&&WIXT.exp>Date.now())return Promise.resolve(WIXT.t);
   return fetchT('https://www.wixapis.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:c.clientId,grantType:'anonymous'})},15000)
     .then(function(r){if(!r.ok)throw xerr('server');return r.json();}).then(function(j){if(!j||!j.access_token)throw xerr('server');WIXT={t:j.access_token,exp:Date.now()+((j.expires_in||3600)-60)*1000};return WIXT.t;});}
-function sendWixForm(c){var b=payload(),sub={leistung:WIXKEY[b.leistung]||b.leistung,ort:b.ort,beschreibung:b.beschreibung,name:b.name,email:b.email};
+function sendWixForm(c,b){b=b||payload();var sub={leistung:WIXKEY[b.leistung]||b.leistung,ort:b.ort,beschreibung:b.beschreibung,name:b.name,email:b.email};
   if(b.auftrag)sub.auftrag=b.auftrag;if(b.tel)sub.tel=b.tel;
   return wixToken(c).then(function(t){return fetchT('https://www.wixapis.com/form-submission-service/v4/submissions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:t},body:JSON.stringify({submission:{formId:c.formId,submissions:sub}})},20000);})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){var s=j&&j.submission;
       if(r.status===400){var f={};((j&&j.details&&j.details.validationError&&j.details.validationError.fieldViolations)||[]).forEach(function(v){var k=String(v.field||'').split('.').pop();if(k)f[k]='Bitte prüfen Sie diese Angabe.';});if(Object.keys(f).length)throw Object.assign(xerr('invalid'),{fields:f});throw xerr('server');}
       if(!r.ok||!s||!s.id)throw xerr('server');return {ok:true,id:s.id};});});}
+/* ---------------- Anfrage für Immobilienverwaltungen (kompakt, wenige Pflichtfelder) ----------------
+   Pflicht: Standort, Name, E-Mail. Übermittlung über dasselbe Wix-Formular (keine Schemaänderung): leistung «hauswartung» bzw.
+   «mehrere», auftrag «laufend», alle Angaben als Kopfzeile der Beschreibung. Kein Datei-Upload (Wix-Plan) – Hinweis auf E-Mail. */
+var VWL=[['hauswartung','Hauswartung'],['technik','Technischer Gebäudeunterhalt'],['gartenunterhalt','Gartenunterhalt'],['sanitaer','Sanitärarbeiten'],['renovation','Kleinreparaturen & Renovationen'],['aufbereitung','Immobilienaufbereitung']];
+var VWA=[['','Bitte wählen'],['Liegenschaft betreuen lassen','Liegenschaft betreuen lassen'],['Unverbindliche Objektbesichtigung vereinbaren','Objektbesichtigung vereinbaren'],['Individuelles Unterhaltskonzept anfragen','Unterhaltskonzept anfragen'],['Rahmenvertrag anfragen','Rahmenvertrag anfragen'],['Portfolio besprechen','Portfolio besprechen'],['Objektbetreuung anfragen','Objektbetreuung'],['Technische Betreuung anfragen','Technische Betreuung']];
+function buildVw(){var root=document.getElementById('vwFormRoot');if(!root||root.firstChild)return;
+  function f(id,label,inp,cls){return '<div class="f '+(cls||'')+'"><label for="vw_'+id+'">'+label+'</label>'+inp+'<span class="err" id="vw_'+id+'_e" aria-live="polite"></span></div>';}
+  function t(id,type,at){return '<input type="'+(type||'text')+'" id="vw_'+id+'" name="'+id+'" '+(at||'')+'>';}
+  function s(id,list){return '<select id="vw_'+id+'" name="'+id+'">'+list.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join('')+'</select>';}
+  var h='<form id="vwf" class="form" novalidate aria-labelledby="h-vwf">';
+  if(!FORM_EP()&&!WIXF())h+='<div class="demo-flag" role="note" style="margin-bottom:18px"><b>Vorschau – Formular nicht verbunden</b><span>Eingaben werden geprüft, aber nicht gesendet und nicht gespeichert.</span></div>';
+  h+='<div class="failbox" id="vw_fail" role="alert" hidden><b>Ihre Anfrage konnte nicht gesendet werden.</b><br><span id="vw_why"></span>Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns an: 076 340 44 01.</div>';
+  h+='<div class="fields">';
+  h+=f('anliegen','Anliegen'+OPT,s('anliegen',VWA),'s3');
+  h+=f('anzahl','Anzahl Liegenschaften'+OPT,t('anzahl','text','inputmode="numeric" placeholder="z. B. 3"'),'s3');
+  h+=f('einheiten','Wohneinheiten'+OPT,t('einheiten','text','inputmode="numeric" placeholder="z. B. 24"'),'s3');
+  h+=f('ort','Standort',t('ort','text','autocomplete="address-level2" placeholder="z. B. Baden, Zürich-Nord"'),'s3');
+  h+='<fieldset class="f" style="margin:0"><legend class="lbl" style="font-size:.95rem">Gewünschte Dienstleistungen'+OPT+'</legend><div class="opts">'+VWL.map(function(o){return '<label class="opt" for="vw_l_'+o[0]+'"><input type="checkbox" id="vw_l_'+o[0]+'" name="leistungen" value="'+o[0]+'"><span>'+esc(o[1])+'</span></label>';}).join('')+'</div></fieldset>';
+  h+=f('intervall','Betreuungsintervall'+OPT,s('intervall',INTV.concat([['offen','Noch offen']])),'s3');
+  h+=f('beginn','Gewünschter Beginn'+OPT,t('beginn','text','placeholder="z. B. ab 1. März"'),'s3');
+  h+=f('nachricht','Nachricht'+OPT,'<textarea id="vw_nachricht" name="nachricht" style="min-height:90px"></textarea>','');
+  h+=f('name','Name',t('name','text','autocomplete="name"'),'s3');
+  h+=f('firma','Verwaltung / Firma'+OPT,t('firma','text','autocomplete="organization"'),'s3');
+  h+=f('email','E-Mail',t('email','email','autocomplete="email" placeholder="name@verwaltung.ch"'),'s3');
+  h+=f('tel','Telefon'+OPT,t('tel','tel','autocomplete="tel"'),'s3');
+  h+='<div class="f" aria-hidden="true" style="position:absolute;left:-9999px"><label for="vw_website">Website</label><input id="vw_website" name="website" tabindex="-1" autocomplete="off"></div>';
+  h+='<p class="privacy">Objektlisten, Pflichtenhefte oder Pläne können Sie nach unserer Antwort per E-Mail an info.immoready@gmail.com senden. Wir verwenden Ihre Angaben nur zur Bearbeitung der Anfrage. Mehr in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>';
+  h+='</div><div class="fnav"><span></span><button type="submit" class="btn inkb" id="vw_next">Anfrage senden <span class="spin" aria-hidden="true"></span><i class="a" aria-hidden="true"></i></button><span class="sr" id="vw_busy" aria-live="polite"></span></div></form><div id="vw_result" class="result" hidden tabindex="-1"></div>';
+  root.innerHTML=h;paintArrows(root);
+  var fm=document.getElementById('vwf'),busy=false;
+  function v(n){var e=fm.elements[n];return e?(e.value||'').trim():'';}
+  function err(id,msg){var e=document.getElementById('vw_'+id+'_e'),i=document.getElementById('vw_'+id);e.textContent=msg||'';if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');return msg?i:null;}
+  function data(){var ls=[].slice.call(fm.querySelectorAll('input[name=leistungen]:checked')).map(function(x){return x.value;}),L=['Verwaltungsanfrage'];
+    if(v('anliegen'))L.push('Anliegen: '+v('anliegen'));if(v('firma'))L.push('Firma: '+v('firma'));if(v('anzahl'))L.push('Liegenschaften: '+v('anzahl'));if(v('einheiten'))L.push('Wohneinheiten: '+v('einheiten'));
+    if(ls.length)L.push('Leistungen: '+ls.map(function(k){return lbl(VWL,k);}).join(', '));var iv=fm.elements.intervall,ivl=iv.options[iv.selectedIndex];if(iv.value)L.push('Intervall: '+ivl.textContent);if(v('beginn'))L.push('Beginn: '+v('beginn'));
+    return {version:1,quelle:'website-verwaltung',leistung:ls.length===1&&ls[0]==='hauswartung'?'hauswartung':'mehrere',auftrag:'laufend',ort:v('ort'),beschreibung:'['+L.join(' · ')+']\n'+(v('nachricht')||'Bitte um Kontaktaufnahme.'),name:v('name'),email:v('email'),tel:v('tel'),
+      verwaltung:{anliegen:v('anliegen'),firma:v('firma'),liegenschaften:v('anzahl'),wohneinheiten:v('einheiten'),leistungen:ls,intervall:iv.value,beginn:v('beginn')}};}
+  window.__vwData=data;
+  fm.addEventListener('input',function(e){var id=(e.target.id||'').replace('vw_','');if(document.getElementById('vw_'+id+'_e'))err(id,'');});
+  fm.addEventListener('submit',function(e){e.preventDefault();if(busy)return;document.getElementById('vw_fail').hidden=true;
+    var bad=[err('ort',v('ort').length>1?'':'Bitte geben Sie den Standort an.'),err('name',v('name').length>1?'':'Bitte geben Sie Ihren Namen an.'),err('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'Bitte geben Sie eine gültige E-Mail-Adresse an.')].filter(Boolean);
+    if(bad.length){bad[0].focus();return;}
+    if(fm.elements.website.value)return;
+    var ep=FORM_EP(),wf=WIXF(),b=data(),r=document.getElementById('vw_result'),btn=document.getElementById('vw_next');
+    function fin(html){fm.hidden=true;r.innerHTML=html;r.hidden=false;r.focus();}
+    if(wf||ep){busy=true;btn.setAttribute('aria-busy','true');document.getElementById('vw_busy').textContent='Anfrage wird übermittelt …';
+      (wf?sendWixForm(wf,b):fetchT(ep+'/offerte',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)},20000).then(function(x){return x.json().then(function(j){if(!x.ok||!j||j.ok!==true||!j.id)throw xerr('server');return j;});}))
+        .then(function(j){busy=false;btn.removeAttribute('aria-busy');document.getElementById('vw_busy').textContent='';fin('<p class="ok">Vielen Dank für Ihre Anfrage.</p><ul class="rstat"><li data-state="sent">Anfrage übermittelt</li><li data-state="stored">Anfrage gespeichert · Referenz '+esc(String(j.id))+'</li></ul><p>Wir melden uns bei Ihnen, um die Besichtigung zu vereinbaren.</p>');})
+        .catch(function(x){busy=false;btn.removeAttribute('aria-busy');document.getElementById('vw_busy').textContent='';var code=x&&x.code||'server';if(code==='invalid'&&x.fields){Object.keys(x.fields).forEach(function(k){if(document.getElementById('vw_'+k+'_e'))err(k,String(x.fields[k]));});}document.getElementById('vw_why').textContent=FAILTXT[code]||FAILTXT.server;document.getElementById('vw_fail').hidden=false;});return;}
+    fin('<p class="mono" style="color:var(--stone)">Demo-Modus · keine Übermittlung</p><p class="ok">Es wurde nichts gesendet und nichts gespeichert.</p><p class="muted">Inhalt, der übermittelt würde:</p><pre>'+esc('Leistung: '+b.leistung+' · regelmässig\nStandort: '+b.ort+'\n'+b.beschreibung+'\n—\n'+b.name+' · '+b.email+(b.tel?' · '+b.tel:''))+'</pre><button type="button" class="btn ghost" id="vw_again">Angaben bearbeiten</button>');
+    document.getElementById('vw_again').onclick=function(){r.hidden=true;fm.hidden=false;};});}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-vw]');if(!a)return;setTimeout(function(){buildVw();var s=document.getElementById('vw_anliegen');if(s){s.value=a.getAttribute('data-vw');if(!s.value)s.selectedIndex=0;}},60);});
 function xerr(code,msg){var e=new Error(msg||code);e.code=code;return e;}
 function fetchT(url,opt,ms){return new Promise(function(res,rej){var done=false,t=setTimeout(function(){if(!done){done=true;rej(xerr('timeout'));}},ms);
   fetch(url,opt).then(function(r){if(!done){done=true;clearTimeout(t);res(r);}},function(){if(!done){done=true;clearTimeout(t);rej(xerr('network'));}});});}
@@ -3523,10 +3589,11 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     var q = e.target.closest('a[data-pre]'); if (q && root.contains(q)) emit('request-quote', { service: q.getAttribute('data-pre'), station: keys[cur], source: 'tour', version: 1 });
   });
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && busy) { endVideo(); return; }
     if (e.target.closest('input,textarea,select')) return;
     if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
   });
+  /* Esc überspringt den Übergang auch dann, wenn der Fokus nicht mehr im Rundgang liegt (der angeklickte Hotspot wird ausgeblendet) */
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && busy) endVideo(); });
   /* Wischen auf der Bildfläche (waagrecht, deutlich mehr als senkrecht) – normales Scrollen bleibt unberührt */
   var tx = 0, ty = 0, tt = 0;
   stage.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, { passive: true });

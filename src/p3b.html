@@ -127,6 +127,7 @@ function route(){
   var m=META[S[h]?h:page]||META.start; document.title=m[0];
   var md=document.querySelector('meta[name=description]'); if(md)md.setAttribute('content',m[1]);
   if(page==='offerte')applyPreset();
+  if(page==='verwaltungen')buildVw();
   if(page==='umsetzung')renderUmsetzung();
   document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var t=a.getAttribute('href').slice(1);if(t===key||(page==='leistung'&&t==='leistungen'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   closeMenus();

@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ir-mt-'));
-  execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_MEDIA: path.join(ROOT, 'tests/fixtures/tour-media'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'pipe' });
+  execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_MEDIA: path.join(ROOT, 'tests/fixtures/tour-media'), IR_LIVEMEDIA: path.join(ROOT, 'tests/fixtures/live-media'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'pipe' });
   const url = 'file://' + path.join(tmp, 'dist/immoready-vorschau.html');
   const site = fs.readFileSync(path.join(tmp, 'dist/site/index.html'), 'utf8');
   ok(/<section class="mt" id="reise"/.test(site) && !/class="jr"/.test(site) && fs.existsSync(path.join(tmp, 'dist/site/assets/tour-media/technik.jpg')), 'Produktionsform: Medienrundgang statt 3D, Bilder als Dateien');
@@ -76,6 +76,18 @@ const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
     }
     await p.close();
   }
+  /* Wasserhahn als Video: keine zusätzliche programmierte Tropfenanimation; «Nach der Reparatur» zeigt das zweite Bild */
+  p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(url + '#sanitaer'); await p.waitForTimeout(600);
+  await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-dripv video'); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 15000 }).catch(() => {});
+  const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el && el.querySelector('video'); return { el: !!el, play: v && !v.paused && v.currentTime > 0, loop: v && v.loop, muted: v && v.muted, canvas: document.querySelectorAll('[data-page="leistung"] .live canvas').length, old: document.querySelectorAll('[data-page="leistung"] .live-drip').length, tag: el && el.querySelector('.live-tag').textContent }; });
+  ok(dv.el && dv.play && dv.loop && dv.muted && dv.canvas === 0 && dv.old === 0 && /Symbolvideo \(KI\)/.test(dv.tag), 'Sanitär: Video läuft in Schleife (stumm), keine doppelte Tropfenanimation, als Symbolvideo (KI) gekennzeichnet');
+  await p.click('[data-page="leistung"] .live-dripv .live-btn'); await p.waitForTimeout(300);
+  const dfix = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'); return { img: !el.querySelector('.dv-fixed').hidden, paused: el.querySelector('video').paused, st: el.querySelector('.live-state').textContent, pr: el.querySelector('.live-btn').getAttribute('aria-pressed') }; });
+  ok(dfix.img && dfix.paused && /Dicht/.test(dfix.st) && dfix.pr === 'true', '«Nach der Reparatur»: zweites Bild ohne Tropfen, Video angehalten');
+  await p.goto(url + '#technik'); await p.waitForTimeout(600);
+  await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-techv video'); return v && !v.paused; }, null, { timeout: 15000 }).catch(() => {});
+  ok(await p.evaluate(() => { const v = document.querySelector('[data-page="leistung"] .live-techv video'); return !!v && !v.paused && !document.querySelector('[data-page="leistung"] .live-tech svg'); }), 'Technischer Gebäudeunterhalt: Video des Technikraums statt Schema');
+  await p.close();
   /* Bewegung reduzieren: kein Video, direkter Wechsel */
   p = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); await p.goto(url); await p.waitForTimeout(500);
   await p.click('.mt-sc.on .mt-acts a[data-go="2"]'); await p.waitForTimeout(200);

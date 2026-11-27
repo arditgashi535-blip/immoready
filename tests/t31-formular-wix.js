@@ -99,6 +99,22 @@ function serve() {
     await p.close();
   }
 
+  /* 3b Anfrageformular für Verwaltungen: wenige Pflichtfelder, Wix-kompatible Übermittlung */
+  mode = 'ok'; { const n0 = subs.length; p = await page(); await p.goto(URL.replace('#offerte', '#verwaltungen')); await p.waitForTimeout(800);
+    await p.click('.vw-ctas a[data-vw="Rahmenvertrag anfragen"]'); await p.waitForTimeout(500);
+    await p.click('#vw_next'); await p.waitForTimeout(200);
+    const e0 = await p.evaluate(() => ({ n: [...document.querySelectorAll('#vwf [aria-invalid="true"]')].map(x => x.name), foc: document.activeElement.name, up: !!document.querySelector('#vwf input[type=file]') }));
+    ok(e0.n.join() === 'ort,name,email' && e0.foc === 'ort' && subs.length === n0 && !e0.up, 'Verwaltungsformular leer: nur Standort, Name, E-Mail Pflicht; Fokus auf erstem Fehler; kein Datei-Upload');
+    await p.fill('#vw_ort', 'Baden'); await p.fill('#vw_name', 'Mock Verwaltung'); await p.fill('#vw_email', 'pruefung@beispiel.ch'); await p.fill('#vw_anzahl', '3');
+    await p.check('#vw_l_hauswartung', { force: true }); await p.check('#vw_l_technik', { force: true });
+    await p.evaluate(() => { const b = document.getElementById('vw_next'); b.click(); b.click(); });
+    await p.waitForFunction(() => !document.getElementById('vw_result').hidden, null, { timeout: 10000 }).catch(() => {});
+    const sb = subs.length > n0 ? subs[subs.length - 1].body.submission.submissions : {};
+    ok(subs.length === n0 + 1 && sb.leistung === 'mehrere' && sb.auftrag === 'laufend' && sb.ort === 'Baden' && /^\[Verwaltungsanfrage · Anliegen: Rahmenvertrag anfragen · Liegenschaften: 3 · Leistungen: Hauswartung, Technischer Gebäudeunterhalt\]\n/.test(sb.beschreibung || '') && !('tel' in sb),
+      'Verwaltungsanfrage: eine Übermittlung, «mehrere» + «laufend», Angaben in der Kopfzeile (' + String(sb.beschreibung).split('\n')[0] + ')');
+    ok(await p.evaluate(() => /Referenz mock-ref-1234/.test(document.getElementById('vw_result').innerText)), 'Verwaltungsanfrage: Bestätigung mit Referenz erst nach Speicherung');
+    await p.close(); }
+
   /* 4 Honigtopf */
   mode = 'ok'; const n1 = subs.length; p = await page(); await fill(p);
   await p.evaluate(() => { document.getElementById('website').value = 'spam'; }); await p.click('#next'); await p.waitForTimeout(800);

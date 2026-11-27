@@ -36,6 +36,10 @@ function fromWixSubmission(sub) {
   const { objekt, rest } = parseObjekt(str(v.beschreibung, 4000));
   const genau = LABEL_KEY[objekt.leistung] || null;
   const anliegen = objekt.anliegen; delete objekt.leistung; delete objekt.anliegen;
+  // Anfrage aus dem Verwaltungsformular: «[Verwaltungsanfrage · Firma: … · Liegenschaften: … · Wohneinheiten: … · Leistungen: … · Beginn: …]»
+  const head = (/^\[([^\]\n]*)\]/.exec(str(v.beschreibung, 4000)) || [])[1] || '';
+  const vw = /^Verwaltungsanfrage/.test(head) ? {} : null;
+  if (vw) head.split(' · ').forEach(part => { const i = part.indexOf(': '); const k = { Firma: 'firma', Liegenschaften: 'liegenschaften', Wohneinheiten: 'wohneinheiten', Leistungen: 'leistungen', Beginn: 'beginn' }[part.slice(0, i)]; if (i > 0 && k) vw[k] = part.slice(i + 2).trim().slice(0, 200); });
   return {
     version: VERSION,
     type: 'offertanfrage.eingegangen',
@@ -44,7 +48,7 @@ function fromWixSubmission(sub) {
     occurredAt: sub.createdDate || new Date().toISOString(),
     requiresApproval: true,
     kunde: { name: str(v.name, 120), email: str(v.email, 200).toLowerCase(), telefon: str(v.tel, 40) || null, wixContactId: sub.contactId || null },
-    anfrage: { leistung: genau || leistung, anliegen, auftragsart: v.auftrag === 'laufend' ? 'laufend' : v.auftrag === 'einzel' ? 'einzel' : null, ort: str(v.ort, 120), objekt, beschreibung: rest.trim() },
+    anfrage: { leistung: genau || leistung, anliegen, verwaltung: vw, auftragsart: v.auftrag === 'laufend' ? 'laufend' : v.auftrag === 'einzel' ? 'einzel' : null, ort: str(v.ort, 120), objekt, beschreibung: rest.trim() },
     vorschlag: { status: 'neu', naechsterSchritt: 'offertentwurf_pruefen' }
   };
 }

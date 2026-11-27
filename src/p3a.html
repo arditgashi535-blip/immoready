@@ -359,8 +359,15 @@ Object.keys(MAP).forEach(function(k){ILLU[k]=function(){return photo(MAP[k]);};}
    gekennzeichnete Illustration. Liegt später ein freigegebenes Video vor (assets/videos/<slot>.mp4, rise.json → assets.videos),
    ersetzt es die Animation. Läuft nur, solange sichtbar; bei «Bewegung reduzieren» ruhig (Zustände bleiben bedienbar). ---- */
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* Higgsfield-Videos der Leistungen (build.py → assets/media/): sanitaer.mp4|webm + sanitaer-repariert.jpg, technik.mp4|webm + technik.jpg.
+   Liegt ein Video vor, ersetzt es Foto und programmierte Animation (kein doppelter Tropfen). */
+var LIVEV=/*{{LIVEV}}*/{};
+function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
-ILLU.drip=function(){return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
+ILLU.drip=function(){var V=LIVEV.sanitaer;
+  if(V)return liveBox('dripv',liveVideo(V,'Symbolvideo: Wassertropfen fällt von einer Armatur ins Waschbecken')+(V.fixed?'<img class="phx dv-fixed" src="'+V.fixed+'" alt="Armatur nach der Reparatur, ohne Tropfen (illustrative KI-Visualisierung)" loading="lazy" hidden>':''),
+    '<span class="live-tag">Symbolvideo (KI)</span><span class="live-state" aria-live="polite">Armatur tropft</span>'+(V.fixed?'<button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>':''));
+  return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
 ILLU.drip2=ILLU.drip;ILLU.faucet=ILLU.drip;ILLU.faucet2=ILLU.drip;
 ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="wl"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
 ILLU.garden=ILLU.wind;ILLU.garden2=ILLU.wind;
@@ -373,6 +380,7 @@ ILLU.ba=function(){return liveBox('ba','<div class="lay before" data-still="stat
 ILLU.room=ILLU.ba;
 var techN=0;
 ILLU.tech=function(){var q='t'+(++techN);
+  if(LIVEV.technik)return liveBox('techv',liveVideo(LIVEV.technik,'Symbolvideo: Technikraum mit Wärmepumpe, Speicher und Umwälzpumpen'),'<span class="live-tag">Symbolvideo (KI) · kein Referenzobjekt</span>');
   var s='<svg viewBox="0 0 800 600" role="img" aria-label="Schematische Darstellung eines Technikraums: Wärmeerzeuger, Speicher, Umwälzpumpe und Betriebsanzeige">';
   s+='<defs><linearGradient id="'+q+'G" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4744"/><stop offset=".45" stop-color="#6a6560"/><stop offset="1" stop-color="#3e3b38"/></linearGradient>'
     +'<linearGradient id="'+q+'W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2d2b"/><stop offset="1" stop-color="#232120"/></linearGradient>'
@@ -409,12 +417,17 @@ ILLU.keys=ILLU.tech;ILLU.keys2=ILLU.tech;
 var LIVE=[];
 function liveInit(root){(root||document).querySelectorAll('.live[data-live]:not([data-on])').forEach(function(el){el.setAttribute('data-on','1');
   var k=el.getAttribute('data-live'),c={el:el,k:k,vis:false,t0:0};
-  if(k==='drip')dripSetup(c);else if(k==='wind')windSetup(c);else if(k==='tech')techSetup(c);else if(k==='ba')baSetup(c);
+  if(k==='dripv'||k==='techv')videoSetup(c);else if(k==='drip')dripSetup(c);else if(k==='wind')windSetup(c);else if(k==='tech')techSetup(c);else if(k==='ba')baSetup(c);
   if(c.frame){LIVE.push(c);if(liveIO)liveIO.observe(el);else c.vis=true;}});
   liveKick();}
 var liveIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){LIVE.forEach(function(c){if(c.el===e.target)c.vis=e.isIntersecting;});});liveKick();},{rootMargin:'80px'}):null;
 var liveRaf=0,liveLast=0;
 function liveShown(c){if(!c.vis)return false;var ly=c.el.closest('.sx-layer');if(ly&&!ly.classList.contains('on'))return false;return !document.hidden&&c.el.offsetParent!==null;}
+/* Video-Schleife: lädt und spielt nur im Sichtbereich; «Nach der Reparatur» zeigt das zweite Bild und hält das Video an */
+function videoSetup(c){var el=c.el,v=el.querySelector('video'),btn=el.querySelector('.live-btn'),fx=el.querySelector('.dv-fixed'),st=el.querySelector('.live-state'),fixed=false,loaded=false;
+  function sync(){var on=liveShown(c)&&!fixed&&!RM;if(on){if(!loaded){loaded=true;[].forEach.call(v.querySelectorAll('source[data-src]'),function(s){s.src=s.getAttribute('data-src');});v.load();}var p=v.play();if(p&&p.catch)p.catch(function(){});}else{try{v.pause();}catch(e){}}}
+  c.frame=function(){sync();};c.idle=sync;
+  if(btn)btn.addEventListener('click',function(){fixed=!fixed;fx.hidden=!fixed;btn.setAttribute('aria-pressed',String(fixed));btn.textContent=fixed?'Vor der Reparatur':'Nach der Reparatur';if(st)st.textContent=fixed?'Dicht – nach der Reparatur':'Armatur tropft';sync();});}
 function liveKick(){if(!liveRaf&&!RM)liveRaf=requestAnimationFrame(liveTick);}
 function liveTick(t){liveRaf=0;var any=false;var dt=Math.min(.05,(t-(liveLast||t))/1000);liveLast=t;
   LIVE.forEach(function(c){if(liveShown(c)){any=true;c.frame(t/1000,dt);}else c.idle&&c.idle();});

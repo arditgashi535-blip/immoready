@@ -2165,7 +2165,7 @@ body.hdr-compact .hdr{background:var(--ivory)}
 .vw-ctas .btn{min-height:48px}
 /* Lebendige Medien: gemeinsame Hülle (Bild/Video + Zeichenfläche + Kennzeichnung + Bedienung) */
 .live{position:absolute;inset:0;overflow:hidden;background:#1d1c1b}
-.live>img,.live>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.live>img,.live>video,.live .dv-fixed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .live canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .live-tag{position:absolute;left:12px;bottom:12px;z-index:3;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(37,35,33,.72);color:#F3EDE6}
 .live-btn{position:absolute;right:12px;bottom:12px;z-index:3;min-height:44px;padding:10px 16px;border-radius:999px;border:0;background:rgba(252,248,245,.94);color:var(--ink);font-weight:600;font-size:.88rem;cursor:pointer;box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}

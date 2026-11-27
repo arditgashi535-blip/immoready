@@ -118,6 +118,29 @@ else:
     html = html.replace(TOUR_PH, tour_markup(RISE, lambda i, s, portrait: PORTRAIT_DATA[i] if portrait else STILL_DATA[i],
                         vorher_src=lambda n, pt: b64(VORHER[(n, pt)], 'image/webp') if (n, pt) in VORHER else None))
 html = html.replace('/*{{TOUR_MEDIA}}*/', MEDIA_JS)
+
+
+def live_videos(site):
+    """Videos der Leistungen aus assets/media/ (Higgsfield): {'sanitaer': {src: [[adresse, mime]], poster, fixed}, 'technik': {…}}."""
+    base, out = os.environ.get('IR_LIVEMEDIA', 'assets/media'), {}
+    pick = lambda stem, exts: [os.path.join(base, stem + e) for e in exts if os.path.exists(os.path.join(base, stem + e))]
+    uri = lambda f: ('assets/media/' + os.path.basename(f)) if site else b64(f, _mime(f))
+    for k in ('sanitaer', 'technik'):
+        vs = [f for f in pick(k, ('.webm', '.mp4')) if site or os.path.getsize(f) <= 1500000]
+        if not vs:
+            continue
+        o = {'src': [[uri(f), _mime(f)] for f in vs]}
+        ps, fx = pick(k, ('.webp', '.jpg')), pick(k + '-repariert', ('.webp', '.jpg'))
+        if ps:
+            o['poster'] = uri(ps[0])
+        if fx:
+            o['fixed'] = uri(fx[0])
+        out[k] = o
+    return out
+
+
+LIVE_FILES = [os.path.join(os.environ.get('IR_LIVEMEDIA', 'assets/media'), f) for f in (os.listdir(os.environ.get('IR_LIVEMEDIA', 'assets/media')) if os.path.isdir(os.environ.get('IR_LIVEMEDIA', 'assets/media')) else [])]
+html = html.replace('/*{{LIVEV}}*/{}', json.dumps(live_videos(False)))
 html = html.replace('/*{{TOUR_CORE}}*/', CORE)
 # Unternehmensangaben (GmbH in Gründung bzw. eingetragen) überall aus rise.json → firm.company
 FIRM = firm_markup(RISE)
@@ -346,6 +369,11 @@ def build_site():
                       tour_markup(RISE, lambda i, s, portrait: 'assets/tour/' + os.path.basename(PORTRAIT_FILES[i] if portrait else STILL_FILES[i]),
                                   vorher_src=lambda n, pt: 'assets/tour/' + os.path.basename(VORHER[(n, pt)]) if (n, pt) in VORHER else None))
     h = h.replace('/*{{TOUR_MEDIA}}*/', MEDIA_JS)
+    if LIVE_FILES:
+        os.makedirs(out + 'assets/media', exist_ok=True)
+        for f_ in LIVE_FILES:
+            shutil.copy(f_, out + 'assets/media/')
+    h = h.replace('/*{{LIVEV}}*/{}', json.dumps(live_videos(True)))
     h = videos(photos(firm(h.replace('/*{{TOUR_CORE}}*/', CORE))), site=True).replace('{{LOGOO}}', 'assets/logo_orig.png').replace('{{RSLOGO}}', 'assets/partner/readystudio-white.svg').replace('{{FAV}}', 'assets/fav.png')
     h = h.replace('window.IR_RISE={{CFG}};', 'window.IR_RISE=' + CFG_JS + ';', 1)
     i = h.index('var PH=')

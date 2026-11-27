@@ -48,10 +48,11 @@
     var q = e.target.closest('a[data-pre]'); if (q && root.contains(q)) emit('request-quote', { service: q.getAttribute('data-pre'), station: keys[cur], source: 'tour', version: 1 });
   });
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && busy) { endVideo(); return; }
     if (e.target.closest('input,textarea,select')) return;
     if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
   });
+  /* Esc überspringt den Übergang auch dann, wenn der Fokus nicht mehr im Rundgang liegt (der angeklickte Hotspot wird ausgeblendet) */
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && busy) endVideo(); });
   /* Wischen auf der Bildfläche (waagrecht, deutlich mehr als senkrecht) – normales Scrollen bleibt unberührt */
   var tx = 0, ty = 0, tt = 0;
   stage.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, { passive: true });
