@@ -14,8 +14,8 @@ const ROOT = path.resolve(__dirname, '..');
 const url = 'file://' + path.join(ROOT, 'dist/immoready-vorschau.html');
 const RISE = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
-const ROUTES = ['start', 'leistungen', 'hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie', 'verwaltungen', 'ueber', 'kontakt', 'offerte', 'impressum', 'datenschutz'];
-const SERVICES = ['hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie'];
+const ROUTES = ['start', 'leistungen', 'hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf', 'verwaltungen', 'ueber', 'kontakt', 'offerte', 'impressum', 'datenschutz'];
+const SERVICES = ['hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf'];
 const txt = () => document.body.innerText.replace(/­/g, '');
 /* Text ohne eingebettete Bilddaten (Base64 enthält zufällig jede Buchstabenfolge) */
 const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-z/+-]+;base64,[A-Za-z0-9+/=]+/g, '').replace(/[A-Za-z0-9+/=]{400,}/g, ''); // auch eingebettete Lichtdaten (Base64 ohne data:-Präfix)
@@ -51,25 +51,27 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
       nums: Array.from(pg.querySelectorAll('p.num span')).map(s => s.textContent),
       hero: ((document.querySelector('#einstieg') || {}).textContent || '').replace(/\u00ad/g, '').replace(/\s+/g, ' '), foot: document.querySelector('.ftr').innerText, finale: document.querySelector('#anfrage').innerText };
   });
-  const want = ['einstieg', 'leistungswelt', 'leistungen-start', 'sanitaer-start', 'familienbetrieb', 'reise', 'ablauf', 'karriere'];
+  const want = ['reise', 'leistungswelt', 'fuer-verwaltungen', 'leistungen-start', 'sanitaer-start', 'ueber-immoready', 'readystudio', 'ablauf', 'karriere'];
   const idx = want.map(id => st.secs.indexOf(id));
-  ok(idx.every((v, i) => v >= 0 && (i === 0 || v > idx[i - 1])), 'Startseite: Einstieg → Leistungen → Hauswartung → Sanitär → Familienbetrieb → Rundgang → Ablauf → Karriere (' + st.secs.join(' · ') + ')');
+  ok(st.secs[0] === 'reise' && idx.every((v, i) => v >= 0 && (i === 0 || v > idx[i - 1])), 'Startseite (Cinematic): Gebäude → Leistungen → Verwaltungen → Hauswartung → Sanitär → Über uns → ReadyStudio → Ablauf → Karriere (' + st.secs.join(' · ') + ')');
+  ok(!st.secs.includes('einstieg') && !st.secs.includes('familienbetrieb'), 'kein Foto-Einstieg und kein persönlicher Familienbetrieb-Abschnitt mehr');
   ok(st.secs.indexOf('anfrage') > st.secs.indexOf('karriere') && st.secs[st.secs.length - 1] === 'anfrage', 'Häufige Fragen und Kontakt/Offerte am Schluss');
   ok(!st.region && !/Einsatzgebiet/.test(st.secs.join()), 'eigenständiger Abschnitt «Einsatzgebiet» entfernt');
-  ok(JSON.stringify(st.nums) === JSON.stringify(['01', '02', '03', '04', '05', '06', '07']), 'Nummerierung lückenlos 01–07 (' + st.nums.join(',') + ')');
-  ok(/Zürich, Aargau und Zug/.test(st.hero) && /Zürich/.test(st.foot) && /Aargau/.test(st.foot) && /Zürich, Aargau und Zug/.test(st.finale), 'Zürich, Aargau und Zug kompakt im Einstieg, Kontaktbereich und Footer');
-  ok(st.h1.length === 1 && st.h1[0] === 'einstieg', 'genau eine h1, im Foto-Einstieg');
-  ok(/Ihre Liegenschaft\.\s*Unsere Verantwortung\./.test(st.hero) && /Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug\./.test(st.hero) && /Offerte anfragen/.test(st.hero) && /Gebäude entdecken/.test(st.hero), 'Einstieg mit Überschrift, Beschreibung und zwei Aktionen');
-  const tour = await p.evaluate(() => { const r = document.getElementById('reise'); return { h: r.querySelector('#h-hero').textContent, tag: r.querySelector('.jr-tag').textContent, skip: r.querySelector('.jr-skip-a').getAttribute('href') }; });
-  ok(/Leistungen am Gebäude entdecken/.test(tour.h) && /Illustrative Visualisierung/.test(tour.tag) && tour.skip === '#ablauf', 'Rundgang: «Leistungen am Gebäude entdecken», als Illustration gekennzeichnet, «Tour überspringen» führt zum Ablauf');
+  ok(JSON.stringify(st.nums) === JSON.stringify(['01', '02', '03', '04', '05', '06', '07', '08', '09']), 'Nummerierung lückenlos 01–09 (' + st.nums.join(',') + ')');
+  ok(/Zürich/.test(st.foot) && /Aargau/.test(st.foot) && /Zug/.test(st.foot) && /Zürich, Aargau und Zug/.test(st.finale), 'Zürich, Aargau und Zug im Kontaktbereich und Footer');
+  ok(st.h1.length === 1 && st.h1[0] === 'reise', 'genau eine h1, im interaktiven Gebäude (erster Bildschirm)');
+  const tour = await p.evaluate(() => { const r = document.getElementById('reise'); return { h: r.querySelector('#h-hero').textContent.replace(/\u00ad/g, ''), tag: r.querySelector('.jr-tag').textContent, skip: r.querySelector('.jr-skip-a').getAttribute('href'), acts: [...r.querySelectorAll('.jr-st0 .hx-ctas a')].map(a => a.getAttribute('href')) }; });
+  ok(/Ihre Liegenschaft\.\s*Unsere Verantwortung\./.test(tour.h) && /Illustrative Visualisierung/.test(tour.tag) && tour.skip === '#leistungswelt' && tour.acts.includes('#leistungswelt'), 'Gebäude-Einstieg: Titel, als Illustration gekennzeichnet, «Tour überspringen» und «Leistung direkt wählen» führen zu den Leistungen');
 
-  /* 3 Familienbetrieb */
-  const fam = await p.evaluate(() => document.getElementById('familienbetrieb').innerText.replace(/­/g, ''));
-  ok(/Ein Familienbetrieb\. Persönlich für Sie da\./.test(fam) && /Ardit Gashi/.test(fam) && /Fachmann Betriebsunterhalt EFZ/.test(fam), 'Startseite: Familienbetrieb mit Ardit Gashi und EFZ');
-  ok(await p.evaluate(() => !document.querySelector('#familienbetrieb img')), 'kein künstliches Porträt im Familienbereich');
+  /* 3 Keine persönlichen Angaben in Marketingbereichen */
+  const pub = await p.evaluate(() => { const t = []; document.querySelectorAll('[data-page]').forEach(pg => { const k = pg.getAttribute('data-page'); if (!['impressum', 'datenschutz', 'umsetzung'].includes(k)) t.push(pg.textContent); }); t.push(document.querySelector('.ftr').textContent, document.querySelector('header').textContent); return t.join(' '); });
+  ok(!/Ardit|Gashi|EFZ|Haftpflicht|CHF 5 Mio|Kipper/.test(pub), 'kein Name des Inhabers, keine Qualifikation, keine Versicherung in Marketingbereichen');
+  ok(await p.evaluate(() => !document.querySelector('#ueber-immoready img')), 'kein künstliches Porträt im Unternehmensbereich');
   await p.goto(url + '#ueber'); await p.waitForTimeout(300);
   const ue = await p.evaluate(() => document.querySelector('[data-page="ueber"]').innerText.replace(/­/g, ''));
-  ok(/Familienbetrieb/.test(ue) && /Ardit Gashi/.test(ue) && !/Inhaber/.test(ue), 'Über uns: Familienbetrieb, Ansprechpartner ohne unbestätigte Funktion');
+  ok(/Qualitätsanspruch/.test(ue) && /Digitale Prozesse/.test(ue) && !/Ardit|Lebenslauf|Grundbildung/.test(ue), 'Über uns: kompakt, unternehmensorientiert, ohne persönliche Geschichte');
+  await p.goto(url + '#impressum'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => /Inhaber: Ardit Gashi/.test(document.querySelector('[data-page="impressum"]').innerText)), 'Impressum nennt den Inhaber weiterhin (gesetzlich nötig)');
 
   /* 4 Karriere */
   await p.goto(url + '#karriere'); await p.waitForTimeout(500);
@@ -93,7 +95,7 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
   const byId = Object.fromEntries(slots.map(s => [s.id, s]));
   const bad = img.filter(i => !byId[i.slot] || (byId[i.slot].status === 'ki-symbolbild' && i.tag !== 'Symbolbild (KI)') || !/Symbolbild/.test(i.alt) && byId[i.slot].status !== 'eigen');
   ok(img.length >= 5 && bad.length === 0, 'Startseite: ' + img.length + ' Bilder, alle einer Bildfläche zugeordnet und als Symbolbild (KI) gekennzeichnet' + (bad.length ? ' – ' + JSON.stringify(bad.slice(0, 3)) : ''));
-  ok(await p.evaluate(() => { const i = document.querySelector('#einstieg img.ph'); return !!i && i.dataset.slot === 'hero' && i.complete && i.naturalWidth > 0; }), 'Einstieg zeigt die Bildfläche «hero» (geladen)');
+  ok(await p.evaluate(() => { const i = document.querySelector('#reise img.jr-still.on'); return !!i && i.complete && i.naturalWidth > 0 && !document.querySelector('#einstieg'); }), 'Einstieg zeigt das Gebäude (Stationsbild geladen), kein Foto-Einstieg');
   ok(slots.every(s => s.motive && s.alt && s.status && 'license' in s && 'credit' in s && 'source' in s), 'rise.json: jede Bildfläche mit Motiv, Alternativtext, Status, Quelle, Lizenz und Bildnachweis');
   ok(slots.find(s => s.id === 'portraet').status === 'fehlt', 'Porträt: nur eigenes Foto vorgesehen, derzeit offen');
 

@@ -38,15 +38,15 @@ const rules = rise => execFileSync('python3', ['-c', 'import json,sys;sys.path.i
     let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
     await p.goto(url); await p.waitForTimeout(500);
     const s0 = await p.evaluate(() => { const s = document.getElementById('einblicke'), r = document.getElementById('reise'), v = s && s.querySelector('video');
-      return { s: !!s, before: !!(s && r && (s.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING)), tag: s && s.querySelector('.ph-tag').textContent, src: v && v.getAttribute('src'), muted: v && v.muted, loop: v && v.loop, pi: v && v.hasAttribute('playsinline'), n: s ? s.querySelectorAll('.vclip').length : 0,
-        btn: s && s.querySelector('.vclip-play').getBoundingClientRect().height, pre: s && s.querySelector('[data-pre]').dataset.pre, cred: (document.querySelector('[data-page="impressum"]') || document.body).textContent.replace(/\u00ad/g, '').includes('Symbolvideo Treppenhaus und Reinigung: Testmuster') };
+      return { s: !!s, before: !!(s && r && (s.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_PRECEDING)), tag: s && s.querySelector('.ph-tag').textContent, src: v && v.getAttribute('src'), muted: v && v.muted, loop: v && v.loop, pi: v && v.hasAttribute('playsinline'), n: s ? s.querySelectorAll('.vclip').length : 0,
+        btn: s && s.querySelector('.vclip-play').getBoundingClientRect().height, pre: s && s.querySelector('[data-pre]').dataset.pre, cred: (document.querySelector('[data-page="impressum"]') || document.body).textContent.replace(/\u00ad/g, '').includes('Symbolvideo Hauswartung im Treppenhaus: Testmuster') };
     });
-    ok(s0.s && s0.before && s0.n === 1, 'Abschnitt «Im Alltag» mit einem Clip direkt vor dem Rundgang');
+    ok(s0.s && s0.before && s0.n === 1, 'Abschnitt «Im Alltag» mit einem Clip (nach dem Gebäude-Einstieg)');
     ok(s0.tag === 'Symbolvideo', 'Stockclip als «Symbolvideo» gekennzeichnet');
     ok(!s0.src, 'Video lädt nicht beim Seitenaufruf (erst im Sichtbereich)');
     ok(s0.muted && s0.loop && s0.pi, 'stumm, Schleife, playsinline');
     ok(s0.btn >= 48, 'Pause-/Abspieltaste mind. 48 px');
-    ok(s0.pre === 'reinigung', 'Anfrage mit Leistungsschlüssel «reinigung»');
+    ok(s0.pre === 'hauswartung', 'Anfrage mit Leistungsschlüssel «hauswartung»');
     ok(s0.cred, 'Bildnachweis im Impressum');
     await p.evaluate(() => document.getElementById('einblicke').scrollIntoView({ block: 'center', behavior: 'instant' }));
     await p.waitForFunction(() => { const v = document.querySelector('#einblicke video'); return v.src && !v.paused; }, null, { timeout: 15000 }).catch(() => {});

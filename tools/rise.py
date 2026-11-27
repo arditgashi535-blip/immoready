@@ -375,7 +375,7 @@ def careers_markup(d):
     return ('<section class="sec career" id="karriere" aria-labelledby="h-career">'
             '<div class="wrap career-grid">'
             '<figure class="career-media mask"><div class="mask-in"><div class="illu" data-illu="career"></div></div></figure>'
-            '<div class="career-copy"><p class="num reveal"><span>06</span>%s</p>'
+            '<div class="career-copy"><p class="num reveal"><span>08</span>%s</p>'
             '<h2 class="display reveal" id="h-career">%s</h2>'
             '<p class="lead reveal">%s</p>'
             '<div class="row-ctas reveal"><a class="btn sand" href="%s" data-career>%s <i class="a" aria-hidden="true"></i></a></div>'
@@ -445,7 +445,7 @@ def firm_markup(d):
                    '<p>Rechtsform: Einzelunternehmen<br>Inhaber: %s%s</p>') % (
             name, _e(f['role']), _e(f['contactPerson']), addr(), reach, _e(f['contactPerson']), opt)
         resp = '%s, %s, %s, Schweiz' % (name, _e(f['contactPerson']), addr().replace('<br>', ', '))
-        foot = '%s · %s' % (_e(f['brand']), _e(f['contactPerson']))
+        foot = _e(f['brand'])  # Marke im Fuss; Inhaber steht im Impressum (gesetzlich), nicht in Marketingbereichen
     else:
         rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (_e(n), _miss('offen') if UNSPEC(c[key]) else _e(c[key])) for key, n in COMPANY_FIELDS)
         imprint = ('<h2>Verantwortlich für den Inhalt</h2><p>%s<br>%s: %s<br>%s<br>Schweiz</p>%s'

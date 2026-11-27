@@ -1,0 +1,132 @@
+# Higgsfield – Produktionsliste «Cinematic» (zur einmaligen Freigabe)
+
+Stand 27.11.2026. **Nichts generiert.** Der Higgsfield-Konnektor dieser Arbeitsumgebung kann laut eigener Beschreibung nur lesen
+(«This connector cannot generate media»). Geprüft: Guthaben **10 Credits**, Plan **ultra**, bisher **0 Generierungen**.
+Ersetzt und erweitert `docs/HIGGSFIELD-PROMPTS.md`.
+
+## Kosten
+
+- Der Konnektor gibt **keine Creditpreise** je Modell aus; Higgsfield zeigt sie vor jedem Start in der Oberfläche an.
+- Im Modellkatalog tragen `seedance_2_5` (Video) und `gpt_image_2_6` (Bild) die Kennzeichnung **«unlim» / supports_unlim**:
+  Im Ultra-Plan sind sie laut Katalog ohne Credit-Abzug nutzbar (bitte in der Oberfläche bestätigen, bevor produziert wird).
+- Empfehlung: ausschliesslich diese zwei Modelle verwenden → erwarteter Creditverbrauch **0** (sonst Abbruch und Rückfrage).
+
+## Grundprinzip: ein Referenzgebäude für alle Szenen
+
+Das interaktive Haus der Website ist die **Referenz**. Seine gerenderten Stationsbilder (`assets/tour/station-*.webp`, 1440×900
+und Hochformat 960×1080) haben exakt die Architektur, Kameraposition und Route des Rundgangs. Ablauf:
+
+1. **Referenzbild R0** – `gpt_image_2_6` (Bildbearbeitung mit `image_references`): `station-01-aussen.webp` →
+   fotorealistisch neu gerendert, Geometrie unverändert. Nach Freigabe ist R0 die Stilreferenz für alle weiteren Bilder.
+2. **Stationsbilder R1–R6** – gleiches Modell, je Station: Referenzen = Stationsbild + R0 (Stil).
+3. **Übergänge** – `seedance_2_5`, Modus `omni_reference`, `start_image` = Station n, `end_image` = Station n+1,
+   `image_references` = R0. Ergibt Kamerafahrten, die genau zwischen zwei Stationen des Rundgangs liegen.
+4. **Leistungsclips** – `seedance_2_5` mit `start_image` = freigegebenes Bild (Bild-zu-Video), 5–8 s, nahtlose Schleife
+   (Start- = Endbild).
+
+Allgemeine Parameter: `generate_audio: false`, `resolution: 1080p` (Hero) bzw. `720p` (Clips), `bitrate_mode: standard`;
+Bilder `quality: high`, `resolution: 2k`, `output_format: webp`.
+**Negativ-Vorgaben in jedem Prompt:** no people faces, no logos, no text, no house numbers, no license plates, no watermark,
+no neon, no oversaturation, no warped geometry, no extra floors.
+
+## Assets
+
+| # | Asset | Modell / Modus | Referenzen | Format · Länge | Einsatzort |
+|---|---|---|---|---|---|
+| A1 | Aussenansicht (R0) | gpt_image_2_6 · Bearbeitung | station-01-aussen | 16:10 · Bild | Station 1, Open-Graph-Bild |
+| A2 | Kamerafahrt zum Eingang | seedance_2_5 · omni_reference | start station-01, end station-03, R0 | 16:9 · 6 s | Übergang Station 1→3 |
+| A3 | Betreten des Gebäudes | seedance_2_5 · omni_reference | start station-03, end Halle, R0 | 16:9 · 5 s | Station 3 |
+| A4 | Treppenhaus | gpt_image_2_6 → seedance (Bild-zu-Video) | station-03-eingang, R0 | 16:9 · 6 s Schleife | Hauswartung (Leistungsbühne, Leistungsseite) |
+| A5 | Moderne Wohnung | gpt_image_2_6 | station-04-wohnung, R0 | 16:10 · Bild | Station 4, Aufbereitung «Nachher» |
+| A6 | Badezimmer | gpt_image_2_6 | station-05-bad, R0 | 16:10 · Bild | Station 5 |
+| A7 | Tropfender Wasserhahn | seedance_2_5 · Bild-zu-Video | station-05-bad-waschtisch (Detail) | 4:3 · 6 s Schleife | Sanitär (ersetzt Symbolbild, Tropfen bleibt zusätzlich programmiert abschaltbar) |
+| A8 | Technikraum | gpt_image_2_6 → seedance | R0 (Material/Licht) | 4:3 · 6 s Schleife | Technischer Gebäudeunterhalt |
+| A9 | Garten im Wind | seedance_2_5 · Bild-zu-Video | station-02-garten, R0 | 16:9 · 8 s Schleife | Gartenunterhalt |
+| A10 | Immobilienaufbereitung Vorher | gpt_image_2_6 · Bearbeitung | A5 | 16:10 · Bild | Aufbereitung «Vorher» (Regler) |
+| A11 | Reparatur / Renovation | gpt_image_2_6 (Vorher/Nachher-Paar) | R0 | 4:3 · 2 Bilder | Kleinreparaturen & Renovationen (Regler) |
+| A12 | Architekturdetails | gpt_image_2_6 | R0 | 3:2 · 3 Bilder | Verwaltungen, Über ImmoReady |
+| A13 | Drohnenflug | seedance_2_5 · omni_reference | start station-01, R0 | 16:9 · 8 s | Fotografie, Drohne & 360° |
+| A14 | ReadyStudio-Partnerschaft | – (nicht nötig) | – | – | Partnerbereich nutzt das bestehende Logo; kein neues Asset |
+
+## Prompts (Englisch)
+
+**A1 – R0 Aussenansicht (Bearbeitung)**
+> Re-render this exact building as a photorealistic architectural photograph. Keep the geometry, number of floors, window
+> axes, balconies with steel railings, flat roof with green roof edge, entrance canopy, garden paths and camera position
+> exactly as in the reference. Swiss residential architecture, white mineral render with fine texture, anthracite window
+> frames, aluminium sills, external venetian blinds, concrete balcony slabs with drip edges. Late-morning natural daylight,
+> soft shadows, realistic lawn and beech hedges, gravel strip along the facade. Lens 35 mm, eye-level perspective with
+> vertical lines kept vertical. Neutral, natural colour grading. No people, no text, no logos, no house numbers.
+Licht: Tageslicht Vormittag, leicht bewölkt · Material: Mineralputz, Alu, Glas, Beton · Kamera: wie Referenz.
+
+**A2 – Kamerafahrt zum Eingang**
+> Smooth cinematic gimbal move from the overview to the building entrance, following the garden path between hedges,
+> matching the start and end frames exactly. Same building and materials as the reference image, natural daylight, gentle
+> parallax of trees, no camera shake, no people. Photorealistic, architectural film look.
+Kamera: Dolly vorwärts mit leichter Absenkung · 6 s.
+
+**A3 – Betreten des Gebäudes**
+> The glass entrance door opens slowly and the camera glides into a bright, clean entrance hall with mailboxes and a stone
+> staircase, matching the start and end frames. Calm, steady movement, daylight from the door, soft interior light.
+Kamera: Vorwärtsfahrt durch die Tür · 5 s.
+
+**A4 – Treppenhaus (Schleife)**
+> Quiet photorealistic stairwell of a Swiss apartment building: light grey stone stairs, white plaster, oak handrail on steel
+> balusters, tall window with daylight. Very slow upward tilt and back for a seamless loop; dust-free, well kept. No people.
+Licht: Tageslicht seitlich · Material: Naturstein, Eiche, Stahl · 6 s Schleife.
+
+**A5 – Wohnung** / **A6 – Bad**
+> Re-render this room as a photorealistic interior photograph, keep layout, furniture positions and camera exactly.
+> Oak parquet, white walls, matte white kitchen fronts, warm daylight through the window, realistic shadows, tidy and empty
+> of personal items. (Bad: white wall tiles 60×30, anthracite floor tiles, wall-hung WC, washbasin on wall-hung vanity.)
+
+**A7 – Tropfender Wasserhahn**
+> Macro shot of a brushed chrome single-lever basin mixer. A single water droplet slowly forms at the aerator, stretches,
+> detaches and falls into the white basin, creating a tiny splash and ripple; then the next droplet forms. Physically
+> correct water: transparent, refracting the background, specular highlight, realistic surface tension and gravity
+> (about 0.15 s fall time). Soft daylight, shallow depth of field, static camera, seamless loop. No hands, no text, no logos.
+Kamera: statisch, Makro 100 mm · 6 s Schleife.
+
+**A8 – Technikraum**
+> Photorealistic technical room of a Swiss apartment building: modern heat pump unit and buffer storage tank, insulated
+> pipes with labels removed, circulation pumps, pressure gauge, distribution manifold, clean painted floor. Subtle motion:
+> pump status LED softly pulsing, gauge needle steady with a minimal tremor. Neutral cool-white ceiling light, very calm,
+> static camera for a seamless loop. No people, no brand names, no readable text.
+
+**A9 – Garten im Wind**
+> Photorealistic Swiss residential garden in front of the reference building: lawn with mowing strip, beech hedges,
+> ornamental grasses and a multi-stem tree. Gentle natural wind: grass and leaves move slightly, sunlight and leaf shadows
+> shift softly. Static camera, seamless loop, late-morning sun. No people.
+
+**A10 – Aufbereitung «Vorher»**
+> Edit this apartment photo to show it before refurbishment: worn wall paint with light scuffs, dull parquet, small marks
+> near the door frame, dusty window sill, otherwise identical geometry and camera. Realistic, not dramatic, no damage
+> beyond normal wear. (Wird als «Illustration · kein Kundenergebnis» gekennzeichnet.)
+
+**A11 – Reparatur/Renovation (Paar)**
+> Close-up of an interior door frame and wall corner in a Swiss apartment: before – chipped paint and a damaged silicone
+> joint; after – repaired, freshly painted, clean new joint. Same camera and light in both images. Photorealistic.
+
+**A12 – Architekturdetails**
+> Three photorealistic details of the reference building: window reveal with aluminium sill and venetian blind guide rail;
+> balcony slab edge with steel railing; entrance canopy with door handle. Soft daylight, architectural photography.
+
+**A13 – Drohnenflug**
+> Slow ascending drone shot revealing the reference building and its garden, residential neighbourhood and hills in the
+> distance, morning light, smooth and stable, no text or logos.
+
+## Einbau nach der Generierung (technisch vorbereitet)
+
+- Bilder → `assets/photos/<id>.jpg` bzw. Stationsbilder → `assets/tour/` (gleiche Dateinamen); `build.py` erzeugt WebP-Varianten.
+- Videos → `assets/videos/<id>.mp4` (H.264, stumm, ≤ 4 MB, `ffmpeg -crf 28 -an -movflags +faststart`) und `.webm` (VP9)
+  plus Standbild `<id>.jpg`; Eintrag in `rise.json → assets.videos` mit `status`, `source: "Higgsfield (KI-generiert)"`,
+  Lizenz nach Higgsfield-Bedingungen, `credit`. Öffentlich erscheint ein Clip erst mit Datei, gekennzeichnet als «Symbolvideo».
+- Übergangsvideos A2/A3: Einbau in den Rundgang (Wiedergabe zwischen zwei Stationen, Rückfall auf die 3D-Kamerafahrt) ist der
+  nächste Entwicklungsschritt; die Schnittstelle (Stationswechsel-Ereignis) ist vorhanden.
+- Kennzeichnung bleibt: KI-Bilder «Symbolbild», Szenen «Illustrative Visualisierung · kein Referenzobjekt». Keine
+  Darstellung als Kundenobjekt, Referenz oder Mitarbeitende.
+
+## Freigabe (einmalig)
+
+Bitte bestätigen: «Higgsfield-Produktion A1–A13 mit seedance_2_5 und gpt_image_2_6 freigegeben, sofern 0 Credits.»
+Produktion danach in der Higgsfield-Oberfläche (oder mit einem schreibfähigen Konnektor); die Dateien werden wie oben eingebaut.

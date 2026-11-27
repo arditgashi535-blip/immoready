@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const url = 'file://' + path.resolve(__dirname, '..', 'dist/immoready-vorschau.html');
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
-const ROUTES = ['start', 'leistungen', 'hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie', 'verwaltungen', 'ueber', 'kontakt', 'offerte', 'impressum', 'datenschutz'];
+const ROUTES = ['start', 'leistungen', 'hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf', 'verwaltungen', 'ueber', 'kontakt', 'offerte', 'impressum', 'datenschutz'];
 const mob = (w, h) => ({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
 
 /* Wörter ab 12 Zeichen, deren Buchstaben auf verschiedenen Zeilen stehen, ohne dass dazwischen eine weiche Trennstelle liegt.
@@ -47,7 +47,7 @@ function splitWords() {
     await q.close();
   }
   ok(splits.length === 0, 'lange Wörter nur an Trennstellen umbrochen (4 Breiten × 16 Seiten)' + (splits.length ? ': ' + splits.slice(0, 6).join(', ') : ''));
-  ok(await p.evaluate(() => /Leer­stands/.test(document.body.innerHTML.replace(/&shy;/g, '­')) && document.title.indexOf('­') < 0), 'weiche Trennstellen im sichtbaren Text, nicht im Seitentitel');
+  ok(await p.evaluate(() => /Immobilien­auf/.test(document.body.innerHTML.replace(/&shy;/g, '­')) && document.title.indexOf('­') < 0), 'weiche Trennstellen im sichtbaren Text, nicht im Seitentitel');
 
   /* 3 Leistungsübersicht, Kontakt */
   const q = await b.newPage(mob(320, 568));
@@ -93,7 +93,7 @@ function splitWords() {
   /* 5b Vorauswahl der Leistung aus jeder Station (390 px, Bildmodus): Aktion antippen → Offertformular mit passender Leistung */
   {
     /* Station «Gebäude» ist jetzt der Einstieg in den optionalen Rundgang (Aktion «Rundgang starten», keine Offerte) */
-    const exp = [['garten', 'gartenunterhalt'], ['eingang', 'hauswartung'], ['wohnung:reinigung', 'reinigung'], ['wohnung:raeumung', 'raeumung'], ['wohnung:leerstand', 'leerstand'], ['bad', 'sanitaer'], ['zurueck', null]];
+    const exp = [['garten', 'gartenunterhalt'], ['eingang', 'hauswartung'], ['wohnung:aufbereitung', 'aufbereitung'], ['wohnung:renovation', 'renovation'], ['bad', 'sanitaer'], ['zurueck', null]];
     const res = [];
     for (const [k, want] of exp) {
       const q = await b.newPage(mob(390, 844)); await q.goto(url); await q.waitForTimeout(500);

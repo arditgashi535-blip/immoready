@@ -3,7 +3,7 @@
 //  · «Gebäude entdecken» startet den 3D-Rundgang erst beim Erreichen (verzögerter Start), das Foto ist sofort da
 //  · Aktionen: sichtbare .btn mind. 48 px hoch; dekorative Pfeile aria-hidden; Navigation als Link, Aktion als Button
 //  · Hover-Rückmeldung nur mit feinem Zeiger, ohne Verschiebung (kein Magnet-Effekt); bei «Bewegung reduzieren» keine Transformation
-//  · Rundgang: sechs Stationen mit Bezeichnung, Text und Leistungsaktion; Eingang mit Hauswartung und Reinigung
+//  · Rundgang: sechs Stationen mit Bezeichnung, Text und Leistungsaktion; Eingang mit Hauswartung und Technik
 //  · Pixelbudget: Zeichenfläche höchstens 2 Mio. Bildpunkte (1920×1080); Grössenänderung passt Zeichenfläche und Seitenverhältnis an
 //  · request-quote mit Leistungsschlüssel aus rise.json
 // Aufruf: node tests/t25-premium.js
@@ -22,16 +22,15 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
     let p = await b.newPage({ viewport: { width: 1440, height: 900 } });
     await p.goto(url); await p.waitForTimeout(500);
     const h = await p.evaluate(() => {
-      const s = document.querySelector('#einstieg'), h1 = s.querySelector('h1'), a = [...s.querySelectorAll('.hero3-ctas a')];
-      return { h1: h1.innerText.replace(/­/g, '').replace(/\s+/g, ' ').trim(), sub: s.querySelector('.hero3-sub').textContent.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim(), a: a.map(x => [x.textContent.trim(), x.getAttribute('href')]),
-        img: !!s.querySelector('.hero3-media .ph, .hero3-media img, .hero3-media [style*="background"]') || getComputedStyle(s.querySelector('.hero3-media .illu') || s).backgroundImage !== 'none',
-        jr: !!window.__jr, h1n: document.querySelectorAll('[data-page="start"] h1').length, h1all: [...document.querySelectorAll('[data-page]')].map(pg => pg.querySelectorAll('h1').length) };
+      const s = document.querySelector('#reise'), h1 = s.querySelector('h1'), a = [...s.querySelectorAll('.jr-st0 .hx-ctas a')], im = s.querySelector('img.jr-still.on');
+      return { h1: h1.innerText.replace(/­/g, '').replace(/\s+/g, ' ').trim(), first: document.querySelector('[data-page="start"]').firstElementChild.id, a: a.map(x => [x.textContent.trim(), x.getAttribute('href')]),
+        img: !!im && im.complete && im.naturalWidth > 0, hero: !!document.querySelector('#einstieg, .hero3'),
+        h1n: document.querySelectorAll('[data-page="start"] h1').length, h1all: [...document.querySelectorAll('[data-page]')].map(pg => pg.querySelectorAll('h1').length) };
     });
-    ok(/^Ihre Liegenschaft\. Unsere Verantwortung\.$/i.test(h.h1), 'h1 «Ihre Liegenschaft. Unsere Verantwortung.» (' + h.h1 + ')');
-    ok(h.sub === 'Ihr Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug.', 'Beschreibung wie vorgegeben, Zürich, Aargau und Zug im Einstieg');
-    ok(h.a.length === 2 && h.a[0][0] === 'Offerte anfragen' && h.a[0][1] === '#offerte' && h.a[1][0] === 'Gebäude entdecken' && h.a[1][1] === '#reise', 'Aktionen «Offerte anfragen» → #offerte, «Gebäude entdecken» → #reise');
+    ok(/^Ihre Liegenschaft\. Unsere Verantwortung\.$/i.test(h.h1), 'h1 «Ihre Liegenschaft. Unsere Verantwortung.» im Gebäude-Einstieg (' + h.h1 + ')');
+    ok(h.first === 'reise' && !h.hero && h.img, 'erster Bildschirm = interaktives Gebäude (Stationsbild sofort geladen), kein vorgelagertes Foto');
+    ok(h.a.length === 2 && h.a[0][0] === 'Gebäude betreten' && h.a[1][0] === 'Leistung direkt wählen' && h.a[1][1] === '#leistungswelt', 'Aktionen «Gebäude betreten» und «Leistung direkt wählen» → #leistungswelt');
     ok(h.h1n === 1 && h.h1all.every(n => n <= 1), 'genau eine h1 auf der Startseite, höchstens eine je Seite');
-    ok(!h.jr, 'Rundgang beim Laden noch nicht gestartet (3D erst bei Annäherung)');
     /* 2 Aktionen */
     const btn = await p.evaluate(() => {
       const vis = [...document.querySelectorAll('.btn')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; });
@@ -43,25 +42,27 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
     ok(btn.n > 0 && btn.small.length === 0, 'sichtbare Aktionen mind. 48 px hoch (' + btn.n + ')' + (btn.small.length ? ': ' + btn.small.join(' | ') : ''));
     ok(btn.arrows === 0, 'dekorative Pfeile mit aria-hidden="true"');
     ok(btn.navBtn === 0, 'keine Buttons, die nur navigieren');
-    const sel = '#einstieg .hero3-ctas .btn.ghost', selS = '#einstieg .hero3-ctas .btn.sand';
+    const selS = '.hdr .btn.top';
     const sh0 = await p.evaluate(s => getComputedStyle(document.querySelector(s)).boxShadow, selS);
     const bb = await p.locator(selS).boundingBox(); await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(450);
     const hv = await p.evaluate(s => { const e = document.querySelector(s); return { tf: getComputedStyle(e).transform, sh: getComputedStyle(e).boxShadow }; }, selS);
     const bb1 = await p.locator(selS).boundingBox();
     ok(hv.sh !== sh0 && hv.tf === 'none' && Math.abs(bb1.y - bb.y) < 0.5, 'Hover mit Maus: Rückmeldung über Schatten, Schaltfläche bleibt unter dem Zeiger stehen');
-    /* 3 «Gebäude entdecken» → Rundgang startet */
-    await p.click(sel);
+    /* 3 «Gebäude betreten» → Rundgang (3D) und Station 2 */
+    await p.mouse.move(5, 300);
     await p.waitForFunction(() => window.__jr === true, null, { timeout: 120000 }).catch(() => {});
-    const t = await p.evaluate(() => ({ jr: window.__jr === true, hash: location.hash, top: Math.round(document.getElementById('reise').getBoundingClientRect().top), hdr: Math.round(parseFloat(getComputedStyle(document.getElementById('reise')).scrollMarginTop) || document.querySelector('.hdr').getBoundingClientRect().height) }));
-    ok(t.jr && t.hash === '#reise' && t.top >= -2 && t.top <= t.hdr + 4, '«Gebäude entdecken» führt zum Rundgang (Oberkante unter dem Kopf: ' + t.top + ' px, Abstand oben ' + t.hdr + ' px) und startet 3D');
+    await p.click('#reise .jr-st0 .hx-ctas a[data-go="1"]');
+    await p.waitForFunction(() => document.querySelector('#reise .jr-nav button[data-go="1"]').classList.contains('on'), null, { timeout: 60000 }).catch(() => {});
+    const t = await p.evaluate(() => ({ jr: window.__jr === true, on: document.querySelector('#reise .jr-nav button[data-go="1"]').classList.contains('on') }));
+    ok(t.jr && t.on, '3D startet im Einstieg ohne Ladebildschirm; «Gebäude betreten» führt zur Station Garten');
     /* 4 Stationen */
-    const st = await p.evaluate(() => [...document.querySelectorAll('#reise .jr-st')].map(s => ({ k: ((s.querySelector('p.mono') || {}).textContent || '').replace(/\u00ad/g, ''), h: (s.querySelector('h2,h3') || {}).textContent || '', p: (s.querySelector('p:not(.mono):not(.jr-kick)') || {}).textContent || '', pre: [...s.querySelectorAll('[data-pre],[data-choice]')].map(a => a.dataset.pre || a.dataset.choice), nav: '' })));
+    const st = await p.evaluate(() => [...document.querySelectorAll('#reise .jr-st')].map(s => ({ k: ((s.querySelector('p.mono') || {}).textContent || '').replace(/\u00ad/g, ''), h: (s.querySelector('h1,h2,h3') || {}).textContent || '', p: (s.querySelector('p:not(.mono):not(.jr-kick)') || {}).textContent || '', pre: [...s.querySelectorAll('[data-pre],[data-choice]')].map(a => a.dataset.pre || a.dataset.choice), nav: '' })));
     const nav = await p.evaluate(() => [...document.querySelectorAll('#reise .jr-nav button')].map(b => b.textContent.trim()));
     ok(st.length === 6 && nav.length === 6, '6 Stationen, 6 Navigationspunkte');
     ok(st.every(s => s.h.trim() && s.k.trim()), 'jede Station mit Überzeile und Titel');
-    ok(/Gesamtansicht/.test(st[0].k), 'Station 1 als Gesamtansicht bezeichnet');
-    ok(st[2].pre.includes('hauswartung') && st[2].pre.includes('reinigung'), 'Eingang/Treppenhaus: Hauswartung und Reinigung anfragbar');
-    ok(['reinigung', 'raeumung', 'leerstand'].every(k => st[3].pre.includes(k)), 'Wohnung: Reinigung, Räumung, Leerstand');
+    ok(/ImmoReady/.test(st[0].k), 'Station 1: Einstieg mit Marke');
+    ok(st[2].pre.includes('hauswartung') && st[2].pre.includes('technik'), 'Eingang/Treppenhaus: Hauswartung und technischer Unterhalt anfragbar');
+    ok(['aufbereitung', 'renovation'].every(k => st[3].pre.includes(k)) && !st.flatMap(x => x.pre).some(k => /reinigung|raeumung|leerstand/.test(k)), 'Wohnung: Immobilienaufbereitung, Reparaturen; gestrichene Leistungen nirgends');
     ok(st[4].pre.includes('sanitaer'), 'Bad: Sanitär');
     ok(st.flatMap(s => s.pre).every(k => KEYS.includes(k)), 'alle Vorauswahlen sind Leistungsschlüssel aus rise.json');
     const det = await p.evaluate(() => [...document.querySelectorAll('#reise .jr-st')[4].querySelectorAll('[data-det]')].map(b => b.textContent.trim()));
@@ -71,11 +72,11 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
       const r = document.getElementById('reise'); let got = null; const f = e => { got = e.detail; };
       window.__JR.goStation(2); await new Promise(x => setTimeout(x, 300));
       r.addEventListener('request-quote', f);
-      const a = r.querySelectorAll('.jr-st')[2].querySelector('[data-pre="reinigung"]');
+      const a = r.querySelectorAll('.jr-st')[2].querySelector('[data-pre="technik"]');
       a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click();
       r.removeEventListener('request-quote', f); return got;
     });
-    ok(ev && ev.service === 'reinigung' && ev.station === 'eingang' && ev.source === 'tour' && ev.version === 1, 'request-quote: Leistung «reinigung», Station «eingang» (' + JSON.stringify(ev) + ')');
+    ok(ev && ev.service === 'technik' && ev.station === 'eingang' && ev.source === 'tour' && ev.version === 1, 'request-quote: Leistung «technik», Station «eingang» (' + JSON.stringify(ev) + ')');
     await p.close();
     /* 6 Pixelbudget 1920×1080 bei Pixeldichte 2 */
     p = await b.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
@@ -96,8 +97,8 @@ const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore
     /* 7 Bewegung reduzieren: kein Anheben */
     p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     await p.goto(url); await p.waitForTimeout(400);
-    const bb2 = await p.locator(sel).boundingBox(); await p.mouse.move(bb2.x + 10, bb2.y + 10); await p.waitForTimeout(300);
-    ok(await p.evaluate(s => getComputedStyle(document.querySelector(s)).transform === 'none', sel), 'Bewegung reduzieren: kein Anheben');
+    const bb2 = await p.locator('.hdr .btn.top').boundingBox(); await p.mouse.move(bb2.x + 10, bb2.y + 10); await p.waitForTimeout(300);
+    ok(await p.evaluate(s => getComputedStyle(document.querySelector(s)).transform === 'none', '.hdr .btn.top'), 'Bewegung reduzieren: kein Anheben');
     await p.close();
     /* 8 Touch: kein Anheben (kein Hover) */
     p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

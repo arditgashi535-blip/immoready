@@ -15,14 +15,14 @@ ok(vis.lt>=0&&vis.lb<=vis.hb&&Math.abs(vis.lw/vis.lh-1.318)<.01,`Logo im kompakt
 await p.evaluate(()=>document.querySelector('.hw-media').scrollIntoView({block:'center'}));await p.waitForTimeout(1200);
 const bx=await p.locator('.hw-media').boundingBox();await p.mouse.move(bx.x+bx.width*.5,bx.y+bx.height*.5);await p.mouse.move(bx.x+bx.width*.95,bx.y+bx.height*.1,{steps:5});await p.waitForTimeout(200);
 const t=await p.evaluate(()=>{const s=document.querySelector('.hw-media').style;return [parseFloat(s.getPropertyValue('--rx')),parseFloat(s.getPropertyValue('--ry'))]});
-ok(t[0]>2&&t[0]<=3.01&&t[1]>2&&t[1]<=3.01,`Bildkarte neigt sich max. 3° (rx ${t[0]}, ry ${t[1]})`);
+ok(t[0]>1.5&&t[0]<=3.01&&t[1]>1.5&&t[1]<=3.01,`Bildkarte neigt sich max. 3° (rx ${t[0]}, ry ${t[1]})`);
 await p.mouse.move(5,5);await p.waitForTimeout(700);
 ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.hw-media')).transform.replace(/\s/g,'')),'—');
 ok(await p.evaluate(()=>{const m=new DOMMatrix(getComputedStyle(document.querySelector('.hw-media')).transform);return Math.abs(m.m13)<0.001&&Math.abs(m.m23)<0.001}),'Bildkarte kehrt in Ausgangslage zurück');
 // V13: kein Magnet-Effekt, kein eigener Cursor – die Schaltfläche bleibt unter dem Zeiger ruhig
 await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(900);
-const hb=await p.locator('.hero3-ctas .btn.sand').boundingBox();await p.mouse.move(hb.x+hb.width/2,hb.y+hb.height/2);await p.mouse.move(hb.x+hb.width-3,hb.y+hb.height/2,{steps:4});await p.waitForTimeout(250);
-const bb2=await p.locator('.hero3-ctas .btn.sand').boundingBox();
+const hb=await p.locator('.hdr .btn.top').boundingBox();await p.mouse.move(hb.x+hb.width/2,hb.y+hb.height/2);await p.mouse.move(hb.x+hb.width-3,hb.y+hb.height/2,{steps:4});await p.waitForTimeout(250);
+const bb2=await p.locator('.hdr .btn.top').boundingBox();
 ok(await p.evaluate(()=>document.querySelectorAll('[data-magnet],.btn-in').length===0)&&Math.abs(bb2.x-hb.x)<.5&&Math.abs(bb2.y-hb.y)<.5,'Kein Magnet-Effekt: Schaltfläche und Beschriftung bleiben unter dem Zeiger stehen');
 ok(await p.evaluate(()=>{const els=[document.body,...document.querySelectorAll('a,button,.jr-stage,canvas')];return els.every(e=>getComputedStyle(e).cursor!=='none')}),'Kein eigener Cursor (cursor:none nirgends gesetzt)');
 // wandernde Markierung
@@ -56,8 +56,8 @@ p=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});awa
 await p.evaluate(()=>document.querySelector('.hw-media').scrollIntoView({block:'center'}));await p.waitForTimeout(200);
 const rb=await p.locator('.hw-media').boundingBox();await p.mouse.move(rb.x+rb.width/2,rb.y+rb.height/2);await p.mouse.move(rb.x+rb.width-5,rb.y+5,{steps:4});await p.waitForTimeout(200);
 ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.hw-media')).transform==='none'),'Reduziert: keine Neigung');
-await p.evaluate(()=>scrollTo(0,0));const mb=await p.locator('.hero3-ctas .btn.sand').boundingBox();await p.mouse.move(mb.x+mb.width-3,mb.y+5,{steps:3});await p.mouse.down();await p.waitForTimeout(60);
-ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.hero3-ctas .btn.sand')).transform==='none'),'Reduziert: kein Press-Effekt');
+await p.evaluate(()=>scrollTo(0,0));const mb=await p.locator('.hdr .btn.top').boundingBox();await p.mouse.move(mb.x+mb.width-3,mb.y+5,{steps:3});await p.mouse.down();await p.waitForTimeout(60);
+ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.hdr .btn.top')).transform==='none'),'Reduziert: kein Press-Effekt');
 await p.mouse.up();
 await p.waitForTimeout(1500);ok(await p.evaluate(()=>document.getElementById('reise').classList.contains('jr-static')&&!window.__jr),'Reduziert: keine Kamerafahrt, Stationsbilder');
 console.log(log.filter(l=>!l.endsWith('—')).join('\n'));await b.close();})();

@@ -362,11 +362,11 @@ var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
 ILLU.drip=function(){return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
 ILLU.drip2=ILLU.drip;ILLU.faucet=ILLU.drip;ILLU.faucet2=ILLU.drip;
-ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace('<img class="ph"','<img class="ph wl" alt=""').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
+ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="wl"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
 ILLU.garden=ILLU.wind;ILLU.garden2=ILLU.wind;
 ILLU.aerial=function(){return liveBox('aerial',photo('luft'));};ILLU.drone=ILLU.aerial;
-ILLU.renov=function(){var p=photo('reinigung').replace(/<span class="ph-tag">[^<]*<\/span>/,'');
-  return liveBox('ba','<div class="lay before worn">'+p.replace('<img class="ph"','<img class="ph" alt=""')+'<div class="grime"></div></div><div class="lay after">'+p+'</div>',
+ILLU.renov=function(){var p=photo('reinigung');
+  return liveBox('ba','<div class="lay before worn">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="phx"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'<div class="grime"></div></div><div class="lay after">'+p+'</div>',
     '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wand und Boden vor und nach der Auffrischung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustration · kein Kundenergebnis</span>');};
 ILLU.ba=function(){return liveBox('ba','<div class="lay before" data-still="station-04-wohnung" data-v="1"></div><div class="lay after" data-still="station-04-wohnung"></div>',
     '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustrative Visualisierung · kein Kundenergebnis</span>');};

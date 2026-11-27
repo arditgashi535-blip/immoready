@@ -42,21 +42,35 @@ Inhaber ausdrücklich freigibt.
   (`rise.json → wix.forms`: öffentliche OAuth-Client-ID und Formular-ID «Offertanfragen», anonymer Besucher-Token, `sendWixForm` in
   `p3c`), ohne Foto-Upload (Plan ohne Datei-Upload; Hinweis auf E-Mail). Erfolgsbestätigung nur nach Speicherung mit Referenz.
   Sanitär-Detailleistungen sind als «zu bestätigen» markiert und öffentlich ausgeblendet.
-- **Leistungen (alle 8 behalten):** Hauswartung (wichtigste) · Sanitär & Unterhalt (direkt sichtbar) ·
-  Gartenunterhalt · Reinigung · Räumung & Aufbereitung · Leerstandsmanagement · Vermarktung & Vermittlung ·
-  Immobilienpräsentation (Fotografie, Drohne, 360°).
+- **Leistungen (seit 27.11.2026, Auftrag «Cinematic»):** Hauswartung (wichtigste) · Technischer Gebäudeunterhalt & Facility
+  Management (`technik`) · Sanitärarbeiten · Kleinreparaturen & Renovationen (`renovation`) · Gartenunterhalt ·
+  Immobilienaufbereitung (`aufbereitung`) · Fotografie, Drohne & 360° · Bewertung & Vermittlung. **Öffentlich entfernt:**
+  Reinigung, Leerstandsmanagement, Räumung, Entsorgung als eigene Leistung (alte Adressen leiten weiter: `ALIAS` in `p3a`).
+  Das Wix-Formular kennt nur die alten Schlüssel (feste Auswahl) → `WIXKEY` in `p3c` (aufbereitung→raeumung, neue→mehrere +
+  Zeile «Leistung: …»); ReadyOS akzeptiert alte und neue Schlüssel.
+- **Keine persönlichen Angaben in Marketingbereichen:** kein Name des Inhabers, keine Qualifikation, keine Versicherung
+  (`firm.insurance` bleibt intern), Footer nur Marke. Impressum und Datenschutz nennen den Inhaber (gesetzlich nötig).
+- **Technologiepartner ReadyStudio** (https://readystudio.ch, Logo `assets/partner/readystudio-white.svg` unverändert aus dem
+  ReadyStudio-Projekt). ReadyOS öffentlich erst nennen, wenn Funktionen produktiv verfügbar sind.
 - **Ehrlich berichten:** Keine Nutzung, Integration oder Prüfung behaupten, die nicht stattgefunden hat.
 - **Bedienung:** Keine Magnet-Effekte, kein eigener Cursor, kein Abfangen des Mausrads, kein Festhalten in der
   Szene. «Tour überspringen» und «Offerte anfragen» sind immer erreichbar. Informationen nie nur bei Hover.
 
 ## Aufbau
 
-**Startseite (Fertigstellung):** 1 Foto-Einstieg `#einstieg` (h1) · 01 Leistungen `#leistungswelt` · 02 Hauswartung · 03 Sanitär ·
-04 Familienbetrieb `#familienbetrieb` · optionaler Rundgang `#reise` (h2, aus `rise.json → tour`, «Tour überspringen» → `#ablauf`) ·
-05 Ablauf `#ablauf` · 06 Karriere `#karriere` (aus `rise.json → careers`, nur mailto, keine Stellen, kein Upload) · 07 Häufige Fragen ·
+**Startseite (Cinematic, 27.11.2026):** interaktives Mehrfamilienhaus `#reise` als **erster Bildschirm** (Titel der ersten Station =
+h1, kein Foto-Einstieg, «Tour überspringen» → `#leistungswelt`) · 01 Leistungen `#leistungswelt` (+ normale Links) · 02 Für
+Immobilienverwaltungen `#fuer-verwaltungen` · 03 Hauswartung · 04 Sanitärarbeiten (Tropfen) · 05 Über ImmoReady `#ueber-immoready` ·
+06 Technologiepartner `#readystudio` · 07 Ablauf `#ablauf` · 08 Karriere `#karriere` (aus `rise.json → careers`) · 09 Häufige Fragen ·
 Kontakt/Offerte `#anfrage` · Footer (Link «Karriere»). Kein eigener Abschnitt «Einsatzgebiet». Leistungsseiten: Was wir übernehmen ·
 Geeignet für · Das hilft bei Ihrer Anfrage (`INFO` in `p3b`) · So geht es weiter. Formularbestätigung in Stufen (übermittelt, gespeichert,
 Benachrichtigung nur bei `notified: true`). Prüfung: `tests/t24-inhalte.js`.
+
+**Lebendige Medien (`p3a`, `ILLU.drip|wind|tech|renov|ba|aerial`, `liveInit`):** programmierte, dezente Bewegung – Tropfen mit
+Schwerkraft am Sanitär-Symbolbild (Klick «Nach der Reparatur»), Wind nur in Baumkrone und Gräsern (SVG-Verzerrung, nicht ≤ 640 px),
+Technikraum als gekennzeichnete Schema-Illustration, Vorher-Nachher-Regler (Wohnung aus der 3D-Szene, Renovation als Illustration).
+Nur sichtbar = aktiv (IntersectionObserver), «Bewegung reduzieren» = ruhig. Higgsfield-Produktion: `docs/HIGGSFIELD-PRODUKTION.md`.
+SEO-Seiten (Release): `tools/seo-pages.py`, 7 Leistungsseiten, keine Standortseiten. Bericht: `IMMOREADY_OPTIMIZATION_REPORT.md`.
 
 **Premium (16.10.2026):** Einstieg «Ihre Liegenschaft. / Unsere Verantwortung.», «Gebäude entdecken» → `#reise`. Tokens `--page-max/--page-gutter/--space-section/--radius-media/--dur-*` (Schicht «V14 Premium» in `p1`; `--max`/`--gut` zeigen darauf). Aktionen ≥ 48 px, Hover nur als Schatten (keine Verschiebung). Pixelbudget im Kern (`opts.maxPixels`, 2 Mio.). Videos «Im Alltag» vor `#reise` aus `rise.json → assets.videos` (`videos_markup`, nur mit Datei öffentlich, Stock = «Symbolvideo» mit Nachweis). Aufnahme: `npm run aufnahme`, Abnahme: `node tools/abnahme-premium.js` + `python3 tools/abnahme-premium-collage.py`. Prüfbuild in anderem Ordner: `IR_RISE=<json> IR_DIST=<ordner> python3 build.py`.
 

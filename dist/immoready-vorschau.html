@@ -2178,7 +2178,7 @@ body.hdr-compact .hdr{background:var(--ivory)}
 .live-btn:focus-visible{outline:3px solid var(--sand-d);outline-offset:2px}
 .live-state{position:absolute;left:12px;top:12px;z-index:3;font-size:.78rem;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(252,248,245,.9);color:var(--ink)}
 /* Wind im Garten: Verzerrung nur auf der Pflanzenebene (Maske), sehr gering */
-.live-wind .wl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.live-wind .wl,.live .phx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* Drohnenflug: langsame Kamerabewegung */
 .live-aerial>img{transform-origin:55% 50%;animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.04) translate(-1.2%,.6%)}to{transform:scale(1.1) translate(1.4%,-.8%)}}
@@ -2188,7 +2188,7 @@ body.hdr-compact .hdr{background:var(--ivory)}
 .live-ba .ba-line::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#FCF8F5;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
 .live-ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:2}
 .live-ba input[type=range]:focus-visible~.ba-line::after{outline:3px solid var(--sand-d);outline-offset:3px}
-.live-ba .lab{position:absolute;top:12px;z-index:3;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(37,35,33,.72);color:#F3EDE6;pointer-events:none}
+.live-ba .lab{position:absolute;top:48px;z-index:3;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(37,35,33,.72);color:#F3EDE6;pointer-events:none}
 .live-ba .lab.l{left:12px}.live-ba .lab.r{right:12px}
 .live-ba .before.worn{filter:sepia(.32) saturate(.72) brightness(.84) contrast(.94)}
 .live-ba .grime{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 30% 30%,rgba(90,72,48,.18),transparent 70%),radial-gradient(ellipse 40% 30% at 78% 62%,rgba(70,58,40,.16),transparent 70%),linear-gradient(180deg,rgba(60,50,38,.05),rgba(60,50,38,.16))}
@@ -2481,7 +2481,7 @@ body.hdr-compact .hdr{background:var(--ivory)}
   
 
   <!-- 8 Karriere (Initiativbewerbung per E-Mail, keine Stellen erfunden) -->
-  <section class="sec career" id="karriere" aria-labelledby="h-career"><div class="wrap career-grid"><figure class="career-media mask"><div class="mask-in"><div class="illu" data-illu="career"></div></div></figure><div class="career-copy"><p class="num reveal"><span>06</span>Arbeiten bei ImmoReady</p><h2 class="display reveal" id="h-career">Gemeinsam anpacken.</h2><p class="lead reveal">Sie arbeiten sorgfältig, sind zuverlässig und haben Freude an gepflegten Liegenschaften? Wir freuen uns, Sie kennenzulernen. Erzählen Sie uns kurz von Ihrer Erfahrung und dem Bereich, in dem Sie mitarbeiten möchten.</p><div class="row-ctas reveal"><a class="btn sand" href="mailto:info.immoready@gmail.com?subject=Initiativbewerbung%20ImmoReady" data-career>Initiativ bewerben <i class="a" aria-hidden="true"></i></a></div><p class="fine reveal" id="career-hint">Der Knopf öffnet Ihr E-Mail-Programm mit dem Betreff «Initiativbewerbung ImmoReady». Sie erreichen uns auch direkt unter <a href="mailto:info.immoready@gmail.com?subject=Initiativbewerbung%20ImmoReady">info.immoready<wbr>@gmail.com</a>. Lebenslauf und Zeugnisse können Sie als Anhang mitsenden.</p></div></div></section>
+  <section class="sec career" id="karriere" aria-labelledby="h-career"><div class="wrap career-grid"><figure class="career-media mask"><div class="mask-in"><div class="illu" data-illu="career"></div></div></figure><div class="career-copy"><p class="num reveal"><span>08</span>Arbeiten bei ImmoReady</p><h2 class="display reveal" id="h-career">Gemeinsam anpacken.</h2><p class="lead reveal">Sie arbeiten sorgfältig, sind zuverlässig und haben Freude an gepflegten Liegenschaften? Wir freuen uns, Sie kennenzulernen. Erzählen Sie uns kurz von Ihrer Erfahrung und dem Bereich, in dem Sie mitarbeiten möchten.</p><div class="row-ctas reveal"><a class="btn sand" href="mailto:info.immoready@gmail.com?subject=Initiativbewerbung%20ImmoReady" data-career>Initiativ bewerben <i class="a" aria-hidden="true"></i></a></div><p class="fine reveal" id="career-hint">Der Knopf öffnet Ihr E-Mail-Programm mit dem Betreff «Initiativbewerbung ImmoReady». Sie erreichen uns auch direkt unter <a href="mailto:info.immoready@gmail.com?subject=Initiativbewerbung%20ImmoReady">info.immoready<wbr>@gmail.com</a>. Lebenslauf und Zeugnisse können Sie als Anhang mitsenden.</p></div></div></section>
 
   <!-- 9 Häufige Fragen -->
   <section class="sec paper" aria-labelledby="h-faq">
@@ -2806,7 +2806,7 @@ body.hdr-compact .hdr{background:var(--ivory)}
         <p class="fpartner">Digitaler Technologiepartner: <a href="https://readystudio.ch" target="_blank" rel="noopener">ReadyStudio ↗</a></p>
         <p class="review-only" style="margin-top:16px;font-size:.82rem;color:var(--stone-d)">Social-Media-Links erst mit echten Profiladressen einblenden.</p></div>
     </div>
-    <div class="base"><span>© <span id="yr">2026</span> ImmoReady · Ardit Gashi</span><span>Zürich · Aargau · Zug</span></div>
+    <div class="base"><span>© <span id="yr">2026</span> ImmoReady</span><span>Zürich · Aargau · Zug</span></div>
   </div>
 </footer>
 
@@ -3178,11 +3178,11 @@ var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
 ILLU.drip=function(){return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
 ILLU.drip2=ILLU.drip;ILLU.faucet=ILLU.drip;ILLU.faucet2=ILLU.drip;
-ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace('<img class="ph"','<img class="ph wl" alt=""').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
+ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="wl"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
 ILLU.garden=ILLU.wind;ILLU.garden2=ILLU.wind;
 ILLU.aerial=function(){return liveBox('aerial',photo('luft'));};ILLU.drone=ILLU.aerial;
-ILLU.renov=function(){var p=photo('reinigung').replace(/<span class="ph-tag">[^<]*<\/span>/,'');
-  return liveBox('ba','<div class="lay before worn">'+p.replace('<img class="ph"','<img class="ph" alt=""')+'<div class="grime"></div></div><div class="lay after">'+p+'</div>',
+ILLU.renov=function(){var p=photo('reinigung');
+  return liveBox('ba','<div class="lay before worn">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="phx"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'<div class="grime"></div></div><div class="lay after">'+p+'</div>',
     '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wand und Boden vor und nach der Auffrischung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustration · kein Kundenergebnis</span>');};
 ILLU.ba=function(){return liveBox('ba','<div class="lay before" data-still="station-04-wohnung" data-v="1"></div><div class="lay after" data-still="station-04-wohnung"></div>',
     '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustrative Visualisierung · kein Kundenergebnis</span>');};
@@ -3324,7 +3324,7 @@ var HY=(function(){var W={'Leerstandsmanagement':'Leer-stands-manage-ment','Immo
  'mehrwertsteuerpflichtig':'mehrwertsteuer-pflichtig','Grundreinigung':'Grund-reinigung','Hauswartung':'Haus-wartung','Vermarktung':'Ver-marktung','Vermittlung':'Ver-mittlung',
  'Koordinationsaufwand':'Koordinations-aufwand','Wohnungsabnahme':'Wohnungs-abnahme','Unterhaltsarbeiten':'Unterhalts-arbeiten','Gesamtansicht':'Gesamt-ansicht',
  'Unterhaltsreinigung':'Unterhalts-reinigung','Treppenhausreinigung':'Treppen-haus-reinigung','Treppenhaus':'Treppen-haus','Treppenhäuser':'Treppen-häuser','Kompletträumung':'Komplett-räumung','Mehrfamilienhäuser':'Mehrfamilien-häuser',
- 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Immobilienkompetenz':'Immobilien-kompetenz','Immobiliendienstleistungen':'Immobilien-dienst-leistungen','Immobilienvisualisierung':'Immobilien-visualisierung','Immobilienpräsentationen':'Immobilien-präsen-tationen','Gebäudeunterhalt':'Gebäude-unterhalt','Liegenschaftsbetreuung':'Liegenschafts-betreuung','Immobilienverwaltungen':'Immobilien-verwaltungen','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
+ 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Sanitärarbeiten':'Sanitär-arbeiten','Renovationen':'Reno-vationen','Koordination':'Koordi-nation','Immobilienkompetenz':'Immobilien-kompetenz','Immobiliendienstleistungen':'Immobilien-dienst-leistungen','Immobilienvisualisierung':'Immobilien-visualisierung','Immobilienpräsentationen':'Immobilien-präsen-tationen','Gebäudeunterhalt':'Gebäude-unterhalt','Liegenschaftsbetreuung':'Liegenschafts-betreuung','Immobilienverwaltungen':'Immobilien-verwaltungen','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
  var re=new RegExp(Object.keys(W).sort(function(a,b){return b.length-a.length;}).join('|'),'g'),SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|CODE|PRE)$/;
  function txt(n){var t=n.data;if(t.length<11)return;var u=t.replace(re,function(w){return W[w].replace(/-/g,'­');});if(u!==t)n.data=u;}
  function run(root){if(!root)return;if(root.nodeType===3){if(!SK.test(root.parentNode&&root.parentNode.nodeName||''))txt(root);return;}if(root.nodeType!==1||SK.test(root.nodeName))return;

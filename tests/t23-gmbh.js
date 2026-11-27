@@ -31,7 +31,7 @@ const visible = () => document.body.innerText.replace(/­/g, '');
     ok(/ImmoReady Gashi/.test(im.t) && /Ardit Gashi/.test(im.t) && /Ostring 6/.test(im.t) && /8105 Regensdorf/.test(im.t) && /CHE-437\.026\.042/.test(im.t) && /Rechtsform: Einzelunternehmen/.test(im.t),
       'Impressum: Firmenname, Inhaber, Adresse, UID und Rechtsform Einzelunternehmen (' + w + ' px)');
     ok(!/Handelsregister:|MWST:/.test(im.t), 'Impressum: keine erfundenen Handelsregister- oder MWST-Angaben');
-    ok(/ImmoReady · Ardit Gashi/.test(im.foot) && !/GmbH/.test(im.foot), 'Footer: Marke ohne Rechtsform');
+    ok(/ImmoReady/.test(im.foot) && !/GmbH|Ardit/.test(im.foot), 'Footer: Marke ohne Rechtsform und ohne Personennamen');
     await p.close();
   }
   const q = await b.newPage({ viewport: { width: 390, height: 844 } });

@@ -30,7 +30,7 @@ check('Veröffentlichen ohne Freigabe → Fehler', lambda d: d['metadata'].__set
 check('Hauswartung nicht Priorität 1 → Fehler', lambda d: d['services'].reverse(), True)
 check('Ursprung ohne https → Fehler', lambda d: d['wix']['allowedOrigins'].append('http://immoready.ch'), True)
 check('erfundene Qualifikation → Fehler', lambda d: d['firm']['qualifications'].append('Eidg. dipl. Sanitärmeister'), True)
-check('Auswahl mit unbekannter Leistung → Fehler', lambda d: d['tour']['stations'][3]['choices'][0].__setitem__('service', 'aufbereitung'), True)
+check('Auswahl mit unbekannter Leistung → Fehler', lambda d: d['tour']['stations'][3]['choices'][0].__setitem__('service', 'reinigung'), True)
 check('Schluss ohne Kontakt-Aktion → Fehler', lambda d: d['tour']['stations'][5].__setitem__('ctas', [c for c in d['tour']['stations'][5]['ctas'] if not c.get('contact')]), True)
 check('Schluss ohne allgemeine Offerte → Fehler', lambda d: d['tour']['stations'][5]['ctas'][0].__setitem__('service', 'hauswartung'), True)
 check('Scan-Kante länger als 1400 ms → Fehler', lambda d: d['tour']['introScan'].__setitem__('durationMs', 2000), True)
@@ -95,7 +95,7 @@ results.append(('PASS ' if same else 'FAIL ') + 'gebaute Seite verwendet exakt d
 comp = open(os.path.join(ROOT, 'dist/component/immoready-tour.js'), encoding='utf-8').read()
 results.append(('PASS ' if ('"hold":%s' % json.dumps(base['tour']['stations'][4]['hold'])) in comp and 'Gartenunterhalt anfragen' in comp else 'FAIL ') + 'Komponente enthält Stationen und Texte aus rise.json')
 st = base['tour']['stations']
-ok_txt = all(s_['title'].split('. ')[0] in page for s_ in st) and 'data-choice="leerstand"' in page and 'data-contact' in page
+ok_txt = all(s_['title'].split('. ')[0] in page for s_ in st) and 'data-choice="aufbereitung"' in page and 'data-contact' in page
 results.append(('PASS ' if ok_txt else 'FAIL ') + 'gebaute Seite enthält Titel, Wohnungs-Auswahl und Kontakt-Aktion aus rise.json')
 results.append(('PASS ' if all(os.path.exists(os.path.join(ROOT, 'assets/tour/%s%s.webp' % (s_['still'], x))) for s_ in st for x in ('', '-hoch')) else 'FAIL ') + 'alle 12 Stationsbilder vorhanden (quer und hoch)')
 

@@ -27,7 +27,7 @@ const { chromium } = require('playwright');
   ok(errs.length===0,`${vp.n} keine JS-Fehler ${errs.join('|')}`);
   // Leistungsübersicht
   if(vp.w>900){await p.hover('.sx-item[data-i="3"] .sx-head');await p.waitForTimeout(600);
-    ok(await p.evaluate(()=>document.querySelector('.sx-layer[data-i="3"]').classList.contains('on')&&document.querySelector('#sxTag').textContent==='Reinigung'),`${vp.n} Hover wechselt Bild (Reinigung)`);
+    ok(await p.evaluate(()=>document.querySelector('.sx-layer[data-i="3"]').classList.contains('on')&&document.querySelector('#sxTag').textContent.replace(/\u00ad/g,'')==='Kleinreparaturen & Renovationen'),`${vp.n} Hover wechselt Bild (Renovationen)`);
     await p.focus('.sx-item[data-i="1"] .sx-head');await p.waitForTimeout(400);
     ok(await p.evaluate(()=>document.querySelector('.sx-layer[data-i="1"]').classList.contains('on')),`${vp.n} Tastaturfokus wechselt Bild (Sanitär)`);
     // schnelles Überfahren: kein Flackern, am Ende gilt die zuletzt ruhende Zeile
@@ -45,7 +45,7 @@ const { chromium } = require('playwright');
     await p.keyboard.press('Escape');await p.waitForFunction(()=>getComputedStyle(document.getElementById('ddLeistungen')).visibility==='hidden',null,{timeout:4000,polling:100}).catch(()=>{});
     ok(await p.evaluate(()=>getComputedStyle(document.getElementById('ddLeistungen')).visibility==='hidden'),`${vp.n} Dropdown schliesst (Esc)`);
   } else {
-    const vis=await p.evaluate(()=>[...document.querySelectorAll('.sx-mob .sx-card')].map(c=>c.querySelector('p').getBoundingClientRect().height>10&&!!c.querySelector('img')));
+    const vis=await p.evaluate(()=>[...document.querySelectorAll('.sx-mob .sx-card')].map(c=>c.querySelector('p').getBoundingClientRect().height>10&&!!c.querySelector('img,svg')));
     ok(vis.length===8&&vis.every(Boolean),`${vp.n} Leistungen vertikal: 8 Einträge mit Bild und Text sichtbar, nichts versteckt`);
     await p.evaluate(()=>window.scrollTo(0,0));await p.click('#burger');
     ok(await p.waitForFunction(()=>getComputedStyle(document.getElementById('mnav')).visibility==='visible',null,{timeout:6000}).then(()=>true).catch(()=>false),`${vp.n} Menü öffnet mit Übergang`);await p.waitForTimeout(400);
@@ -58,7 +58,7 @@ const { chromium } = require('playwright');
   if(vp.w>900){await p.click('.sx-item[data-i="1"] .sx-head');await p.waitForTimeout(400);await p.click('#sxDetail a.btn[data-pre]');}
   else await p.click('.sx-card[data-i="0"] a.btn[data-pre]');
   await p.waitForTimeout(250);
-  ok(await p.isChecked(vp.w>900?'#leistung_sanitaer':'#leistung_hauswartung'),`${vp.n} Link aus Leistungsübersicht wählt Leistung vor`);
+  ok(await p.isChecked(vp.w>900?'#leistung_technik':'#leistung_hauswartung'),`${vp.n} Link aus Leistungsübersicht wählt Leistung vor`);
   await p.click('#next');ok(await p.isVisible('#errsum'),`${vp.n} Fehlermeldungen`);
   ok(await p.evaluate(()=>document.querySelector('#email').closest('.f').classList.contains('shake')||document.querySelector('#fs_leistung').classList.contains('shake')),`${vp.n} Fehlerfelder geben Rückmeldung (Schütteln)`);
   await p.fill('#email','x@beispiel.ch');await p.focus('#name');await p.waitForTimeout(50);
