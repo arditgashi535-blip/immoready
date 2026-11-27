@@ -5,7 +5,7 @@
 // Hinweis: Ein iFrame kennt den Scrollfortschritt der Wix-Seite nicht – der Rundgang läuft hier im Stationsmodus.
 import wixLocation from 'wix-location';
 
-const LEISTUNGEN = ['hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie'];
+const LEISTUNGEN = ['hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf'];
 
 $w.onReady(function () {
   $w('#rundgang').onMessage((event) => {

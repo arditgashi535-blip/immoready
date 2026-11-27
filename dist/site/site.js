@@ -109,7 +109,7 @@ var ILLU={
    var bx=[[100,100,80,60],[200,120,90,90],[120,230,140,60],[380,100,120,70],[560,90,70,80],[400,240,90,60],[110,380,120,90],[260,420,70,70],[380,370,110,120],[560,360,120,60],[600,440,90,70]];
    bx.forEach(function(b,i){s+=R(b[0],b[1],b[2],b[3],IV,'rgba(244,242,235,'+(0.05+0.04*(i%3))+')',1.2)+L(b[0],b[1],b[0]+b[2],b[1]+b[3],IV2,1);});
    s+=T(400,570,'VORHER · VOLLGESTELLT',IV,14,'middle');
-   return svg('0 0 800 600',s,'Grundriss vor der Räumung – Platzhalter');},
+   return svg('0 0 800 600',s,'Grundriss – Platzhalter');},
  keys:function(){var s=R(80,80,260,480,IV,'rgba(244,242,235,.04)',2)+C(300,330,8,IV)+L(80,560,340,560,IV,2);
    s+=C(470,200,40,LM,'none',3)+L(510,200,640,200,LM,3)+L(600,200,600,226,LM,3)+L(624,200,624,218,LM,3);
    var items=['RUNDGANG','LÜFTEN','POST','ZUSTAND'];items.forEach(function(t,i){var y=330+i*56;s+=R(420,y-18,22,22,IV)+(i<3?'<path d="M424 '+(y-6)+' l6 7 l11 -14" fill="none" stroke="'+LM+'" stroke-width="2.4"/>':'')+T(460,y,t,IV,15);});
@@ -371,23 +371,24 @@ ILLU.renov=function(){var p=photo('reinigung').replace(/<span class="ph-tag">[^<
 ILLU.ba=function(){return liveBox('ba','<div class="lay before" data-still="station-04-wohnung" data-v="1"></div><div class="lay after" data-still="station-04-wohnung"></div>',
     '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustrative Visualisierung · kein Kundenergebnis</span>');};
 ILLU.room=ILLU.ba;
-ILLU.tech=function(){
+var techN=0;
+ILLU.tech=function(){var q='t'+(++techN);
   var s='<svg viewBox="0 0 800 600" role="img" aria-label="Schematische Darstellung eines Technikraums: Wärmeerzeuger, Speicher, Umwälzpumpe und Betriebsanzeige">';
-  s+='<defs><linearGradient id="tkG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4744"/><stop offset=".45" stop-color="#6a6560"/><stop offset="1" stop-color="#3e3b38"/></linearGradient>'
-    +'<linearGradient id="tkW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2d2b"/><stop offset="1" stop-color="#232120"/></linearGradient>'
-    +'<radialGradient id="tkL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E7D6C0" stop-opacity=".9"/><stop offset="1" stop-color="#DCC5A8" stop-opacity="0"/></radialGradient></defs>';
-  s+='<rect width="800" height="600" fill="url(#tkW)"/><rect y="470" width="800" height="130" fill="#1c1b1a"/><line x1="0" y1="470" x2="800" y2="470" stroke="#3a3735"/>';
+  s+='<defs><linearGradient id="'+q+'G" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4744"/><stop offset=".45" stop-color="#6a6560"/><stop offset="1" stop-color="#3e3b38"/></linearGradient>'
+    +'<linearGradient id="'+q+'W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2d2b"/><stop offset="1" stop-color="#232120"/></linearGradient>'
+    +'<radialGradient id="'+q+'L" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E7D6C0" stop-opacity=".9"/><stop offset="1" stop-color="#DCC5A8" stop-opacity="0"/></radialGradient></defs>';
+  s+='<rect width="800" height="600" fill="url(#'+q+'W)"/><rect y="470" width="800" height="130" fill="#1c1b1a"/><line x1="0" y1="470" x2="800" y2="470" stroke="#3a3735"/>';
   for(var x=40;x<800;x+=80)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="470" stroke="#2b2927" stroke-width="1"/>';
   /* Wärmeerzeuger */
   s+='<rect x="70" y="150" width="170" height="320" rx="10" fill="#e9e4dc"/><rect x="70" y="150" width="170" height="320" rx="10" fill="none" stroke="#bfb7ac"/>'
     +'<rect x="92" y="180" width="126" height="64" rx="4" fill="#252321"/><text x="104" y="206" fill="#DCC5A8" font-size="15" font-family="Archivo,Arial" data-tv="vl">Vorlauf 42,0 °C</text><text x="104" y="230" fill="#b9b1a6" font-size="13" font-family="Archivo,Arial" data-tv="rl">Rücklauf 34,0 °C</text>'
     +'<circle cx="104" cy="268" r="5" fill="#B39674" data-led="1"/><text x="116" y="273" fill="#5e5a55" font-size="12" font-family="Archivo,Arial">Betrieb</text>';
   /* Speicher */
-  s+='<rect x="560" y="110" width="150" height="360" rx="75" fill="url(#tkG)"/><rect x="580" y="150" width="8" height="280" rx="4" fill="#7b756f" opacity=".5"/>'
+  s+='<rect x="560" y="110" width="150" height="360" rx="75" fill="url(#'+q+'G)"/><rect x="580" y="150" width="8" height="280" rx="4" fill="#7b756f" opacity=".5"/>'
     +'<text x="635" y="300" fill="#d3ccc4" font-size="13" font-family="Archivo,Arial" text-anchor="middle">Speicher</text>';
   /* Leitungen: Vorlauf (Sand) und Rücklauf (Grau) */
-  s+='<path id="tkV" d="M240 230 H360 V200 H560" fill="none" stroke="#B39674" stroke-width="14" stroke-linecap="round"/>'
-    +'<path id="tkR" d="M560 400 H430 V400 H240" fill="none" stroke="#7d7873" stroke-width="14" stroke-linecap="round"/>'
+  s+='<path d="M240 230 H360 V200 H560" fill="none" stroke="#B39674" stroke-width="14" stroke-linecap="round"/>'
+    +'<path d="M560 400 H430 V400 H240" fill="none" stroke="#7d7873" stroke-width="14" stroke-linecap="round"/>'
     +'<path d="M240 230 H360 V200 H560" fill="none" stroke="#E7D6C0" stroke-width="3" stroke-dasharray="2 26" data-flow="v" opacity=".8"/>'
     +'<path d="M560 400 H240" fill="none" stroke="#c9c3bc" stroke-width="3" stroke-dasharray="2 26" data-flow="r" opacity=".6"/>';
   /* Umwälzpumpe mit Laufrad */
@@ -400,7 +401,7 @@ ILLU.tech=function(){
   /* Betriebsanzeige */
   s+='<rect x="300" y="250" width="200" height="96" rx="6" fill="#252321" stroke="#3d3a37"/><text x="316" y="276" fill="#d3ccc4" font-size="12" font-family="Archivo,Arial" letter-spacing="1.5">ANLAGENSTATUS</text>'
     +'<text x="316" y="302" fill="#F3EDE6" font-size="16" font-family="Archivo,Arial" data-tv="dr">Druck 1,6 bar</text><text x="316" y="326" fill="#DCC5A8" font-size="13" font-family="Archivo,Arial">P1 in Betrieb · keine Störung</text>'
-    +'<circle cx="484" cy="270" r="14" fill="url(#tkL)" data-glow="1"/><circle cx="484" cy="270" r="4" fill="#E7D6C0"/>';
+    +'<circle cx="484" cy="270" r="14" fill="url(#'+q+'L)" data-glow="1"/><circle cx="484" cy="270" r="4" fill="#E7D6C0"/>';
   s+='</svg>';
   return liveBox('tech',s,'<span class="live-tag">Schematische Darstellung · Illustration</span>');};
 ILLU.keys=ILLU.tech;ILLU.keys2=ILLU.tech;
@@ -431,8 +432,8 @@ function dripSetup(c){var el=c.el,cv=el.querySelector('canvas'),img=el.querySele
   var grow=1.6+Math.random();
   function size(){var r=el.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return false;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);M=coverMap(img,W,H);return true;}
   function patch(){/* stehenden Tropfen im Foto mit der Wandfläche daneben überdecken (weich ausgeblendet) */
-    var s=M.s,x=M.x(750),y=M.y(497),w=32*s,h=44*s;ctx.save();ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.clip();
-    ctx.filter='blur('+(2*s).toFixed(1)+'px)';try{ctx.drawImage(img,792,497,32,44,x,y,w,h);}catch(e){}ctx.filter='none';ctx.restore();}
+    var s=M.s,x=M.x(747),y=M.y(495.5),w=38*s,h=48*s;ctx.save();ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.clip();
+    ctx.filter='blur('+(2*s).toFixed(1)+'px)';try{ctx.drawImage(img,790,496,38,48,x,y,w,h);}catch(e){}ctx.filter='none';ctx.restore();}
   function drawDrop(x,y,r,stretch){/* Wassertropfen: lichtbrechender Rand, Glanzlicht, Unterkante dunkler */
     var rx=r,ry=r*stretch;ctx.save();ctx.translate(x,y);
     var g=ctx.createRadialGradient(-rx*.25,-ry*.2,r*.1,0,0,Math.max(rx,ry));g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.55,'rgba(200,210,215,.16)');g.addColorStop(.86,'rgba(70,78,84,.42)');g.addColorStop(1,'rgba(40,44,48,.55)');
@@ -507,7 +508,7 @@ var HY=(function(){var W={'Leerstandsmanagement':'Leer-stands-manage-ment','Immo
  'mehrwertsteuerpflichtig':'mehrwertsteuer-pflichtig','Grundreinigung':'Grund-reinigung','Hauswartung':'Haus-wartung','Vermarktung':'Ver-marktung','Vermittlung':'Ver-mittlung',
  'Koordinationsaufwand':'Koordinations-aufwand','Wohnungsabnahme':'Wohnungs-abnahme','Unterhaltsarbeiten':'Unterhalts-arbeiten','Gesamtansicht':'Gesamt-ansicht',
  'Unterhaltsreinigung':'Unterhalts-reinigung','Treppenhausreinigung':'Treppen-haus-reinigung','Treppenhaus':'Treppen-haus','Treppenhäuser':'Treppen-häuser','Kompletträumung':'Komplett-räumung','Mehrfamilienhäuser':'Mehrfamilien-häuser',
- 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Gebäudeunterhalt':'Gebäude-unterhalt','Liegenschaftsbetreuung':'Liegenschafts-betreuung','Immobilienverwaltungen':'Immobilien-verwaltungen','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
+ 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Immobilienkompetenz':'Immobilien-kompetenz','Immobiliendienstleistungen':'Immobilien-dienst-leistungen','Immobilienvisualisierung':'Immobilien-visualisierung','Immobilienpräsentationen':'Immobilien-präsen-tationen','Gebäudeunterhalt':'Gebäude-unterhalt','Liegenschaftsbetreuung':'Liegenschafts-betreuung','Immobilienverwaltungen':'Immobilien-verwaltungen','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
  var re=new RegExp(Object.keys(W).sort(function(a,b){return b.length-a.length;}).join('|'),'g'),SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|CODE|PRE)$/;
  function txt(n){var t=n.data;if(t.length<11)return;var u=t.replace(re,function(w){return W[w].replace(/-/g,'­');});if(u!==t)n.data=u;}
  function run(root){if(!root)return;if(root.nodeType===3){if(!SK.test(root.parentNode&&root.parentNode.nodeName||''))txt(root);return;}if(root.nodeType!==1||SK.test(root.nodeName))return;
@@ -949,7 +950,7 @@ function renderSX(){var root=document.getElementById('svcx');if(!root)return;
 }
 
 /* ---------------- V5: Bilder bei Bedarf zeichnen ---------------- */
-function paintOne(el){if(el.firstChild)return;var f=ILLU[el.getAttribute('data-illu')];if(f)el.innerHTML=f();}
+function paintOne(el){if(el.firstChild)return;var f=ILLU[el.getAttribute('data-illu')];if(f){el.innerHTML=f();liveInit(el);}}
 var lazyQ=[];
 function lazyIllus(){lazyQ=[];document.querySelectorAll('[data-page]:not([hidden]) [data-illu]').forEach(function(el){if(el.firstChild)return;var r=el.getBoundingClientRect();if(el.hasAttribute('data-eager')||r.top<innerHeight*1.6)paintOne(el);else lazyQ.push(el);});}
 function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*1.6){paintOne(el);return false;}return true;});}

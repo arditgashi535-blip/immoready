@@ -79,13 +79,13 @@ function serve() {
   ok(JSON.stringify(Object.keys(body.submissions).sort()) === JSON.stringify(['beschreibung', 'email', 'leistung', 'name', 'ort', 'tel']), 'Nutzdaten nur Formularfelder (ohne leeres «auftrag»): ' + Object.keys(body.submissions).join(','));
   ok(s.result && /Referenz mock-ref-1234/.test(s.res) && !/Benachrichtigung/.test(s.res), 'Bestätigung mit Referenz aus Wix, keine unbestätigte Benachrichtigungsmeldung');
   /* zweite Anfrage: Token wiederverwendet */
-  await p.click('#newReq'); await fill(p, { leistung: 'reinigung' }); await p.click('#auftrag_laufend', { force: true });
+  await p.click('#newReq'); await fill(p, { leistung: 'technik' }); await p.click('#auftrag_laufend', { force: true });
   const ivVis = await p.evaluate(() => !document.getElementById('f_intervall').hidden);
   await p.selectOption('#objektart', 'mfh'); await p.fill('#groesse', '6 Wohnungen'); await p.selectOption('#intervall', 'monatlich');
   await p.click('#next'); await p.waitForFunction(() => !document.getElementById('result').hidden, null, { timeout: 10000 });
   ok(subs.length === 2 && tokens === 1 && subs[1].body.submission.submissions.auftrag === 'laufend' && !('tel' in subs[1].body.submission.submissions), 'zweite Anfrage: Token wiederverwendet, «auftrag» übermittelt, leeres Telefon weggelassen');
   const d2 = subs[1].body.submission.submissions.beschreibung;
-  ok(ivVis && d2.startsWith('[Objektart: Mehrfamilienhaus · Grösse: 6 Wohnungen · Intervall: Monatlich]\n') && /Armatur/.test(d2), 'Projektkonfigurator: Intervall erst bei «Regelmässig», Angaben der Beschreibung vorangestellt (' + d2.split('\n')[0] + ')');
+  ok(ivVis && d2.startsWith('[Leistung: Technischer Gebäudeunterhalt · Objektart: Mehrfamilienhaus · Grösse: 6 Wohnungen · Intervall: Monatlich]\n') && subs[1].body.submission.submissions.leistung === 'mehrere' && /Armatur/.test(d2), 'Projektkonfigurator: Intervall erst bei «Regelmässig», neue Leistung Wix-kompatibel («mehrere» + Leistungsname), Angaben vorangestellt (' + d2.split('\n')[0] + ')');
   await p.close();
 
   /* 3 Fehlerfälle */

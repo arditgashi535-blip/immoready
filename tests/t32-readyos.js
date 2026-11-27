@@ -16,6 +16,10 @@ const booking = { id: 'b-1', status: 'CONFIRMED', revision: '3', startDate: '202
   const cf = A.fromWixSubmission(Object.assign({}, sub, { submissions: Object.assign({}, sub.submissions, { beschreibung: '[Objektart: Mehrfamilienhaus · Grösse: 6 Wohnungen · Intervall: Monatlich]\nTreppenhaus und Umgebung betreuen.' }) }));
   ok(cf.anfrage.objekt.art === 'Mehrfamilienhaus' && cf.anfrage.objekt.groesse === '6 Wohnungen' && cf.anfrage.objekt.intervall === 'Monatlich' && cf.anfrage.objekt.termin === null && cf.anfrage.beschreibung === 'Treppenhaus und Umgebung betreuen.' && A.validate(cf).length === 0, 'Konfigurator-Angaben aus der Beschreibung gelesen');
   ok(ev.anfrage.objekt.art === null && ev.anfrage.beschreibung === 'Armatur tropft.', 'ohne Konfigurator-Angaben: Beschreibung unverändert');
+  const nl = A.fromWixSubmission(Object.assign({}, sub, { submissions: Object.assign({}, sub.submissions, { leistung: 'mehrere', beschreibung: '[Leistung: Technischer Gebäudeunterhalt · Anliegen: Rahmenvertrag anfragen]\nDrei Liegenschaften in Baden.' }) }));
+  ok(nl.anfrage.leistung === 'technik' && nl.anfrage.anliegen === 'Rahmenvertrag anfragen' && nl.anfrage.beschreibung === 'Drei Liegenschaften in Baden.' && A.validate(nl).length === 0, 'neue Leistung aus «Leistung:» erkannt, Anliegen übernommen');
+  const alt = A.fromWixSubmission(Object.assign({}, sub, { submissions: Object.assign({}, sub.submissions, { leistung: 'reinigung' }) }));
+  ok(alt.anfrage.leistung === 'reinigung' && A.validate(alt).length === 0, 'bisherige Leistungsschlüssel bleiben gültig (bestehende Daten)');
   const be = A.fromWixBooking(booking);
   ok(be.type === 'buchung.confirmed' && be.buchung.service === 'Kostenloses Beratungsgespräch' && A.validate(be).length === 0, 'Buchung → Ereignis «buchung.confirmed»');
   ok(A.validate(Object.assign({}, ev, { requiresApproval: false })).includes('requiresApproval'), 'Ereignis ohne Freigabepflicht wird abgelehnt');

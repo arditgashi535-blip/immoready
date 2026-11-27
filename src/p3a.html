@@ -109,7 +109,7 @@ var ILLU={
    var bx=[[100,100,80,60],[200,120,90,90],[120,230,140,60],[380,100,120,70],[560,90,70,80],[400,240,90,60],[110,380,120,90],[260,420,70,70],[380,370,110,120],[560,360,120,60],[600,440,90,70]];
    bx.forEach(function(b,i){s+=R(b[0],b[1],b[2],b[3],IV,'rgba(244,242,235,'+(0.05+0.04*(i%3))+')',1.2)+L(b[0],b[1],b[0]+b[2],b[1]+b[3],IV2,1);});
    s+=T(400,570,'VORHER · VOLLGESTELLT',IV,14,'middle');
-   return svg('0 0 800 600',s,'Grundriss vor der Räumung – Platzhalter');},
+   return svg('0 0 800 600',s,'Grundriss – Platzhalter');},
  keys:function(){var s=R(80,80,260,480,IV,'rgba(244,242,235,.04)',2)+C(300,330,8,IV)+L(80,560,340,560,IV,2);
    s+=C(470,200,40,LM,'none',3)+L(510,200,640,200,LM,3)+L(600,200,600,226,LM,3)+L(624,200,624,218,LM,3);
    var items=['RUNDGANG','LÜFTEN','POST','ZUSTAND'];items.forEach(function(t,i){var y=330+i*56;s+=R(420,y-18,22,22,IV)+(i<3?'<path d="M424 '+(y-6)+' l6 7 l11 -14" fill="none" stroke="'+LM+'" stroke-width="2.4"/>':'')+T(460,y,t,IV,15);});

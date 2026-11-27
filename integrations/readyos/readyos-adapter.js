@@ -11,14 +11,18 @@
 'use strict';
 
 const VERSION = 1;
-const SERVICES = ['hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie', 'mehrere'];
+// Bisherige Schlüssel bleiben gültig (bestehende Wix-Einsendungen und ReadyOS-Daten), neue seit dem Cinematic-Umbau (27.11.2026)
+const SERVICES = ['hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie', 'mehrere',
+  'technik', 'renovation', 'aufbereitung'];
+// Das Wix-Formular kennt nur die bisherigen Schlüssel; die Website sendet den genauen Leistungsnamen in der Zeile «Leistung: …»
+const LABEL_KEY = { 'Technischer Gebäudeunterhalt': 'technik', 'Kleinreparaturen & Renovationen': 'renovation', 'Immobilienaufbereitung': 'aufbereitung' };
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 /** Angaben des Projektkonfigurators: erste Zeile der Beschreibung «[Objektart: … · Grösse: … · Intervall: … · Wunschtermin: …]». */
-const OBJ_KEYS = { 'Objektart': 'art', 'Grösse': 'groesse', 'Intervall': 'intervall', 'Wunschtermin': 'termin' };
+const OBJ_KEYS = { 'Leistung': 'leistung', 'Anliegen': 'anliegen', 'Objektart': 'art', 'Grösse': 'groesse', 'Intervall': 'intervall', 'Wunschtermin': 'termin' };
 function parseObjekt(text) {
   const m = /^\[([^\]\n]*)\]\n?/.exec(text || '');
-  const objekt = { art: null, groesse: null, intervall: null, termin: null };
+  const objekt = { leistung: null, anliegen: null, art: null, groesse: null, intervall: null, termin: null };
   if (!m) return { objekt, rest: text || '' };
   m[1].split(' · ').forEach(part => { const i = part.indexOf(': '); const k = OBJ_KEYS[part.slice(0, i)]; if (i > 0 && k) objekt[k] = part.slice(i + 2).trim().slice(0, 120); });
   return { objekt, rest: text.slice(m[0].length) };
@@ -30,6 +34,8 @@ function fromWixSubmission(sub) {
   const v = sub.submissions;
   const leistung = SERVICES.includes(v.leistung) ? v.leistung : 'mehrere';
   const { objekt, rest } = parseObjekt(str(v.beschreibung, 4000));
+  const genau = LABEL_KEY[objekt.leistung] || null;
+  const anliegen = objekt.anliegen; delete objekt.leistung; delete objekt.anliegen;
   return {
     version: VERSION,
     type: 'offertanfrage.eingegangen',
@@ -38,7 +44,7 @@ function fromWixSubmission(sub) {
     occurredAt: sub.createdDate || new Date().toISOString(),
     requiresApproval: true,
     kunde: { name: str(v.name, 120), email: str(v.email, 200).toLowerCase(), telefon: str(v.tel, 40) || null, wixContactId: sub.contactId || null },
-    anfrage: { leistung, auftragsart: v.auftrag === 'laufend' ? 'laufend' : v.auftrag === 'einzel' ? 'einzel' : null, ort: str(v.ort, 120), objekt, beschreibung: rest.trim() },
+    anfrage: { leistung: genau || leistung, anliegen, auftragsart: v.auftrag === 'laufend' ? 'laufend' : v.auftrag === 'einzel' ? 'einzel' : null, ort: str(v.ort, 120), objekt, beschreibung: rest.trim() },
     vorschlag: { status: 'neu', naechsterSchritt: 'offertentwurf_pruefen' }
   };
 }

@@ -10,13 +10,13 @@ import wixLocation from 'wix-location';
 // Schlüssel exakt wie in rise.json → services[].key; Wert = Beschriftung der Option im Formular (prüfen)
 const LEISTUNGEN = {
   hauswartung: 'Hauswartung',
-  sanitaer: 'Sanitär & Unterhalt',
+  technik: 'Technischer Gebäudeunterhalt',
+  sanitaer: 'Sanitärarbeiten',
+  renovation: 'Kleinreparaturen & Renovationen',
   gartenunterhalt: 'Gartenunterhalt',
-  reinigung: 'Reinigung',
-  raeumung: 'Räumung & Aufbereitung',
-  leerstand: 'Leerstandsmanagement',
-  verkauf: 'Vermarktung & Vermittlung',
-  fotografie: 'Immobilienpräsentation'
+  aufbereitung: 'Immobilienaufbereitung',
+  fotografie: 'Fotografie, Drohne & 360°',
+  verkauf: 'Bewertung & Vermittlung'
 };
 
 $w.onReady(function () {

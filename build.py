@@ -135,9 +135,12 @@ RELEASE_TEXT = [
     ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap">',
      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" media="print" onload="this.media=\'all\'">'
      '<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap"></noscript>'),
-    # Fussleiste: Regionen als Links auf die statischen SEO-Seiten (tools/seo-pages.py, nur in der Release-Fassung vorhanden)
-    ('<span>Zürich · Aargau · Zug</span></div>', '<span><a href="immobilienservice-zuerich.html">Zürich</a> · <a href="immobilienservice-aargau.html">Aargau</a> · '
-     '<a href="immobilienservice-zug.html">Zug</a></span></div>'),
+    # Fussleiste: Links auf die statischen Leistungsseiten (tools/seo-pages.py, nur in der Release-Fassung vorhanden)
+    ('<span>Zürich · Aargau · Zug</span></div>', '<span>Zürich · Aargau · Zug</span></div><nav class="fseo" aria-label="Leistungsseiten">'
+     '<a href="liegenschaftsbetreuung-verwaltungen.html">Liegenschaftsbetreuung für Verwaltungen</a><a href="hauswartung.html">Hauswartung</a>'
+     '<a href="technischer-gebaeudeunterhalt.html">Technischer Gebäudeunterhalt</a><a href="sanitaerarbeiten.html">Sanitärarbeiten</a>'
+     '<a href="kleinreparaturen-renovationen.html">Kleinreparaturen &amp; Renovationen</a><a href="gartenunterhalt.html">Gartenunterhalt</a>'
+     '<a href="immobilienaufbereitung.html">Immobilienaufbereitung</a></nav>'),
     ('<span class="missing">Datum bei Veröffentlichung</span>', '%s.%s.%s' % (_D[8:10], _D[5:7], _D[:4])),
     (' sowie hochgeladene Fotos (höchstens fünf Bilder, je bis 10 MB)', ''),
     ('      <li><b>Terminbuchungen:</b> Angaben, die Sie bei der Buchung eines Beratungstermins über Wix Bookings machen.</li>\n', ''),

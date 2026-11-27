@@ -5,8 +5,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const SITE = path.resolve(__dirname, '../dist-release/site');
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
-const PAGES = ['immobilienservice-zuerich', 'immobilienservice-aargau', 'immobilienservice-zug', 'hauswartung', 'reinigung', 'gartenunterhalt'];
-const BAD = /GmbH|Bewertung(en)? von Kunden|★|24\/7|Notdienst|Garantie|Referenzobjekt|CHF \d+\s*\/\s*h|Stundensatz|Fachmann Betriebsunterhalt WSF|ß/;
+const PAGES = ['liegenschaftsbetreuung-verwaltungen', 'hauswartung', 'technischer-gebaeudeunterhalt', 'sanitaerarbeiten', 'kleinreparaturen-renovationen', 'gartenunterhalt', 'immobilienaufbereitung'];
+const BAD = /Reinigung|Räumung|Leerstand|Ardit|Haftpflicht|immobilienservice-|GmbH|Bewertung(en)? von Kunden|★|24\/7|(?<!Kein )Notdienst|Garantie|Referenzobjekt|CHF \d+\s*\/\s*h|Stundensatz|Fachmann Betriebsunterhalt WSF|ß/;
 (async () => {
   const rise = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../rise.json'), 'utf8'));
   const base = rise.seo.canonical.replace(/\/?$/, '/');
@@ -33,7 +33,7 @@ const BAD = /GmbH|Bewertung(en)? von Kunden|★|24\/7|Notdienst|Garantie|Referen
     const internal = r.links.filter(x => /^(\.\/|[a-z-]+\.html)/.test(x));
     const broken = internal.filter(x => /\.html$/.test(x) && !fs.existsSync(path.join(SITE, x)));
     ok(r.h1 === 1 && r.ov <= 0 && r.alt, s + ': eine H1, kein Überlauf auf 320 px, Alt-Texte');
-    ok(internal.includes('./#offerte') && internal.filter(x => /\.html$/.test(x)).length >= 6 && !broken.length, s + ': interne Links (Offerte, Regionen, Leistungen) ohne tote Ziele' + (broken.length ? ' ' + broken : ''));
+    ok(internal.includes('./#offerte') && internal.filter(x => /\.html$/.test(x)).length >= 6 && internal.includes('./#reise') && !broken.length, s + ': interne Links (Offerte, Regionen, Leistungen) ohne tote Ziele' + (broken.length ? ' ' + broken : ''));
     if (axeSrc && s === PAGES[0]) {
       await p.addScriptTag({ content: axeSrc });
       const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.filter(x => /serious|critical/.test(x.impact)).map(x => x.id));
@@ -45,12 +45,13 @@ const BAD = /GmbH|Bewertung(en)? von Kunden|★|24\/7|Notdienst|Garantie|Referen
   const sm = fs.readFileSync(path.join(SITE, 'sitemap-seiten.xml'), 'utf8');
   ok(PAGES.every(s => sm.includes(base + s + '.html</loc>')), 'sitemap-seiten.xml enthält alle Seiten');
   const idx = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  ok(['immobilienservice-zuerich.html', 'immobilienservice-aargau.html', 'immobilienservice-zug.html'].every(x => idx.includes('href="' + x + '"')), 'Startseite verlinkt die Regionsseiten in der Fussleiste');
+  ok(PAGES.every(x => idx.includes('href="' + x + '.html"')), 'Startseite verlinkt alle Leistungsseiten in der Fussleiste');
+  ok(!/immobilienservice-(zuerich|aargau|zug)/.test(idx) && !fs.existsSync(path.join(SITE, 'immobilienservice-zug.html')), 'keine Standortseiten (Auftrag 27.11.2026)');
   /* Klick auf den Fusslink: normale Navigation, nicht vom Hash-Router abgefangen */
   const p = await b.newPage(); await p.route(/^https?:\/\//, r => r.abort());
   await p.goto('file://' + path.join(SITE, 'index.html') + '#start'); await p.waitForTimeout(700);
-  await p.evaluate(() => document.querySelector('a[href="immobilienservice-zug.html"]').click()); await p.waitForTimeout(700);
-  ok(/immobilienservice-zug\.html$/.test(p.url()), 'Fusslink öffnet die Regionsseite (' + p.url().split('/').pop() + ')');
+  await p.evaluate(() => document.querySelector('a[href="technischer-gebaeudeunterhalt.html"]').click()); await p.waitForTimeout(700);
+  ok(/technischer-gebaeudeunterhalt\.html$/.test(p.url()), 'Fusslink öffnet die Leistungsseite (' + p.url().split('/').pop() + ')');
   await b.close();
   console.log(log.join('\n')); const f = log.filter(x => x.startsWith('FAIL')).length;
   console.log('\nt33: ' + (log.length - f) + '/' + log.length + ' bestanden'); if (f) process.exitCode = 1;

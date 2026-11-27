@@ -7,7 +7,7 @@
 import wixLocation from 'wix-location';
 
 // Schlüssel exakt wie in rise.json → services[].key bzw. tour.stations[].key
-const LEISTUNGEN = ['hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie'];
+const LEISTUNGEN = ['hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf'];
 const STATIONEN = ['aussen', 'garten', 'eingang', 'wohnung', 'bad', 'zurueck'];
 // Zielseiten in Wix – VOR DEM EINBAU PRÜFEN (rise.json → pages.quotePath / pages.contactPath):
 const OFFERTE_PFAD = '/offerte';

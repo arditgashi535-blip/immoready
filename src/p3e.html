@@ -46,7 +46,7 @@ function renderSX(){var root=document.getElementById('svcx');if(!root)return;
 }
 
 /* ---------------- V5: Bilder bei Bedarf zeichnen ---------------- */
-function paintOne(el){if(el.firstChild)return;var f=ILLU[el.getAttribute('data-illu')];if(f)el.innerHTML=f();}
+function paintOne(el){if(el.firstChild)return;var f=ILLU[el.getAttribute('data-illu')];if(f){el.innerHTML=f();liveInit(el);}}
 var lazyQ=[];
 function lazyIllus(){lazyQ=[];document.querySelectorAll('[data-page]:not([hidden]) [data-illu]').forEach(function(el){if(el.firstChild)return;var r=el.getBoundingClientRect();if(el.hasAttribute('data-eager')||r.top<innerHeight*1.6)paintOne(el);else lazyQ.push(el);});}
 function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*1.6){paintOne(el);return false;}return true;});}
