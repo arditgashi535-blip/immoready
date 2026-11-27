@@ -37,7 +37,7 @@
       "goLiveApprovedOn": "2026-11-08",
       "approvals": { "legalDraftsApproved": true, "aiPhotosApproved": true }
     },
-    "insurance": "[UNSPECIFIED]",
+    "insurance": "Betriebshaftpflichtversicherung CHF 5 Mio.", "insuranceSource": "Betriebsdaten des Inhabers (Skill «immoready-offerte», Stand Herbst 2026); Police vor dem Domainwechsel bestätigen",
     "doNotClaim": [
       "GmbH ohne Bestätigung",
       "Bewertungen",

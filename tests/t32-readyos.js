@@ -13,6 +13,9 @@ const booking = { id: 'b-1', status: 'CONFIRMED', revision: '3', startDate: '202
   ok(ev.kunde.email === 'test@beispiel.ch' && ev.kunde.telefon === null && ev.anfrage.leistung === 'sanitaer' && ev.anfrage.auftragsart === 'einzel', 'Felder korrekt abgebildet (E-Mail klein, leeres Telefon = null)');
   ok(A.validate(ev).length === 0, 'Ereignis gültig');
   ok(A.fromWixSubmission(Object.assign({}, sub, { submissions: Object.assign({}, sub.submissions, { leistung: 'unbekannt' }) })).anfrage.leistung === 'mehrere', 'unbekannte Leistung → «mehrere»');
+  const cf = A.fromWixSubmission(Object.assign({}, sub, { submissions: Object.assign({}, sub.submissions, { beschreibung: '[Objektart: Mehrfamilienhaus · Grösse: 6 Wohnungen · Intervall: Monatlich]\nTreppenhaus und Umgebung betreuen.' }) }));
+  ok(cf.anfrage.objekt.art === 'Mehrfamilienhaus' && cf.anfrage.objekt.groesse === '6 Wohnungen' && cf.anfrage.objekt.intervall === 'Monatlich' && cf.anfrage.objekt.termin === null && cf.anfrage.beschreibung === 'Treppenhaus und Umgebung betreuen.' && A.validate(cf).length === 0, 'Konfigurator-Angaben aus der Beschreibung gelesen');
+  ok(ev.anfrage.objekt.art === null && ev.anfrage.beschreibung === 'Armatur tropft.', 'ohne Konfigurator-Angaben: Beschreibung unverändert');
   const be = A.fromWixBooking(booking);
   ok(be.type === 'buchung.confirmed' && be.buchung.service === 'Kostenloses Beratungsgespräch' && A.validate(be).length === 0, 'Buchung → Ereignis «buchung.confirmed»');
   ok(A.validate(Object.assign({}, ev, { requiresApproval: false })).includes('requiresApproval'), 'Ereignis ohne Freigabepflicht wird abgelehnt');

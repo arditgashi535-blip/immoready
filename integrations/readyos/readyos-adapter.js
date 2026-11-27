@@ -14,11 +14,22 @@ const VERSION = 1;
 const SERVICES = ['hauswartung', 'sanitaer', 'gartenunterhalt', 'reinigung', 'raeumung', 'leerstand', 'verkauf', 'fotografie', 'mehrere'];
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
+/** Angaben des Projektkonfigurators: erste Zeile der Beschreibung «[Objektart: … · Grösse: … · Intervall: … · Wunschtermin: …]». */
+const OBJ_KEYS = { 'Objektart': 'art', 'Grösse': 'groesse', 'Intervall': 'intervall', 'Wunschtermin': 'termin' };
+function parseObjekt(text) {
+  const m = /^\[([^\]\n]*)\]\n?/.exec(text || '');
+  const objekt = { art: null, groesse: null, intervall: null, termin: null };
+  if (!m) return { objekt, rest: text || '' };
+  m[1].split(' · ').forEach(part => { const i = part.indexOf(': '); const k = OBJ_KEYS[part.slice(0, i)]; if (i > 0 && k) objekt[k] = part.slice(i + 2).trim().slice(0, 120); });
+  return { objekt, rest: text.slice(m[0].length) };
+}
+
 /** Wix-Forms-Einsendung (Formular «Offertanfragen») → ReadyOS-Ereignis «offertanfrage.eingegangen». */
 function fromWixSubmission(sub) {
   if (!sub || !sub.id || !sub.submissions) throw new Error('Einsendung ohne id oder Werte');
   const v = sub.submissions;
   const leistung = SERVICES.includes(v.leistung) ? v.leistung : 'mehrere';
+  const { objekt, rest } = parseObjekt(str(v.beschreibung, 4000));
   return {
     version: VERSION,
     type: 'offertanfrage.eingegangen',
@@ -27,7 +38,7 @@ function fromWixSubmission(sub) {
     occurredAt: sub.createdDate || new Date().toISOString(),
     requiresApproval: true,
     kunde: { name: str(v.name, 120), email: str(v.email, 200).toLowerCase(), telefon: str(v.tel, 40) || null, wixContactId: sub.contactId || null },
-    anfrage: { leistung, auftragsart: v.auftrag === 'laufend' ? 'laufend' : v.auftrag === 'einzel' ? 'einzel' : null, ort: str(v.ort, 120), beschreibung: str(v.beschreibung, 4000) },
+    anfrage: { leistung, auftragsart: v.auftrag === 'laufend' ? 'laufend' : v.auftrag === 'einzel' ? 'einzel' : null, ort: str(v.ort, 120), objekt, beschreibung: rest.trim() },
     vorschlag: { status: 'neu', naechsterSchritt: 'offertentwurf_pruefen' }
   };
 }
@@ -86,4 +97,4 @@ async function deliver(events, opts = {}) {
   return out;
 }
 
-module.exports = { VERSION, SERVICES, fromWixSubmission, fromWixBooking, validate, deliver };
+module.exports = { parseObjekt, VERSION, SERVICES, fromWixSubmission, fromWixBooking, validate, deliver };

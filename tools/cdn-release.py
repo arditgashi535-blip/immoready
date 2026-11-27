@@ -38,7 +38,9 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
-    for name in ('index.html', 'site.js', 'site.css'):
+    # alle Seiten im Wurzelordner (index.html und die SEO-Seiten aus tools/seo-pages.py) plus Stil und Skript
+    names = sorted(set(['index.html', 'site.js', 'site.css'] + [n for n in os.listdir(OUT) if n.endswith('.html')]))
+    for name in names:
         p = os.path.join(OUT, name)
         with open(p, encoding='utf-8') as f:
             t = absolutize(f.read(), base, code_base)
@@ -47,7 +49,7 @@ def main():
         with open(p, 'w', encoding='utf-8') as f:
             f.write(t)
     refs = set()
-    for name in ('index.html', 'site.js', 'site.css'):
+    for name in names:
         with open(os.path.join(OUT, name), encoding='utf-8') as f:
             t = f.read()
             refs |= set(re.findall(re.escape(base) + r'([A-Za-z0-9_./-]+)', t)) | set(re.findall(re.escape(code_base) + r'([A-Za-z0-9_./-]+)', t))
@@ -64,12 +66,12 @@ def main():
 
 
 LOADER = '''<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ImmoReady – Hauswartung, Sanitär &amp; Immobilienservice in Zürich und Aargau</title>
-<meta name="description" content="Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich und Aargau – dazu Garten, Reinigung, Räumung und Vermarktung. Persönlich betreut.">
+<title>ImmoReady – Hauswartung, Sanitär &amp; Immobilienservice in Zürich, Aargau und Zug</title>
+<meta name="description" content="Familienbetrieb für Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug – dazu Garten, Reinigung, Räumung und Vermarktung. Persönlich betreut.">
 <link rel="icon" type="image/png" href="{{FAV}}">
 <style>body{margin:0;background:#FCF8F5;color:#3B3A39;font:16px/1.5 system-ui,sans-serif}.ld{padding:48px 16px;text-align:center}.ld a{color:#7E6343}</style>
 </head><body><p class="ld" id="ld">ImmoReady wird geladen …</p>
-<noscript><p class="ld">ImmoReady · Hauswartung, Sanitär und Unterhalt in Zürich und Aargau · <a href="tel:+41763404401">076 340 44 01</a> · <a href="mailto:info.immoready@gmail.com">info.immoready@gmail.com</a></p></noscript>
+<noscript><p class="ld">ImmoReady · Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug · <a href="tel:+41763404401">076 340 44 01</a> · <a href="mailto:info.immoready@gmail.com">info.immoready@gmail.com</a></p></noscript>
 <script>
 (function () {
   fetch('{{PAGE}}').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })

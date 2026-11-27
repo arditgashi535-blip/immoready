@@ -113,6 +113,8 @@ def firm(h):
     h = h.replace('<!--{{FIRM_IMPRINT}} (Unternehmensangaben aus rise.json → firm.company, erzeugt durch build.py)-->', FIRM['imprint'])
     h = h.replace('<!--{{FIRM_PRIVACY}}-->', FIRM['privacy']).replace('<!--{{FIRM_ADDRESS_NOTE}}-->', FIRM['address_note'])
     h = h.replace('<!--{{FIRM_FOOTER}}-->', FIRM['footer']).replace('{{FIRM_ROLE}}', RISE['firm']['role'])
+    _ins = RISE['firm'].get('insurance', '[UNSPECIFIED]')
+    h = h.replace('<!--{{INSURANCE}}-->', '' if '[UNSPECIFIED]' in _ins else '<li><i data-icon="check"></i>%s</li>' % _ins.replace('Betriebshaftpflichtversicherung', 'Betriebshaftpflicht&shy;versicherung'))
     h = h.replace('<!--{{CAREERS}}-->', careers_markup(RISE)).replace('<!--{{PHOTO_CREDITS}}-->', photo_credits(RISE))
     h = h.replace('<!--{{TOUR_VIDEOS}}-->', videos_markup(RISE))
     # Terminbuchung bleibt auf der bisherigen Wix-Seite (Wix Bookings); Adresse aus rise.json → contact.bookingSite
@@ -128,6 +130,9 @@ def firm(h):
 # Datenschutz ohne offene Markierungen (Entwurf vom Inhaber freigegeben, rise.json → firm.company.approvals).
 _D = CO.get('goLiveApprovedOn', '')
 RELEASE_TEXT = [
+    # Fussleiste: Regionen als Links auf die statischen SEO-Seiten (tools/seo-pages.py, nur in der Release-Fassung vorhanden)
+    ('<span>Zürich · Aargau · Zug</span></div>', '<span><a href="immobilienservice-zuerich.html">Zürich</a> · <a href="immobilienservice-aargau.html">Aargau</a> · '
+     '<a href="immobilienservice-zug.html">Zug</a></span></div>'),
     ('<span class="missing">Datum bei Veröffentlichung</span>', '%s.%s.%s' % (_D[8:10], _D[5:7], _D[:4])),
     (' sowie hochgeladene Fotos (höchstens fünf Bilder, je bis 10 MB)', ''),
     ('      <li><b>Terminbuchungen:</b> Angaben, die Sie bei der Buchung eines Beratungstermins über Wix Bookings machen.</li>\n', ''),
@@ -371,3 +376,8 @@ if LIVE_OK:
     print((r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr).strip() else 'prerender: keine Ausgabe')
     if r.returncode:
         sys.exit('prerender-illus fehlgeschlagen')
+    # eigene, ohne JavaScript lesbare Seiten je Region und Kernleistung (SEO): tools/seo-pages.py
+    r = subprocess.run([sys.executable, 'tools/seo-pages.py', DIST + 'site'], capture_output=True, text=True)
+    print((r.stdout or r.stderr).strip())
+    if r.returncode:
+        sys.exit('seo-pages fehlgeschlagen')

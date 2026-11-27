@@ -37,6 +37,15 @@
         "leistung": { "enum": ["hauswartung", "sanitaer", "gartenunterhalt", "reinigung", "raeumung", "leerstand", "verkauf", "fotografie", "mehrere"] },
         "auftragsart": { "enum": ["einzel", "laufend", null] },
         "ort": { "type": "string" },
+        "objekt": {
+          "type": "object",
+          "properties": {
+            "art": { "type": ["string", "null"] },
+            "groesse": { "type": ["string", "null"] },
+            "intervall": { "type": ["string", "null"] },
+            "termin": { "type": ["string", "null"] }
+          }
+        },
         "beschreibung": { "type": "string" }
       }
     },
