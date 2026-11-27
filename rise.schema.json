@@ -19,7 +19,8 @@
     "wix",
     "fallbacks",
     "tests",
-    "acceptance"
+    "acceptance",
+    "release"
   ],
   "$defs": {
     "unspecified": {
@@ -906,6 +907,38 @@
       "required": [
         "items"
       ]
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "approved"
+      ],
+      "properties": {
+        "_note": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "approvedOn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "openItems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

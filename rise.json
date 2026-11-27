@@ -5,6 +5,13 @@
     "meaning": "Requirements · Identity · Site · Experience",
     "note": "Einzige Quelle für Projektfakten, Tour-Konfiguration und Ereignisse. build.py prüft diese Datei gegen rise.schema.json und erzeugt daraus die Rundgang-Markup, die Tour-Konfiguration und die Komponente. Unbekanntes bleibt als \"[UNSPECIFIED]\" stehen und darf nicht erfunden werden."
   },
+  "release": {
+    "_note": "Freigabe je Release. Die Livegang-Freigabe des Einzelunternehmens (firm.company.goLiveApproved, 08.11.2026) galt für den Stand vom 09.11.2026 und gilt NICHT für spätere Fassungen. Veröffentlichen (tools/cdn-release.py, Upload) nur mit approved true für genau diese id.",
+    "id": "cinematic-2026-11",
+    "approved": false,
+    "approvedOn": null,
+    "openItems": ["Higgsfield-Medien (fotorealistisches Gebäude, Übergänge, Leistungsbilder) fehlen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
+  },
   "metadata": {
     "project": "ImmoReady Website-Relaunch",
     "release": "V17",
@@ -171,12 +178,12 @@
         "nav": "Gebäude",
         "range": [0, 0.15],
         "hold": 0.03,
-        "kicker": "ImmoReady · Zürich · Aargau · Zug",
+        "kicker": "Professionelle Liegenschaftsbetreuung",
         "title": "Ihre Liegenschaft. Unsere Verantwortung.",
-        "text": "Treten Sie ein: Garten, Eingang, Wohnung, Bad – entdecken Sie, wo ImmoReady Ihre Liegenschaft betreut.",
+        "text": "Entdecken Sie unsere Dienstleistungen direkt im Gebäude.",
         "ctas": [
-          {"label": "Gebäude betreten", "goTo": 1},
-          {"label": "Leistung direkt wählen", "href": "#leistungswelt", "ghost": true}
+          {"label": "Gebäude betreten", "goTo": 1, "primary": true},
+          {"label": "Für Verwaltungen", "href": "#verwaltungen", "ghost": true}
         ],
         "still": "station-01-aussen",
         "stillAlt": "Wohnblock in der blauen Stunde mit Garten"
@@ -365,6 +372,240 @@
         "caption": "Schematische Kennzeichnung"
       }
     ],
+    "media": {
+      "_note": "Medienrundgang (Cinematic Final): fotorealistische Bilder und kurze Übergangsvideos statt 3D. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.jpg (quer, 16:10) und <key>-hoch.jpg (hoch, 10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. Übergänge optional: assets/tour-media/<von>-<nach>.mp4 (+ .webm), stumm, 4–6 s. Hotspots in Prozent des Bildes (x, y; Hochformat xm, ym). Quelle der Medien: Higgsfield (KI) – Kennzeichnung über label.",
+      "dir": "assets/tour-media",
+      "label": "Illustrative KI-Visualisierung · kein Referenzobjekt",
+      "scenes": [
+        {
+          "key": "aussen",
+          "nav": "Gebäude",
+          "kicker": "Professionelle Liegenschaftsbetreuung",
+          "title": "Ihre Liegenschaft. Unsere Verantwortung.",
+          "text": "Entdecken Sie unsere Dienstleistungen direkt im Gebäude.",
+          "alt": "Mehrfamilienhaus mit Garten in der Aussenansicht",
+          "ctas": [
+            {
+              "label": "Gebäude betreten",
+              "goTo": 2,
+              "primary": true
+            },
+            {
+              "label": "Für Verwaltungen",
+              "href": "#verwaltungen",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 62,
+              "y": 78,
+              "xm": 55,
+              "ym": 74,
+              "label": "Eingang",
+              "goTo": 2
+            },
+            {
+              "x": 30,
+              "y": 82,
+              "xm": 25,
+              "ym": 84,
+              "label": "Garten",
+              "goTo": 1
+            }
+          ]
+        },
+        {
+          "key": "garten",
+          "nav": "Garten",
+          "kicker": "Garten",
+          "title": "Ein gepflegter erster Eindruck.",
+          "text": "Gartenunterhalt nach Pflegeplan – Rasen, Hecken, Rabatten und Wege.",
+          "alt": "Gartenweg mit Hecken und Beeten vor dem Mehrfamilienhaus",
+          "ctas": [
+            {
+              "label": "Gartenunterhalt anfragen",
+              "service": "gartenunterhalt",
+              "primary": true
+            },
+            {
+              "label": "Details",
+              "href": "#gartenunterhalt",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 50,
+              "y": 60,
+              "xm": 50,
+              "ym": 58,
+              "label": "Gartenunterhalt",
+              "service": "gartenunterhalt"
+            }
+          ]
+        },
+        {
+          "key": "eingang",
+          "nav": "Eingang",
+          "kicker": "Hauseingang",
+          "title": "Willkommen in einer betreuten Liegenschaft.",
+          "text": "Hauswartung für Eingang und allgemeine Flächen, abgestimmt auf Ihr Objekt.",
+          "alt": "Hauseingang mit Vordach und Briefkastenanlage",
+          "ctas": [
+            {
+              "label": "Hauswartung anfragen",
+              "service": "hauswartung",
+              "mode": "laufend",
+              "primary": true
+            },
+            {
+              "label": "Details",
+              "href": "#hauswartung",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 52,
+              "y": 55,
+              "xm": 50,
+              "ym": 52,
+              "label": "Eintreten",
+              "goTo": 3
+            }
+          ]
+        },
+        {
+          "key": "treppenhaus",
+          "nav": "Treppenhaus",
+          "kicker": "Treppenhaus",
+          "title": "Hauswartung, die den Überblick behält.",
+          "text": "Kontrollrundgänge, gepflegte Flächen und dokumentierte Rückmeldungen.",
+          "alt": "Helles Treppenhaus mit Steinstufen und Eichenhandlauf",
+          "ctas": [
+            {
+              "label": "Hauswartung anfragen",
+              "service": "hauswartung",
+              "mode": "laufend",
+              "primary": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 70,
+              "y": 48,
+              "xm": 68,
+              "ym": 46,
+              "label": "Zur Wohnung",
+              "goTo": 4
+            },
+            {
+              "x": 22,
+              "y": 66,
+              "xm": 24,
+              "ym": 68,
+              "label": "Technikraum",
+              "goTo": 6
+            }
+          ]
+        },
+        {
+          "key": "wohnung",
+          "nav": "Wohnung",
+          "kicker": "Wohnung",
+          "title": "Bereit für den nächsten Schritt.",
+          "text": "Immobilienaufbereitung, Kleinreparaturen und Renovationen aus einer Hand.",
+          "alt": "Helle Wohnung mit Küche und Parkett",
+          "ctas": [
+            {
+              "label": "Aufbereitung anfragen",
+              "service": "aufbereitung",
+              "mode": "einzel",
+              "primary": true
+            },
+            {
+              "label": "Reparatur anfragen",
+              "service": "renovation",
+              "mode": "einzel",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 78,
+              "y": 50,
+              "xm": 76,
+              "ym": 50,
+              "label": "Zum Bad",
+              "goTo": 5
+            }
+          ]
+        },
+        {
+          "key": "bad",
+          "nav": "Bad",
+          "kicker": "Badezimmer",
+          "title": "Sanitärarbeiten. Sorgfältig bis ins Detail.",
+          "text": "Tropfende Armatur, Siphon oder Spülkasten – wir klären Umfang und Ausführung.",
+          "alt": "Badezimmer mit Waschtisch und wandhängendem WC",
+          "ctas": [
+            {
+              "label": "Sanitäranfrage stellen",
+              "service": "sanitaer",
+              "mode": "einzel",
+              "primary": true
+            },
+            {
+              "label": "Details",
+              "href": "#sanitaer",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 44,
+              "y": 46,
+              "xm": 46,
+              "ym": 44,
+              "label": "Sanitärarbeiten",
+              "service": "sanitaer"
+            }
+          ]
+        },
+        {
+          "key": "technik",
+          "nav": "Technikraum",
+          "kicker": "Technikraum",
+          "title": "Technik, die zuverlässig läuft.",
+          "text": "Technischer Gebäudeunterhalt: Kontrollgänge, Störungsmeldungen, Koordination der Servicefirmen.",
+          "alt": "Technikraum mit Wärmepumpe, Speicher, Umwälzpumpen und isolierten Leitungen",
+          "ctas": [
+            {
+              "label": "Technischen Unterhalt anfragen",
+              "service": "technik",
+              "mode": "laufend",
+              "primary": true
+            },
+            {
+              "label": "Für Verwaltungen",
+              "href": "#verwaltungen",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 40,
+              "y": 52,
+              "xm": 42,
+              "ym": 50,
+              "label": "Technischer Gebäudeunterhalt",
+              "service": "technik"
+            }
+          ]
+        }
+      ]
+    },
     "introScan": {"durationMs": 1200, "delayMs": 420, "once": true, "reducedMotion": "entfällt"}
   },
   "webcomponent": {

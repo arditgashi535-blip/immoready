@@ -15,7 +15,7 @@ import base64, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
-from tools.rise import load, tour_config, tour_markup, firm_markup, launch_check, careers_markup, references_markup, photo_credits, videos_markup, video_slots, LIVE_STATUS, seo_head  # noqa: E402
+from tools.rise import load, tour_config, tour_markup, firm_markup, launch_check, careers_markup, references_markup, media_files, media_markup, photo_credits, videos_markup, video_slots, LIVE_STATUS, seo_head  # noqa: E402
 
 # IR_RISE / IR_DIST nur für Prüfungen (andere Quelldatei, anderer Ausgabeordner); normal: rise.json → dist/
 RISE = load(os.environ.get('IR_RISE'))  # bricht bei Schemafehlern ab
@@ -25,7 +25,11 @@ DIST = os.environ.get('IR_DIST', 'dist-release' if RELEASE else 'dist').rstrip('
 # Veröffentlichungsstand nur mit ausdrücklicher Freigabe als Einzelunternehmen oder eingetragene GmbH (docs/VEROEFFENTLICHUNG.md).
 # Ohne --release entsteht immer die private Vorschau (noindex, Prüfhinweise, Demo-Hinweis).
 if RELEASE:
-    _open = launch_check(RISE)
+    from tools.rise import release_check
+    _rel = release_check(RISE)
+    _open = [x for x in launch_check(RISE) if x not in _rel]
+    if _rel:  # Kandidat darf gebaut und geprüft werden; veröffentlichen sperrt tools/cdn-release.py
+        print('Release-KANDIDAT «%s» – NICHT zur Veröffentlichung freigegeben (rise.json → release)' % RISE.get('release', {}).get('id'))
     if _open:
         print('Release-Build nicht freigegeben – %d offene Punkte:' % len(_open))
         for _o in _open:
@@ -98,8 +102,22 @@ CFG_JS = json.dumps(CFG, ensure_ascii=False, separators=(',', ':'))
 PARTS = ['p1.html', 'p2.html', 'p3a.html', 'p3b.html', 'p3c.html', 'p3e.html', 'p3f.html', 'p3g.html', 'p3d.html']
 # Konfiguration direkt vor dem Hauptskript (p3a), damit <title> und CSS aus p1 am Anfang bleiben
 html = ''.join(read('src/' + p) for p in PARTS[:2]) + '<script>window.IR_RISE={{CFG}};</script>' + ''.join(read('src/' + p) for p in PARTS[2:])
-html = html.replace('<!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->', tour_markup(RISE, lambda i, s, portrait: PORTRAIT_DATA[i] if portrait else STILL_DATA[i],
-                    vorher_src=lambda n, pt: b64(VORHER[(n, pt)], 'image/webp') if (n, pt) in VORHER else None))
+# Medienrundgang (fotorealistische Bilder + Übergangsvideos) ersetzt den 3D-Rundgang, sobald alle Szenenbilder vorliegen
+MEDIA = media_files(RISE)
+_MIME = {'.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.webm': 'video/webm'}
+_mime = lambda f: _MIME[os.path.splitext(f)[1].lower()]
+TOUR_PH = '<!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->'
+MEDIA_JS = read('src/tour/tour-media.js')
+if MEDIA:
+    print('Medienrundgang aktiv: %d Szenen, %d Übergangsvideos' % (len(MEDIA['images']), len(MEDIA['videos'])))
+    # Einzeldatei-Vorschau: Bilder eingebettet; Videos nur bis 1,5 MB je Datei (sonst Überblendung), damit die Datei handhabbar bleibt
+    _v = {k: [[b64(f, _mime(f)), _mime(f)] for f in fs if os.path.getsize(f) <= 1500000] for k, fs in MEDIA['videos'].items()}
+    html = html.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: b64(MEDIA['images'][k][1 if hoch else 0], _mime(MEDIA['images'][k][1 if hoch else 0])),
+                                              {k: v for k, v in _v.items() if v}))
+else:
+    html = html.replace(TOUR_PH, tour_markup(RISE, lambda i, s, portrait: PORTRAIT_DATA[i] if portrait else STILL_DATA[i],
+                        vorher_src=lambda n, pt: b64(VORHER[(n, pt)], 'image/webp') if (n, pt) in VORHER else None))
+html = html.replace('/*{{TOUR_MEDIA}}*/', MEDIA_JS)
 html = html.replace('/*{{TOUR_CORE}}*/', CORE)
 # Unternehmensangaben (GmbH in Gründung bzw. eingetragen) überall aus rise.json → firm.company
 FIRM = firm_markup(RISE)
@@ -314,9 +332,20 @@ def build_site():
     for d in ('assets/tour', 'assets/tex', 'assets/img', 'assets/bake'):
         os.makedirs(out + d, exist_ok=True)
     h = ''.join(read('src/' + p) for p in PARTS[:2]) + '<script>window.IR_RISE={{CFG}};</script>' + ''.join(read('src/' + p) for p in PARTS[2:])
-    h = h.replace('<!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->',
-                  tour_markup(RISE, lambda i, s, portrait: 'assets/tour/' + os.path.basename(PORTRAIT_FILES[i] if portrait else STILL_FILES[i]),
-                              vorher_src=lambda n, pt: 'assets/tour/' + os.path.basename(VORHER[(n, pt)]) if (n, pt) in VORHER else None))
+    if MEDIA:
+        os.makedirs(out + 'assets/tour-media', exist_ok=True)
+        for a_, b_ in MEDIA['images'].values():
+            shutil.copy(a_, out + 'assets/tour-media/'); shutil.copy(b_, out + 'assets/tour-media/')
+        for fs_ in MEDIA['videos'].values():
+            for f_ in fs_:
+                shutil.copy(f_, out + 'assets/tour-media/')
+        h = h.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: 'assets/tour-media/' + os.path.basename(MEDIA['images'][k][1 if hoch else 0]),
+                                            {k: [['assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}))
+    else:
+        h = h.replace(TOUR_PH,
+                      tour_markup(RISE, lambda i, s, portrait: 'assets/tour/' + os.path.basename(PORTRAIT_FILES[i] if portrait else STILL_FILES[i]),
+                                  vorher_src=lambda n, pt: 'assets/tour/' + os.path.basename(VORHER[(n, pt)]) if (n, pt) in VORHER else None))
+    h = h.replace('/*{{TOUR_MEDIA}}*/', MEDIA_JS)
     h = videos(photos(firm(h.replace('/*{{TOUR_CORE}}*/', CORE))), site=True).replace('{{LOGOO}}', 'assets/logo_orig.png').replace('{{RSLOGO}}', 'assets/partner/readystudio-white.svg').replace('{{FAV}}', 'assets/fav.png')
     h = h.replace('window.IR_RISE={{CFG}};', 'window.IR_RISE=' + CFG_JS + ';', 1)
     i = h.index('var PH=')

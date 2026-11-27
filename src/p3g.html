@@ -4,7 +4,7 @@
 /*{{TOUR_CORE}}*/
 
 (function(){
-  var root=document.getElementById('reise');if(!root||root.__tour)return;
+  var root=document.getElementById('reise');if(!root||root.__tour||root.classList.contains('mt'))return;   /* .mt = Medienrundgang (unten) */
   var EMBED=!!window.IR_EMBED;
   var t=IRTour.create(root,{
     config:window.IR_RISE,
@@ -21,6 +21,8 @@
   });
   root.__tour=t;window.__JR=t;window.__jrGo=t.goStation;
 })();
+
+/*{{TOUR_MEDIA}}*/
 
 /* ---------- Einbettung als HTML-iFrame (Alternative zum Custom Element): Nachrichten mit geprüftem Ursprung ----------
    Eingehend: SET_PROGRESS {value:0…1}, GO_TO_STATION {index:0…5}

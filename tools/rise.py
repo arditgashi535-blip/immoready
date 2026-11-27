@@ -40,6 +40,19 @@ def validate(d):
             errors.append('Referenz «%s»: unbekannte Leistung %s' % (r['title'], r['service']))
         if not os.path.exists(os.path.join(ROOT, r['photo']['file'])):
             errors.append('Referenz «%s»: Foto %s fehlt' % (r['title'], r['photo']['file']))
+    md = d['tour'].get('media')
+    if md:
+        n = len(md['scenes'])
+        if md['scenes'][0]['key'] != 'aussen' or len({x['key'] for x in md['scenes']}) != n:
+            errors.append('Medienrundgang: erste Szene muss «aussen» sein, Schlüssel eindeutig')
+        for x in md['scenes']:
+            for c in x.get('ctas', []) + x.get('hotspots', []):
+                if 'goTo' in c and not (0 <= c['goTo'] < n):
+                    errors.append('Medienrundgang %s: goTo ausserhalb' % x['key'])
+                if c.get('service') and c['service'] not in svc_keys:
+                    errors.append('Medienrundgang %s: unbekannte Leistung %s' % (x['key'], c['service']))
+        if 'KI' not in md.get('label', ''):
+            errors.append('Medienrundgang: Kennzeichnung als KI-Visualisierung fehlt (label)')
     t = d['tour']
     st = t['stations']
     if st[0]['range'][0] != 0 or st[-1]['range'][1] != 1:
@@ -276,7 +289,18 @@ def launch_check(d):
             o.append('Foto «%s»: eigenes Foto fehlt (assets.photos)' % sl['id'])
     if not c['goLiveApproved']:
         o.append('Livegang nicht ausdrücklich freigegeben (firm.company.goLiveApproved)')
+    o += release_check(d)
     return o
+
+
+def release_check(d):
+    """Freigabe des aktuellen Release (rise.json → release). Eine frühere Livegang-Freigabe gilt nicht für eine neue Fassung."""
+    r = d.get('release') or {}
+    if r.get('approved') and r.get('approvedOn'):
+        return []
+    o = ['Release «%s» nicht ausdrücklich freigegeben (release.approved / approvedOn) – die Freigabe vom %s galt für den damaligen Stand'
+         % (r.get('id', '?'), d['firm']['company'].get('goLiveApprovedOn', '?'))]
+    return o + ['Offen für dieses Release: ' + x for x in r.get('openItems', [])]
 
 
 def _miss(t):
@@ -497,7 +521,7 @@ def _e(s):
 def _cta(c, inline_arrow, small):
     a = ARR if inline_arrow else '<i class="a" aria-hidden="true"></i>'
     if 'goTo' in c:
-        return '<a class="btn ghost" href="#reise" data-go="%d">%s %s</a>' % (c['goTo'], _e(c['label']), a)
+        return '<a class="btn %s" href="#reise" data-go="%d">%s %s</a>' % ('sand' if c.get('primary') else 'ghost', c['goTo'], _e(c['label']), a)
     if c.get('contact'):
         return '<a class="btn ghost" href="#kontakt" data-contact>%s %s</a>' % (_e(c['label']), a)
     if c.get('href'):  # normale Seitenverknüpfung (z. B. «Für Verwaltungen», «Leistung direkt wählen»)
@@ -540,6 +564,76 @@ def _choices(s, inline_arrow):
             '<div class="jr-choice-tx" aria-live="polite">%s</div>'
             '<div class="jr-acts"><a class="btn sm" href="#offerte" data-pre="%s" data-choice-cta><span class="jr-cl">%s</span> %s</a></div></div>'
             % (opts, texts, ch[0]['service'], _e(ch[0]['cta']), a))
+
+
+def media_files(d, root=None):
+    """Dateien des Medienrundgangs: {'images': {key: (quer, hoch)}, 'videos': {'von>nach': [dateien]}} – oder None, wenn nicht
+    zu jeder Szene beide Bilder vorliegen (dann bleibt der 3D-Rundgang). Ordner: IR_MEDIA oder tour.media.dir."""
+    m = d['tour'].get('media')
+    if not m or os.environ.get('IR_NO_MEDIA'):
+        return None
+    base = os.environ.get('IR_MEDIA') or os.path.join(root or ROOT, m.get('dir', 'assets/tour-media'))
+    ext = lambda stem: next((os.path.join(base, stem + e) for e in ('.webp', '.jpg', '.jpeg', '.png') if os.path.exists(os.path.join(base, stem + e))), None)
+    imgs = {}
+    for sc in m['scenes']:
+        a, b = ext(sc['key']), ext(sc['key'] + '-hoch')
+        if not a or not b:
+            return None
+        imgs[sc['key']] = (a, b)
+    vids, keys = {}, [sc['key'] for sc in m['scenes']]
+    for x in keys:
+        for y in keys:
+            fs = [os.path.join(base, '%s-%s%s' % (x, y, e)) for e in ('.webm', '.mp4')]
+            fs = [f for f in fs if os.path.exists(f)]
+            if fs and x != y:
+                vids['%s>%s' % (x, y)] = fs
+    return {'images': imgs, 'videos': vids}
+
+
+def media_markup(d, img_src, vid_src):
+    """Medienrundgang <section class="mt" id="reise">: Bilder je Szene, Hotspots, Übergangsvideos, Navigation.
+    img_src(key, hoch) -> Adresse; vid_src -> {'von>nach': [[adresse, mime], …]}. Erste Szene trägt die h1 der Startseite."""
+    import json as _j
+    m = d['tour']['media']
+    sc = m['scenes']
+    a = '<i class="a" aria-hidden="true"></i>'
+    out = ['<section class="mt" id="reise" aria-labelledby="h-hero" data-i="0" data-v="%s">' % _e(_j.dumps(vid_src, separators=(',', ':'))),
+           '<div class="mt-stage">']
+    for i, x in enumerate(sc):
+        out.append('<picture class="mt-pic%s" data-k="%s"><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative KI-Visualisierung)" width="1600" height="1000" decoding="async"%s></picture>'
+                   % (' on' if i == 0 else '', x['key'], img_src(x['key'], True), img_src(x['key'], False), _e(x['alt']),
+                      ' fetchpriority="high"' if i == 0 else ' loading="lazy"'))
+    out.append('<video class="mt-video" muted playsinline preload="none" hidden aria-hidden="true" tabindex="-1"></video>')
+    for i, x in enumerate(sc):
+        for h in x.get('hotspots', []):
+            st = '--x:%g%%;--y:%g%%;--xm:%g%%;--ym:%g%%' % (h['x'], h['y'], h.get('xm', h['x']), h.get('ym', h['y']))
+            if 'goTo' in h:
+                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#reise" data-go="%d"><span class="mt-hot-d" aria-hidden="true"></span><span class="mt-hot-l">%s</span></a>'
+                           % (i, st, h['goTo'], _e(h['label'])))
+            else:
+                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#offerte" data-pre="%s" aria-label="%s – Offerte anfragen"><span class="mt-hot-d" aria-hidden="true"></span><span class="mt-hot-l">%s</span></a>'
+                           % (i, st, h['service'], _e(h['label']), _e(h['label'])))
+    out.append('<span class="mt-tag">%s</span>' % _e(m['label']))
+    out.append('<span class="mt-load" role="status" hidden>Übergang lädt …</span>')
+    out.append('<button type="button" class="mt-skipv" hidden>Übergang überspringen</button></div>')
+    out.append('<div class="mt-ui wrap"><div class="mt-texts">')
+    for i, x in enumerate(sc):
+        parts = [q.strip() for q in x['title'].split('. ') if q.strip()]
+        l1 = parts[0] + ('' if parts[0].endswith('.') else '.')
+        l2 = ' '.join(parts[1:])
+        tag = 'h1' if i == 0 else 'h2'
+        hid = ' id="h-hero"' if i == 0 else ''
+        out.append('<div class="mt-sc%s" data-k="%s"%s><p class="mono mt-k">%s</p><%s%s class="mt-t">%s%s</%s><p class="mt-d">%s</p><div class="mt-acts">%s</div></div>'
+                   % (' on' if i == 0 else '', x['key'], '' if i == 0 else ' hidden', _e(x['kicker']), tag, hid, _e(l1), (' <b>%s</b>' % _e(l2)) if l2 else '', tag, _e(x['text']),
+                      ''.join(_cta(c, False, False) for c in x['ctas'])))
+    out.append('</div>')
+    nav = ''.join('<li><button type="button" data-go="%d"%s>%s</button></li>' % (i, ' class="on" aria-current="step"' if i == 0 else '', _e(x['nav'])) for i, x in enumerate(sc))
+    out.append('<nav class="mt-nav" aria-label="Bereiche des Gebäudes"><ol>%s</ol></nav>' % nav)
+    out.append('<div class="mt-steps" role="group" aria-label="Rundgang steuern"><button type="button" class="mt-stepb" data-step="-1" aria-label="Vorheriger Bereich" disabled>← Zurück</button>'
+               '<button type="button" class="mt-stepb" data-step="1" aria-label="Nächster Bereich">Weiter →</button>'
+               '<a href="#leistungswelt" class="mt-skip">Rundgang überspringen %s</a></div>' % a)
+    out.append('</div></section>')
+    return '\n'.join(out)
 
 
 def tour_markup(d, still_src, inline_arrow=False, page=True, vorher_src=None):

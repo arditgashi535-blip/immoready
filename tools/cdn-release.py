@@ -25,6 +25,14 @@ def absolutize(text, base, code_base):
 
 
 def main():
+    # Veröffentlichungsdateien nur für ein ausdrücklich freigegebenes Release (rise.json → release)
+    import json
+    sys.path.insert(0, HERE)
+    from tools.rise import release_check
+    with open(os.path.join(HERE, 'rise.json'), encoding='utf-8') as f:
+        offen = release_check(json.load(f))
+    if offen:
+        sys.exit('Abbruch – keine CDN-Fassung ohne Freigabe:\n  - ' + '\n  - '.join(offen))
     refs_in = sys.argv[1:]
     refs_in = refs_in[:2]
     if len(refs_in) not in (1, 2) or not all(re.fullmatch(r'[0-9a-f]{40}', r) for r in refs_in):

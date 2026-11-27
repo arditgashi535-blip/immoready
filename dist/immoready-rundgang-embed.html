@@ -2204,6 +2204,95 @@ body.hdr-compact .hdr{background:var(--ivory)}
 .sx .sx-links{border-top-color:var(--line-d)}
 .sx .sx-links a{color:var(--ivory);border-color:var(--line-d)}
 .sx .sx-links a:hover,.sx .sx-links a:focus-visible{border-color:var(--lime)}
+
+/* ===================== Cinematic Final (27.11.2026): ruhiger Einstieg ===================== */
+/* Gebäude im Mittelpunkt: an der ersten Station nur ein leichter Verlauf unten, Text kompakt unten links */
+.jr-live[data-st="0"] .jr-stage::after{background:linear-gradient(0deg,rgba(20,22,28,.72) 0%,rgba(20,22,28,.34) 26%,rgba(20,22,28,0) 52%)}
+.jr-live .jr-st0{max-width:640px;align-self:end;justify-content:flex-end;padding:0 0 clamp(28px,5vh,56px)}
+.jr-live .jr-st0 .hx-title .ln{white-space:nowrap}
+.jr-live .jr-st0 .hx-ctas{flex-direction:row;flex-wrap:wrap;gap:12px}
+.jr-live .jr-st0 .hx-title{font-size:clamp(2.2rem,3.4vw,3.6rem);margin-bottom:10px;color:#F3EDE6}
+.jr-live .jr-st0 .hx-sub{margin-top:0;max-width:36ch;font-size:1.1rem}
+.jr-live .jr-st0 .hx-ctas{margin-top:22px}
+.jr .hx-kicker{color:#E7D6C0}
+/* Werkzeuge der Visualisierung (Demo-Rundlauf, Details, Licht) nur mit eingeschalteten Prüfhinweisen – nicht in der öffentlichen Fassung */
+body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review) .jr .jr-light{display:none!important}
+@media (max-width:700px){
+  .jr-static .jr-st0 .hx-kicker{margin-bottom:6px}
+  .jr-static .jr-st0 .hx-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .jr-static .jr-st0 .hx-ctas .btn{justify-content:center;padding-inline:12px;min-height:48px}
+}
+
+/* ===================== Medienrundgang (.mt) – fotorealistische Bilder, Übergangsvideos, Hotspots ===================== */
+.mt{position:relative;background:#1d1c1b;color:var(--ivory);min-height:calc(100svh - var(--hdrv,var(--hdrh,96px)));display:grid}
+.mt-stage{position:absolute;inset:0;overflow:hidden}
+.mt-pic{position:absolute;inset:0;opacity:0;transition:opacity var(--dur-slow,650ms) var(--ease);pointer-events:none}
+.mt-pic.on{opacity:1}
+.mt-pic img,.mt-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mt-video{z-index:2;background:#1d1c1b}
+.mt-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(20,22,28,.74) 0%,rgba(20,22,28,.3) 28%,rgba(20,22,28,0) 54%);transition:opacity var(--dur-base,280ms) var(--ease)}
+.mt-playing .mt-stage::after{opacity:0}
+.mt-tag{position:absolute;right:16px;top:14px;z-index:4;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(37,35,33,.66);color:#F3EDE6}
+.mt-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:8px 14px;border-radius:999px;background:rgba(37,35,33,.8);font-size:.85rem}
+.mt-skipv{position:absolute;right:16px;bottom:18px;z-index:6;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(252,248,245,.4);background:rgba(37,35,33,.7);color:var(--ivory);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+.mt-hot{position:absolute;left:var(--x);top:var(--y);z-index:3;display:none;align-items:center;gap:10px;transform:translate(-22px,-22px);min-height:44px;padding-right:14px;border-radius:999px;color:var(--ivory);text-decoration:none;font-weight:600;font-size:.9rem;background:rgba(37,35,33,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mt-hot.on{display:inline-flex}
+.mt-playing .mt-hot{display:none}
+.mt-hot-d{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mt-hot-d::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(220,197,168,.28)}
+.mt-hot:hover,.mt-hot:focus-visible{background:rgba(37,35,33,.82)}
+.mt-hot:focus-visible,.mt-nav button:focus-visible,.mt-stepb:focus-visible,.mt-skipv:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.mt-hot-d::before{animation:mtPulse 2.6s ease-out infinite}}
+@keyframes mtPulse{0%{box-shadow:0 0 0 0 rgba(220,197,168,.5)}70%,100%{box-shadow:0 0 0 12px rgba(220,197,168,0)}}
+.mt-ui{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:18px 32px;padding-block:24px 22px;pointer-events:none}
+.mt-ui{width:100%}
+.mt-texts{grid-column:1;grid-row:1;align-self:end;pointer-events:none}.mt-texts a,.mt-texts button{pointer-events:auto}.mt-nav{grid-column:2}
+.mt-skip svg,.mt .btn svg{width:18px;height:18px;flex:none}
+.mt-ui>.mt-nav,.mt-ui>.mt-steps{pointer-events:auto}
+.mt-playing .mt-texts,.mt-playing .mt-nav,.mt-playing .mt-steps{opacity:0;pointer-events:none}
+.mt-texts,.mt-nav,.mt-steps{transition:opacity var(--dur-base,280ms) var(--ease)}
+.mt-sc{max-width:640px;display:grid;gap:10px}
+.mt-k{color:#E7D6C0;margin:0}
+.mt-t{font-weight:300;font-stretch:112%;font-size:clamp(2rem,3.4vw,3.6rem);line-height:1.02;letter-spacing:-.02em;color:#F3EDE6;margin:0}
+.mt-t b{font-weight:720;display:block;color:#fff}
+.mt-d{color:#E3DDD6;font-size:1.1rem;max-width:40ch;margin:0}
+.mt-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.mt .btn.ghost{color:var(--ivory);border-color:rgba(252,248,245,.5)}
+.mt .btn:not(.ghost){background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.mt-nav{align-self:center;grid-row:1}
+.mt-nav ol{list-style:none;margin:0;padding:8px;display:grid;gap:2px;border-radius:18px;background:rgba(37,35,33,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mt-nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:12px;background:transparent;color:#D3CCC4;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;text-align:left}
+.mt-nav button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.mt-nav button.on{color:#fff}.mt-nav button.on::before{background:var(--lime);border-color:var(--lime)}
+.mt-nav button:hover{background:rgba(252,248,245,.08)}
+.mt-steps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt-stepb{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(252,248,245,.35);background:rgba(37,35,33,.5);color:var(--ivory);font:inherit;font-weight:600;cursor:pointer}
+.mt-stepb:disabled{opacity:.4;cursor:default}
+.mt-skip{margin-left:auto;color:var(--ivory);text-decoration:none;font-weight:600;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 6px}
+@media (max-width:700px){
+  .mt{min-height:0;display:block}
+  .mt-stage{position:relative;inset:auto;aspect-ratio:10/9}
+  .mt-stage::after{background:linear-gradient(0deg,rgba(20,22,28,.5),rgba(20,22,28,0) 30%)}
+  .mt-hot{left:var(--xm);top:var(--ym)}
+  .mt-hot-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .mt-hot{padding-right:0;background:rgba(37,35,33,.35)}
+  .mt-tag{right:auto;left:10px;top:auto;bottom:10px;font-size:.6rem}
+  .mt-ui{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding-block:12px 20px}
+  .mt-nav{order:-1}
+  .mt-nav ol{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px;border-radius:999px;scrollbar-width:none;background:transparent}
+  .mt-nav ol::-webkit-scrollbar{display:none}
+  .mt-nav li{flex:none;scroll-snap-align:center}
+  .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap}
+  .mt-nav button.on{background:rgba(252,248,245,.1);border-color:var(--lime)}
+  .mt-t{font-size:clamp(1.6rem,7.6vw,2.3rem)}.mt-t b{display:inline}
+  .mt-d{font-size:1rem}
+  .mt-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mt-acts .btn{justify-content:center;padding-inline:10px;min-height:48px}
+  .mt-acts .btn:only-child{grid-column:1/-1}
+  .mt-steps{order:3}
+  .mt-skip{margin-left:0;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.mt-pic{transition:none}}
 </style>
 
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -2305,10 +2394,10 @@ body.hdr-compact .hdr{background:var(--ivory)}
 <div class="jr-cmpo" role="group" aria-label="Vorher und Nachher am Bild" hidden><button type="button" class="jr-cmpob" data-cmp="0" aria-pressed="false">Vorher</button><button type="button" class="jr-cmpob" data-cmp="1" aria-pressed="false">Nachher</button><span class="jr-cmpon">Illustration · kein Kundenergebnis</span></div>
 <span class="jr-tag">Illustrative Visualisierung · kein Referenzobjekt</span></div>
 <div class="jr-ui wrap">
-<div class="jr-st jr-st0 hx-copy on" data-k="aussen"><p class="mono hx-kicker">ImmoReady · Zürich · Aargau · Zug</p>
+<div class="jr-st jr-st0 hx-copy on" data-k="aussen"><p class="mono hx-kicker">Professionelle Liegenschaftsbetreuung</p>
 <h1 id="h-hero" class="hx-title"><span class="ln"><span style="--d:.1s">Ihre Liegenschaft.</span></span><span class="ln"><span style="--d:.2s"><b>Unsere Verantwortung.</b></span></span></h1>
-<p class="hx-sub">Treten Sie ein: Garten, Eingang, Wohnung, Bad – entdecken Sie, wo ImmoReady Ihre Liegenschaft betreut.</p>
-<div class="hx-ctas hx-in"><a class="btn ghost" href="#reise" data-go="1">Gebäude betreten <i class="a" aria-hidden="true"></i></a><a class="btn ghost" href="#leistungswelt">Leistung direkt wählen <i class="a" aria-hidden="true"></i></a></div></div>
+<p class="hx-sub">Entdecken Sie unsere Dienstleistungen direkt im Gebäude.</p>
+<div class="hx-ctas hx-in"><a class="btn sand" href="#reise" data-go="1">Gebäude betreten <i class="a" aria-hidden="true"></i></a><a class="btn ghost" href="#verwaltungen">Für Verwaltungen <i class="a" aria-hidden="true"></i></a></div></div>
 <div class="jr-st" data-k="garten"><p class="jr-k mono">Station 2 · Garten</p><h2 class="jr-t">Ein gepflegter erster Eindruck.</h2><p class="jr-d">Gartenunterhalt für ein ordentliches und einladendes Umfeld.</p>
 <div class="jr-cmp" role="group" aria-label="Zustand vergleichen: Laub und Moos auf dem Weg"><button type="button" class="jr-cmpb" data-cmp="0" aria-pressed="false">Vorher</button><button type="button" class="jr-cmpb" data-cmp="1" aria-pressed="false">Nachher</button><label class="jr-cmpr"><span>Pflegefortschritt</span><input type="range" min="0" max="100" step="5" value="100" data-cmpr></label><p class="jr-cmpn">Illustration eines Arbeitsablaufs, kein Kundenergebnis.</p></div>
 <div class="jr-acts"><a class="btn sm" href="#offerte" data-pre="gartenunterhalt">Gartenunterhalt anfragen <i class="a" aria-hidden="true"></i></a><a class="tlink light" href="#gartenunterhalt">Details <i class="a" aria-hidden="true"></i></a></div></div>
@@ -6271,7 +6360,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
 
 
 (function(){
-  var root=document.getElementById('reise');if(!root||root.__tour)return;
+  var root=document.getElementById('reise');if(!root||root.__tour||root.classList.contains('mt'))return;   /* .mt = Medienrundgang (unten) */
   var EMBED=!!window.IR_EMBED;
   var t=IRTour.create(root,{
     config:window.IR_RISE,
@@ -6288,6 +6377,71 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   });
   root.__tour=t;window.__JR=t;window.__jrGo=t.goStation;
 })();
+
+/* ===================== Medienrundgang (Cinematic Final) =====================
+   Fotorealistische Bilder je Bereich, kurze Übergangsvideos dazwischen, Hotspots, Vor/Zurück, direkte Raumwahl, Wischen.
+   Markup: tools/rise.py → media_markup (aus rise.json → tour.media). Aktiv nur, wenn alle Szenenbilder vorliegen – sonst
+   bleibt der 3D-Rundgang (tour-core.js). Videos laden erst bei Bedarf; ohne Video, bei «Bewegung reduzieren» oder im
+   Datensparmodus wird überblendet. Ereignisse wie beim 3D-Rundgang: station-change, request-quote. */
+(function () {
+  var root = document.querySelector('section.mt#reise'); if (!root || root.__mt) return;
+  var pics = [].slice.call(root.querySelectorAll('.mt-pic')), texts = [].slice.call(root.querySelectorAll('.mt-sc')),
+    navb = [].slice.call(root.querySelectorAll('.mt-nav button')), hots = [].slice.call(root.querySelectorAll('.mt-hot')),
+    video = root.querySelector('.mt-video'), skipv = root.querySelector('.mt-skipv'), load = root.querySelector('.mt-load'),
+    steps = [].slice.call(root.querySelectorAll('.mt-stepb')), stage = root.querySelector('.mt-stage');
+  var keys = pics.map(function (p) { return p.getAttribute('data-k'); }), N = keys.length, cur = 0, busy = null, VIDS = {};
+  try { VIDS = JSON.parse(root.getAttribute('data-v') || '{}'); } catch (e) { }
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SAVE = !!(navigator.connection && navigator.connection.saveData);
+  function emit(name, detail) { try { root.dispatchEvent(new CustomEvent(name, { detail: detail, bubbles: true })); } catch (e) { } }
+  function show(i) {
+    cur = i; root.setAttribute('data-i', i);
+    pics.forEach(function (p, k) { p.classList.toggle('on', k === i); var im = p.querySelector('img'); if (Math.abs(k - i) <= 1 && im.loading === 'lazy') im.loading = 'eager'; });
+    texts.forEach(function (t, k) { t.classList.toggle('on', k === i); t.hidden = k !== i; });
+    navb.forEach(function (b, k) { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); if (b.scrollIntoView && b.offsetParent) { var o = b.parentNode.parentNode; if (o.scrollWidth > o.clientWidth) o.scrollTo({ left: b.offsetLeft - (o.clientWidth - b.offsetWidth) / 2, behavior: RM ? 'auto' : 'smooth' }); } } else b.removeAttribute('aria-current'); });
+    hots.forEach(function (h) { var on = +h.getAttribute('data-sc') === i; h.classList.toggle('on', on); h.tabIndex = on ? 0 : -1; if (on) h.removeAttribute('aria-hidden'); else h.setAttribute('aria-hidden', 'true'); });
+    steps[0].disabled = i === 0; steps[1].disabled = i === N - 1;
+    emit('station-change', { station: keys[i], index: i, progress: N > 1 ? i / (N - 1) : 0 });
+  }
+  function endVideo() {
+    if (!busy) return; var to = busy.to; clearTimeout(busy.timer); busy = null;
+    video.onended = video.oncanplay = video.onerror = null; try { video.pause(); } catch (e) { }
+    show(to); video.hidden = true; skipv.hidden = true; load.hidden = true; root.classList.remove('mt-playing');
+    video.removeAttribute('src'); while (video.firstChild) video.removeChild(video.firstChild); try { video.load(); } catch (e) { }
+  }
+  function go(i, opt) {
+    i = Math.max(0, Math.min(N - 1, i)); if (busy) endVideo(); if (i === cur) return;
+    var src = VIDS[keys[cur] + '>' + keys[i]];
+    if (!src || RM || SAVE || (opt && opt.instant)) { show(i); return; }
+    busy = { to: i, timer: 0 }; root.classList.add('mt-playing'); skipv.hidden = false;
+    src.forEach(function (s) { var e = document.createElement('source'); e.src = s[0]; e.type = s[1]; video.appendChild(e); });
+    var lt = setTimeout(function () { if (busy) load.hidden = false; }, 400);
+    video.oncanplay = function () { clearTimeout(lt); load.hidden = true; video.hidden = false; };
+    video.onended = endVideo; video.onerror = endVideo;
+    busy.timer = setTimeout(endVideo, 12000);          /* Sicherheitsnetz: nie im Übergang hängen bleiben */
+    try { video.load(); var pr = video.play(); if (pr && pr.catch) pr.catch(endVideo); } catch (e) { endVideo(); }
+  }
+  root.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); go(+g.getAttribute('data-go')); return; }
+    var s = e.target.closest('[data-step]'); if (s) { go(cur + (+s.getAttribute('data-step'))); return; }
+    if (e.target.closest('.mt-skipv') || (busy && e.target.closest('.mt-video'))) { endVideo(); return; }
+    var q = e.target.closest('a[data-pre]'); if (q && root.contains(q)) emit('request-quote', { service: q.getAttribute('data-pre'), station: keys[cur], source: 'tour', version: 1 });
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && busy) { endVideo(); return; }
+    if (e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+  });
+  /* Wischen auf der Bildfläche (waagrecht, deutlich mehr als senkrecht) – normales Scrollen bleibt unberührt */
+  var tx = 0, ty = 0, tt = 0;
+  stage.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, { passive: true });
+  stage.addEventListener('touchend', function (e) { var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; if (Date.now() - tt < 800 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+  show(0);
+  root.__mt = true;
+  window.__MT = { go: go, skip: endVideo, state: function () { return { index: cur, key: keys[cur], n: N, playing: !!busy, videos: Object.keys(VIDS) }; } };
+  window.__jrGo = function (i) { go(i); };
+})();
+
 
 /* ---------- Einbettung als HTML-iFrame (Alternative zum Custom Element): Nachrichten mit geprüftem Ursprung ----------
    Eingehend: SET_PROGRESS {value:0…1}, GO_TO_STATION {index:0…5}
