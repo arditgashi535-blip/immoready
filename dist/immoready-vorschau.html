@@ -1980,7 +1980,8 @@ body.hdr-compact .hdr{background:var(--ivory)}
 
 /* Premium: Videos «Im Alltag» vor dem Rundgang (nur mit Datei sichtbar) */
 .vclips .lead{max-width:44rem;color:rgba(252,248,245,.78)}
-.vclips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
+/* höchstens 380 px je Clip: ein einzelner Clip füllte sonst die ganze Breite und wurde über 1600 px hoch */
+.vclips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),380px));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,48px)}
 .vclip{margin:0;display:flex;flex-direction:column;gap:14px}
 .vclip-media{position:relative;aspect-ratio:4/5;border-radius:var(--radius-media);overflow:hidden;background:var(--night)}
 .vclip-media video{width:100%;height:100%;object-fit:cover;display:block}
@@ -3663,7 +3664,7 @@ document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[da
   function set(f,on){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){set(f,false);});}else v.pause();
     b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Video anhalten':'Video abspielen');f.classList.toggle('playing',on);}
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target;if(e.isIntersecting){if(!RM.matches&&!f.dataset.user)set(f,true);}else if(f.classList.contains('playing'))set(f,false);});},{threshold:.35}):null;
-  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var on=!f.classList.contains('playing');f.dataset.user=on?'':'paused';set(f,on);});if(io)io.observe(f);});
+  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';set(f,on);});if(io)io.observe(f);});
   document.addEventListener('visibilitychange',function(){if(document.hidden)cl.forEach(function(f){if(f.classList.contains('playing'))set(f,false);});});
 })();
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-jr-go]');if(!a)return;e.preventDefault();var i=+a.dataset.jrGo,r=document.getElementById('reise');if(!r)return;
