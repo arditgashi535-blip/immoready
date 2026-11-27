@@ -14,7 +14,7 @@ const url = 'file://' + path.join(ROOT, 'dist/immoready-vorschau.html');
 const RISE = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 const launch = () => chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const ROUTES = ['#start', '#leistungen', '#hauswartung', '#sanitaer', '#gartenunterhalt', '#reinigung', '#raeumung', '#leerstand', '#verkauf', '#fotografie', '#verwaltungen', '#ueber', '#kontakt', '#offerte', '#impressum', '#datenschutz', '#umsetzung'];
+const ROUTES = ['#start', '#leistungen', '#hauswartung', '#technik', '#sanitaer', '#renovation', '#gartenunterhalt', '#aufbereitung', '#fotografie', '#verkauf', '#verwaltungen', '#ueber', '#kontakt', '#offerte', '#impressum', '#datenschutz', '#umsetzung'];
 const VPS = [[320, 640, 1], [360, 800, 1], [375, 812, 1], [390, 844, 1], [393, 852, 1], [414, 896, 1], [430, 932, 1], [844, 390, 1], [768, 1024, 1], [1024, 768, 0], [1280, 800, 0], [1440, 900, 0], [1920, 1080, 0]];
 
 /* je Seite: Überlauf, Kopf, Logo, Touchziele, Kontaktleiste */

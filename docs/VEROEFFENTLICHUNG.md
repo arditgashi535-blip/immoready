@@ -39,9 +39,11 @@ Der Inhaber hat entschieden, die neue Website **als Einzelunternehmen** live zu 
   einspielen: Live-Datei lesen, `wix-site-script` entfernen, Prüfsumme des alten Stands vergleichen, ersetzen, nur bei passender
   Prüfsumme des Ziels schreiben (so am 09.11.2026 für WebP-Fotos, Startbild-Vorladen und Stilkorrektur).
 - **Optimierung 27.11.2026 (Zweig `optimierung-2026-11`, NICHT live – braucht Freigabe):** zusätzlich zu `index.html` sechs
-  statische SEO-Seiten (`immobilienservice-zuerich|aargau|zug.html`, `hauswartung.html`, `reinigung.html`, `gartenunterhalt.html`) und
+  statische SEO-Seiten – seit dem Cinematic-Umbau sieben Leistungsseiten (`liegenschaftsbetreuung-verwaltungen.html`, `hauswartung.html`,
+  `technischer-gebaeudeunterhalt.html`, `sanitaerarbeiten.html`, `kleinreparaturen-renovationen.html`, `gartenunterhalt.html`,
+  `immobilienaufbereitung.html`), keine Standortseiten – und
   `sitemap-seiten.xml` aus `tools/seo-pages.py`. `tools/cdn-release.py` verarbeitet alle `*.html` im Wurzelordner. Beim Hochladen
-  alle acht Dateien in **einem** `UploadHeadlessWebsiteFiles`-Aufruf übergeben (index.html + 6 Seiten + sitemap-seiten.xml), danach
+  alle Dateien in **einem** `UploadHeadlessWebsiteFiles`-Aufruf übergeben (index.html + 7 Seiten + sitemap-seiten.xml), danach
   jede Datei zurücklesen und vergleichen, `node tests/t33-seo-seiten.js` lokal und die Live-Adressen der Seiten auf HTTP 200 prüfen.
   Nach dem Domainwechsel: `seo.canonical` umstellen, neu bauen, hochladen, `sitemap-seiten.xml` in der Google Search Console einreichen.
 - **Formular:** Wix Forms «Offertanfragen». Spam-Schutz `ADVANCED`: Testanfragen mit `test@example.com` oder aus Rechenzentren landen im

@@ -60,7 +60,7 @@ const nextFrame = async (p, f0) => p.waitForFunction(f => window.__JR.state().fr
     await p.waitForFunction(() => { const s = window.__JR.state(); return Math.abs(s.p - 0.752) < 0.002 && Math.abs(s.p - s.ps) < 0.002; }, null, { timeout: 120000 }).catch(() => {});
     await p.waitForTimeout(300);
     const cmp0 = await p.evaluate(() => { const s = document.querySelector('#reise .jr-st.on'), g = s.querySelector('.jr-cmp'); return g && { b: [...g.querySelectorAll('[data-cmp]')].map(x => x.textContent.trim()), r: !!g.querySelector('input[type=range][data-cmpr]'), rl: g.querySelector('.jr-cmpr span').textContent.trim(), n: g.querySelector('.jr-cmpn').textContent.trim(), h: Math.min(...[...g.querySelectorAll('[data-cmp]')].map(x => x.getBoundingClientRect().height)), aria: g.getAttribute('role') }; });
-    ok(cmp0 && cmp0.b.join() === 'Vorher,Nachher' && cmp0.r && cmp0.rl === 'Reinigungsfortschritt' && cmp0.aria === 'group', 'Bad, Nahansicht Waschtisch: «Vorher», «Nachher» und Regler «Reinigungsfortschritt»');
+    ok(cmp0 && cmp0.b.join() === 'Vorher,Nachher' && cmp0.r && cmp0.rl === 'Pflegefortschritt' && cmp0.aria === 'group', 'Bad, Nahansicht Waschtisch: «Vorher», «Nachher» und Regler «Pflegefortschritt»');
     ok(cmp0 && /kein Kundenergebnis/.test(cmp0.n) && cmp0.h >= 44, 'Hinweis «Illustration eines Arbeitsablaufs, kein Kundenergebnis.», Knöpfe ≥ 44 px');
     await p.click('#reise .jr-st.on [data-cmp="0"]');
     const c1 = await p.evaluate(() => ({ v: window.__JR.cleanZones().filter(x => x.st === 'bad').map(x => x.v), pr: document.querySelector('#reise .jr-st.on [data-cmp="0"]').getAttribute('aria-pressed'), r: +document.querySelector('#reise .jr-st.on [data-cmpr]').value }));

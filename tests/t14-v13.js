@@ -49,10 +49,10 @@ const RISE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../rise.json'),
   // 4 · Wohnung: Auswahl mit Maus und Tastatur, Text ohne Hover sichtbar
   await at(0.59, 900);
   ok(await p.waitForFunction(() => { const st = document.querySelector('.jr-st.on'); const t = st && st.querySelector('[data-choice-text]:not([hidden])'); return st && st.dataset.k === 'wohnung' && st.querySelectorAll('[role="radio"]').length === 3 && t && t.getBoundingClientRect().height > 10 && getComputedStyle(t).visibility === 'visible'; }, null, { timeout: 15000, polling: 200 }).then(() => true).catch(() => false), 'Wohnung: drei Leistungen als Auswahl (role=radio), Beschreibung ohne Hover sichtbar');
-  await p.click('.jr-st.on [data-choice="leerstand"]'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => { const st = document.querySelector('.jr-st.on'); return st.querySelector('[data-choice="leerstand"]').getAttribute('aria-checked') === 'true' && st.querySelector('[data-choice-cta]').dataset.pre === 'leerstand' && /Leerstand/.test(st.querySelector('[data-choice-cta]').textContent); }), 'Auswahl per Klick: Leerstandsmanagement → Aktion «Leerstandsbetreuung anfragen»');
-  await p.focus('.jr-st.on [data-choice="leerstand"]'); await p.keyboard.press('Home'); await p.waitForTimeout(100);
-  ok(await p.evaluate(() => document.activeElement.dataset.choice === 'reinigung' && document.activeElement.getAttribute('aria-checked') === 'true'), 'Auswahl per Tastatur (Pos1 → Reinigung, Fokus folgt)');
+  await p.click('.jr-st.on [data-choice="renovation"]'); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => { const st = document.querySelector('.jr-st.on'); return st.querySelector('[data-choice="renovation"]').getAttribute('aria-checked') === 'true' && st.querySelector('[data-choice-cta]').dataset.pre === 'renovation' && /Reparatur/.test(st.querySelector('[data-choice-cta]').textContent); }), 'Auswahl per Klick: Kleinreparaturen & Renovationen → Aktion «Reparatur anfragen»');
+  await p.focus('.jr-st.on [data-choice="renovation"]'); await p.keyboard.press('Home'); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => document.activeElement.dataset.choice === 'aufbereitung' && document.activeElement.getAttribute('aria-checked') === 'true'), 'Auswahl per Tastatur (Pos1 → Aufbereitung, Fokus folgt)');
   ok(await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; }), 'Sichtbarer Tastaturfokus');
   // 5 · Schluss: allgemeine Offerte und Kontakt
   await at(0.995, 300); await p.waitForFunction(() => document.querySelector('.jr-st.on').dataset.k === 'zurueck', null, { timeout: 10000, polling: 200 }).catch(() => {});
