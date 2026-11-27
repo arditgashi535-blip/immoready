@@ -144,28 +144,89 @@
         },
         "company": {
           "type": "object",
-          "required": ["status", "plannedLegalForm", "registeredName", "seat", "address", "uid", "commercialRegister", "representation", "vat", "foundingConfirmed", "goLiveApproved"],
+          "required": [
+            "status",
+            "plannedLegalForm",
+            "registeredName",
+            "seat",
+            "address",
+            "uid",
+            "commercialRegister",
+            "representation",
+            "vat",
+            "foundingConfirmed",
+            "goLiveApproved"
+          ],
           "additionalProperties": false,
           "properties": {
-            "status": { "enum": ["in_gruendung", "einzelunternehmen", "eingetragen"] },
-            "statusNote": { "type": "string" },
-            "plannedLegalForm": { "const": "GmbH" },
-            "registeredName": { "type": "string", "minLength": 2 },
-            "seat": { "type": "string", "minLength": 2 },
-            "address": { "type": "string", "minLength": 2 },
-            "uid": { "anyOf": [ { "$ref": "#/$defs/unspecified" }, { "type": "string", "pattern": "^CHE-\\d{3}\\.\\d{3}\\.\\d{3}$" } ] },
-            "commercialRegister": { "type": "string", "minLength": 2 },
-            "representation": { "type": "string", "minLength": 2 },
-            "vat": { "type": "string", "minLength": 2 },
-            "foundingConfirmed": { "type": "boolean" },
-            "goLiveApproved": { "type": "boolean" },
-            "goLiveApprovedOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+            "status": {
+              "enum": [
+                "in_gruendung",
+                "einzelunternehmen",
+                "eingetragen"
+              ]
+            },
+            "statusNote": {
+              "type": "string"
+            },
+            "plannedLegalForm": {
+              "const": "GmbH"
+            },
+            "registeredName": {
+              "type": "string",
+              "minLength": 2
+            },
+            "seat": {
+              "type": "string",
+              "minLength": 2
+            },
+            "address": {
+              "type": "string",
+              "minLength": 2
+            },
+            "uid": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/unspecified"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^CHE-\\d{3}\\.\\d{3}\\.\\d{3}$"
+                }
+              ]
+            },
+            "commercialRegister": {
+              "type": "string",
+              "minLength": 2
+            },
+            "representation": {
+              "type": "string",
+              "minLength": 2
+            },
+            "vat": {
+              "type": "string",
+              "minLength": 2
+            },
+            "foundingConfirmed": {
+              "type": "boolean"
+            },
+            "goLiveApproved": {
+              "type": "boolean"
+            },
+            "goLiveApprovedOn": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
             "approvals": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "legalDraftsApproved": { "type": "boolean" },
-                "aiPhotosApproved": { "type": "boolean" }
+                "legalDraftsApproved": {
+                  "type": "boolean"
+                },
+                "aiPhotosApproved": {
+                  "type": "boolean"
+                }
               }
             }
           }
@@ -462,14 +523,32 @@
                 "description": "Nahansichten innerhalb der Station (z. B. Waschtisch, WC): Schaltflächen in der Stationskarte; im 3D-Modus fährt die Kamera zum Fortschritt q, im Bildmodus erscheint das Detailbild (aus derselben Szene gerendert).",
                 "items": {
                   "type": "object",
-                  "required": ["key", "label", "q", "still", "stillAlt"],
+                  "required": [
+                    "key",
+                    "label",
+                    "q",
+                    "still",
+                    "stillAlt"
+                  ],
                   "additionalProperties": false,
                   "properties": {
-                    "key": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-                    "label": {"$ref": "#/$defs/noEszett"},
-                    "q": {"$ref": "#/$defs/unit"},
-                    "still": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-                    "stillAlt": {"$ref": "#/$defs/noEszett"}
+                    "key": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$"
+                    },
+                    "label": {
+                      "$ref": "#/$defs/noEszett"
+                    },
+                    "q": {
+                      "$ref": "#/$defs/unit"
+                    },
+                    "still": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$"
+                    },
+                    "stillAlt": {
+                      "$ref": "#/$defs/noEszett"
+                    }
                   }
                 }
               },
@@ -479,12 +558,22 @@
                 "description": "Interaktive Leistungspunkte im 3D-Bild (nur WebGL, nur wenn die Kamera an der Station ruht). Führen wie die Stations-CTA zur Offertanfrage mit vorgewählter Leistung; in der Bildansicht entfallen sie, die CTA bleibt.",
                 "items": {
                   "type": "object",
-                  "required": ["label", "service", "at"],
+                  "required": [
+                    "label",
+                    "service",
+                    "at"
+                  ],
                   "additionalProperties": false,
                   "properties": {
-                    "label": {"$ref": "#/$defs/noEszett"},
-                    "service": {"$ref": "#/$defs/serviceKey"},
-                    "at": {"$ref": "#/$defs/vec3"}
+                    "label": {
+                      "$ref": "#/$defs/noEszett"
+                    },
+                    "service": {
+                      "$ref": "#/$defs/serviceKey"
+                    },
+                    "at": {
+                      "$ref": "#/$defs/vec3"
+                    }
                   }
                 }
               }
@@ -697,11 +786,23 @@
         "forms": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["clientId", "formId"],
+          "required": [
+            "clientId",
+            "formId"
+          ],
           "properties": {
-            "clientId": { "type": "string", "pattern": "^[0-9a-f-]{36}$" },
-            "formId": { "type": "string", "pattern": "^[0-9a-f-]{36}$" },
-            "siteUrl": { "type": "string", "pattern": "^https://[a-z0-9.-]+$" }
+            "clientId": {
+              "type": "string",
+              "pattern": "^[0-9a-f-]{36}$"
+            },
+            "formId": {
+              "type": "string",
+              "pattern": "^[0-9a-f-]{36}$"
+            },
+            "siteUrl": {
+              "type": "string",
+              "pattern": "^https://[a-z0-9.-]+$"
+            }
           }
         }
       }
@@ -723,6 +824,81 @@
     },
     "acceptance": {
       "type": "object"
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "_note": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "service",
+              "place",
+              "year",
+              "text",
+              "customerApproval",
+              "photo"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 3
+              },
+              "service": {
+                "type": "string"
+              },
+              "place": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 2015,
+                "maximum": 2100
+              },
+              "text": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 400
+              },
+              "customerApproval": {
+                "const": true
+              },
+              "approvalDate": {
+                "type": "string"
+              },
+              "photo": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "status"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "const": "eigen"
+                  },
+                  "alt": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "items"
+      ]
     }
   }
 }

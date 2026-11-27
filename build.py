@@ -15,7 +15,7 @@ import base64, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
-from tools.rise import load, tour_config, tour_markup, firm_markup, launch_check, careers_markup, photo_credits, videos_markup, video_slots, LIVE_STATUS, seo_head  # noqa: E402
+from tools.rise import load, tour_config, tour_markup, firm_markup, launch_check, careers_markup, references_markup, photo_credits, videos_markup, video_slots, LIVE_STATUS, seo_head  # noqa: E402
 
 # IR_RISE / IR_DIST nur für Prüfungen (andere Quelldatei, anderer Ausgabeordner); normal: rise.json → dist/
 RISE = load(os.environ.get('IR_RISE'))  # bricht bei Schemafehlern ab
@@ -115,6 +115,7 @@ def firm(h):
     h = h.replace('<!--{{FIRM_FOOTER}}-->', FIRM['footer']).replace('{{FIRM_ROLE}}', RISE['firm']['role'])
     _ins = RISE['firm'].get('insurance', '[UNSPECIFIED]')
     h = h.replace('<!--{{INSURANCE}}-->', '' if '[UNSPECIFIED]' in _ins else '<li><i data-icon="check"></i>%s</li>' % _ins.replace('Betriebshaftpflichtversicherung', 'Betriebshaftpflicht&shy;versicherung'))
+    h = h.replace('<!--{{REFERENCES}}-->', references_markup(RISE))
     h = h.replace('<!--{{CAREERS}}-->', careers_markup(RISE)).replace('<!--{{PHOTO_CREDITS}}-->', photo_credits(RISE))
     h = h.replace('<!--{{TOUR_VIDEOS}}-->', videos_markup(RISE))
     # Terminbuchung bleibt auf der bisherigen Wix-Seite (Wix Bookings); Adresse aus rise.json → contact.bookingSite
@@ -130,6 +131,10 @@ def firm(h):
 # Datenschutz ohne offene Markierungen (Entwurf vom Inhaber freigegeben, rise.json → firm.company.approvals).
 _D = CO.get('goLiveApprovedOn', '')
 RELEASE_TEXT = [
+    # Schrift nicht blockierend laden (Rückfallschrift bis Archivo geladen ist; display=swap), ohne JavaScript normal
+    ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap">',
+     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap" media="print" onload="this.media=\'all\'">'
+     '<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..900&display=swap"></noscript>'),
     # Fussleiste: Regionen als Links auf die statischen SEO-Seiten (tools/seo-pages.py, nur in der Release-Fassung vorhanden)
     ('<span>Zürich · Aargau · Zug</span></div>', '<span><a href="immobilienservice-zuerich.html">Zürich</a> · <a href="immobilienservice-aargau.html">Aargau</a> · '
      '<a href="immobilienservice-zug.html">Zug</a></span></div>'),

@@ -395,6 +395,10 @@
     "request-contact": {"station": "<station.key>", "source": "tour", "version": 1},
     "tour-error": {"code": "WEBGL_UNAVAILABLE | WEBGL_INIT_FAILED | WEBGL_CONTEXT_LOST", "fallback": "stills"}
   },
+  "references": {
+    "_note": "Echte, abgeschlossene Aufträge mit schriftlicher Freigabe des Kunden. Leer = Abschnitt erscheint nicht. Pflicht je Eintrag: customerApproval true, Fotos nur status eigen. Keine KI-Bilder, keine erfundenen Objekte oder Zitate.",
+    "items": []
+  },
   "careers": {
     "headline": "Gemeinsam anpacken.",
     "kicker": "Arbeiten bei ImmoReady",

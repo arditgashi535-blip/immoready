@@ -74,6 +74,17 @@ fb = firm_markup(base)
 results.append(('PASS ' if 'GmbH' not in fb['imprint'] + fb['privacy'] + fb['footer'] and 'Rechtsform: Einzelunternehmen' in fb['imprint'] and 'CHE-437.026.042' in fb['imprint']
                 and 'missing' not in fb['imprint'] and 'Handelsregister' not in fb['imprint'] and 'MWST' not in fb['imprint'] else 'FAIL ') + 'Einzelunternehmen: Impressum vollständig, ohne «GmbH» und ohne erfundene Register-/MWST-Angaben')
 
+# Referenzen: leer = kein Abschnitt; KI-Bild oder fehlende Kundenfreigabe werden abgelehnt
+from tools.rise import references_markup  # noqa: E402
+rf = json.loads(json.dumps(base))
+results.append(('PASS ' if references_markup(base) == '' else 'FAIL ') + 'Referenzen: ohne echte Einträge kein Abschnitt')
+rf['references']['items'] = [{'title': 'Testauftrag', 'service': 'hauswartung', 'place': 'Testort', 'year': 2026, 'text': 'Reine Testdaten für die Prüfung.',
+                              'customerApproval': True, 'photo': {'file': 'assets/logo_orig.png', 'status': 'ki-symbolbild'}}]
+e1 = validate(rf)
+rf['references']['items'][0]['photo']['status'] = 'eigen'; rf['references']['items'][0]['customerApproval'] = False
+e2 = validate(rf)
+results.append(('PASS ' if e1 and e2 else 'FAIL ') + 'Referenzen: KI-Bild und fehlende Kundenfreigabe werden abgelehnt')
+
 # Gebaute Seite enthält genau die Konfiguration aus rise.json
 page = open(os.path.join(ROOT, 'dist/immoready-vorschau.html'), encoding='utf-8').read()
 m = re.search(r'window\.IR_RISE=(\{.*?\});</script>', page)

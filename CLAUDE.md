@@ -95,6 +95,16 @@ Beurteilungsbilder: `node tools/beurteilung-bilder.js` (`PUNKTE=5-bad`); Belege:
 `node tools/demo-dreimal.js` (Echtzeit-Wiedergabe, drei Durchläufe, Naht-Text), `python3 tools/ueberarbeitung2-collage.py`. Prüfung `tests/t29-buehne.js`,
 Bericht `docs/realismus/STATUS.md` (Überarbeitung 2).
 
+**Optimierung (27.11.2026, Zweig `optimierung-2026-11`, nicht live):** Einsatzgebiet Zürich, Aargau und Zug. Leistungstexte erweitert
+(Facility Management in Hauswartung, Kleinreparaturen in Sanitär, Renovationen/Entsorgung in Räumung, Bewertung in Vermarktung);
+Immobilienverwaltung nur als geplanter Bereich in `docs/KUNDENPROZESS.md`. Ablauf mit 8 Schritten (Anfrage → Betreuung) und Box
+«Laufende Betreuung zum Monatspreis». Versicherung aus `rise.json → firm.insurance` (Platzhalter `<!--{{INSURANCE}}-->`). Referenzen
+nur aus `rise.json → references.items` (Schema: `customerApproval: true`, Foto `status: eigen`; leer = kein Abschnitt).
+Projektkonfigurator im Formular (Objektart, Grösse, Intervall, Wunschtermin) als erste Zeile der Beschreibung `[… · …]`, ReadyOS-Adapter
+liest sie als `anfrage.objekt`. SEO-Seiten je Region und Kernleistung: `tools/seo-pages.py` (Release) → 6 HTML + `sitemap-seiten.xml`.
+Google Fonts in der Release-Fassung nicht blockierend. Prüfungen: `npm run test:release` (t31, t32, t33). Doku: `docs/DESIGN.md`,
+`docs/HIGGSFIELD-PROMPTS.md` (nichts generiert), `docs/KUNDENPROZESS.md`, Bericht `IMMOREADY_REPORT.md`.
+
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
 `tools/rise.py`). Firmen-/Kontaktdaten, Leistungsschlüssel, Stationen und Texte, Kameraroute, Türen,
 Hervorhebung, Ereignisse und Wix-Regeln werden **nur dort** geändert, nie direkt im erzeugten Code.

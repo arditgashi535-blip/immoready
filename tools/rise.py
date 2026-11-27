@@ -34,6 +34,12 @@ def validate(d):
         errors.append('Python-Paket jsonschema fehlt (pip install jsonschema)')
     if errors:
         return errors
+    svc_keys = {x['key'] for x in d['services']}
+    for r in d.get('references', {}).get('items', []):
+        if r['service'] not in svc_keys:
+            errors.append('Referenz «%s»: unbekannte Leistung %s' % (r['title'], r['service']))
+        if not os.path.exists(os.path.join(ROOT, r['photo']['file'])):
+            errors.append('Referenz «%s»: Foto %s fehlt' % (r['title'], r['photo']['file']))
     t = d['tour']
     st = t['stations']
     if st[0]['range'][0] != 0 or st[-1]['range'][1] != 1:
@@ -347,6 +353,18 @@ def videos_markup(d):
             '<div class="vclips-grid">%s</div></div></section>') % (
         'Symbolvideos zeigen typische Arbeiten. Sie stammen nicht aus unseren Aufträgen und zeigen keine Mitarbeitenden von ImmoReady.'
         if any(v['status'] == 'stock' for v in real) else 'Kurze Einblicke in typische Arbeiten an den Stationen des Rundgangs.', ''.join(cards))
+
+
+def references_markup(d):
+    """Referenzen: nur echte Aufträge mit Kundenfreigabe und eigenem Foto (Schema erzwingt beides). Ohne Einträge kein Abschnitt."""
+    items = d.get('references', {}).get('items', [])
+    if not items:
+        return ''
+    cards = ''.join('<li class="ref"><img src="%s" alt="%s" loading="lazy"><div><span class="mono muted">%s · %s · %d</span><h3>%s</h3><p>%s</p></div></li>'
+                    % (_e(r['photo']['file']), _e(r['photo'].get('alt', r['title'])), _e(r['service']), _e(r['place']), r['year'], _e(r['title']), _e(r['text']))
+                    for r in items)
+    return ('<section class="sec" id="referenzen" aria-labelledby="h-refs"><div class="wrap"><p class="num reveal"><span>·</span>Referenzen</p>'
+            '<h2 class="display reveal" id="h-refs">Ausgewählte <b>Aufträge.</b></h2><ul class="refs reveal">%s</ul></div></section>' % cards)
 
 
 def careers_markup(d):

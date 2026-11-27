@@ -30,6 +30,8 @@
     "test:realismus": "node tests/t28-realismus.js",
     "launch:check": "python3 tools/rise.py --launch",
     "abnahme": "node tools/abnahme-final.js dist/immoready-vorschau.html shots/v171-abnahme alle && python3 tools/abnahme-final-collage.py",
+    "test:release": "python3 build.py --release && node tests/t31-formular-wix.js && node tests/t32-readyos.js && node tests/t33-seo-seiten.js",
+    "seo:seiten": "python3 tools/seo-pages.py",
     "test:alle": "sh tests/alle.sh"
   },
   "devDependencies": {

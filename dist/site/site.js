@@ -129,7 +129,7 @@ var S={
    ['Aussenpflege','Rasen, Hecken, Rabatten, Wege und Plätze – nach Pflegeplan über das Jahr.'],
    ['Abfallcontainer','Container an den Abfuhrtagen bereitstellen und zurückstellen, sofern vereinbart.'],
    ['Kleinere Unterhaltsarbeiten','Leuchtmittel ersetzen, Türschliesser nachstellen, kleine Reparaturen ausführen. Grössere Arbeiten nach Rücksprache.'],
-   ['Mängelmeldungen','Was wir feststellen, melden wir nachvollziehbar an Verwaltung oder Eigentümerschaft, bei Bedarf mit Foto.']],
+   ['Technischer Gebäudeunterhalt (Facility Management)','Wir behalten Haustechnik, Beleuchtung, Türen und Aussenanlagen im Blick, koordinieren Servicetermine und Fachfirmen und halten den Zustand der Liegenschaft fest.'],    ['Mängelmeldungen','Was wir feststellen, melden wir nachvollziehbar an Verwaltung oder Eigentümerschaft, bei Bedarf mit Foto.']],
   aud:['Immobilienverwaltungen','Eigentümer von Mehrfamilienhäusern','Stockwerkeigentümergemeinschaften'],
   steps:[['Objekt schildern','Adresse, Anzahl Wohnungen und was heute gut oder weniger gut läuft.'],['Besichtigen','Wir sehen uns die Liegenschaft an und klären die Anforderungen.'],['Offerte erhalten','Mit Leistungsumfang und Intervallen für Ihr Objekt.'],['Betreuung starten','Mit festem Ansprechpartner und klaren Abläufen.']],
   faq:[['Wie oft kommen Sie vorbei?','Das legen wir gemeinsam fest – abhängig von Grösse, Nutzung und Anforderungen der Liegenschaft. Die vereinbarten Einsätze stehen in der Offerte.'],
@@ -146,7 +146,7 @@ var S={
    ['Reparaturen an WC-Spülkästen','Kleinere Reparaturen, wenn der Spülkasten nachläuft oder nicht mehr richtig spült.','tbc'],
    ['Kleinere Undichtigkeiten','Behebung kleinerer Undichtigkeiten an zugänglichen Bauteilen.','tbc'],
    ['Unterhalt in Bad und Küche','Laufende kleine Unterhaltsarbeiten rund um Bad und Küche.','tbc'],
-   ['Koordination weitergehender Facharbeiten','Arbeiten, die eine spezialisierte Fachfirma erfordern, koordinieren wir nach Absprache.']],
+   ['Kleinreparaturen','Kleinere Reparaturen in Wohnung und Liegenschaft, etwa an Türen, Beschlägen, Silikonfugen oder Leuchten.'],    ['Koordination weitergehender Facharbeiten','Arbeiten, die eine spezialisierte Fachfirma erfordern, koordinieren wir nach Absprache.']],
   aud:['Private Haus- und Wohnungseigentümer','Verwaltungen und Eigentümerschaften','Mieterinnen und Mieter (in Absprache mit der Verwaltung)'],
   steps:[['Anliegen beschreiben','Was ist defekt, wo befindet es sich? Ein Foto hilft.'],['Einschätzen','Wir melden uns mit Rückfragen oder vereinbaren eine Besichtigung.'],['Offerte oder Termin','Sie erhalten eine Offerte bzw. einen Terminvorschlag.'],['Ausführen','Wir erledigen die Arbeit und hinterlassen den Ort sauber.']],
   faq:[['Kann ich ein Foto mitsenden?','Ja. Im Formular können Sie bis zu fünf Fotos hochladen. Ein Foto der Armatur oder des Spülkastens hilft uns bei der Einschätzung.'],
@@ -191,10 +191,10 @@ var S={
   intro:'Wir räumen Wohnungen, Keller und Nebenräume, entsorgen, was nicht bleiben soll, und bereiten die Räume nach vereinbartem Umfang für die Vermietung oder den Verkauf vor.',
   scope:[['Wohnungen räumen','Teil- oder Kompletträumung nach Absprache.'],
    ['Keller, Estrich und Nebenräume','Räumung von Kellerabteilen, Estrich, Garage und weiteren Nebenräumen.'],
-   ['Entsorgung','Abtransport und fachgerechte Entsorgung des Räumguts.'],
+   ['Entsorgung','Abtransport mit eigenen Kipperfahrzeugen und fachgerechte Entsorgung des Räumguts.'],
    ['Grundreinigung','Gründliche Reinigung nach der Räumung.'],
    ['Kleinere Instandsetzungen','Kleinere Arbeiten, damit die Räume wieder einen gepflegten Eindruck machen.'],
-   ['Vorbereitung für Vermietung oder Verkauf','Wir koordinieren die vereinbarten Aufbereitungsarbeiten, damit das Objekt bereit für Besichtigungen und Fotos ist.']],
+   ['Renovationen','Kleinere Renovationsarbeiten führen wir selbst aus; grössere koordinieren wir nach Absprache mit geeigneten Fachbetrieben.'],    ['Vorbereitung für Vermietung oder Verkauf','Wir koordinieren die vereinbarten Aufbereitungsarbeiten, damit das Objekt bereit für Besichtigungen und Fotos ist.']],
   aud:['Eigentümer vor Verkauf oder Neuvermietung','Verwaltungen bei Mieterwechsel','Erben und Angehörige','Mieterinnen und Mieter beim Auszug'],
   steps:[['Räume beschreiben','Welche Räume, ungefährer Umfang, Fotos.'],['Besichtigen','Bei grösseren Räumungen vor Ort.'],['Offerte erhalten','Räumung, Entsorgung und Aufbereitung im Überblick.'],['Ausführen','Räumen, entsorgen, reinigen, bereit machen.']],
   faq:[['Können Sie nach der Räumung auch reinigen?','Ja. Räumung, Entsorgung und Grundreinigung lassen sich in einem Auftrag kombinieren.'],
@@ -622,6 +622,14 @@ function radios(name,list,type,cls){return '<div class="opts'+(cls?' '+cls:'')+'
 function fld(id,label,input,cls,hint){return '<div class="f '+(cls||'')+'"><label for="'+id+'">'+label+'</label>'+(hint?'<span class="hint" id="'+id+'_h" style="margin:0">'+hint+'</span>':'')+input+'<span class="err" id="'+id+'_e" aria-live="polite"></span></div>';}
 function txt(id,type,attrs){return '<input type="'+(type||'text')+'" id="'+id+'" name="'+id+'" '+(attrs||'')+'>';}
 var OPT=' <small>(optional)</small>';
+/* Projektkonfigurator: optionale Angaben zum Objekt. Sie werden der Beschreibung vorangestellt (Wix-Formular unverändert). */
+var OBJ=[['','Bitte wählen'],['wohnung','Wohnung'],['efh','Einfamilienhaus'],['mfh','Mehrfamilienhaus'],['gewerbe','Gewerbe oder Büro'],['aussen','Garten oder Aussenanlage'],['andere','Anderes']];
+var INTV=[['','Bitte wählen'],['woechentlich','Wöchentlich'],['zweiwoechentlich','Alle zwei Wochen'],['monatlich','Monatlich'],['saisonal','Saisonal / nach Absprache']];
+function sel(id,list){return '<select id="'+id+'" name="'+id+'">'+list.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>';}).join('')+'</select>';}
+function lbl(list,v){var o=list.filter(function(x){return x[0]===v&&v;})[0];return o?o[1]:'';}
+function objLines(){var L=[],o=lbl(OBJ,val('objektart')),g=val('groesse'),i=val('auftrag')==='laufend'?lbl(INTV,val('intervall')):'',t=val('termin');
+  if(o)L.push('Objektart: '+o);if(g)L.push('Grösse: '+g);if(i)L.push('Intervall: '+i);if(t)L.push('Wunschtermin: '+t);return L;}
+function fullText(){var L=objLines();return (L.length?'['+L.join(' · ')+']\n':'')+val('beschreibung');}
 function buildForm(){
   var h='<form id="qf" class="form" novalidate aria-labelledby="qfTitle"><h2 class="sr" id="qfTitle">Offertanfrage</h2>';
   if(!FORM_EP()&&!WIXF())h+='<div class="demo-flag" role="note" style="margin-bottom:18px"><b>Vorschau – Formular nicht verbunden</b><span>Eingaben werden geprüft, aber nicht gesendet und nicht gespeichert.</span></div>';
@@ -632,6 +640,10 @@ function buildForm(){
   h+='<fieldset style="margin:0"><legend class="lbl" style="font-size:.95rem">Einmaliger Auftrag oder regelmässige Betreuung?'+OPT+'</legend>'+radios('auftrag',[['einzel','Einmalig'],['laufend','Regelmässig']],'radio','seg')+'</fieldset></div>';
   h+='<div class="fgroup"><h3><span>02</span>Ihr Objekt</h3><div class="fields">';
   h+=fld('ort','Ort oder Postleitzahl',txt('ort','text','autocomplete="address-level2" placeholder="z. B. Baden oder 5400"'),'');
+  h+=fld('objektart','Objektart'+OPT,sel('objektart',OBJ),'s3');
+  h+=fld('groesse','Grösse'+OPT,txt('groesse','text','placeholder="z. B. 4,5 Zimmer oder 400 m²"'),'s3');
+  h+='<div class="f s3" id="f_intervall" hidden><label for="intervall">Intervall'+OPT+'</label>'+sel('intervall',INTV)+'</div>';
+  h+=fld('termin','Wunschtermin'+OPT,txt('termin','text','placeholder="z. B. ab März oder Ende Monat"'),'s3');
   h+=fld('beschreibung','Beschreibung','<textarea id="beschreibung" name="beschreibung" aria-describedby="beschreibung_h beschreibung_e"></textarea>','','Worum geht es? Bei Sanitär: Was ist defekt und wo? Verwaltungen können mehrere Objekte auflisten.');
   if(WIXF())h+='<div class="f"><span class="lbl">Fotos'+OPT+'</span><p class="hint" style="margin:0">Fotos können Sie nach unserer Antwort per E-Mail an info.immoready@gmail.com senden.</p></div>';
   else h+='<div class="f"><span class="lbl" id="fotoLbl">Fotos'+OPT+'</span><div class="upload" id="drop"><span class="muted" style="font-size:.92rem">Bis zu 5 Bilder (JPG, PNG, HEIC), je max. 10 MB.</span><label class="btn ghost sm" for="fotos" style="cursor:pointer">Fotos auswählen</label><input type="file" id="fotos" name="fotos" accept="image/*" multiple class="sr" aria-labelledby="fotoLbl"><ul class="files" id="fileList"></ul></div><span class="err" id="fotos_e" aria-live="polite"></span></div>';
@@ -667,7 +679,7 @@ function sendWixForm(c){var b=payload(),sub={leistung:b.leistung,ort:b.ort,besch
 function xerr(code,msg){var e=new Error(msg||code);e.code=code;return e;}
 function fetchT(url,opt,ms){return new Promise(function(res,rej){var done=false,t=setTimeout(function(){if(!done){done=true;rej(xerr('timeout'));}},ms);
   fetch(url,opt).then(function(r){if(!done){done=true;clearTimeout(t);res(r);}},function(){if(!done){done=true;clearTimeout(t);rej(xerr('network'));}});});}
-function payload(){return {version:1,quelle:'website',leistung:val('leistung'),auftrag:val('auftrag')||'',ort:val('ort'),beschreibung:val('beschreibung'),name:val('name'),email:val('email'),tel:val('tel')};}
+function payload(){return {version:1,quelle:'website',leistung:val('leistung'),auftrag:val('auftrag')||'',ort:val('ort'),beschreibung:fullText(),objekt:{art:val('objektart'),groesse:val('groesse'),intervall:val('auftrag')==='laufend'?val('intervall'):'',termin:val('termin')},name:val('name'),email:val('email'),tel:val('tel')};}
 function sendQuote(ep){
   /* 1. Fotos einzeln hochladen (Upload-Adresse vom Server, kein Schlüssel im Browser), 2. Anfrage übermitteln */
   var refs=[],chain=Promise.resolve();
@@ -710,11 +722,11 @@ function addFiles(list){var msgs=[];Array.prototype.forEach.call(list,function(f
   files.push(f);});$('fotos_e').textContent=msgs.join(' ');renderFiles();}
 function summary(){var l=LEIST.filter(function(x){return x[0]===val('leistung');})[0];
   var L=['Leistung: '+(l?l[1]:'–')];if(val('auftrag'))L.push('Art: '+(val('auftrag')==='laufend'?'Regelmässige Betreuung':'Einmaliger Auftrag'));
-  L.push('Ort: '+val('ort'),'Beschreibung: '+val('beschreibung'),'Fotos: '+(files.length?files.map(function(f){return f.name;}).join(', '):'keine'),'—','Name: '+val('name'));
+  L.push('Ort: '+val('ort'));L=L.concat(objLines());L.push('Beschreibung: '+val('beschreibung'),'Fotos: '+(files.length?files.map(function(f){return f.name;}).join(', '):'keine'),'—','Name: '+val('name'));
   L.push('E-Mail: '+val('email'));if(val('tel'))L.push('Telefon: '+val('tel'));
   return L.join('\n');}
 function wireForm(){var f=$('qf');
-  f.addEventListener('change',function(e){if(e.target.name&&$(e.target.name+'_e'))setErr(e.target.name,'');});
+  f.addEventListener('change',function(e){if(e.target.name==='auftrag'){var iv=$('f_intervall');if(iv)iv.hidden=val('auftrag')!=='laufend';}if(e.target.name&&$(e.target.name+'_e'))setErr(e.target.name,'');});
   f.addEventListener('input',function(e){var id=e.target.id;if($(id+'_e')&&$(id+'_e').textContent)setErr(id,'');});
   $('errsum').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var id=a.dataset.f;var el=$(id)||f.querySelector('input[name="'+id+'"]');if(el)el.focus();});
   if($('fotos')){
