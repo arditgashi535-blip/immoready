@@ -1,94 +1,86 @@
 # IMMOREADY – Cinematic Final Production · Bericht
 
-Stand 27.11.2026 · Zweig `cinematic-2026-11` · **nicht veröffentlicht** (Live-Seite unverändert, Stand 09.11.2026).
-Keine Wix-Änderung, keine Generierung, keine externen Nachrichten, 0 Credits verbraucht.
+Stand 28.11.2026 · Zweig `cinematic-2026-11` · **nicht veröffentlicht** (Live-Seite unverändert, Stand 09.11.2026).
+Keine Wix-Änderung, keine externen Nachrichten, keine Käufe, 0 Higgsfield-Credits verbraucht.
 
-## Ampel (Leitfaden «ReadyStudio Website-Prüfung»): NICHT BEREIT
+## Ampel (Leitfaden «ReadyStudio Website-Prüfung»): BEREIT ZUR ABNAHME – nicht freigegeben
 
-Technik, Struktur und Tests sind abgeschlossen. **Die visuelle Produktion ist nicht abgeschlossen:** 0 Higgsfield-Assets.
-Das Mehrfamilienhaus ist weiterhin das 3D-Rendering, 16 Bildflächen sind offen (`docs/cinematic/BILDER.md`).
+Alle alten Fotos sind ersetzt, das Gebäude ist beim Öffnen betretbar, alle Tests bestehen. Offen sind nur Punkte, die Ihre
+Entscheidung oder Ihr Gerät brauchen (siehe unten). **Wichtig und ehrlich:** Die Bilder stammen aus **Canva (KI)**, nicht aus
+Higgsfield – Higgsfield liess sich von hier aus weiterhin nicht bedienen. **Videos wurden nicht erzeugt.**
 
-## Abnahmekriterien (Auftrag Punkt 15)
+## Was am 28.11.2026 gemacht wurde
+
+| Bereich | Ergebnis |
+|---|---|
+| Alte Fotos | Alle 7 früheren Canva-Bilder aus dem Quelltext entfernt (`src/p3a.html` von 1,1 MB auf 54 KB). Kein altes Bild wird mehr verwendet |
+| Neue Bilder | 14 Bilder mit Canva (KI) erzeugt, alle vom selben Mehrfamilienhaus abgeleitet: 7 Bereiche des Rundgangs + Armatur, Wohnung «vorher», Renovation, Luftbild, Strassenansicht, Arbeitsmaterial. Originale: `docs/cinematic/canva/`, Liste: `docs/cinematic/BILDER.md` (21 Flächen, 0 offen) |
+| Einstieg | Beim Öffnen sieht man das fotorealistische Haus statt des 3D-Renderings. «Gebäude betreten» zoomt auf den Eingang |
+| Effekte | Hineinzoomen auf den angeklickten Punkt · Tür öffnet sich (Eingang → Halle) · Seitenschritt (Garten, Bad) · Abstieg (Technikraum) · Herauszoomen beim Zurückgehen · ruhige Kamerabewegung auf jedem Bild. Alles programmiert, kein Video, jederzeit durch die nächste Eingabe ablösbar; bei «Bewegung reduzieren» ruhig |
+| 7 Bereiche | Gebäude → Garten → Eingang → Eingangshalle/Treppenhaus → Wohnung → Bad → Technikraum, mit Punkten im Bild, Vor/Zurück, direkter Raumwahl, Wischen auf dem Handy |
+| Leistungsseiten | Jede der 8 Leistungen hat ein neues Bild. Technikraum: Bild statt Schema-Zeichnung. Aufbereitung: Vorher-Nachher-Regler aus zwei deckungsgleichen Bildern derselben Wohnung. Sanitär: Tropfen fällt an der neuen Armatur |
+| Kennzeichnung | Jedes Bild trägt «Symbolbild (KI)», der Rundgang «Illustrative KI-Visualisierung · kein Referenzobjekt», der Vergleich «kein Kundenergebnis». Bildnachweis im Impressum nennt Canva (KI) |
+
+## Abnahmekriterien
 
 | Kriterium | Stand |
 |---|---|
-| Mehrfamilienhaus fotorealistisch | **OFFEN** – braucht Higgsfield-Bilder |
-| Direkter Einstieg in die Immobilienwelt | erfüllt (Gebäude = erster Bildschirm, vorgegebene Texte und Buttons) |
-| Alle Gebäudebereiche erreichbar | technisch erfüllt und mit Prüfbildern getestet (7 Bereiche); öffentlich sichtbar erst mit den Medien – bis dahin 3D mit 6 Stationen |
-| Echter Technikraum als Szene | **OFFEN** – Szene, Navigation und Video-Einbindung fertig, Bild/Video fehlt |
-| Wasserhahn tropft realistisch (Video) | **OFFEN** – Einbindung fertig (kein doppelter Tropfen, «Nach der Reparatur» = zweites Bild); bis dahin programmierte Animation |
-| Alte Dienstleistungsbilder ersetzt | **OFFEN** – 7 Canva-Flächen noch in Verwendung; Austausch erfolgt automatisch über `assets/photos/<id>.jpg` |
-| Mobile Navigation einfach | erfüllt (Bild oben, beide Buttons ohne Scrollen bei 390×844 und 360×640, Stationsleiste, Wischen im Medienrundgang) |
-| ReadyStudio als Partner | erfüllt (nur tatsächlich verfügbare Leistungen) |
-| Verwaltungsbereich vertriebsorientiert | erfüllt (3 Konzepte, eigenes Anfrageformular) |
-| Alle relevanten Tests bestanden | erfüllt bis auf 1 vorbestehende Prüfung und 1 übersprungene (siehe Tests) |
-| Release-Dateien auf einem Stand | erfüllt (`tools/release-check.py`) |
+| Mehrfamilienhaus fotorealistisch | erfüllt – mit Canva-KI-Bildern (nicht Higgsfield) |
+| Direkter Einstieg in die Immobilienwelt | erfüllt |
+| Alle Gebäudebereiche erreichbar | erfüllt (7 Bereiche, geprüft) |
+| Echter Technikraum als Szene | erfüllt (Bild) |
+| Wasserhahn tropft realistisch (Video) | **teilweise** – neue Armatur mit programmiertem Tropfen; kein Video |
+| Alte Dienstleistungsbilder ersetzt | erfüllt |
+| Übergänge als Video | **nicht umgesetzt** – programmierte Effekte (Videos würden das Canva-Monatslimit belasten; keine Freigabe) |
+| Mobile Navigation einfach | erfüllt (390 px geprüft; echtes Gerät noch offen) |
+| Alle relevanten Tests bestanden | erfüllt bis auf 1 vorbestehende Prüfung (siehe Tests) |
+| Release-Dateien auf einem Stand | erfüllt (`tools/release-check.py`: 75 Dateien, 8 Seiten) |
 
-## Higgsfield-Blocker
-
-Geprüft in der verlangten Reihenfolge – Details in `docs/HIGGSFIELD-PRODUKTION.md`:
-1. **Konnektor:** nur lesend (Modelle, Guthaben 10 Credits/ultra, 0 Generierungen). Kein Generierungswerkzeug.
-2. **Offizielle Schnittstelle:** Higgsfield-Adressen aus dieser Umgebung nicht erreichbar.
-3. **Claude in Chrome (gewählt):** Ihr Computer «Ardit» ist sichtbar, bietet seine Ordner (auch den neu angelegten
-   «ImmoReady-Higgsfield») Cloud-Sitzungen aber nicht an; Ursache nennt der Computer nicht (üblich: App-Version).
-4. **Manuell:** vorbereitet – `docs/higgsfield-paket/` (7 Referenzbilder, 32 Aufträge mit Modell, Einstellungen, Prompt, Zieldatei).
-
-Nächster Schritt: Auftrag 01 (Aussenansicht) in Higgsfield starten – selbst oder in einer Claude-Sitzung auf Ihrem Computer.
-Die Dateien schalten Medienrundgang, Videos und Bilder beim nächsten Build automatisch ein.
-
-## Umgesetzt in diesem Durchgang
-
-| Bereich (Verantwortung) | Ergebnis |
-|---|---|
-| Release (F) | Veralteter `dist-release/cdn/` entfernt (Live-Stand 09.11. in `docs/rollback/live-2026-11-09/`). `tools/release-check.py` prüft Startseite, 7 Leistungsseiten, Sitemap, Verweise, gestrichene Inhalte und schreibt ein Manifest. Freigabe je Release (`rise.json → release`): `rise.py --launch` meldet «nicht freigegeben», `cdn-release.py` bricht ab; der Kandidat bleibt baubar |
-| Einstieg (A, C) | «Professionelle Liegenschaftsbetreuung» · Titel · «Entdecken Sie unsere Dienstleistungen direkt im Gebäude.» · «Gebäude betreten» / «Für Verwaltungen». Text kompakt unten links, Demo-/Detail-/Licht-Schalter öffentlich ausgeblendet |
-| Medienrundgang (C) | `src/tour/tour-media.js`, `rise.json → tour.media`: 7 Bereiche (Aussen, Garten, Eingang, Treppenhaus, Wohnung, Bad, Technikraum), Übergangsvideos (überspringbar: Knopf, Klick, Esc), Hotspots, Vor/Zurück, Raumwahl, Tastatur, Wischen, Ladehinweis erst nach 0,4 s, ohne Video bzw. bei «Bewegung reduzieren» Überblendung. Aktiv, sobald alle Szenenbilder vorliegen; sonst 3D |
-| Leistungsmedien (C) | Video-Einbindung Wasserhahn und Technikraum (`assets/media/`), Higgsfield-Bilder ersetzen Canva-Bilder (`assets/photos/`), Kennzeichnung «Symbolbild (KI)» / «Symbolvideo (KI)» bleibt |
-| Verwaltungen (D, C) | Anfrageformular: Anliegen, Anzahl Liegenschaften, Wohneinheiten, Standort, Leistungen, Intervall, Beginn, Kontakt – Pflicht nur Standort, Name, E-Mail. Wix-kompatibel, ReadyOS liest die Angaben. **Kein Dokumenten-Upload** (Wix-Gratisplan) → Hinweis auf E-Mail. Keine Preise, keine Stundensätze |
-| ReadyStudio | Liste auf vier tatsächlich verfügbare Leistungen gekürzt; Aussagen zu «automatisierten Abläufen» und «Auftragsverwaltung» entfernt; ReadyOS nicht erwähnt |
-| Fehlerbehebungen | Video-Pause (ein einzelner Clip wurde > 1600 px hoch; Zustand jetzt aus dem Video), Hotspots waren vom Textbereich verdeckt, Umbruch «Verwaltungen» bei 320 px, Kontrast der neuen Footer-Links |
-
-## Tests (Gesamtlauf nach dem Umbau, jede Datei einzeln)
+## Tests (Gesamtlauf 28.11.2026, `npm test` = `tests/run-all.sh`)
 
 | Prüfung | Ergebnis |
 |---|---|
-| test_rise | 39/39 |
-| t7 · t9 · t11 · t12 · t13 · t14 · t15 | 68/68 · 18/18 · 38/38 · 14/14 · 24/24 · 28/28 · 10/10 |
-| t16 · t17 · t18 | 19/19 · 18/18 · 17/17 |
-| t19 | 81/82 – «Geometrie nicht pauschal erhöht» (502 386 Eckpunkte, Grenze aus V17); **vorbestehend**, Geometrie wurde in früheren Aufträgen bewusst erweitert, nicht verändert |
-| t20 | 42/42, 1 übersprungen (Stationsbilder-Vergleich braucht Git-Tag `v17-ausgang`, in dieser Kopie nicht vorhanden) |
-| t21 · t22 · t23 · t24 · t25 | 21/21 · 20/20 · 25/25 · 31/31 · 25/25 |
-| t26 Videos | **18/18** (beide Pause-Prüfungen behoben) |
-| t27 · t28 · t29 | 23/23 · 51/51 · 47/47 |
-| t31 Formular (neu: Verwaltungsformular) · t32 ReadyOS · t33 Leistungsseiten | 17/17 · 16/16 · 48/48 |
-| t35 Medienrundgang (neu, echtes Abspielen/Überspringen im Browser, Prüfbilder) | 25/25 |
-| Release-Prüfung | bestanden (60 Dateien, 8 Seiten) |
-| Lighthouse mobil (lokal, Brotli) Startseite | Performance 94–98 · Barrierefreiheit 100 · Best Practices 100 · SEO 100 · LCP 1,5–1,8 s · CLS 0 |
-| Lighthouse mobil Leistungsseite | 100 · 100 · 100 · 100 |
+| **t36 Bilder und Effekte (neu)** – echte Bilder im Browser, Hotspots bei 1440×900 und 1280×720 ohne Überschneidung, Effekte, Handy, alle Leistungsseiten, Vorher-Nachher, Tropfen | **26/26** |
+| t35 Bild-Rundgang (Technik mit Prüfbildern und Videos) | 25/25 |
+| test_rise · t7 · t9 · t12 · t13 · t15 | 39/39 · 68/68 · 18/18 · 14/14 · 24/24 · 10/10 |
+| t11 · t14 · t16 · t17 · t18 | 38/38 · 28/28 · 19/19 · 18/18 · 17/17 |
+| t19 | 81/82 – «Geometrie nicht pauschal erhöht» (vorbestehend, 3D-Modell unverändert) |
+| t20 · t21 · t22 · t23 · t24 · t25 · t26 | 42/42 (1 übersprungen, Git-Tag fehlt) · 21/21 · 20/20 · 25/25 · 31/31 · 25/25 · 18/18 |
+| t27 · t28 · t29 · t31 · t32 · t33 | 23/23 · 51/51 · 47/47 · 17/17 · 16/16 · 48/48 |
+| Lighthouse mobil, Startseite (lokal, Brotli) | Performance 97–99 · Barrierefreiheit 100 · Best Practices 100 · SEO 100 · LCP 2,1 s · CLS 0 |
 
-Zwölf Prüfungen in t11, t14, t19, t22–t25 erwarteten den früheren Aufbau und wurden auf die neue Vorgabe umgestellt
-(nicht abgeschwächt). **Nicht geprüft:** Safari, echtes iPhone, echtes Android, echte GPU (hier nicht verfügbar);
-Claude in Chrome und Chrome-DevTools-Konnektor liessen sich in dieser Umgebung nicht starten – verwendet wurden Playwright
-(Chromium) und die Lighthouse-CLI. Live-Werte können abweichen.
+**Einordnung:** Seit heute ist der Bild-Rundgang der Einstieg. Prüfungen, die den 3D-Rundgang oder den früheren Seitenaufbau
+voraussetzen (t7, t9, t11–t14, t16–t22, t24–t29), laufen deshalb gegen eine 3D-Prüffassung derselben Seite (`dist-3d/`); der neue
+Einstieg selbst wird von t35 und t36 geprüft. Zwei Lighthouse-Befunde (Kontrast der Bereichsknöpfe auf dem Handy, Beschriftung
+«Zurück/Weiter») wurden behoben. **Nicht geprüft:** Safari, echtes iPhone, echtes Android. Die Web-Komponente und die
+iFrame-Einbettung für Wix zeigen weiterhin den 3D-Rundgang.
 
-## Eingesetzte Skills und Werkzeuge
+## Grenzen der Bilder (bitte ansehen)
 
-ReadyStudio Website-Prüfung (Kriterien, Ampel) · ImmoReady Offerte und Auftragsprüfung (Angebotslogik Verwaltungen: Monatspauschalen,
-keine Stundensätze, keine Preise) · Higgsfield-Konnektor (lesend) · Wix-Konnektor (lesend: Formularschema) · Artifact (Vorschau,
-ReadyStudio-Logo) · Playwright, axe, Lighthouse-CLI · Git. **Nicht eingesetzt:** Figma, Canva, Finance, Gmail, Kalender.
-Subagenten: einer (Abruf der Higgsfield-Dokumentation, gescheitert an der Netzsperre).
+- KI-Bilder: Die sieben Bereiche passen zueinander, sind aber nicht aus einem einzigen Modell gerechnet – Details (z. B. Fensterzahl)
+  können zwischen den Ansichten leicht abweichen. In der Eingangshalle zeigt die Liftanzeige eine unleserliche Ziffer.
+- Die Luftaufnahme ist ein KI-Bild, **keine** eigene Drohnenaufnahme – so gekennzeichnet.
+- Nutzungsbedingungen der Canva-KI-Bilder für die gewerbliche Website bitte bestätigen (`license` ist als «zu prüfen» vermerkt).
 
 ## Offene Punkte und Freigaben
 
-1. Higgsfield-Produktion (32 Aufträge) – Weg siehe oben.
-2. Bestätigen: Leistungsumfang Technik/FM und Renovationen; Hinweis «Unterlagen per E-Mail» statt Upload.
-3. Wix-Formular um neue Leistungsschlüssel erweitern (Änderung am Live-Formular, nur mit Freigabe).
-4. Gerätetest iPhone Safari / Android.
-5. Neue ausdrückliche Veröffentlichungsfreigabe für «cinematic-2026-11» (`rise.json → release`).
+1. Bilder ansehen und freigeben – oder einzelne neu erzeugen lassen.
+2. Higgsfield: weiterhin kein Zugriff von hier (Konnektor nur lesend, Computer «Ardit» bietet keinen Ordner an). Higgsfield-Dateien
+   mit denselben Namen ersetzen die Canva-Bilder beim nächsten Build automatisch (`docs/higgsfield-paket/`).
+3. Videos (Übergänge, Wasserhahn, Technikraum): nur mit Ihrer Freigabe.
+4. Bestätigen: Leistungsumfang Technik/FM und Renovationen; Hinweis «Unterlagen per E-Mail» statt Upload.
+5. Wix-Formular um neue Leistungsschlüssel erweitern (Änderung am Live-Formular, nur mit Freigabe).
+6. Gerätetest iPhone Safari / Android.
+7. Neue ausdrückliche Veröffentlichungsfreigabe für «cinematic-2026-11» (`rise.json → release`).
+
+## Eingesetzte Werkzeuge
+
+Canva-Konnektor (14 Bildgenerierungen, 14 Export-Designs für die volle Auflösung; ein Sammel-Export ergab dekorierte Seiten und wurde
+verworfen) · Higgsfield-Konnektor (nur lesend) · Playwright, Lighthouse-CLI · Git. Keine Wix-Schreibzugriffe.
 
 ## Lieferung
 
-- Vorschau: `dist/immoready-vorschau.html` (eine Datei) bzw. `dist-release/site/` (Produktionsform, mit kleinem Webserver öffnen).
-- ZIP: `/home/user/immoready/immoready-cinematic-final-2026-11-27.zip`.
-- Bilder: `docs/cinematic/vorher/`, `docs/cinematic/nachher/` (inkl. Verwaltungsformular und Medienrundgang mit Prüfbild).
-- Produktion: `docs/HIGGSFIELD-PRODUKTION.md`, `docs/higgsfield-paket/`, `docs/cinematic/BILDER.md`.
+- Private Vorschau (Claude-Artefakt, gleiche Adresse wie bisher).
+- ZIP: `/home/user/immoready/immoready-cinematic-canva-2026-11-28.zip`.
+- Bilder: `docs/cinematic/canva-nachher/` (Rundgang Desktop/Handy, Leistungsseiten), Vorher: `docs/cinematic/vorher/`.
+- Frühere Schritte dieses Auftrags (Verwaltungen, ReadyStudio, Release-Trennung): Git-Verlauf und `docs/VEROEFFENTLICHUNG.md`.

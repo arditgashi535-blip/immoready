@@ -323,10 +323,13 @@ def photo_credits(d):
     for v in video_slots(d):
         if v['status'] == 'stock':
             parts.append('Symbolvideo %s: %s, %s (%s).' % (_e(v['title']), _e(v['credit']), _e(v['source']), _e(v['license'])))
-    parts.append('3D-Rundgang: illustrative Visualisierung, eigene Erstellung, kein Referenzobjekt.')
+    if media_files(d):
+        parts.append('Rundgang durch das Gebäude: mit Canva erstellte KI-Bilder (illustrative Visualisierung), kein Referenzobjekt.')
+    else:
+        parts.append('3D-Rundgang: illustrative Visualisierung, eigene Erstellung, kein Referenzobjekt.')
     h = '<p>%s</p>' % ' '.join(parts)
     if ki:
-        h += ('<p class="review-only placeholder-box" style="margin-top:16px">Offen: %d Bildflächen zeigen noch KI-Übergangsbilder (%s). '
+        h += ('<p class="review-only placeholder-box" style="margin-top:16px">Offen: %d Bildflächen zeigen KI-Symbolbilder (%s). '
               'Ersetzen durch eigene oder nachweislich lizenzierte Fotos (rise.json → assets.photos); Nutzungsbedingungen der Canva-Bilder prüfen, solange sie verwendet werden.</p>') % (
             len(ki), ', '.join(x['id'] for x in ki))
     return h
@@ -430,12 +433,18 @@ def seo_head(d):
     if street:
         plz, ort = (place.split(' ', 1) + [''])[:2]
         ld['address'] = {'@type': 'PostalAddress', 'streetAddress': street, 'postalCode': plz, 'addressLocality': ort, 'addressCountry': 'CH'}
+    _mf = media_files(d)   # Bild-Rundgang aktiv → dessen erstes Bild vorladen, sonst das erste Stationsbild des 3D-Rundgangs
+    if _mf:
+        _k = d['tour']['media']['scenes'][0]['key']
+        _first = tuple('assets/tour-media/' + os.path.basename(x) for x in _mf['images'][_k])
+    else:
+        _first = ('assets/tour/station-01-aussen.webp', 'assets/tour/station-01-aussen-hoch.webp')
     tags = ['<link rel="canonical" href="%s">' % _e(url),
             # Startbild früh laden: Verbindung zum Auslieferungsnetz vorab öffnen, Bild mit Handy-Variante vorladen
             '<link rel="preconnect" href="https://cdn.jsdelivr.net">',
             # Einstieg = erstes Stationsbild des Gebäudes (quer bzw. hoch), sofort sichtbar, 3D lädt erst danach
-            '<link rel="preload" as="image" href="assets/tour/station-01-aussen.webp" media="(min-width:701px)" fetchpriority="high">',
-            '<link rel="preload" as="image" href="assets/tour/station-01-aussen-hoch.webp" media="(max-width:700px)" fetchpriority="high">',
+            '<link rel="preload" as="image" href="%s" media="(min-width:701px)" fetchpriority="high">' % _first[0],
+            '<link rel="preload" as="image" href="%s" media="(max-width:700px)" fetchpriority="high">' % _first[1],
             '<meta property="og:type" content="website">', '<meta property="og:locale" content="de_CH">',
             '<meta property="og:site_name" content="ImmoReady">',
             '<meta property="og:title" content="%s">' % _e(title), '<meta property="og:description" content="%s">' % _e(desc),
@@ -600,8 +609,8 @@ def media_markup(d, img_src, vid_src):
     out = ['<section class="mt" id="reise" aria-labelledby="h-hero" data-i="0" data-v="%s">' % _e(_j.dumps(vid_src, separators=(',', ':'))),
            '<div class="mt-stage">']
     for i, x in enumerate(sc):
-        out.append('<picture class="mt-pic%s" data-k="%s"><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative KI-Visualisierung)" width="1600" height="1000" decoding="async"%s></picture>'
-                   % (' on' if i == 0 else '', x['key'], img_src(x['key'], True), img_src(x['key'], False), _e(x['alt']),
+        out.append('<picture class="mt-pic%s" data-k="%s" data-fx="%s"><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative KI-Visualisierung)" width="1920" height="1080" decoding="async"%s></picture>'
+                   % (' on' if i == 0 else '', x['key'], x.get('fx', 'zoom'), img_src(x['key'], True), img_src(x['key'], False), _e(x['alt']),
                       ' fetchpriority="high"' if i == 0 else ' loading="lazy"'))
     out.append('<video class="mt-video" muted playsinline preload="none" hidden aria-hidden="true" tabindex="-1"></video>')
     for i, x in enumerate(sc):
@@ -629,8 +638,8 @@ def media_markup(d, img_src, vid_src):
     out.append('</div>')
     nav = ''.join('<li><button type="button" data-go="%d"%s>%s</button></li>' % (i, ' class="on" aria-current="step"' if i == 0 else '', _e(x['nav'])) for i, x in enumerate(sc))
     out.append('<nav class="mt-nav" aria-label="Bereiche des Gebäudes"><ol>%s</ol></nav>' % nav)
-    out.append('<div class="mt-steps" role="group" aria-label="Rundgang steuern"><button type="button" class="mt-stepb" data-step="-1" aria-label="Vorheriger Bereich" disabled>← Zurück</button>'
-               '<button type="button" class="mt-stepb" data-step="1" aria-label="Nächster Bereich">Weiter →</button>'
+    out.append('<div class="mt-steps" role="group" aria-label="Rundgang steuern"><button type="button" class="mt-stepb" data-step="-1" aria-label="Zurück – vorheriger Bereich" disabled>← Zurück</button>'
+               '<button type="button" class="mt-stepb" data-step="1" aria-label="Weiter – nächster Bereich">Weiter →</button>'
                '<a href="#leistungswelt" class="mt-skip">Rundgang überspringen %s</a></div>' % a)
     out.append('</div></section>')
     return '\n'.join(out)

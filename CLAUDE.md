@@ -77,7 +77,7 @@ sperren, `build.py --release` baut nur den Kandidaten). `dist-release/cdn/` ist 
 `docs/rollback/live-2026-11-09/`); Konsistenz: `python3 tools/release-check.py`. **Medienrundgang** `src/tour/tour-media.js` +
 `rise.json → tour.media` (`media_files`, `media_markup`): ersetzt den 3D-Rundgang, sobald zu allen 7 Szenen
 `assets/tour-media/<key>.jpg` und `-hoch.jpg` vorliegen (Übergänge `<von>-<nach>.mp4`); `IR_MEDIA`/`IR_NO_MEDIA`/`IR_LIVEMEDIA` für Tests.
-Videos der Leistungen: `assets/media/sanitaer|technik.mp4` (`LIVEV`). Higgsfield-Bilder: `assets/photos/<id>.jpg` + `source` «Higgsfield …».
+Videos der Leistungen: `assets/media/sanitaer|technik.mp4` (`LIVEV`). Bilder: `assets/photos/<id>.jpg` (seit 28.11.2026 Canva-KI, siehe «Bildproduktion»).
 Verwaltungsformular `buildVw()` in `p3c` (`#verwaltungsanfrage`). Stand der Bilder: `python3 tools/bild-inventar.py`;
 Produktionspaket: `python3 tools/higgsfield-paket.py`. Prüfung: t35.
 
@@ -127,6 +127,19 @@ Projektkonfigurator im Formular (Objektart, Grösse, Intervall, Wunschtermin) al
 liest sie als `anfrage.objekt`. SEO-Seiten je Region und Kernleistung: `tools/seo-pages.py` (Release) → 6 HTML + `sitemap-seiten.xml`.
 Google Fonts in der Release-Fassung nicht blockierend. Prüfungen: `npm run test:release` (t31, t32, t33). Doku: `docs/DESIGN.md`,
 `docs/HIGGSFIELD-PROMPTS.md` (nichts generiert), `docs/KUNDENPROZESS.md`, Bericht `IMMOREADY_REPORT.md`.
+
+**Bildproduktion (28.11.2026):** Alle Bildflächen und die 7 Szenen des Rundgangs sind **mit Canva (KI) neu erzeugt** – nicht mit
+Higgsfield (Konnektor nur lesend; nie als Higgsfield ausgeben). Die früher in `src/p3a.html` eingebetteten Canva-Bilder sind entfernt
+(`var PH={}`); jede Fläche braucht `assets/photos/<id>.jpg` (`build.py → photos()` bricht sonst ab), Herkunft und Canva-Medien-ID in
+`rise.json → assets.photos`. Neue Flächen: `renovation`, `technik`, `vorher` (Vorher-Nachher-Regler: `vorher` + `reinigung`, deckungsgleich).
+Der Bild-Rundgang (`assets/tour-media/<key>.jpg` 1920×1080 + `-hoch.jpg` 960×864, Zuschnitt 10:9) ist damit der Einstieg der Seite.
+**Betreten ohne Video:** `scenes[].fx` (zoom|door|pan|down, rückwärts `back`) – `enter()` in `tour-media.js`, Klassen `fx-leave/fx-enter`,
+Ursprung = Hotspot (`--ox/--oy`), ruhige Kamerabewegung `mtDrift`; bei «Bewegung reduzieren» nichts davon. Hotspots so setzen, dass sie
+bei 1440×900 und 1280×720 weder Text noch Navigation berühren (t36 prüft das). Tropfen: `SP`/`FL`/`K` in `dripSetup` gehören zum Bild
+`sanitaer` (1920×1080) – bei Bildwechsel neu messen. Volle Auflösung aus Canva: je Bild ein eigenes Design (`create-design` mit einer
+Referenz, 16:9) → `export-design` JPG 1920; mehrere Bilder in einem Design ergeben dekorierte Seiten (unbrauchbar).
+**Tests:** `npm test` = `tests/run-all.sh`: `dist/` (Bild-Rundgang: t36, t35, …) und `dist-3d/` (`IR_NO_MEDIA=1`, Variable `IR_3D`) für alle
+Prüfungen des 3D-Rundgangs bzw. des früheren Seitenaufbaus. Die Komponente `<immoready-tour>` und die iFrame-Einbettung bleiben 3D.
 
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
 `tools/rise.py`). Firmen-/Kontaktdaten, Leistungsschlüssel, Stationen und Texte, Kameraroute, Türen,

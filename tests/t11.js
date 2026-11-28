@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const url='file://'+require('path').resolve(__dirname,'../dist/immoready-vorschau.html');const log=[];const ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m);
+const url='file://'+(process.env.IR_3D || require('path').resolve(__dirname,'../dist/immoready-vorschau.html'));const log=[];const ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m);
 let p=await b.newPage({viewport:{width:1440,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{window.__rafN=0;const r=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>{window.__rafN++;return r(f)};});
 await p.goto(url);await p.waitForFunction(()=>{const i=document.querySelector('.jr-still.on');return i&&i.complete&&i.naturalWidth>0},null,{timeout:3000}).catch(()=>{});

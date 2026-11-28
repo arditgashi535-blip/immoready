@@ -86,13 +86,14 @@ e2 = validate(rf)
 results.append(('PASS ' if e1 and e2 else 'FAIL ') + 'Referenzen: KI-Bild und fehlende Kundenfreigabe werden abgelehnt')
 
 # Gebaute Seite enthält genau die Konfiguration aus rise.json
-page = open(os.path.join(ROOT, 'dist/immoready-vorschau.html'), encoding='utf-8').read()
+D3 = os.path.dirname(os.environ['IR_3D']) if os.environ.get('IR_3D') else os.path.join(ROOT, 'dist')   # 3D-Prüffassung (IR_NO_MEDIA=1)
+page = open(os.path.join(D3, 'immoready-vorschau.html'), encoding='utf-8').read()
 m = re.search(r'window\.IR_RISE=(\{.*?\});</script>', page)
 exp = json.loads(json.dumps(tour_config(base)))
 exp['forms'] = None  # Vorschau: Formular im Demo-Modus, nur die Release-Fassung sendet an Wix Forms
 same = m is not None and json.loads(m.group(1)) == exp
 results.append(('PASS ' if same else 'FAIL ') + 'gebaute Seite verwendet exakt die Tour-Konfiguration aus rise.json')
-comp = open(os.path.join(ROOT, 'dist/component/immoready-tour.js'), encoding='utf-8').read()
+comp = open(os.path.join(D3, 'component/immoready-tour.js'), encoding='utf-8').read()
 results.append(('PASS ' if ('"hold":%s' % json.dumps(base['tour']['stations'][4]['hold'])) in comp and 'Gartenunterhalt anfragen' in comp else 'FAIL ') + 'Komponente enthält Stationen und Texte aus rise.json')
 st = base['tour']['stations']
 ok_txt = all(s_['title'].split('. ')[0] in page for s_ in st) and 'data-choice="aufbereitung"' in page and 'data-contact' in page

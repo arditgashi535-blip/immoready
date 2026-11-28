@@ -14,7 +14,7 @@
 // Aufruf: node tests/t29-buehne.js
 const { chromium } = require('playwright');
 const path = require('path');
-const url = 'file://' + path.resolve(__dirname, '../dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.resolve(__dirname, '../dist/immoready-vorschau.html'));
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 const WT = [[3.08, 1.36, 0.49], [3.55, 1.36, 0.49], [3.55, 1.36, 1.11], [3.08, 1.36, 1.11], [3.13, 1.56, 0.8], [3.55, 1.21, 0.49], [3.55, 1.21, 1.11], [3.512, 1.05, 0.8]];

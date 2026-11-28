@@ -9,7 +9,7 @@
 // Aufruf: node tests/t22-mobil.js
 const { chromium } = require('playwright');
 const path = require('path');
-const url = 'file://' + path.resolve(__dirname, '..', 'dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.resolve(__dirname, '..', 'dist/immoready-vorschau.html'));
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 const ROUTES = ['start', 'leistungen', 'hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf', 'verwaltungen', 'ueber', 'kontakt', 'offerte', 'impressum', 'datenschutz'];
 const mob = (w, h) => ({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });

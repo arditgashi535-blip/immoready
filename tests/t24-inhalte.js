@@ -11,7 +11,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-const url = 'file://' + path.join(ROOT, 'dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.join(ROOT, 'dist/immoready-vorschau.html'));
 const RISE = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 const ROUTES = ['start', 'leistungen', 'hauswartung', 'technik', 'sanitaer', 'renovation', 'gartenunterhalt', 'aufbereitung', 'fotografie', 'verkauf', 'verwaltungen', 'ueber', 'kontakt', 'offerte', 'impressum', 'datenschutz'];
@@ -22,7 +22,8 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
 (async () => {
   /* 1 WSF: Quelle und Builds */
   ok(!JSON.stringify(RISE.firm).includes('WSF') && RISE.firm.qualifications.join() === 'Fachmann Betriebsunterhalt EFZ', 'rise.json: nur «Fachmann Betriebsunterhalt EFZ»');
-  const builds = ['dist/immoready-vorschau.html', 'dist/site/index.html', 'dist/site/site.js', 'dist/component/immoready-tour.js'];
+  const D3 = process.env.IR_3D ? path.relative(ROOT, path.dirname(process.env.IR_3D)) : 'dist';
+  const builds = ['immoready-vorschau.html', 'site/index.html', 'site/site.js', 'component/immoready-tour.js'].map(x => D3 + '/' + x);
   const wsf = builds.filter(f => /WSF|Facility Services Specialist/.test(plain(f)));
   ok(wsf.length === 0, 'Builds ohne WSF (Text, Metadaten, Skript)' + (wsf.length ? ': ' + wsf.join(', ') : ''));
   const srcHits = ['src/p1.html', 'src/p2.html', 'src/p3a.html', 'src/p3b.html'].filter(f => /WSF|Facility Services Specialist/.test(plain(f)));

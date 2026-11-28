@@ -1,6 +1,12 @@
 # Higgsfield – Produktionsübersicht «Cinematic Final»
 
-Stand 27.11.2026. **Erzeugte Assets: 0 · verbrauchte Credits: 0.** Die visuelle Produktion ist **nicht abgeschlossen**.
+Stand 28.11.2026. **Mit Higgsfield erzeugte Assets: 0 · verbrauchte Credits: 0.**
+
+> **Nachtrag 28.11.2026:** Higgsfield war weiterhin nicht nutzbar (Konnektor nur lesend, Computer «Ardit» bietet keinen Ordner an).
+> Auf Wunsch des Inhabers («mit Higgsfield mit Canva zusammen») wurden die Bilder deshalb **mit Canva (KI) erzeugt**: 7 Szenen des
+> Rundgangs und 7 weitere Motive (Armatur, Wohnung vorher, Renovation, Luftbild, Strassenansicht, Arbeitsmaterial) – 14 Generierungen,
+> Übersicht `docs/cinematic/BILDER.md`, Originale `docs/cinematic/canva/`. **Videos wurden nicht erzeugt** (keine Freigabe; Übergänge sind
+> programmierte Effekte). Die Aufträge unten bleiben gültig: Higgsfield-Dateien mit denselben Namen ersetzen die Canva-Bilder beim Build.
 
 ## Blocker und geprüfte Wege
 

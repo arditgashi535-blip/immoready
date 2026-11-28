@@ -12,7 +12,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
-const url = 'file://' + path.join(ROOT, 'dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.join(ROOT, 'dist/immoready-vorschau.html'));
 const RT = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8')).tour;
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 const GPU = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];

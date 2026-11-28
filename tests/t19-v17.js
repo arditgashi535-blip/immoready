@@ -6,7 +6,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
-const url = 'file://' + path.join(ROOT, 'dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.join(ROOT, 'dist/immoready-vorschau.html'));
 const RISE = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
 const ST = RISE.tour.stations, BAD = ST.findIndex(s => s.key === 'bad');
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
@@ -163,7 +163,7 @@ const launch = () => chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executa
   // 5 Produktionsform dist/site/ über HTTP (eigener Server): Seite, Rundgang mit Texturen und Lichtdaten aus Dateien, Smartphone-Bild
   {
     const { spawn } = require('child_process');
-    const srv = spawn('python3', ['-m', 'http.server', '8704', '--bind', '127.0.0.1'], { cwd: path.join(ROOT, 'dist/site'), stdio: 'ignore' });
+    const srv = spawn('python3', ['-m', 'http.server', '8704', '--bind', '127.0.0.1'], { cwd: process.env.IR_3D ? path.join(path.dirname(process.env.IR_3D), 'site') : path.join(ROOT, 'dist/site'), stdio: 'ignore' });
     await new Promise(r => setTimeout(r, 1200));
     try {
       const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); const pe = []; p.on('pageerror', e => pe.push(e.message));

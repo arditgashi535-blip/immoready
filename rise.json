@@ -10,7 +10,7 @@
     "id": "cinematic-2026-11",
     "approved": false,
     "approvedOn": null,
-    "openItems": ["Higgsfield-Medien (fotorealistisches Gebäude, Übergänge, Leistungsbilder) fehlen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
+    "openItems": ["Bilder sind mit Canva (KI) erzeugt, nicht mit Higgsfield – Higgsfield-Produktion und Übergangsvideos weiterhin offen (Zugang fehlt)", "Nutzungsbedingungen der Canva-KI-Bilder für die gewerbliche Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
   },
   "metadata": {
     "project": "ImmoReady Website-Relaunch",
@@ -140,17 +140,176 @@
     "stationStillsPortrait": "assets/tour/station-{nn}-{key}-hoch.webp",
     "stillSizePortrait": [960, 864],
     "photos": {
-      "_note": "Bildflächen der Website. status: ki-symbolbild (Übergang, ersetzen) | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage). Datei unter assets/photos/<id>.jpg; build.py verwendet sie automatisch statt des Übergangsbildes.",
+      "_note": "Bildflächen der Website. status: ki-symbolbild (mit Canva erzeugtes KI-Bild, gekennzeichnet «Symbolbild (KI)») | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage) | fehlt. Datei unter assets/photos/<id>.jpg (Pflicht für jede verwendete Fläche; build.py bricht sonst ab). Die früheren, im Quelltext eingebetteten Canva-Bilder sind entfernt (28.11.2026).",
       "slots": [
-        {"id": "hero", "motive": "Glaubwürdige Schweizer Wohnliegenschaft (Mehrfamilienhaus, Aussenansicht, Tageslicht)", "use": "Bewertung & Vermittlung, Vorschaubild (Open Graph)", "alt": "Gepflegtes Mehrfamilienhaus mit Umgebung", "pos": "50% 50%", "status": "ki-symbolbild", "interim": "hero", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "hauswartung", "motive": "Hauswartung bei der Arbeit (Kontrollrundgang, Treppenhaus oder Technikraum)", "use": "Schwerpunkt Hauswartung", "alt": "Hauswartung im Treppenhaus einer Wohnliegenschaft", "pos": "40% 50%", "status": "ki-symbolbild", "interim": "treppe", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "sanitaer", "motive": "Tatsächliche Sanitärarbeit (Armatur, Siphon oder Spülkasten, Hände mit Werkzeug)", "use": "Sanitärarbeiten (mit animierten Tropfen)", "alt": "Arbeit an einer Waschtischarmatur", "pos": "38% 50%", "status": "ki-symbolbild", "interim": "sanitaer", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "garten", "motive": "Gepflegter Garten einer Wohnliegenschaft (Hecke, Rasen, Weg)", "use": "Gartenunterhalt", "alt": "Gepflegte Hecke und Rasen bei einer Wohnliegenschaft", "pos": "40% 55%", "status": "ki-symbolbild", "interim": "garten", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "reinigung", "motive": "Aufbereitete, leere Wohnung mit Tageslicht (bereit für Vermietung oder Fotos)", "use": "Immobilienaufbereitung", "alt": "Aufbereiteter, heller Wohnraum", "pos": "50% 55%", "status": "ki-symbolbild", "interim": "raum", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "eingang", "motive": "Hauseingang einer Wohnliegenschaft (Briefkästen, Vordach)", "use": "Kleinreparaturen & Renovationen, Leistungsübersicht", "alt": "Gepflegter Hauseingang einer Wohnliegenschaft", "pos": "50% 45%", "status": "ki-symbolbild", "interim": "eingang", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "luft", "motive": "Luftaufnahme einer Wohnliegenschaft (eigene Drohnenaufnahme)", "use": "Immobilienpräsentation", "alt": "Luftaufnahme einer Wohnüberbauung", "pos": "55% 50%", "status": "ki-symbolbild", "interim": "luft", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "karriere", "motive": "Arbeitsmotiv für den Karrierebereich (Werkzeug, Arbeitskleidung, Liegenschaft – ohne erkennbare fremde Personen als Mitarbeitende)", "use": "Karrierebanner", "alt": "Werkzeug und Arbeitsmaterial für den Liegenschaftsunterhalt", "pos": "50% 50%", "status": "ki-symbolbild", "interim": "treppe", "file": "[UNSPECIFIED]", "source": "Canva (KI-generiert)", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED_TO_CHECK]", "credit": "[UNSPECIFIED]"},
-        {"id": "portraet", "motive": "Echtes Porträt von Ardit Gashi bzw. Familienfoto (nur eigenes Foto, kein Stock- oder KI-Bild)", "use": "Familienbetrieb und Ansprechpartner", "alt": "Ardit Gashi, ImmoReady", "pos": "50% 30%", "status": "fehlt", "interim": null, "file": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"}
+        {
+          "id": "hero",
+          "motive": "Schweizer Mehrfamilienhaus von der Strasse (KI-Symbolbild)",
+          "use": "Bewertung & Vermittlung, Vorschaubild (Open Graph)",
+          "alt": "Mehrfamilienhaus mit Balkonen und gepflegter Umgebung",
+          "pos": "55% 50%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKfZcT14",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "hauswartung",
+          "motive": "Eingangshalle mit Lift, Briefkastenanlage und Treppe (KI-Symbolbild)",
+          "use": "Schwerpunkt Hauswartung",
+          "alt": "Helle Eingangshalle mit Lift, Briefkastenanlage und Treppe",
+          "pos": "45% 50%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKUzv6IE",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "sanitaer",
+          "motive": "Waschtischarmatur aus gebürstetem Stahl, Nahaufnahme (KI-Symbolbild)",
+          "use": "Sanitärarbeiten (mit animierten Tropfen)",
+          "alt": "Waschtischarmatur aus gebürstetem Stahl",
+          "pos": "42% 45%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKTONIvQ",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "garten",
+          "motive": "Gartenweg, Rasen und Beete vor dem Mehrfamilienhaus (KI-Symbolbild)",
+          "use": "Gartenunterhalt",
+          "alt": "Gartenweg, Rasen und Beete vor einem Mehrfamilienhaus",
+          "pos": "40% 60%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKaUE2_Y",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "reinigung",
+          "motive": "Aufbereitete Wohnung mit Küche und Parkett (KI-Symbolbild)",
+          "use": "Immobilienaufbereitung",
+          "alt": "Aufbereitete, helle Wohnung mit Küche und Parkett",
+          "pos": "45% 55%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKc3C484",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "eingang",
+          "motive": "Hauseingang mit Vordach und Briefkastenanlage (KI-Symbolbild)",
+          "use": "Leistungsübersicht",
+          "alt": "Hauseingang mit Vordach und Briefkastenanlage",
+          "pos": "50% 45%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKYyIDLQ",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "luft",
+          "motive": "Luftaufnahme einer Wohnüberbauung (KI-Symbolbild, keine eigene Drohnenaufnahme)",
+          "use": "Immobilienpräsentation",
+          "alt": "Luftaufnahme einer Wohnüberbauung mit Mehrfamilienhaus",
+          "pos": "60% 55%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKew8AMM",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "karriere",
+          "motive": "Arbeitsmaterial auf der Ladefläche: Heckenschere, Werkzeugkoffer, Handschuhe, Besen (KI-Symbolbild, ohne Personen)",
+          "use": "Karrierebanner",
+          "alt": "Werkzeug und Arbeitsmaterial auf der Ladefläche eines Fahrzeugs",
+          "pos": "55% 60%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKfUlh88",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "renovation",
+          "motive": "Malerarbeiten: Farbwanne, Roller, Spachtel und Abdeckvlies vor ausgebesserter Wand (KI-Symbolbild)",
+          "use": "Kleinreparaturen & Renovationen",
+          "alt": "Farbwanne, Roller und Spachtel vor einer ausgebesserten Wand",
+          "pos": "45% 60%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKWk6Wdc",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "technik",
+          "motive": "Technikraum mit Wärmeerzeuger, Speicher, Verteiler und Umwälzpumpen (KI-Symbolbild)",
+          "use": "Technischer Gebäudeunterhalt",
+          "alt": "Technikraum mit Wärmeerzeuger, Speicher und Heizungsverteiler",
+          "pos": "60% 50%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKXvN9nM",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "vorher",
+          "motive": "Dieselbe Wohnung vor der Aufbereitung (KI-Symbolbild für den Vergleichsregler, kein Kundenergebnis)",
+          "use": "Immobilienaufbereitung (Vorher-Nachher-Regler)",
+          "alt": "Wohnung vor der Aufbereitung mit Gebrauchsspuren",
+          "pos": "45% 55%",
+          "status": "ki-symbolbild",
+          "file": "[UNSPECIFIED]",
+          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
+          "sourceId": "MAHcKZX7qiY",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "portraet",
+          "motive": "Echtes Porträt von Ardit Gashi bzw. Familienfoto (nur eigenes Foto, kein Stock- oder KI-Bild)",
+          "use": "Familienbetrieb und Ansprechpartner",
+          "alt": "Ardit Gashi, ImmoReady",
+          "pos": "50% 30%",
+          "status": "fehlt",
+          "file": "[UNSPECIFIED]",
+          "source": "[UNSPECIFIED]",
+          "sourceId": "[UNSPECIFIED]",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED]",
+          "credit": "[UNSPECIFIED]"
+        }
       ]
     },
     "videos": {
@@ -373,17 +532,18 @@
       }
     ],
     "media": {
-      "_note": "Medienrundgang (Cinematic Final): fotorealistische Bilder und kurze Übergangsvideos statt 3D. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.jpg (quer, 16:10) und <key>-hoch.jpg (hoch, 10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. Übergänge optional: assets/tour-media/<von>-<nach>.mp4 (+ .webm), stumm, 4–6 s. Hotspots in Prozent des Bildes (x, y; Hochformat xm, ym). Quelle der Medien: Higgsfield (KI) – Kennzeichnung über label.",
+      "_note": "Medienrundgang (Cinematic Final): fotorealistische Bilder und kurze Übergangsvideos statt 3D. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.jpg (quer, 16:9) und <key>-hoch.jpg (hoch, 10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. Übergänge optional: assets/tour-media/<von>-<nach>.mp4 (+ .webm), stumm, 4–6 s. Hotspots in Prozent des Bildes (x, y; Hochformat xm, ym). fx = Effekt beim Betreten der Szene ohne Übergangsvideo (zoom: Hineingehen auf den Hotspot, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg; rückwärts immer Herauszoomen; bei «Bewegung reduzieren» Überblendung). Quelle der Medien: Canva (KI), Stand 28.11.2026; Higgsfield-Medien können dieselben Dateien später ersetzen – Kennzeichnung über label.",
       "dir": "assets/tour-media",
       "label": "Illustrative KI-Visualisierung · kein Referenzobjekt",
       "scenes": [
         {
           "key": "aussen",
+          "fx": "zoom",
           "nav": "Gebäude",
           "kicker": "Professionelle Liegenschaftsbetreuung",
           "title": "Ihre Liegenschaft. Unsere Verantwortung.",
           "text": "Entdecken Sie unsere Dienstleistungen direkt im Gebäude.",
-          "alt": "Mehrfamilienhaus mit Garten in der Aussenansicht",
+          "alt": "Weisses Mehrfamilienhaus mit Balkonen, Garten und Quartierstrasse in der Aussenansicht",
           "ctas": [
             {
               "label": "Gebäude betreten",
@@ -398,18 +558,18 @@
           ],
           "hotspots": [
             {
-              "x": 62,
-              "y": 78,
-              "xm": 55,
-              "ym": 74,
+              "x": 63,
+              "y": 64,
+              "xm": 71,
+              "ym": 64,
               "label": "Eingang",
               "goTo": 2
             },
             {
-              "x": 30,
-              "y": 82,
-              "xm": 25,
-              "ym": 84,
+              "x": 58,
+              "y": 77,
+              "xm": 42,
+              "ym": 66,
               "label": "Garten",
               "goTo": 1
             }
@@ -417,11 +577,12 @@
         },
         {
           "key": "garten",
+          "fx": "pan",
           "nav": "Garten",
           "kicker": "Garten",
           "title": "Ein gepflegter erster Eindruck.",
           "text": "Gartenunterhalt nach Pflegeplan – Rasen, Hecken, Rabatten und Wege.",
-          "alt": "Gartenweg mit Hecken und Beeten vor dem Mehrfamilienhaus",
+          "alt": "Gartenweg mit Rasen, Beeten und Hecke vor dem Mehrfamilienhaus",
           "ctas": [
             {
               "label": "Gartenunterhalt anfragen",
@@ -436,22 +597,31 @@
           ],
           "hotspots": [
             {
-              "x": 50,
-              "y": 60,
-              "xm": 50,
-              "ym": 58,
+              "x": 68,
+              "y": 66,
+              "xm": 14,
+              "ym": 62,
               "label": "Gartenunterhalt",
               "service": "gartenunterhalt"
+            },
+            {
+              "x": 63,
+              "y": 44,
+              "xm": 71,
+              "ym": 46,
+              "label": "Zum Eingang",
+              "goTo": 2
             }
           ]
         },
         {
           "key": "eingang",
+          "fx": "zoom",
           "nav": "Eingang",
           "kicker": "Hauseingang",
           "title": "Willkommen in einer betreuten Liegenschaft.",
           "text": "Hauswartung für Eingang und allgemeine Flächen, abgestimmt auf Ihr Objekt.",
-          "alt": "Hauseingang mit Vordach und Briefkastenanlage",
+          "alt": "Hauseingang mit Vordach, Glastür und Briefkastenanlage",
           "ctas": [
             {
               "label": "Hauswartung anfragen",
@@ -467,10 +637,10 @@
           ],
           "hotspots": [
             {
-              "x": 52,
-              "y": 55,
+              "x": 48,
+              "y": 30,
               "xm": 50,
-              "ym": 52,
+              "ym": 44,
               "label": "Eintreten",
               "goTo": 3
             }
@@ -478,11 +648,12 @@
         },
         {
           "key": "treppenhaus",
+          "fx": "door",
           "nav": "Treppenhaus",
           "kicker": "Treppenhaus",
           "title": "Hauswartung, die den Überblick behält.",
           "text": "Kontrollrundgänge, gepflegte Flächen und dokumentierte Rückmeldungen.",
-          "alt": "Helles Treppenhaus mit Steinstufen und Eichenhandlauf",
+          "alt": "Helle Eingangshalle mit Lift, Briefkastenanlage und Treppe",
           "ctas": [
             {
               "label": "Hauswartung anfragen",
@@ -493,18 +664,18 @@
           ],
           "hotspots": [
             {
-              "x": 70,
-              "y": 48,
-              "xm": 68,
-              "ym": 46,
+              "x": 52,
+              "y": 28,
+              "xm": 50,
+              "ym": 42,
               "label": "Zur Wohnung",
               "goTo": 4
             },
             {
-              "x": 22,
-              "y": 66,
-              "xm": 24,
-              "ym": 68,
+              "x": 5,
+              "y": 34,
+              "xm": 10,
+              "ym": 82,
               "label": "Technikraum",
               "goTo": 6
             }
@@ -512,11 +683,12 @@
         },
         {
           "key": "wohnung",
+          "fx": "zoom",
           "nav": "Wohnung",
           "kicker": "Wohnung",
           "title": "Bereit für den nächsten Schritt.",
           "text": "Immobilienaufbereitung, Kleinreparaturen und Renovationen aus einer Hand.",
-          "alt": "Helle Wohnung mit Küche und Parkett",
+          "alt": "Helle Wohnung mit Küche, Esstisch und Parkett",
           "ctas": [
             {
               "label": "Aufbereitung anfragen",
@@ -533,10 +705,10 @@
           ],
           "hotspots": [
             {
-              "x": 78,
-              "y": 50,
-              "xm": 76,
-              "ym": 50,
+              "x": 72,
+              "y": 30,
+              "xm": 86,
+              "ym": 42,
               "label": "Zum Bad",
               "goTo": 5
             }
@@ -544,11 +716,12 @@
         },
         {
           "key": "bad",
+          "fx": "pan",
           "nav": "Bad",
           "kicker": "Badezimmer",
           "title": "Sanitärarbeiten. Sorgfältig bis ins Detail.",
           "text": "Tropfende Armatur, Siphon oder Spülkasten – wir klären Umfang und Ausführung.",
-          "alt": "Badezimmer mit Waschtisch und wandhängendem WC",
+          "alt": "Badezimmer mit Waschtisch, Spiegelschrank und wandhängendem WC",
           "ctas": [
             {
               "label": "Sanitäranfrage stellen",
@@ -564,10 +737,10 @@
           ],
           "hotspots": [
             {
-              "x": 44,
-              "y": 46,
-              "xm": 46,
-              "ym": 44,
+              "x": 53,
+              "y": 33,
+              "xm": 55,
+              "ym": 33,
               "label": "Sanitärarbeiten",
               "service": "sanitaer"
             }
@@ -575,11 +748,12 @@
         },
         {
           "key": "technik",
+          "fx": "down",
           "nav": "Technikraum",
           "kicker": "Technikraum",
           "title": "Technik, die zuverlässig läuft.",
           "text": "Technischer Gebäudeunterhalt: Kontrollgänge, Störungsmeldungen, Koordination der Servicefirmen.",
-          "alt": "Technikraum mit Wärmepumpe, Speicher, Umwälzpumpen und isolierten Leitungen",
+          "alt": "Technikraum mit Wärmeerzeuger, Speicher, Heizungsverteiler und Umwälzpumpen",
           "ctas": [
             {
               "label": "Technischen Unterhalt anfragen",
@@ -595,10 +769,10 @@
           ],
           "hotspots": [
             {
-              "x": 40,
-              "y": 52,
-              "xm": 42,
-              "ym": 50,
+              "x": 60,
+              "y": 36,
+              "xm": 80,
+              "ym": 42,
               "label": "Technischer Gebäudeunterhalt",
               "service": "technik"
             }

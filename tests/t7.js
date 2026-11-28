@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async()=>{
  const b=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
- const url='file://'+require('path').resolve(__dirname,'../dist/immoready-vorschau.html');const log=[];const ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m);
+ const url='file://'+(process.env.IR_3D||require('path').resolve(__dirname,'../dist/immoready-vorschau.html'));const log=[];const ok=(c,m)=>log.push((c?'PASS ':'FAIL ')+m);
  const routes=['start','leistungen','hauswartung','sanitaer','gartenunterhalt','reinigung','raeumung','leerstand','verkauf','fotografie','verwaltungen','ueber','kontakt','offerte','impressum','datenschutz','umsetzung'];
  for (const vp of [{n:'1440',w:1440,h:900},{n:'768',w:768,h:1024},{n:'390',w:390,h:844}]){
   const p=await b.newPage({viewport:{width:vp.w,height:vp.h}});const errs=[];p.on('pageerror',e=>errs.push(e.message));

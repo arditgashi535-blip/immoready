@@ -2187,9 +2187,6 @@ body.hdr-compact .hdr{background:var(--ivory)}
 .live-ba .lab.l{left:12px}.live-ba .lab.r{right:12px}
 .live-ba .before.worn{filter:sepia(.32) saturate(.72) brightness(.84) contrast(.94)}
 .live-ba .grime{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 30% 30%,rgba(90,72,48,.18),transparent 70%),radial-gradient(ellipse 40% 30% at 78% 62%,rgba(70,58,40,.16),transparent 70%),linear-gradient(180deg,rgba(60,50,38,.05),rgba(60,50,38,.16))}
-/* Technikraum: programmierte Anlagenansicht */
-.live-tech{background:linear-gradient(160deg,#2d2b29 0%,#1f1e1d 100%)}
-.live-tech svg{position:absolute;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.live-aerial>img{animation:none;transform:scale(1.05)}}
 /* kleine Vorschaubilder (Handy-Liste): ruhig, ohne Bedienung und Beschriftung */
 .sx-cimg .live-tag,.sx-cimg .live-btn,.sx-cimg .live-state,.sx-cimg .lab,.sx-cimg .ba-line,.sx-cimg .live input{display:none}
@@ -2278,8 +2275,9 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
   .mt-nav ol{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px;border-radius:999px;scrollbar-width:none;background:transparent}
   .mt-nav ol::-webkit-scrollbar{display:none}
   .mt-nav li{flex:none;scroll-snap-align:center}
-  .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap}
-  .mt-nav button.on{background:rgba(252,248,245,.1);border-color:var(--lime)}
+  .mt-ui{background:#1d1c1b}
+  .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap;background:#262422}
+  .mt-nav button.on{background:#34312e;border-color:var(--lime)}
   .mt-t{font-size:clamp(1.6rem,7.6vw,2.3rem)}.mt-t b{display:inline}
   .mt-d{font-size:1rem}
   .mt-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2288,4 +2286,31 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
   .mt-steps{order:3}
   .mt-skip{margin-left:0;flex:1 1 100%}
 }
+/* Betreten mit Effekten (ohne Übergangsvideo): rise.json → tour.media.scenes[].fx; Ursprung = angeklickter Hotspot (--ox/--oy) */
+.mt-pic{transform-origin:var(--ox,50%) var(--oy,55%)}
+.mt-pic.fx-enter{z-index:1}
+@media (prefers-reduced-motion:no-preference){
+  .mt-pic.on img{animation:mtDrift 24s ease-in-out infinite alternate}
+  .mt-pic.fx-leave.fx-zoom{animation:mtZoomOut .85s cubic-bezier(.55,0,.75,.35) both}
+  .mt-pic.fx-enter.fx-zoom{animation:mtZoomIn .85s cubic-bezier(.2,.7,.2,1) both}
+  .mt-pic.fx-leave.fx-door{animation:mtDoorOut .95s ease-in both}
+  .mt-pic.fx-enter.fx-door{animation:mtDoorIn .95s cubic-bezier(.3,.6,.2,1) both}
+  .mt-pic.fx-leave.fx-pan{animation:mtPanOut .7s ease-in both}
+  .mt-pic.fx-enter.fx-pan{animation:mtPanIn .7s cubic-bezier(.2,.7,.2,1) both}
+  .mt-pic.fx-leave.fx-down{animation:mtDownOut .8s ease-in both}
+  .mt-pic.fx-enter.fx-down{animation:mtDownIn .8s cubic-bezier(.2,.7,.2,1) both}
+  .mt-pic.fx-leave.fx-back{animation:mtBackOut .7s ease-in both}
+  .mt-pic.fx-enter.fx-back{animation:mtBackIn .7s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes mtDrift{from{transform:scale(1.02) translate(-.6%,.3%)}to{transform:scale(1.07) translate(.7%,-.4%)}}
+@keyframes mtZoomOut{0%{opacity:1;transform:scale(1);filter:blur(0)}65%{opacity:1}100%{opacity:0;transform:scale(2.1);filter:blur(5px)}}
+@keyframes mtZoomIn{0%,40%{opacity:0;transform:scale(1.16)}100%{opacity:1;transform:scale(1)}}
+@keyframes mtDoorOut{0%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1.3)}}
+@keyframes mtDoorIn{0%{opacity:1;clip-path:inset(0 50% 0 50%);transform:scale(1.14)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}}
+@keyframes mtPanOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-9%) scale(1.06)}}
+@keyframes mtPanIn{0%{opacity:0;transform:translateX(9%) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes mtDownOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10%) scale(1.06)}}
+@keyframes mtDownIn{0%{opacity:0;transform:translateY(10%) scale(1.06);filter:brightness(.6)}100%{opacity:1;transform:none;filter:none}}
+@keyframes mtBackOut{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+@keyframes mtBackIn{0%{opacity:0;transform:scale(1.32);filter:blur(4px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
 @media (prefers-reduced-motion:reduce){.mt-pic{transition:none}}

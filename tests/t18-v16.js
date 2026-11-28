@@ -3,7 +3,7 @@
 // Aufruf: node tests/t18-v16.js   (WebGL über SwiftShader)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
-const url = 'file://' + path.resolve(__dirname, '../dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.resolve(__dirname, '../dist/immoready-vorschau.html'));
 const RISE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../rise.json'), 'utf8'));
 const ST = RISE.tour.stations, BAD = ST.findIndex(s => s.key === 'bad'), FLOOR = 0.5;
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);

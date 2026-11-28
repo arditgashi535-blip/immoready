@@ -3,7 +3,7 @@
 // Aufruf: node tests/t14-v13.js   (WebGL über SwiftShader – langsam, aber deterministisch)
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
-const url = 'file://' + path.resolve(__dirname, '../dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.resolve(__dirname, '../dist/immoready-vorschau.html'));
 const RISE = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../rise.json'), 'utf8'));
 (async () => {
   const b = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

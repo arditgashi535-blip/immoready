@@ -5,7 +5,7 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), os = require('os'), { spawn } = require('child_process'), { pathToFileURL } = require('url');
 const ROOT = path.resolve(__dirname, '..');
-const url = 'file://' + path.join(ROOT, 'dist/immoready-vorschau.html');
+const url = 'file://' + (process.env.IR_3D || path.join(ROOT, 'dist/immoready-vorschau.html'));
 const EP = 'https://formtest.example/_functions';
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
 const launch = () => chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -143,7 +143,7 @@ const J = (o, status) => ({ status: status || 200, contentType: 'application/jso
 
   // 7 Produktionsform dist/site/ über HTTP: keine fehlgeschlagenen Anfragen, keine Konsolenfehler (Desktop 3D, Smartphone Bilder)
   {
-    const srv = spawn('python3', ['-m', 'http.server', '8705', '--bind', '127.0.0.1'], { cwd: path.join(ROOT, 'dist/site'), stdio: 'ignore' });
+    const srv = spawn('python3', ['-m', 'http.server', '8705', '--bind', '127.0.0.1'], { cwd: process.env.IR_3D ? path.join(path.dirname(process.env.IR_3D), 'site') : path.join(ROOT, 'dist/site'), stdio: 'ignore' });
     await new Promise(r => setTimeout(r, 1200));
     try {
       for (const [w, h, mob] of [[1440, 900, 0], [390, 844, 1]]) {

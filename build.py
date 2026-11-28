@@ -242,7 +242,7 @@ html = firm(html)
 
 # ---------------- Fotos (rise.json → assets.photos) ----------------
 # Jede Bildfläche hat eine ID. Liegt ein eigenes oder lizenziertes Foto vor (status eigen/stock, Datei vorhanden), wird es
-# verkleinert (max. 1800 px, JPEG 82) eingebettet; sonst bleibt das gekennzeichnete Übergangsbild (interim).
+# verkleinert (max. 1800 px, JPEG 82) eingebettet.
 PHOTOS = RISE['assets'].get('photos', {}).get('slots', [])
 
 
@@ -261,27 +261,22 @@ def _photo_uri(path):
 
 
 def photos(h):
+    """Bildflächen aus rise.json → assets.photos. Jede verwendete Fläche braucht ihre Datei (assets/photos/<id>.jpg oder «file»);
+    im Quelltext sind keine Bilder mehr eingebettet (die früheren Canva-Übergangsbilder wurden am 28.11.2026 entfernt)."""
     i = h.index('var PH=')
     j = h.index('};', i)
-    ph = json.loads(h[i + 7:j + 1])
-    alt, pos, tag, src = {}, {}, {}, {}
+    ph, alt, pos, tag = {}, {}, {}, {}
     for sl in PHOTOS:
-        # Datei aus rise.json oder – für KI-Bilder aus Higgsfield – assets/photos/<id>.jpg; KI-Bilder behalten die Kennzeichnung
-        fn = sl['file'] if not sl['file'].startswith('[') else os.path.join('assets/photos', sl['id'] + '.jpg')
-        real = sl['status'] in ('eigen', 'stock', 'ki-symbolbild') and os.path.exists(fn) and (sl['status'] != 'ki-symbolbild' or 'Higgsfield' in sl.get('source', ''))
-        if real:
-            ph[sl['id']] = _photo_uri(fn)
-        elif sl.get('interim'):
-            ph[sl['id']] = ph[sl['interim']]
-        else:
+        if sl['status'] == 'fehlt':
             continue
-        if real:  # Übergangsbilder behalten die Beschreibung des tatsächlich gezeigten Bildes (PHALT im Skript)
-            alt[sl['id']] = sl['alt']
-            pos[sl['id']] = sl['pos']
-        else:
-            src[sl['id']] = sl['interim']
-        tag[sl['id']] = '' if (real and sl['status'] == 'eigen') else ('Symbolbild' if (real and sl['status'] == 'stock') else 'Symbolbild (KI)')
-    return (h[:i] + 'var PH=' + json.dumps(ph) + ';var PHSLOT=' + json.dumps({'alt': alt, 'pos': pos, 'tag': tag, 'src': src}, ensure_ascii=False) + h[j + 1:])
+        fn = sl['file'] if not sl['file'].startswith('[') else os.path.join('assets/photos', sl['id'] + '.jpg')
+        if not os.path.exists(fn):
+            sys.exit('Bildfläche «%s»: Datei %s fehlt (rise.json → assets.photos)' % (sl['id'], fn))
+        ph[sl['id']] = _photo_uri(fn)
+        alt[sl['id']] = sl['alt']
+        pos[sl['id']] = sl['pos']
+        tag[sl['id']] = '' if sl['status'] == 'eigen' else ('Symbolbild' if sl['status'] == 'stock' else 'Symbolbild (KI)')
+    return (h[:i] + 'var PH=' + json.dumps(ph) + ';var PHSLOT=' + json.dumps({'alt': alt, 'pos': pos, 'tag': tag, 'src': {}}, ensure_ascii=False) + h[j + 1:])
 
 
 html = videos(photos(html))

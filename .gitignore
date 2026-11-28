@@ -10,3 +10,4 @@ __pycache__/
 *.pyc
 immoready-website-*.zip
 dist-release/
+dist-3d/

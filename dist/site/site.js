@@ -347,13 +347,13 @@ ILLU.keys2=function(){var w=U('w');
 ILLU.sale=function(){var s=ILLU.house();return s.replace('Illustration einer gepflegten Wohnliegenschaft','Wohnliegenschaft für Verkauf und Vermittlung');};
 
 /* ---- V6: Bildserie, mit Canva KI generiert (Symbolbilder) ---- */
-var PH={"hero": "assets/img/hero.jpg", "treppe": "assets/img/treppe.jpg", "sanitaer": "assets/img/sanitaer.jpg", "garten": "assets/img/garten.jpg", "raum": "assets/img/raum.jpg", "eingang": "assets/img/eingang.jpg", "luft": "assets/img/luft.jpg", "hauswartung": "assets/img/hauswartung.jpg", "reinigung": "assets/img/reinigung.jpg", "karriere": "assets/img/karriere.jpg"};var PHSLOT={"alt": {}, "pos": {}, "tag": {"hero": "Symbolbild (KI)", "hauswartung": "Symbolbild (KI)", "sanitaer": "Symbolbild (KI)", "garten": "Symbolbild (KI)", "reinigung": "Symbolbild (KI)", "eingang": "Symbolbild (KI)", "luft": "Symbolbild (KI)", "karriere": "Symbolbild (KI)"}, "src": {"hero": "hero", "hauswartung": "treppe", "sanitaer": "sanitaer", "garten": "garten", "reinigung": "raum", "eingang": "eingang", "luft": "luft", "karriere": "treppe"}};
-var PHALT={"hero": "Moderne Wohnliegenschaft mit gepflegter Aussenanlage im Abendlicht", "treppe": "Helles, sauberes Treppenhaus mit Stahlgeländer", "sanitaer": "Moderne Waschtischarmatur aus gebürstetem Stahl", "garten": "Präzise geschnittene Hecke, Rasen und Lavendelbeet", "raum": "Heller, leerer und gereinigter Wohnraum mit Parkett", "eingang": "Gepflegter Hauseingang mit Vordach und Olivenbäumen", "luft": "Luftaufnahme einer Wohnüberbauung im Abendlicht"};
-var PHPOS={"hero": "50% 50%", "treppe": "40% 50%", "sanitaer": "38% 50%", "garten": "40% 55%", "raum": "50% 55%", "eingang": "50% 45%", "luft": "55% 50%"};
+var PH={"hero": "assets/img/hero.jpg", "hauswartung": "assets/img/hauswartung.jpg", "sanitaer": "assets/img/sanitaer.jpg", "garten": "assets/img/garten.jpg", "reinigung": "assets/img/reinigung.jpg", "eingang": "assets/img/eingang.jpg", "luft": "assets/img/luft.jpg", "karriere": "assets/img/karriere.jpg", "renovation": "assets/img/renovation.jpg", "technik": "assets/img/technik.jpg", "vorher": "assets/img/vorher.jpg"};var PHSLOT={"alt": {"hero": "Mehrfamilienhaus mit Balkonen und gepflegter Umgebung", "hauswartung": "Helle Eingangshalle mit Lift, Briefkastenanlage und Treppe", "sanitaer": "Waschtischarmatur aus gebürstetem Stahl", "garten": "Gartenweg, Rasen und Beete vor einem Mehrfamilienhaus", "reinigung": "Aufbereitete, helle Wohnung mit Küche und Parkett", "eingang": "Hauseingang mit Vordach und Briefkastenanlage", "luft": "Luftaufnahme einer Wohnüberbauung mit Mehrfamilienhaus", "karriere": "Werkzeug und Arbeitsmaterial auf der Ladefläche eines Fahrzeugs", "renovation": "Farbwanne, Roller und Spachtel vor einer ausgebesserten Wand", "technik": "Technikraum mit Wärmeerzeuger, Speicher und Heizungsverteiler", "vorher": "Wohnung vor der Aufbereitung mit Gebrauchsspuren"}, "pos": {"hero": "55% 50%", "hauswartung": "45% 50%", "sanitaer": "42% 45%", "garten": "40% 60%", "reinigung": "45% 55%", "eingang": "50% 45%", "luft": "60% 55%", "karriere": "55% 60%", "renovation": "45% 60%", "technik": "60% 50%", "vorher": "45% 55%"}, "tag": {"hero": "Symbolbild (KI)", "hauswartung": "Symbolbild (KI)", "sanitaer": "Symbolbild (KI)", "garten": "Symbolbild (KI)", "reinigung": "Symbolbild (KI)", "eingang": "Symbolbild (KI)", "luft": "Symbolbild (KI)", "karriere": "Symbolbild (KI)", "renovation": "Symbolbild (KI)", "technik": "Symbolbild (KI)", "vorher": "Symbolbild (KI)"}, "src": {}};
+var PHALT={};
+var PHPOS={};
 /* Bildflächen aus rise.json → assets.photos (build.py setzt PHSLOT): echtes Foto oder gekennzeichnetes Übergangsbild */
 var PHS=(typeof PHSLOT!=='undefined')?PHSLOT:{alt:{},pos:{},tag:{},src:{}};
 function photo(k){var o=PHS.src[k]||k,t=(k in PHS.tag)?PHS.tag[k]:'Symbolbild',a=PHS.alt[k]||PHALT[o];return '<img class="ph" src="'+PH[k]+'" alt="'+a+(t?' ('+t+')':'')+'" decoding="async" style="object-position:'+(PHS.pos[k]||PHPOS[o])+'" data-slot="'+k+'">'+(t?'<span class="ph-tag">'+t+'</span>':'');}
-var MAP={house:'hero',facade:'hero',facade2:'hero',sale:'hero',stair:'hauswartung',stair2:'hauswartung',faucet:'sanitaer',faucet2:'sanitaer',garden:'garten',garden2:'garten',clean:'reinigung',clean2:'reinigung',room:'reinigung',entrance:'eingang',entrance2:'eingang',keys:'eingang',keys2:'eingang',drone:'luft',aerial:'luft',career:'karriere'};
+var MAP={house:'hero',facade:'hero',facade2:'hero',sale:'hero',stair:'hauswartung',stair2:'hauswartung',faucet:'sanitaer',faucet2:'sanitaer',garden:'garten',garden2:'garten',clean:'reinigung',clean2:'reinigung',room:'reinigung',entrance:'eingang',entrance2:'eingang',keys:'technik',keys2:'technik',tech:'technik',renov:'renovation',drone:'luft',aerial:'luft',career:'karriere'};
 Object.keys(MAP).forEach(function(k){ILLU[k]=function(){return photo(MAP[k]);};});
 /* ---- Cinematic (27.11.2026): lebendige Medien. Programmierte, dezente Bewegung auf vorhandenen Symbolbildern bzw. als
    gekennzeichnete Illustration. Liegt später ein freigegebenes Video vor (assets/videos/<slot>.mp4, rise.json → assets.videos),
@@ -372,52 +372,20 @@ ILLU.drip2=ILLU.drip;ILLU.faucet=ILLU.drip;ILLU.faucet2=ILLU.drip;
 ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="wl"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
 ILLU.garden=ILLU.wind;ILLU.garden2=ILLU.wind;
 ILLU.aerial=function(){return liveBox('aerial',photo('luft'));};ILLU.drone=ILLU.aerial;
-ILLU.renov=function(){var p=photo('reinigung');
-  return liveBox('ba','<div class="lay before worn">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="phx"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'<div class="grime"></div></div><div class="lay after">'+p+'</div>',
-    '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wand und Boden vor und nach der Auffrischung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustration · kein Kundenergebnis</span>');};
-ILLU.ba=function(){return liveBox('ba','<div class="lay before" data-still="station-04-wohnung" data-v="1"></div><div class="lay after" data-still="station-04-wohnung"></div>',
-    '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustrative Visualisierung · kein Kundenergebnis</span>');};
+ILLU.renov=function(){return liveBox('renov',photo('renovation'));};
+ILLU.ba=function(){var strip=function(p){return p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="phx"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'');};
+  return liveBox('ba','<div class="lay before">'+strip(photo('vorher'))+'</div><div class="lay after">'+photo('reinigung')+'</div>',
+    '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustrative KI-Visualisierung · kein Kundenergebnis</span>');};
 ILLU.room=ILLU.ba;
-var techN=0;
-ILLU.tech=function(){var q='t'+(++techN);
+ILLU.tech=function(){
   if(LIVEV.technik)return liveBox('techv',liveVideo(LIVEV.technik,'Symbolvideo: Technikraum mit Wärmepumpe, Speicher und Umwälzpumpen'),'<span class="live-tag">Symbolvideo (KI) · kein Referenzobjekt</span>');
-  var s='<svg viewBox="0 0 800 600" role="img" aria-label="Schematische Darstellung eines Technikraums: Wärmeerzeuger, Speicher, Umwälzpumpe und Betriebsanzeige">';
-  s+='<defs><linearGradient id="'+q+'G" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4744"/><stop offset=".45" stop-color="#6a6560"/><stop offset="1" stop-color="#3e3b38"/></linearGradient>'
-    +'<linearGradient id="'+q+'W" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2d2b"/><stop offset="1" stop-color="#232120"/></linearGradient>'
-    +'<radialGradient id="'+q+'L" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E7D6C0" stop-opacity=".9"/><stop offset="1" stop-color="#DCC5A8" stop-opacity="0"/></radialGradient></defs>';
-  s+='<rect width="800" height="600" fill="url(#'+q+'W)"/><rect y="470" width="800" height="130" fill="#1c1b1a"/><line x1="0" y1="470" x2="800" y2="470" stroke="#3a3735"/>';
-  for(var x=40;x<800;x+=80)s+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="470" stroke="#2b2927" stroke-width="1"/>';
-  /* Wärmeerzeuger */
-  s+='<rect x="70" y="150" width="170" height="320" rx="10" fill="#e9e4dc"/><rect x="70" y="150" width="170" height="320" rx="10" fill="none" stroke="#bfb7ac"/>'
-    +'<rect x="92" y="180" width="126" height="64" rx="4" fill="#252321"/><text x="104" y="206" fill="#DCC5A8" font-size="15" font-family="Archivo,Arial" data-tv="vl">Vorlauf 42,0 °C</text><text x="104" y="230" fill="#b9b1a6" font-size="13" font-family="Archivo,Arial" data-tv="rl">Rücklauf 34,0 °C</text>'
-    +'<circle cx="104" cy="268" r="5" fill="#B39674" data-led="1"/><text x="116" y="273" fill="#5e5a55" font-size="12" font-family="Archivo,Arial">Betrieb</text>';
-  /* Speicher */
-  s+='<rect x="560" y="110" width="150" height="360" rx="75" fill="url(#'+q+'G)"/><rect x="580" y="150" width="8" height="280" rx="4" fill="#7b756f" opacity=".5"/>'
-    +'<text x="635" y="300" fill="#d3ccc4" font-size="13" font-family="Archivo,Arial" text-anchor="middle">Speicher</text>';
-  /* Leitungen: Vorlauf (Sand) und Rücklauf (Grau) */
-  s+='<path d="M240 230 H360 V200 H560" fill="none" stroke="#B39674" stroke-width="14" stroke-linecap="round"/>'
-    +'<path d="M560 400 H430 V400 H240" fill="none" stroke="#7d7873" stroke-width="14" stroke-linecap="round"/>'
-    +'<path d="M240 230 H360 V200 H560" fill="none" stroke="#E7D6C0" stroke-width="3" stroke-dasharray="2 26" data-flow="v" opacity=".8"/>'
-    +'<path d="M560 400 H240" fill="none" stroke="#c9c3bc" stroke-width="3" stroke-dasharray="2 26" data-flow="r" opacity=".6"/>';
-  /* Umwälzpumpe mit Laufrad */
-  s+='<circle cx="430" cy="400" r="34" fill="#2b2927" stroke="#9a9590" stroke-width="3"/><g data-rot="1" transform="rotate(0 430 400)">'
-    +'<path d="M430 374 L436 400 L430 426 L424 400Z M404 400 L430 394 L456 400 L430 406Z" fill="#cfc8bf"/></g><circle cx="430" cy="400" r="5" fill="#DCC5A8"/>'
-    +'<text x="430" y="462" fill="#d3ccc4" font-size="13" font-family="Archivo,Arial" text-anchor="middle">Umwälzpumpe P1</text>';
-  /* Manometer */
-  s+='<circle cx="360" cy="150" r="30" fill="#f3ede6" stroke="#9a9590" stroke-width="3"/><path d="M340 165 A26 26 0 1 1 380 165" fill="none" stroke="#c4bbb0" stroke-width="2"/>'
-    +'<line x1="360" y1="150" x2="378" y2="138" stroke="#302E2C" stroke-width="3" stroke-linecap="round" data-needle="1"/><circle cx="360" cy="150" r="4" fill="#302E2C"/><line x1="360" y1="180" x2="360" y2="196" stroke="#9a9590" stroke-width="6"/>';
-  /* Betriebsanzeige */
-  s+='<rect x="300" y="250" width="200" height="96" rx="6" fill="#252321" stroke="#3d3a37"/><text x="316" y="276" fill="#d3ccc4" font-size="12" font-family="Archivo,Arial" letter-spacing="1.5">ANLAGENSTATUS</text>'
-    +'<text x="316" y="302" fill="#F3EDE6" font-size="16" font-family="Archivo,Arial" data-tv="dr">Druck 1,6 bar</text><text x="316" y="326" fill="#DCC5A8" font-size="13" font-family="Archivo,Arial">P1 in Betrieb · keine Störung</text>'
-    +'<circle cx="484" cy="270" r="14" fill="url(#'+q+'L)" data-glow="1"/><circle cx="484" cy="270" r="4" fill="#E7D6C0"/>';
-  s+='</svg>';
-  return liveBox('tech',s,'<span class="live-tag">Schematische Darstellung · Illustration</span>');};
+  return liveBox('techp',photo('technik'));};
 ILLU.keys=ILLU.tech;ILLU.keys2=ILLU.tech;
 
 var LIVE=[];
 function liveInit(root){(root||document).querySelectorAll('.live[data-live]:not([data-on])').forEach(function(el){el.setAttribute('data-on','1');
   var k=el.getAttribute('data-live'),c={el:el,k:k,vis:false,t0:0};
-  if(k==='dripv'||k==='techv')videoSetup(c);else if(k==='drip')dripSetup(c);else if(k==='wind')windSetup(c);else if(k==='tech')techSetup(c);else if(k==='ba')baSetup(c);
+  if(k==='dripv'||k==='techv')videoSetup(c);else if(k==='drip')dripSetup(c);else if(k==='wind')windSetup(c);else if(k==='ba')baSetup(c);
   if(c.frame){LIVE.push(c);if(liveIO)liveIO.observe(el);else c.vis=true;}});
   liveKick();}
 var liveIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){LIVE.forEach(function(c){if(c.el===e.target)c.vis=e.isIntersecting;});});liveKick();},{rootMargin:'80px'}):null;
@@ -435,39 +403,37 @@ function liveTick(t){liveRaf=0;var any=false;var dt=Math.min(.05,(t-(liveLast||t
 document.addEventListener('visibilitychange',liveKick);
 
 /* Abbildung Bildkoordinaten → Element (object-fit: cover mit object-position) */
-function coverMap(img,W,H){var iw=img.naturalWidth||1200,ih=img.naturalHeight||896,s=Math.max(W/iw,H/ih),pos=(img.style.objectPosition||'50% 50%').split(' '),
+function coverMap(img,W,H){var iw=img.naturalWidth||1920,ih=img.naturalHeight||1080,s=Math.max(W/iw,H/ih),pos=(img.style.objectPosition||'50% 50%').split(' '),
   px=parseFloat(pos[0])/100,py=parseFloat(pos[1]||'50')/100;var ox=(W-iw*s)*(isNaN(px)?.5:px),oy=(H-ih*s)*(isNaN(py)?.5:py);return {s:s,x:function(v){return ox+v*s;},y:function(v){return oy+v*s;}};}
 
-/* Tropfender Wasserhahn: Tropfenbildung am Strahlregler, Ablösen, freier Fall (g = 9,81 m/s², Bildmassstab ≈ 1400 px/m),
-   Aufprall mit Krone und Ring. Gemessen im Bild sanitaer (1200×896): Strahlregler x 766 / y 494, Fläche y 672. */
+/* Tropfender Wasserhahn: Tropfenbildung am Strahlregler, Ablösen, freier Fall (g = 9,81 m/s², Bildmassstab ≈ 5000 px/m),
+   Aufprall mit Krone und Ring. Gemessen im Bild sanitaer (1920×1080, Canva-KI 28.11.2026): Strahlregler x 1217 / y 548, Beckenfläche y 1040.
+   K = Grössenfaktor der Tropfen gegenüber dem früheren Bild. Das Foto enthält keinen stehenden Tropfen (kein Überdecken nötig). */
 function dripSetup(c){var el=c.el,cv=el.querySelector('canvas'),img=el.querySelector('img.ph'),btn=el.querySelector('.live-btn'),st=el.querySelector('.live-state'),ctx=cv.getContext('2d');
-  var SP={x:766,y:494},FL=672,G=9.81*1400,fixed=false,drop={phase:0,r:0,y:0,v:0,t:0},spl=[],ring=null,dpr=Math.min(2,window.devicePixelRatio||1),M=null,W=0,H=0;
+  var SP={x:1217,y:548},FL=1040,G=9.81*5000,K=2,fixed=false,drop={phase:0,r:0,y:0,v:0,t:0},spl=[],ring=null,dpr=Math.min(2,window.devicePixelRatio||1),M=null,W=0,H=0;
   var grow=1.6+Math.random();
   function size(){var r=el.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return false;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);M=coverMap(img,W,H);return true;}
-  function patch(){/* stehenden Tropfen im Foto mit der Wandfläche daneben überdecken (weich ausgeblendet) */
-    var s=M.s,x=M.x(747),y=M.y(495.5),w=38*s,h=48*s;ctx.save();ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.clip();
-    ctx.filter='blur('+(2*s).toFixed(1)+'px)';try{ctx.drawImage(img,790,496,38,48,x,y,w,h);}catch(e){}ctx.filter='none';ctx.restore();}
   function drawDrop(x,y,r,stretch){/* Wassertropfen: lichtbrechender Rand, Glanzlicht, Unterkante dunkler */
     var rx=r,ry=r*stretch;ctx.save();ctx.translate(x,y);
     var g=ctx.createRadialGradient(-rx*.25,-ry*.2,r*.1,0,0,Math.max(rx,ry));g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.55,'rgba(200,210,215,.16)');g.addColorStop(.86,'rgba(70,78,84,.42)');g.addColorStop(1,'rgba(40,44,48,.55)');
     ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(-rx*.32,-ry*.36,rx*.18,ry*.14,-.5,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=Math.max(.6,r*.12);ctx.beginPath();ctx.ellipse(0,0,rx*.78,ry*.82,0,.3*Math.PI,.8*Math.PI);ctx.stroke();ctx.restore();}
-  function draw(){ctx.clearRect(0,0,W,H);patch();if(fixed)return;var s=M.s,x=M.x(SP.x);
+  function draw(){ctx.clearRect(0,0,W,H);if(fixed)return;var s=M.s,x=M.x(SP.x);
     if(drop.phase===0){var r=drop.r*s,y=M.y(SP.y)+r*1.05;/* hängend: Hals zum Strahlregler */
       ctx.fillStyle='rgba(120,128,132,.25)';ctx.beginPath();ctx.moveTo(x-r*.45,M.y(SP.y));ctx.quadraticCurveTo(x-r*.5,y-r*.6,x-r,y);ctx.lineTo(x+r,y);ctx.quadraticCurveTo(x+r*.5,y-r*.6,x+r*.45,M.y(SP.y));ctx.fill();
-      drawDrop(x,y,r,1.08+drop.r/40);}
-    else if(drop.phase===1){var r1=drop.r*s;drawDrop(x,M.y(drop.y),r1*.9,1+Math.min(.5,drop.v/2600));}
+      drawDrop(x,y,r,1.08+drop.r/(40*K));}
+    else if(drop.phase===1){var r1=drop.r*s;drawDrop(x,M.y(drop.y),r1*.9,1+Math.min(.5,drop.v/(2600*K)));}
     spl.forEach(function(p){ctx.fillStyle='rgba(235,240,242,'+(.75*p.a).toFixed(3)+')';ctx.beginPath();ctx.arc(M.x(p.x),M.y(p.y),Math.max(.6,p.r*s),0,Math.PI*2);ctx.fill();});
-    if(ring){ctx.strokeStyle='rgba(255,255,255,'+(.45*(1-ring.k)).toFixed(3)+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,M.y(FL),(4+30*ring.k)*s,(1.2+7*ring.k)*s,0,0,Math.PI*2);ctx.stroke();}}
+    if(ring){ctx.strokeStyle='rgba(255,255,255,'+(.45*(1-ring.k)).toFixed(3)+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,M.y(FL),K*(4+30*ring.k)*s,K*(1.2+7*ring.k)*s,0,0,Math.PI*2);ctx.stroke();}}
   c.frame=function(t,dt){if(!M||cv.width!==Math.round(el.getBoundingClientRect().width*dpr)){if(!size())return;}
-    if(!fixed){if(drop.phase===0){drop.t+=dt;drop.r=3+11*Math.min(1,Math.pow(drop.t/grow,1.6));if(drop.t>grow){drop.phase=1;drop.y=SP.y+drop.r;drop.v=0;}}
-      else if(drop.phase===1){drop.v+=G*dt;drop.y+=drop.v*dt;if(drop.y>=FL){drop.phase=0;drop.t=0;drop.r=3;grow=1.5+Math.random()*1.2;ring={k:0};
-        for(var i=0;i<6;i++){var a=-Math.PI*(.15+.7*Math.random());spl.push({x:SP.x,y:FL,vx:Math.cos(a)*(90+Math.random()*120),vy:Math.sin(a)*(260+Math.random()*200),r:1+Math.random()*1.6,a:1});}}}}
+    if(!fixed){if(drop.phase===0){drop.t+=dt;drop.r=K*(3+11*Math.min(1,Math.pow(drop.t/grow,1.6)));if(drop.t>grow){drop.phase=1;drop.y=SP.y+drop.r;drop.v=0;}}
+      else if(drop.phase===1){drop.v+=G*dt;drop.y+=drop.v*dt;if(drop.y>=FL){drop.phase=0;drop.t=0;drop.r=3*K;grow=1.5+Math.random()*1.2;ring={k:0};
+        for(var i=0;i<6;i++){var a=-Math.PI*(.15+.7*Math.random());spl.push({x:SP.x,y:FL,vx:Math.cos(a)*K*(90+Math.random()*120),vy:Math.sin(a)*K*(260+Math.random()*200),r:K*(1+Math.random()*1.6),a:1});}}}}
     spl.forEach(function(p){p.vy+=G*.35*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a-=dt*2.4;});spl=spl.filter(function(p){return p.a>0&&p.y<=FL+4;});
     if(ring){ring.k+=dt*2.2;if(ring.k>=1)ring=null;}
     draw();};
-  function setFixed(v){fixed=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'Vor der Reparatur':'Nach der Reparatur';st.textContent=v?'Dicht – nach der Reparatur':'Armatur tropft';spl=[];ring=null;drop={phase:0,r:3,y:0,v:0,t:0};
+  function setFixed(v){fixed=v;btn.setAttribute('aria-pressed',String(v));btn.textContent=v?'Vor der Reparatur':'Nach der Reparatur';st.textContent=v?'Dicht – nach der Reparatur':'Armatur tropft';spl=[];ring=null;drop={phase:0,r:3*K,y:0,v:0,t:0};
     if(RM&&size())draw();liveKick();}
   btn.addEventListener('click',function(){setFixed(!fixed);});
   /* ruhige Darstellung: Foto mit stehendem Tropfen; «Nach der Reparatur» überdeckt ihn */
@@ -484,20 +450,8 @@ function windSetup(c){var el=c.el,lay=el.querySelector('.wl-wrap');if(!lay)retur
   c.frame=function(t){if(t-last<1/24)return;last=t;var g=.6+.4*Math.sin(t*.7)*Math.sin(t*.23+1);off.setAttribute('dx',(t*38%2000).toFixed(1));off.setAttribute('dy',(Math.sin(t*.9)*6).toFixed(1));dm.setAttribute('scale',(4+4*g).toFixed(2));};}
 
 /* Technikraum: Laufrad dreht, Medium fliesst in den Leitungen, Werte schwanken minimal, Betriebslampe atmet */
-function techSetup(c){var el=c.el,rot=el.querySelector('[data-rot]'),fl=el.querySelectorAll('[data-flow]'),nd=el.querySelector('[data-needle]'),gl=el.querySelector('[data-glow]'),led=el.querySelector('[data-led]'),
-  vl=el.querySelector('[data-tv="vl"]'),rl=el.querySelector('[data-tv="rl"]'),dr=el.querySelector('[data-tv="dr"]'),last=0;
-  if(RM)return;
-  c.frame=function(t){rot.setAttribute('transform','rotate('+((t*420)%360).toFixed(1)+' 430 400)');
-    fl.forEach(function(p){p.setAttribute('stroke-dashoffset',(-(t*(p.getAttribute('data-flow')==='v'?46:36))%28).toFixed(1));});
-    var b=.5+.5*Math.sin(t*1.6);gl.setAttribute('opacity',(.35+.65*b).toFixed(2));led.setAttribute('opacity',(.55+.45*b).toFixed(2));
-    var a=Math.sin(t*.8)*2.2;nd.setAttribute('transform','rotate('+a.toFixed(2)+' 360 150)');
-    if(t-last>1.4){last=t;var f=function(v){return v.toFixed(1).replace('.',',');};vl.textContent='Vorlauf '+f(42+Math.sin(t*.31)*.4)+' °C';rl.textContent='Rücklauf '+f(34+Math.sin(t*.27+1)*.3)+' °C';dr.textContent='Druck '+f(1.6+Math.sin(t*.4)*.04)+' bar';}};}
-
-/* Vorher-Nachher: Regler (Tastatur, Touch); Bilder der Wohnung stammen aus derselben 3D-Szene wie der Rundgang */
+/* Vorher-Nachher: Regler (Tastatur, Touch); zwei deckungsgleiche KI-Symbolbilder derselben Wohnung (assets/photos/vorher|reinigung) */
 function baSetup(c){var el=c.el,r=el.querySelector('input[type=range]');
-  el.querySelectorAll('.lay[data-still]').forEach(function(l){var n=l.getAttribute('data-still'),v=l.hasAttribute('data-v');
-    var src=document.querySelector(v?'img.jr-still-v[data-v="'+n+'"]':'img.jr-still[data-n="'+n+'"]');
-    if(src){var u=src.currentSrc||src.getAttribute('src');l.innerHTML='<img src="'+u+'" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';}});
   el.querySelectorAll('.lay').forEach(function(l){l.style.cssText+=';position:absolute;inset:0';});
   function set(){el.style.setProperty('--pos',r.value+'%');}r.addEventListener('input',set);set();}
 
@@ -3540,7 +3494,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
 })();
 
 /* ===================== Medienrundgang (Cinematic Final) =====================
-   Fotorealistische Bilder je Bereich, kurze Übergangsvideos dazwischen, Hotspots, Vor/Zurück, direkte Raumwahl, Wischen.
+   Fotorealistische Bilder je Bereich, dazwischen Übergangsvideos oder – ohne Videodatei – programmierte Effekte (Hineinzoomen, Tür, Seitenschritt), Hotspots, Vor/Zurück, direkte Raumwahl, Wischen.
    Markup: tools/rise.py → media_markup (aus rise.json → tour.media). Aktiv nur, wenn alle Szenenbilder vorliegen – sonst
    bleibt der 3D-Rundgang (tour-core.js). Videos laden erst bei Bedarf; ohne Video, bei «Bewegung reduzieren» oder im
    Datensparmodus wird überblendet. Ereignisse wie beim 3D-Rundgang: station-change, request-quote. */
@@ -3564,6 +3518,19 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     steps[0].disabled = i === 0; steps[1].disabled = i === N - 1;
     emit('station-change', { station: keys[i], index: i, progress: N > 1 ? i / (N - 1) : 0 });
   }
+  /* Betreten ohne Video: die alte Szene zoomt auf den Hotspot (oder die Tür geht auf, Seitenschritt, Abstieg – data-fx der Zielszene),
+     die neue erscheint dahinter. Rückwärts wird herausgezoomt. Reine CSS-Animation, jederzeit durch die nächste Eingabe ablösbar. */
+  var fxT = 0, FXC = ['fx-enter', 'fx-leave', 'fx-zoom', 'fx-door', 'fx-pan', 'fx-down', 'fx-back'];
+  function fxClear() { clearTimeout(fxT); pics.forEach(function (p) { FXC.forEach(function (c) { p.classList.remove(c); }); }); root.classList.remove('mt-fx'); }
+  function enter(from, to, el) {
+    fxClear(); var a = pics[from], b = pics[to], fx = to > from ? (b.getAttribute('data-fx') || 'zoom') : 'back';
+    var h = el && el.classList && el.classList.contains('mt-hot') ? el : hots.filter(function (x) { return +x.getAttribute('data-sc') === from && x.getAttribute('data-go') === String(to); })[0];
+    var ox = '50%', oy = '55%';
+    if (h && to > from) { var s = stage.getBoundingClientRect(), r = h.getBoundingClientRect(); if (s.width && r.width) { ox = ((r.left + 22 - s.left) / s.width * 100).toFixed(1) + '%'; oy = ((r.top + 22 - s.top) / s.height * 100).toFixed(1) + '%'; } }
+    a.style.setProperty('--ox', ox); a.style.setProperty('--oy', oy); b.style.setProperty('--ox', '50%'); b.style.setProperty('--oy', '55%');
+    a.classList.add('fx-leave', 'fx-' + fx); b.classList.add('fx-enter', 'fx-' + fx); root.classList.add('mt-fx'); root.setAttribute('data-fx', fx);
+    fxT = setTimeout(fxClear, 1100);
+  }
   function endVideo() {
     if (!busy) return; var to = busy.to; clearTimeout(busy.timer); busy = null;
     video.onended = video.oncanplay = video.onerror = null; try { video.pause(); } catch (e) { }
@@ -3573,7 +3540,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   function go(i, opt) {
     i = Math.max(0, Math.min(N - 1, i)); if (busy) endVideo(); if (i === cur) return;
     var src = VIDS[keys[cur] + '>' + keys[i]];
-    if (!src || RM || SAVE || (opt && opt.instant)) { show(i); return; }
+    if (!src || RM || SAVE || (opt && opt.instant)) { if (!RM && !(opt && opt.instant)) enter(cur, i, opt && opt.from); show(i); return; }
     busy = { to: i, timer: 0 }; root.classList.add('mt-playing'); skipv.hidden = false;
     src.forEach(function (s) { var e = document.createElement('source'); e.src = s[0]; e.type = s[1]; video.appendChild(e); });
     var lt = setTimeout(function () { if (busy) load.hidden = false; }, 400);
@@ -3583,7 +3550,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     try { video.load(); var pr = video.play(); if (pr && pr.catch) pr.catch(endVideo); } catch (e) { endVideo(); }
   }
   root.addEventListener('click', function (e) {
-    var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); go(+g.getAttribute('data-go')); return; }
+    var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); go(+g.getAttribute('data-go'), { from: g }); return; }
     var s = e.target.closest('[data-step]'); if (s) { go(cur + (+s.getAttribute('data-step'))); return; }
     if (e.target.closest('.mt-skipv') || (busy && e.target.closest('.mt-video'))) { endVideo(); return; }
     var q = e.target.closest('a[data-pre]'); if (q && root.contains(q)) emit('request-quote', { service: q.getAttribute('data-pre'), station: keys[cur], source: 'tour', version: 1 });
@@ -3600,7 +3567,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   stage.addEventListener('touchend', function (e) { var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; if (Date.now() - tt < 800 && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
   show(0);
   root.__mt = true;
-  window.__MT = { go: go, skip: endVideo, state: function () { return { index: cur, key: keys[cur], n: N, playing: !!busy, videos: Object.keys(VIDS) }; } };
+  window.__MT = { go: go, skip: endVideo, state: function () { return { index: cur, key: keys[cur], n: N, playing: !!busy, videos: Object.keys(VIDS), fx: root.classList.contains('mt-fx') ? root.getAttribute('data-fx') : null }; } };
   window.__jrGo = function (i) { go(i); };
 })();
 

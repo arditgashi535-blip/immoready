@@ -17,7 +17,7 @@ const rules = rise => execFileSync('python3', ['-c', 'import json,sys;sys.path.i
   const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
   try {
     /* 1 Standardbuild: keine Datei → nichts Öffentliches */
-    const html = fs.readFileSync(path.join(ROOT, 'dist/immoready-vorschau.html'), 'utf8');
+    const html = fs.readFileSync(process.env.IR_3D || path.join(ROOT, 'dist/immoready-vorschau.html'), 'utf8');
     ok(!/id="einblicke"/.test(html) && /vclips-open/.test(html), 'ohne Videodatei: kein öffentlicher Abschnitt, nur Prüfhinweis');
     ok(R.assets.videos.slots.length === 4 && R.assets.videos.slots.every(v => v.status === 'fehlt'), '4 Videoflächen vorbereitet, alle «fehlt» (keine erfundenen Quellen)');
     /* 2 Regeln */
@@ -30,7 +30,7 @@ const rules = rise => execFileSync('python3', ['-c', 'import json,sys;sys.path.i
     const good = JSON.parse(JSON.stringify(R));
     Object.assign(good.assets.videos.slots[1], { status: 'stock', file: 'tests/fixtures/testclip.webm', source: 'Prüfdatei', sourceId: 'testsrc2', author: 'ffmpeg', license: 'Prüfmuster, nicht veröffentlichen', credit: 'Testmuster' });
     fs.writeFileSync(path.join(tmp, 'good.json'), JSON.stringify(good));
-    execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_RISE: path.join(tmp, 'good.json'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'pipe' });
+    execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_NO_MEDIA: '1', IR_RISE: path.join(tmp, 'good.json'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'pipe' });
     const site = fs.readFileSync(path.join(tmp, 'dist/site/index.html'), 'utf8');
     ok(fs.existsSync(path.join(tmp, 'dist/site/assets/videos/testclip.webm')) && /data-src="assets\/videos\/testclip.webm"/.test(site), 'Produktionsform: Video als Datei, nicht eingebettet');
     const b = await chromium.launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args: GPU });
