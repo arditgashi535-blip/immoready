@@ -58,7 +58,8 @@ iFrame-Einbettung für Wix zeigen weiterhin den 3D-Rundgang.
 ## Grenzen der Bilder (bitte ansehen)
 
 - KI-Bilder: Die sieben Bereiche passen zueinander, sind aber nicht aus einem einzigen Modell gerechnet – Details (z. B. Fensterzahl)
-  können zwischen den Ansichten leicht abweichen. In der Eingangshalle zeigt die Liftanzeige eine unleserliche Ziffer.
+  können zwischen den Ansichten leicht abweichen. In der Eingangshalle zeigte die Liftanzeige «20»; die Ziffer wurde retuschiert
+  (einzige Nachbearbeitung eines Bildes).
 - Die Luftaufnahme ist ein KI-Bild, **keine** eigene Drohnenaufnahme – so gekennzeichnet.
 - Nutzungsbedingungen der Canva-KI-Bilder für die gewerbliche Website bitte bestätigen (`license` ist als «zu prüfen» vermerkt).
 
