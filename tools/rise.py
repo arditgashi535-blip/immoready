@@ -51,8 +51,8 @@ def validate(d):
                     errors.append('Medienrundgang %s: goTo ausserhalb' % x['key'])
                 if c.get('service') and c['service'] not in svc_keys:
                     errors.append('Medienrundgang %s: unbekannte Leistung %s' % (x['key'], c['service']))
-        if 'KI' not in md.get('label', ''):
-            errors.append('Medienrundgang: Kennzeichnung als KI-Visualisierung fehlt (label)')
+        if 'kein Referenzobjekt' not in md.get('label', ''):
+            errors.append('Medienrundgang: Kennzeichnung «kein Referenzobjekt» fehlt (label)')
     t = d['tour']
     st = t['stations']
     if st[0]['range'][0] != 0 or st[-1]['range'][1] != 1:
@@ -186,6 +186,17 @@ def _demo_rules(t):
 
 def _photo_career_rules(d):
     e = []
+    for i, m in enumerate(d.get('team', {}).get('members', []), 1):
+        filled = not UNSPEC(m['name']) and not UNSPEC(m['role'])
+        if UNSPEC(m['name']) != UNSPEC(m['role']):
+            e.append('Team Platz %d: Name und Funktion gehören zusammen (beide setzen oder beide offen lassen)' % i)
+        if not UNSPEC(m['photo']):
+            if not filled:
+                e.append('Team Platz %d: Foto ohne Name und Funktion' % i)
+            if not m['photo'].startswith('assets/team/') or not os.path.exists(os.path.join(ROOT, m['photo'])):
+                e.append('Team Platz %d: Foto muss als Datei unter assets/team/ liegen (%s)' % (i, m['photo']))
+            if UNSPEC(m.get('photoAlt', '[UNSPECIFIED]')):
+                e.append('Team Platz %d: Bildbeschreibung (photoAlt) fehlt' % i)
     for sl in d['assets'].get('photos', {}).get('slots', []):
         st = sl['status']
         if st not in ('ki-symbolbild', 'eigen', 'stock', 'fehlt'):
@@ -392,6 +403,44 @@ def references_markup(d):
                     for r in items)
     return ('<section class="sec" id="referenzen" aria-labelledby="h-refs"><div class="wrap"><p class="num reveal"><span>·</span>Referenzen</p>'
             '<h2 class="display reveal" id="h-refs">Ausgewählte <b>Aufträge.</b></h2><ul class="refs reveal">%s</ul></div></section>' % cards)
+
+
+TEAM_ICON = ('<svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><rect width="120" height="150" fill="#EDE5DB"/>'
+             '<circle cx="60" cy="58" r="22" fill="#D5C6B2"/><path d="M18 150c0-28 18-46 42-46s42 18 42 46z" fill="#D5C6B2"/></svg>')
+
+
+def team_members(d):
+    """Ausgefüllte Teamplätze (Name und Funktion gesetzt)."""
+    return [m for m in d.get('team', {}).get('members', []) if not UNSPEC(m['name']) and not UNSPEC(m['role'])]
+
+
+def team_markup(d, release=False, photo_src=None):
+    """Team auf «Über ImmoReady» aus rise.json → team. Ausgefüllte Plätze: Foto (oder neutrale Silhouette), Name, Funktion, Kurztext.
+    Leere Plätze nur in der Vorschau (review-only) als klar erkennbare Platzhalter – im Release nicht im Dokument. Ohne ausgefüllte
+    Plätze entfällt der Abschnitt im Release ganz. photo_src(pfad) -> Adresse (Einbettung bzw. Datei)."""
+    t = d.get('team')
+    if not t:
+        return ''
+    filled = team_members(d)
+    if release and not filled:
+        return ''
+    cards = []
+    for i, m in enumerate(t['members'], 1):
+        ok = m in filled
+        if ok:
+            ph = ('<img src="%s" alt="%s" loading="lazy" decoding="async" width="480" height="600">' % (_e((photo_src or (lambda p: p))(m['photo'])), _e(m.get('photoAlt', m['name'])))
+                  if not UNSPEC(m['photo']) else TEAM_ICON)
+            txt = '' if UNSPEC(m['text']) else '<p class="team-x">%s</p>' % _e(m['text'])
+            cards.append('<li class="team-c"><div class="team-ph">%s</div><h3 class="team-n">%s</h3><p class="team-r">%s</p>%s</li>' % (ph, _e(m['name']), _e(m['role']), txt))
+        elif not release:
+            cards.append('<li class="team-c team-empty review-only" data-team-slot="%d"><div class="team-ph">%s</div><p class="team-n">Platz %d · frei</p>'
+                         '<p class="team-r">Name und Funktion</p><p class="team-x">Foto, Name, Funktion und Kurztext in rise.json → team.members[%d] eintragen.</p></li>' % (i, TEAM_ICON, i, i - 1))
+    head = ('<p class="num"><span>·</span>%s</p><h2 class="display" id="h-team">%s</h2>%s'
+            % (_e(t.get('kicker', 'Team')), _e(t['title']), ('<p class="lead team-intro">%s</p>' % _e(t['intro'])) if t.get('intro') else ''))
+    cls = 'sec team' + ('' if filled else ' review-only')
+    note = '' if release else ('<p class="review-only placeholder-box team-note">Vorschau: %d von %d Teamplätzen sind ausgefüllt. Leere Plätze erscheinen nicht auf der '
+                               'veröffentlichten Seite%s. Anleitung: docs/TEAM.md</p>' % (len(filled), len(t['members']), '' if filled else '; ohne ausgefüllten Platz bleibt der ganze Bereich unsichtbar'))
+    return '<section class="%s" id="team" aria-labelledby="h-team"><div class="wrap">%s<ul class="team-grid" data-n="%d">%s</ul>%s</div></section>' % (cls, head, len(filled), ''.join(cards), note)
 
 
 def careers_markup(d):
@@ -609,7 +658,7 @@ def media_markup(d, img_src, vid_src):
     out = ['<section class="mt" id="reise" aria-labelledby="h-hero" data-i="0" data-v="%s">' % _e(_j.dumps(vid_src, separators=(',', ':'))),
            '<div class="mt-stage">']
     for i, x in enumerate(sc):
-        out.append('<picture class="mt-pic%s" data-k="%s" data-fx="%s"><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative KI-Visualisierung)" width="1920" height="1080" decoding="async"%s></picture>'
+        out.append('<picture class="mt-pic%s" data-k="%s" data-fx="%s"><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative Visualisierung)" width="1920" height="1080" decoding="async"%s></picture>'
                    % (' on' if i == 0 else '', x['key'], x.get('fx', 'zoom'), img_src(x['key'], True), img_src(x['key'], False), _e(x['alt']),
                       ' fetchpriority="high"' if i == 0 else ' loading="lazy"'))
     out.append('<video class="mt-video" muted playsinline preload="none" hidden aria-hidden="true" tabindex="-1"></video>')

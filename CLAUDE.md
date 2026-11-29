@@ -36,7 +36,7 @@ Inhaber ausdrücklich freigibt.
   Bildnachweis); Datei `assets/photos/<id>.jpg` ersetzt das Übergangsbild beim Build (`build.py → photos()`), Impressum-Bildnachweis
   wird erzeugt (`photo_credits`). Fotoliste: `docs/FOTOLISTE.md`. Kein Stock- oder KI-Porträt.
   KI-Bilder (Canva) und die 3D-Szene sind Illustrationen und werden als solche gekennzeichnet
-  («Symbolbild»; Rundgang: «Illustrative Visualisierung · kein Referenzobjekt» aus `rise.json → tour.scene.label`).
+  («Symbolbild» – seit 29.11.2026 ohne den Zusatz «KI» auf dem Bild; Rundgang: «Illustrative Visualisierung · kein Referenzobjekt» aus `rise.json → tour.scene.label`).
   Sie dürfen nie als echte Objekte, Kundenreferenzen, Mitarbeitende oder Vorher-nachher-Ergebnisse erscheinen.
 - **Formular:** Vorschau im Demo-Modus. Release: Wix Forms auf der neuen Wix-Headless-Seite «ImmoReady»
   (`rise.json → wix.forms`: öffentliche OAuth-Client-ID und Formular-ID «Offertanfragen», anonymer Besucher-Token, `sendWixForm` in
@@ -140,6 +140,15 @@ bei 1440×900 und 1280×720 weder Text noch Navigation berühren (t36 prüft das
 Referenz, 16:9) → `export-design` JPG 1920; mehrere Bilder in einem Design ergeben dekorierte Seiten (unbrauchbar).
 **Tests:** `npm test` = `tests/run-all.sh`: `dist/` (Bild-Rundgang: t36, t35, …) und `dist-3d/` (`IR_NO_MEDIA=1`, Variable `IR_3D`) für alle
 Prüfungen des 3D-Rundgangs bzw. des früheren Seitenaufbaus. Die Komponente `<immoready-tour>` und die iFrame-Einbettung bleiben 3D.
+
+**Auftrag 29.11.2026 (Realismus, Kennzeichnung, Team):** Auf den Bildern steht seit Entscheid des Inhabers nur noch **«Symbolbild»** bzw.
+«Illustrative Visualisierung · kein Referenzobjekt/kein Kundenergebnis» – **ohne «KI»** (auch Alt-Texte). Der Hinweis «KI-generiert, keine realen
+Objekte» bleibt im Impressum (`photo_credits`); er darf nicht entfallen. Originale der Bilder: `docs/cinematic/canva/` (1920×1080);
+`python3 tools/bilder-optimieren.py` erzeugt daraus `assets/tour-media/*.webp` (+ `-hoch`) und `assets/photos/*.jpg`. Aussenansicht, Wohnung
+und «vorher» am 29.11. neu erzeugt (frühere Fassungen `alt-*-v1.jpg`). **Team:** `rise.json → team.members` (6 Plätze, `[UNSPECIFIED]`),
+`team_markup(d, release)`; leere Plätze nur in der Vorschau (`review-only`), öffentlich nur ausgefüllte; Fotos nur `assets/team/`, nie KI/Stock;
+Anleitung `docs/TEAM.md`. **Gesamtprüfung:** `node tools/site-audit.js [ordner]` (alle Seiten × 5 Breiten: Konsole, Anfragen, Bilder, Überlauf,
+Link-Ziele, axe, «KI» sichtbar) – muss 0 Befunde melden; Prüfung t37. Leistungsbühne: verdeckte `.sx-layer` sind `inert`.
 
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
 `tools/rise.py`). Firmen-/Kontaktdaten, Leistungsschlüssel, Stationen und Texte, Kameraroute, Türen,

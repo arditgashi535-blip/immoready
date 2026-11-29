@@ -26,7 +26,7 @@ const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
   ok(s0.k === 'Professionelle Liegenschaftsbetreuung' && s0.h1 === 'Ihre Liegenschaft. Unsere Verantwortung.' && s0.d === 'Entdecken Sie unsere Dienstleistungen direkt im Gebäude.', 'Einstiegstexte wie vorgegeben');
   ok(s0.a.length === 2 && s0.a[0][0] === 'Gebäude betreten' && s0.a[0][2] === '2' && s0.a[1][0] === 'Für Verwaltungen' && s0.a[1][1] === '#verwaltungen', 'Buttons «Gebäude betreten» (→ Eingang) und «Für Verwaltungen»');
   ok(s0.nav.join('|') === 'Gebäude|Garten|Eingang|Treppenhaus|Wohnung|Bad|Technikraum', 'direkte Raumwahl mit 7 Bereichen inkl. Treppenhaus und Technikraum');
-  ok(/KI-Visualisierung/.test(s0.tag) && /kein Referenzobjekt/.test(s0.tag) && s0.tools === 0, 'als KI-Visualisierung gekennzeichnet; keine Demo-/Licht-/Detail-Werkzeuge');
+  ok(/Illustrative Visualisierung/.test(s0.tag) && !/KI/.test(s0.tag) && /kein Referenzobjekt/.test(s0.tag) && s0.tools === 0, 'als illustrative Visualisierung gekennzeichnet (ohne «KI»); keine Demo-/Licht-/Detail-Werkzeuge');
   ok(!s0.vsrc && s0.vkids === 0, 'kein Video beim Laden der Seite angefordert');
   /* Übergang: «Gebäude betreten» spielt das Video, danach Szene Eingang */
   const ev = []; await p.exposeFunction('__ev', (n, d) => ev.push([n, d]));
@@ -80,7 +80,7 @@ const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
   p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(url + '#sanitaer'); await p.waitForTimeout(600);
   await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-dripv video'); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 15000 }).catch(() => {});
   const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el && el.querySelector('video'); return { el: !!el, play: v && !v.paused && v.currentTime > 0, loop: v && v.loop, muted: v && v.muted, canvas: document.querySelectorAll('[data-page="leistung"] .live canvas').length, old: document.querySelectorAll('[data-page="leistung"] .live-drip').length, tag: el && el.querySelector('.live-tag').textContent }; });
-  ok(dv.el && dv.play && dv.loop && dv.muted && dv.canvas === 0 && dv.old === 0 && /Symbolvideo \(KI\)/.test(dv.tag), 'Sanitär: Video läuft in Schleife (stumm), keine doppelte Tropfenanimation, als Symbolvideo (KI) gekennzeichnet');
+  ok(dv.el && dv.play && dv.loop && dv.muted && dv.canvas === 0 && dv.old === 0 && /^Symbolvideo$/.test(dv.tag.trim()), 'Sanitär: Video läuft in Schleife (stumm), keine doppelte Tropfenanimation, als Symbolvideo gekennzeichnet');
   await p.click('[data-page="leistung"] .live-dripv .live-btn'); await p.waitForTimeout(300);
   const dfix = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'); return { img: !el.querySelector('.dv-fixed').hidden, paused: el.querySelector('video').paused, st: el.querySelector('.live-state').textContent, pr: el.querySelector('.live-btn').getAttribute('aria-pressed') }; });
   ok(dfix.img && dfix.paused && /Dicht/.test(dfix.st) && dfix.pr === 'true', '«Nach der Reparatur»: zweites Bild ohne Tropfen, Video angehalten');

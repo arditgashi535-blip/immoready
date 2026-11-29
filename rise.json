@@ -140,7 +140,7 @@
     "stationStillsPortrait": "assets/tour/station-{nn}-{key}-hoch.webp",
     "stillSizePortrait": [960, 864],
     "photos": {
-      "_note": "Bildflächen der Website. status: ki-symbolbild (mit Canva erzeugtes KI-Bild, gekennzeichnet «Symbolbild (KI)») | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage) | fehlt. Datei unter assets/photos/<id>.jpg (Pflicht für jede verwendete Fläche; build.py bricht sonst ab). Die früheren, im Quelltext eingebetteten Canva-Bilder sind entfernt (28.11.2026).",
+      "_note": "Bildflächen der Website. status: ki-symbolbild (mit Canva erzeugtes KI-Bild, auf dem Bild gekennzeichnet als «Symbolbild», KI-Hinweis im Impressum) | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage) | fehlt. Datei unter assets/photos/<id>.jpg (Pflicht für jede verwendete Fläche; build.py bricht sonst ab). Die früheren, im Quelltext eingebetteten Canva-Bilder sind entfernt (28.11.2026).",
       "slots": [
         {
           "id": "hero",
@@ -206,8 +206,8 @@
           "pos": "45% 55%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKc3C484",
+          "source": "Canva (KI-generiert, neu gestaltet 29.11.2026)",
+          "sourceId": "MAHcUVp6QD0",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -290,8 +290,8 @@
           "pos": "45% 55%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKZX7qiY",
+          "source": "Canva (KI-generiert, neu gestaltet 29.11.2026)",
+          "sourceId": "MAHcUQPg-UY",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -534,7 +534,7 @@
     "media": {
       "_note": "Medienrundgang (Cinematic Final): fotorealistische Bilder und kurze Übergangsvideos statt 3D. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.jpg (quer, 16:9) und <key>-hoch.jpg (hoch, 10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. Übergänge optional: assets/tour-media/<von>-<nach>.mp4 (+ .webm), stumm, 4–6 s. Hotspots in Prozent des Bildes (x, y; Hochformat xm, ym). fx = Effekt beim Betreten der Szene ohne Übergangsvideo (zoom: Hineingehen auf den Hotspot, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg; rückwärts immer Herauszoomen; bei «Bewegung reduzieren» Überblendung). Quelle der Medien: Canva (KI), Stand 28.11.2026; Higgsfield-Medien können dieselben Dateien später ersetzen – Kennzeichnung über label.",
       "dir": "assets/tour-media",
-      "label": "Illustrative KI-Visualisierung · kein Referenzobjekt",
+      "label": "Illustrative Visualisierung · kein Referenzobjekt",
       "scenes": [
         {
           "key": "aussen",
@@ -798,6 +798,20 @@
     "request-quote": {"service": "<services.key | empty>", "station": "<station.key>", "source": "tour", "version": 1},
     "request-contact": {"station": "<station.key>", "source": "tour", "version": 1},
     "tour-error": {"code": "WEBGL_UNAVAILABLE | WEBGL_INIT_FAILED | WEBGL_CONTEXT_LOST", "fallback": "stills"}
+  },
+  "team": {
+    "_note": "Team auf «Über ImmoReady» (docs/TEAM.md). Sechs Plätze. Ein Platz gilt als ausgefüllt, sobald name UND role gesetzt sind; text (max. 220 Zeichen) und photo sind freiwillig. photo = Datei unter assets/team/ (nur eigenes Foto der Person mit deren Einverständnis – kein KI- oder Stockporträt), photoAlt = Bildbeschreibung. Leere Plätze erscheinen nur in der Vorschau als neutrale Platzhalter; öffentlich nur ausgefüllte, ohne ausgefüllte kein Abschnitt. Keine Namen, Funktionen oder Fotos erfinden.",
+    "kicker": "Team",
+    "title": "Die Menschen hinter ImmoReady.",
+    "intro": "Ein eingespieltes Team für Hauswartung, Technik, Garten und Aufbereitung.",
+    "members": [
+      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
+      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
+      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
+      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
+      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
+      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"}
+    ]
   },
   "references": {
     "_note": "Echte, abgeschlossene Aufträge mit schriftlicher Freigabe des Kunden. Leer = Abschnitt erscheint nicht. Pflicht je Eintrag: customerApproval true, Fotos nur status eigen. Keine KI-Bilder, keine erfundenen Objekte oder Zitate.",

@@ -15,10 +15,11 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
   ok(slots.every(s => !('interim' in s)) && used.length === 11, 'rise.json: 11 Bildflächen mit Datei, keine Übergangsbilder (interim) mehr');
   const bad = used.filter(s => { const f = path.join(ROOT, 'assets/photos', s.id + '.jpg'); if (!fs.existsSync(f)) return true; const z = jpgSize(f); return !z || z[0] < 1600; }).map(s => s.id);
   ok(bad.length === 0, 'jede Bildfläche: Datei assets/photos/<id>.jpg, mind. 1600 px breit' + (bad.length ? ' – fehlt: ' + bad : ''));
-  ok(used.every(s => s.status === 'ki-symbolbild' && /Canva \(KI-generiert, neu gestaltet 28\.11\.2026\)/.test(s.source) && /^MAH/.test(s.sourceId)), 'Herkunft dokumentiert: Canva (KI), Medien-ID je Bild – nicht als Higgsfield ausgegeben');
+  ok(used.every(s => s.status === 'ki-symbolbild' && /Canva \(KI-generiert, neu gestaltet 2[89]\.11\.2026\)/.test(s.source) && /^MAH/.test(s.sourceId)), 'Herkunft dokumentiert: Canva (KI), Medien-ID je Bild – nicht als Higgsfield ausgegeben');
   const sc = RISE.tour.media.scenes;
-  const sbad = sc.filter(x => { const a = jpgSize(path.join(ROOT, 'assets/tour-media', x.key + '.jpg')), h = jpgSize(path.join(ROOT, 'assets/tour-media', x.key + '-hoch.jpg')); return !a || a[0] !== 1920 || a[1] !== 1080 || !h || h[0] !== 960 || h[1] !== 864; }).map(x => x.key);
-  ok(sc.length === 7 && sbad.length === 0, 'Rundgang: 7 Szenen quer 1920×1080 und hoch 960×864' + (sbad.length ? ' – ' + sbad : ''));
+  const dims = JSON.parse(require('child_process').execFileSync('python3', ['-c', "import json,glob,os\nfrom PIL import Image\nprint(json.dumps({os.path.basename(f): Image.open(f).size for f in glob.glob('assets/tour-media/*.webp')}))"], { cwd: ROOT, encoding: 'utf8' }));
+  const sbad = sc.filter(x => { const a = dims[x.key + '.webp'], h = dims[x.key + '-hoch.webp']; return !a || a[0] !== 1920 || a[1] !== 1080 || !h || h[0] !== 960 || h[1] !== 864; }).map(x => x.key);
+  ok(sc.length === 7 && sbad.length === 0, 'Rundgang: 7 Szenen als WebP, quer 1920×1080 und hoch 960×864' + (sbad.length ? ' – ' + sbad : ''));
   const page = fs.readFileSync(path.join(ROOT, 'dist/immoready-vorschau.html'), 'utf8');
   ok(/<section class="mt" id="reise"/.test(page) && !/<section class="jr" id="reise"/.test(page), 'gebaute Seite: Bild-Rundgang ist der Einstieg (kein 3D-Rendering)');
   ok(/mit Canva erstellte KI-Bilder/.test(page) && !/Higgsfield/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'Bildnachweis nennt Canva (KI); «Higgsfield» erscheint nicht im sichtbaren Text');
@@ -94,8 +95,8 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
     await p.waitForFunction(() => { const im = document.querySelector('[data-page="leistung"] img.ph'); return im && im.complete && im.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
     pg[k] = await p.evaluate(() => { const im = document.querySelector('[data-page="leistung"] img.ph'), t = im && im.parentNode.querySelector('.ph-tag'); return im ? { slot: im.dataset.slot, nw: im.naturalWidth, alt: im.alt, tag: t && t.textContent, vis: t && getComputedStyle(t).display !== 'none', svg: document.querySelectorAll('[data-page="leistung"] .live svg').length } : null; });
   }
-  const pbad = Object.keys(want).filter(k => !pg[k] || pg[k].slot !== want[k] || pg[k].nw < 1600 || !/Symbolbild \(KI\)/.test(pg[k].alt) || pg[k].tag !== 'Symbolbild (KI)' || !pg[k].vis);
-  ok(pbad.length === 0, 'alle 8 Leistungsseiten: neues Bild der richtigen Fläche, sichtbar als «Symbolbild (KI)» gekennzeichnet' + (pbad.length ? ' – ' + pbad.map(k => k + ' ' + JSON.stringify(pg[k])).join('; ') : ''));
+  const pbad = Object.keys(want).filter(k => !pg[k] || pg[k].slot !== want[k] || pg[k].nw < 1600 || !/\(Symbolbild\)/.test(pg[k].alt) || /KI/.test(pg[k].alt) || pg[k].tag !== 'Symbolbild' || !pg[k].vis);
+  ok(pbad.length === 0, 'alle 8 Leistungsseiten: neues Bild der richtigen Fläche, sichtbar als «Symbolbild» gekennzeichnet (ohne «KI»)' + (pbad.length ? ' – ' + pbad.map(k => k + ' ' + JSON.stringify(pg[k])).join('; ') : ''));
   ok(pg.technik && pg.technik.svg === 0, 'Technischer Gebäudeunterhalt: Bild des Technikraums statt Schema-Zeichnung');
   /* Vorher-Nachher: zwei verschiedene Bilder derselben Wohnung, Regler bedienbar */
   await p.goto(url + '#aufbereitung'); await p.waitForTimeout(600); await off(p);

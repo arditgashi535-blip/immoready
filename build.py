@@ -15,7 +15,7 @@ import base64, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
-from tools.rise import load, tour_config, tour_markup, firm_markup, launch_check, careers_markup, references_markup, media_files, media_markup, photo_credits, videos_markup, video_slots, LIVE_STATUS, seo_head  # noqa: E402
+from tools.rise import load, tour_config, tour_markup, firm_markup, launch_check, careers_markup, references_markup, team_markup, media_files, media_markup, photo_credits, videos_markup, video_slots, LIVE_STATUS, seo_head  # noqa: E402
 
 # IR_RISE / IR_DIST nur für Prüfungen (andere Quelldatei, anderer Ausgabeordner); normal: rise.json → dist/
 RISE = load(os.environ.get('IR_RISE'))  # bricht bei Schemafehlern ab
@@ -157,6 +157,7 @@ def firm(h):
     _ins = RISE['firm'].get('insurance', '[UNSPECIFIED]')
     h = h.replace('<!--{{INSURANCE}}-->', '' if '[UNSPECIFIED]' in _ins else '<li><i data-icon="check"></i>%s</li>' % _ins.replace('Betriebshaftpflichtversicherung', 'Betriebshaftpflicht&shy;versicherung'))
     h = h.replace('<!--{{REFERENCES}}-->', references_markup(RISE))
+    h = h.replace('<!--{{TEAM}}-->', team_markup(RISE, RELEASE, lambda p: _photo_uri(p)))
     h = h.replace('<!--{{CAREERS}}-->', careers_markup(RISE)).replace('<!--{{PHOTO_CREDITS}}-->', photo_credits(RISE))
     h = h.replace('<!--{{TOUR_VIDEOS}}-->', videos_markup(RISE))
     # Terminbuchung bleibt auf der bisherigen Wix-Seite (Wix Bookings); Adresse aus rise.json → contact.bookingSite
@@ -275,7 +276,7 @@ def photos(h):
         ph[sl['id']] = _photo_uri(fn)
         alt[sl['id']] = sl['alt']
         pos[sl['id']] = sl['pos']
-        tag[sl['id']] = '' if sl['status'] == 'eigen' else ('Symbolbild' if sl['status'] == 'stock' else 'Symbolbild (KI)')
+        tag[sl['id']] = '' if sl['status'] == 'eigen' else 'Symbolbild'   # seit 29.11.2026 ohne «(KI)» auf dem Bild (Entscheid des Inhabers); der KI-Hinweis steht im Impressum (photo_credits)
     return (h[:i] + 'var PH=' + json.dumps(ph) + ';var PHSLOT=' + json.dumps({'alt': alt, 'pos': pos, 'tag': tag, 'src': {}}, ensure_ascii=False) + h[j + 1:])
 
 

@@ -40,7 +40,7 @@ mt = []
 for sc in m['scenes']:
     ok = have(sc['key']) and have(sc['key'] + '-hoch')
     offen += not ok
-    mt.append('| %s | Canva (KI-generiert) | `%s/%s.jpg` + `-hoch.jpg` | Rundgang, Bereich «%s» | %s |' % (sc['key'], m['dir'], sc['key'], sc['nav'], 'neu (Canva-KI)' if ok else 'OFFEN – Bild fehlt'))
+    mt.append('| %s | Canva (KI-generiert) | `%s/%s.webp` + `-hoch.webp` | Rundgang, Bereich «%s» | %s |' % (sc['key'], m['dir'], sc['key'], sc['nav'], 'neu (Canva-KI)' if ok else 'OFFEN – Bild fehlt'))
 vid = []
 for k, f in (('sanitaer', 'Wasserhahn-Video'), ('technik', 'Technikraum-Video')):
     ok = any(os.path.exists(os.path.join(HERE, 'assets/media', k + e)) for e in ('.mp4', '.webm'))

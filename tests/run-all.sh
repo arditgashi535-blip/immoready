@@ -6,6 +6,7 @@
 cd "$(dirname "$0")/.." || exit 1
 R=$(pwd); O=${1:-$R/shots/testlauf}; mkdir -p "$O"
 python3 build.py > "$O/build.txt" 2>&1 || { cat "$O/build.txt"; exit 1; }
+python3 build.py --release > "$O/build-release.txt" 2>&1 || { cat "$O/build-release.txt"; exit 1; }
 IR_NO_MEDIA=1 IR_DIST="$R/dist-3d" python3 build.py > "$O/build-3d.txt" 2>&1 || { cat "$O/build-3d.txt"; exit 1; }
 export IR_3D="$R/dist-3d/immoready-vorschau.html"
 F=0
@@ -14,7 +15,7 @@ mkdir -p "$O/srv" && ln -sfn "$R/dist-3d" "$O/srv/dist"
 (cd "$O/srv" && exec python3 -m http.server 8702 --bind 127.0.0.1 >/dev/null 2>&1) & S1=$!
 (cd tests/harness && exec python3 -m http.server 8701 --bind 127.0.0.1 >/dev/null 2>&1) & S2=$!
 (cd tests/harness && exec python3 -m http.server 8703 --bind 127.0.0.1 >/dev/null 2>&1) & S3=$!
-for t in ${TESTS:-t36-canva-bilder t35-medienrundgang t7 t9 t21-fertigstellung t22-mobil t23-gmbh t24-inhalte t25-premium t26-videos t31-formular-wix t32-readyos t33-seo-seiten t15-velo t12 t13-component t11 t14-v13 t16-v14 t17-v15 t18-v16 t19-v17 t20-v171 t27-reise t28-realismus t29-buehne}; do
+for t in ${TESTS:-t37-team-kennzeichnung t36-canva-bilder t35-medienrundgang t7 t9 t21-fertigstellung t22-mobil t23-gmbh t24-inhalte t25-premium t26-videos t31-formular-wix t32-readyos t33-seo-seiten t15-velo t12 t13-component t11 t14-v13 t16-v14 t17-v15 t18-v16 t19-v17 t20-v171 t27-reise t28-realismus t29-buehne}; do
   timeout 1500 node tests/$t.js > "$O/$t.txt" 2>&1; x=$?
   n=$(grep -c '^FAIL' "$O/$t.txt"); [ "$x" -ne 0 ] && [ "$n" -eq 0 ] && n=1
   F=$((F+n)); echo "$t $(grep -c '^PASS' "$O/$t.txt")/$n"
