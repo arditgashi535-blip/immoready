@@ -3524,6 +3524,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   var L = 0, first = [];           /* first[s] = Index des Hauptbilds der Station s */
   F.forEach(function (f, i) {
     if (!f.bridge) first[f.st] = i;
+    f.cap = f.bridge && i > 0 ? F[i - 1].st : f.st;   /* Station der Beschriftung: ein Zwischenbild zählt noch zur vorherigen */
     f.h0 = L; L += f.bridge ? 0.14 : (i === 0 ? 0.42 : 0.62); f.h1 = L;
     if (i < F.length - 1) { var nx = F[i + 1]; f.t0 = L; L += nx.fx === 'door' ? 1.15 : (nx.bridge || f.bridge ? 0.85 : 0.95); f.t1 = L; }
   });
@@ -3531,7 +3532,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   var clips = [];
   Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
 
-  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {};
+  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false;
   function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
   function ensure(i) {             /* Bilder in der Nähe laden (vorheriges, aktuelles, zwei nächste) */
@@ -3540,7 +3541,11 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
       if (f.img.hasAttribute('data-src')) { f.img.src = f.img.getAttribute('data-src'); f.img.removeAttribute('data-src'); } }
   }
   /* bereit = geladen UND dekodiert (decode() vor dem ersten Einblenden vermeidet einen Ruckler mitten im Übergang) */
-  function ok(f) { if (f.ready) return true; if (f.img.complete && f.img.naturalWidth > 0 && !f.dec) { f.dec = true; var fin = function () { f.ready = true; schedule(); }; if (f.img.decode) f.img.decode().then(fin, fin); else fin(); } return false; }
+  function ok(f) { if (f.ready) return true; if (f.bad) return false; if (f.img.complete && f.img.naturalWidth > 0 && !f.dec) { f.dec = true; var fin = function () { f.ready = true; schedule(); }; if (f.img.decode) f.img.decode().then(fin, fin); else fin(); } return false; }
+  /* Ersatz, wenn das Bild der Position (noch) nicht bereit ist oder ausgefallen ist: zuletzt gezeigtes, sonst nächstgelegenes
+     bereites Bild – die Bühne ist nie leer, die Beschriftung passt trotzdem zur Position */
+  function fallback(i) { if (F[held] && F[held].ready) return held; for (var d = 1; d < F.length; d++) { if (F[i - d] && F[i - d].ready) return i - d; if (F[i + d] && F[i + d].ready) return i + d; } return 0; }
+  function alone(i) { pair(i, -1); put(F[i], 1, 'scale(1)'); }
   function put(f, o, tr, cp) { var s = f.el.style; s.opacity = o; s.transform = tr || 'none'; s.clipPath = cp || 'none'; s.webkitClipPath = cp || 'none'; }
   function pair(a, b) {            /* nur beim Wechsel des Bildpaars: Sichtbarkeit, Reihenfolge, Drehpunkt */
     if (a === lastA && b === lastB) return; lastA = a; lastB = b;
@@ -3548,23 +3553,39 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     F[a].el.style.transformOrigin = origin(F[a]); if (b >= 0) F[b].el.style.transformOrigin = '50% 55%';
   }
   function station(i) {
-    if (i === cur) return; cur = i; root.setAttribute('data-i', i);
+    if (i === cur) return; var af = document.activeElement, inOld = cur >= 0 && af && (texts[cur].contains(af) || (af.classList && af.classList.contains('mt-hot') && root.contains(af)));
+    cur = i; root.setAttribute('data-i', i);
     texts.forEach(function (t, k) { var on = k === i; t.classList.toggle('on', on); if (on) { t.removeAttribute('aria-hidden'); t.removeAttribute('inert'); } else { t.setAttribute('aria-hidden', 'true'); t.setAttribute('inert', ''); } });
     navb.forEach(function (b, k) { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); var o = b.parentNode.parentNode; if (o.scrollWidth > o.clientWidth + 2) o.scrollLeft = b.offsetLeft - (o.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
     hots.forEach(function (h) { var on = +h.getAttribute('data-sc') === i; h.classList.toggle('on', on); h.tabIndex = on ? 0 : -1; if (on) h.removeAttribute('aria-hidden'); else h.setAttribute('aria-hidden', 'true'); });
     steps[0].disabled = i === 0; steps[1].disabled = i === N - 1;
+    /* lag der Fokus in der bisherigen Beschriftung, geht er nicht verloren, sondern auf die aktive Station der Leiste */
+    if (inOld) { try { navb[i].focus({ preventScroll: true }); } catch (e) { } }
+    fitHots();
     emit('station-change', { station: keys[i], index: i, progress: N > 1 ? i / (N - 1) : 0 });
+  }
+  /* Beschriftete Punkte einpassen: stösst ein Etikett an Navigation, Text, Schildchen oder den Bildrand, wandert es auf die
+     linke Seite des Punkts; reicht das nicht, bleibt nur der Punkt (Name bleibt für Hilfstechnik erhalten) */
+  function fitHots() {
+    var stg = root.querySelector('.mt-stage').getBoundingClientRect(); if (!stg.width) return;
+    var obs = [root.querySelector('.mt-nav ol'), root.querySelector('.mt-tag'), root.querySelector('.mt-steps')].concat([].slice.call((texts[cur] || root).children)).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+    var act = hots.filter(function (h) { return h.classList.contains('on'); }), done = [];
+    var hit = function (a, r) { return a.left < r.right - 1 && a.right > r.left + 1 && a.top < r.bottom - 1 && a.bottom > r.top + 1; };
+    var bad = function (h) { var r = h.getBoundingClientRect(); return r.left < stg.left || r.right > stg.right || r.top < stg.top || r.bottom > stg.bottom || obs.some(function (o) { return hit(r, o); }) || done.some(function (o) { return hit(r, o); }); };
+    act.forEach(function (h) { h.classList.remove('flip', 'dot', 'off'); if (bad(h)) { h.classList.add('flip'); if (bad(h)) { h.classList.remove('flip'); h.classList.add('dot'); if (bad(h)) { h.classList.add('off'); h.tabIndex = -1; return; } } } h.tabIndex = 0; done.push(h.getBoundingClientRect()); });   /* passt auch der Punkt nicht (sehr kleine Fenster): ausblenden – Leiste und Knöpfe führen an dieselben Ziele */
   }
   /* ---- ein Bild aus dem Fortschritt x ---- */
   function render(x) {
     X = x; var i = 0; while (i < F.length - 1 && x >= F[i].t1) i++;
     var a = F[i]; ensure(i);
     if (i === F.length - 1 || x <= a.h1) {                                   /* Halt: leichtes Näherkommen, sonst ruhig */
-      var k = clamp((x - a.h0) / (a.h1 - a.h0), 0, 1); pair(i, -1); put(a, 1, 'scale(' + (1 + 0.04 * k).toFixed(4) + ')');
-      root.classList.remove('mt-moving'); station(a.st); showClip(x); if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return;
+      var k = clamp((x - a.h0) / (a.h1 - a.h0), 0, 1);
+      if (ok(a)) { held = i; pair(i, -1); put(a, 1, 'scale(' + (1 + 0.04 * k).toFixed(4) + ')'); } else alone(fallback(i));
+      root.classList.toggle('mt-moving', a.bridge); station(a.cap); showClip(x);   /* Zwischenbild: Punkte noch ausgeblendet */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return;
     }
-    var b = F[i + 1], u = clamp((x - a.t0) / (a.t1 - a.t0), 0, 1), fx = b.fx, e = u * u * (3 - 2 * u), rb = ok(b);
-    pair(i, i + 1);
+    var b = F[i + 1], u = clamp((x - a.t0) / (a.t1 - a.t0), 0, 1), fx = b.fx, e = u * u * (3 - 2 * u), rb = ok(b), ra = ok(a), th = fx === 'zoom' ? 0.68 : 0.5;
+    if (!ra) { alone(rb ? i + 1 : fallback(i)); root.classList.toggle('mt-moving', u > 0.06 && u < 0.94); station(u < th ? a.cap : b.cap); showClip(x); if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return; }
+    held = i; pair(i, i + 1);
     if (!rb) { put(a, 1, 'scale(' + (1.04 + 0.5 * e).toFixed(4) + ')'); put(b, 0); }   /* Zielbild noch nicht da: gültiges Bild bleibt stehen */
     else if (fx === 'door') {      /* durch die Tür: das vordere Bild fährt auf die Tür zu, das Innere öffnet sich aus der Türmitte */
       var w = sm(u, 0.18, 0.92); put(a, 1, 'scale(' + (1.04 + 1.9 * e * e).toFixed(4) + ')');
@@ -3572,9 +3593,9 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     } else if (fx === 'pan') { put(a, 1 - sm(u, 0.35, 0.8), 'translate3d(' + (-10 * e).toFixed(3) + '%,0,0) scale(' + (1.04 + 0.05 * e).toFixed(4) + ')'); put(b, sm(u, 0.2, 0.75), 'translate3d(' + (10 * (1 - e)).toFixed(3) + '%,0,0) scale(' + (1.09 - 0.09 * e).toFixed(4) + ')'); }
     else if (fx === 'down') { put(a, 1 - sm(u, 0.35, 0.8), 'translate3d(0,' + (-11 * e).toFixed(3) + '%,0) scale(' + (1.04 + 0.05 * e).toFixed(4) + ')'); put(b, sm(u, 0.2, 0.75), 'translate3d(0,' + (11 * (1 - e)).toFixed(3) + '%,0) scale(' + (1.09 - 0.09 * e).toFixed(4) + ')'); }
     else if (fx === 'out') { put(a, 1 - sm(u, 0.3, 0.8), 'scale(' + (1.04 - 0.1 * e).toFixed(4) + ')'); put(b, sm(u, 0.15, 0.7), 'scale(' + (1.3 - 0.3 * e).toFixed(4) + ')'); }
-    else { put(a, 1 - sm(u, 0.5, 0.88), 'scale(' + (1.04 + 1.25 * e * e).toFixed(4) + ')'); put(b, sm(u, 0.42, 0.86), 'scale(' + (1.2 - 0.2 * sm(u, 0.35, 1)).toFixed(4) + ')'); }
+    else { put(a, 1 - sm(u, 0.6, 0.86), 'scale(' + (1.04 + 1.45 * e * e).toFixed(4) + ')'); put(b, sm(u, 0.56, 0.84), 'scale(' + (1.2 - 0.2 * sm(u, 0.45, 1)).toFixed(4) + ')'); }   /* kurze Überblendung, wenn das Ziel fast bildfüllend ist */
     root.classList.toggle('mt-moving', u > 0.06 && u < 0.94);
-    station(u < 0.5 ? a.st : b.st); showClip(x); if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
+    station(u < th ? a.cap : b.cap); showClip(x);   /* Beschriftung wechselt, wenn das neue Bild überwiegt */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
   }
   /* ---- Übergangsvideo direkt über die Scrollposition fahren (nur wenn vorhanden und bereit) ---- */
   function showClip(x) {
@@ -3595,37 +3616,50 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   /* ---- Scrollposition ↔ Fortschritt ---- */
   function pinTop() { return parseFloat(getComputedStyle(pin).top) || 0; }
   function layout() {
-    var st = staticMode(); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
-    if (st) { root.style.height = ''; lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }
+    var st = staticMode(), wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
+    if (st) { var keepTop = !wasStatic && root.offsetParent && X > 0.02;
+      root.style.height = ''; lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); fitHots();
+      if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
+      return; }
     if (!root.offsetParent) return;                     /* Seite gerade nicht sichtbar */
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
     var off = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop)); if (off > 0 && off < window.innerHeight * 0.5) root.style.setProperty('--mt-off', off + 'px');
+    /* solange der Kopf noch nicht kompakt ist, ragt die Bühne um diese Differenz unter den Bildschirmrand: Bedienzeile entsprechend anheben */
+    root.style.setProperty('--mt-gap', Math.max(0, Math.round(off - pinTop())) + 'px');
     var h = pin.offsetHeight; if (!h) return;
-    U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2; update();
+    var was = mode === 'scroll' && U > 1 && X > 0.02 && X < L ? X : (wasStatic && cur > 0 ? F[first[cur]].h0 + 0.25 : -1);   /* Stelle der Fahrt merken */
+    U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2;
+    if (was >= 0 && Math.abs(progress() - was) > 0.03) { try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
+    update(); fitHots();
   }
   function progress() { var r = root.getBoundingClientRect(); return clamp((pinTop() - r.top) / U, 0, L); }
-  function update() { raf = 0; if (mode !== 'scroll' || !root.offsetParent) return; render(progress()); }
+  function update() { raf = 0; if (!root.offsetParent) return; if (mode !== 'scroll') { lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }   /* ruhige Darstellung: nachgeladenes Bild einsetzen */
+    render(progress()); lastY = window.pageYOffset || document.documentElement.scrollTop; }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
   function target(i) { var f = F[first[i]], r = root.getBoundingClientRect(); return Math.round(r.top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + (i === 0 ? 0 : (f.h0 + (f.h1 - f.h0) * 0.45) * U)); }
   function go(i, opt) {
     i = clamp(i, 0, N - 1);
     if (mode === 'static') { lastA = lastB = -2; render(F[first[i]].h0); return; }
+    goal = i; clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 1400);
     var y = target(i), inst = (opt && opt.instant) || (RMQ && RMQ.matches);
     try { window.scrollTo({ top: y, behavior: inst ? 'instant' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }   /* 'instant': html hat scroll-behavior:smooth */
     if (inst) update();
   }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); window.addEventListener('hashchange', function () { setTimeout(layout, 60); });
+  window.addEventListener('scroll', function () { schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); } }, { passive: true });
+  window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); window.addEventListener('popstate', function () { pop = true; });
+  /* zurück von einer Leistungsseite oder vom Formular (Browser-Zurück): an dieselbe Stelle der Fahrt, nicht an den Seitenanfang */
+  window.addEventListener('hashchange', function () { var back = pop, y = lastY; pop = false; setTimeout(function () { layout(); if (back && mode === 'scroll' && root.offsetParent && y > 4) { var put2 = function () { if (!root.offsetParent) return; try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { } update(); }; put2(); setTimeout(put2, 220); } }, 80); });   /* zweimal: der Browser stellt seine eigene (oft falsche) Position teils verspätet her */
   if (RMQ) { if (RMQ.addEventListener) RMQ.addEventListener('change', layout); else if (RMQ.addListener) RMQ.addListener(layout); }
   if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); }).observe(pin);
-  F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; }); });
+  F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; f.bad = true; f.el.classList.add('mt-bad'); schedule(); }); });
   root.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); go(+g.getAttribute('data-go')); return; }
-    var s = e.target.closest('[data-step]'); if (s) { go(cur + (+s.getAttribute('data-step'))); return; }
+    var s = e.target.closest('[data-step]'); if (s) { go((goal >= 0 ? goal : cur) + (+s.getAttribute('data-step'))); return; }
     var a = e.target.closest('a[data-pre]'); if (a && root.contains(a)) emit('request-quote', { service: a.getAttribute('data-pre'), station: keys[cur], source: 'tour', version: 1 });
   });
   root.querySelector('.mt-nav').addEventListener('keydown', function (e) {       /* nur in der Stationsleiste; Seite scrollt sonst wie gewohnt */
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { go(cur - 1); e.preventDefault(); }
+    var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (!d) return;
+    var n = clamp((goal >= 0 ? goal : cur) + d, 0, N - 1); go(n); e.preventDefault(); try { navb[n].focus({ preventScroll: true }); } catch (x) { }   /* Fokus wandert mit */
   });
   F[0].loaded = true; F[0].ready = true; layout(); if (cur < 0) station(0);
   root.__mt = true;

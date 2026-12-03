@@ -62,43 +62,73 @@ Rohdaten in `docs/scrollfahrt/`.
 
 | | Desktop 1440×900 vorher | nachher | Handy 390×844 (Emulation) vorher | nachher |
 |---|---|---|---|---|
-| Startbild (LCP) | 256 ms | 196 ms | 132 ms | 144 ms |
-| Ladevolumen beim Öffnen | 2091 KB, 17 Bilder | **951 KB, 5 Bilder** | 1624 KB, 17 Bilder | **636 KB, 5 Bilder** |
+| Startbild (LCP) | 256 ms | 192 ms | 132 ms | 128 ms |
+| Ladevolumen beim Öffnen | 2091 KB, 17 Bilder | **953 KB, 5 Bilder** | 1624 KB, 17 Bilder | **638 KB, 5 Bilder** |
 | Layoutverschiebung (CLS) | 0,011 | 0,016 | 0 | 0 |
 | 470 px scrollen | Szene bleibt stehen | Kamera fährt aufs Haus zu | Szene bleibt stehen | Kamera fährt aufs Haus zu |
-| Länge der Fahrt | 0 (nur ein Bildschirm) | ca. 10 300 px, 8 Stationen | 0 | ca. 7 400 px, 8 Stationen |
-| Bildabstände während der ganzen Fahrt (vor + zurück) | – | Median 16,7 ms · 95 % ≤ 33,4 ms · längster 50 ms · 25 von 922 Bildern > 33 ms | – | Median 16,7 ms · 99 % ≤ 16,8 ms · keiner > 33 ms |
+| Länge der Fahrt | 0 (nur ein Bildschirm) | ca. 10 800 px, 8 Stationen | 0 | ca. 7 800 px, 8 Stationen |
+| Bildabstände während der ganzen Fahrt (vor + zurück) | – | Median 16,7 ms · 95 % ≤ 33,3 ms · längster 33,5 ms · 19 von 940 Bildern > 33 ms · keiner > 50 ms | – | Median 16,7 ms · 99 % ≤ 16,8 ms · keiner > 33 ms |
 | Lange Aufgaben (> 50 ms) | 0 | 0 | 0 | 0 |
-| Volumen nach der ganzen Fahrt | 2091 KB | 2375 KB | 1624 KB | 1038 KB |
+| Volumen nach der ganzen Fahrt | 2091 KB | 2377 KB | 1624 KB | 1040 KB |
 
-Einordnung: Auf dem Desktop fallen in dieser Umgebung rund 3 % der Bilder auf 30 Bilder/s, vor allem wenn zwei grosse Bilder gleichzeitig
-skaliert werden (Software-Grafik). Lange Aufgaben gibt es keine. Auf echten Geräten ist das nicht gemessen. Der LCP-Unterschied auf dem
-Handy (132 → 144 ms) liegt in der Streuung. {{LH}}
+Einordnung: Auf dem Desktop fallen in dieser Umgebung rund 2 % der Bilder auf 30 Bilder/s, vor allem wenn zwei grosse Bilder gleichzeitig
+skaliert werden (Software-Grafik). Lange Aufgaben gibt es keine. Auf echten Geräten ist das nicht gemessen. **Lighthouse mobil** (lokal, komprimiert, vier Läufe): Performance 91–97 · Barrierefreiheit 100 · Best Practices 100 · SEO 100 ·
+LCP 1,8–2,8 s · CLS 0–0,001. Zwischenstand während der Arbeit: Die erste Fassung der Scrollfahrt hatte auf dem Handy eine
+Layoutverschiebung von 0,56 (Bedienzeile rückte nach dem Laden hoch, der nächste Abschnitt schaute kurz hervor) – behoben, indem
+Abstand, Bildhöhe und Abschnittshöhe schon im Stylesheet stehen. Lighthouse allein sagt nichts über die Flüssigkeit der Fahrt;
+dafür steht die Zeile «Bildabstände».
 
 ## Tests
 
 | Prüfung | Ergebnis |
 |---|---|
-| **t38 Scrollfahrt (neu)** – echte Medien über HTTP: Start, 470 px, Anhalten, vorwärts/rückwärts alle Stationen, gleiche Position = gleiches Bild, Türmoment, Pause und Richtungswechsel in der Tür, Sprünge, Tastatur, Fokus, Leistungsnamen/Links je Station (1440×900, 1280×720), Punkte im Bild ohne Überschneidung, Anfrage mit Vorauswahl, Rückkehr von der Leistungsseite, Ende der Fahrt, «Tour überspringen», Grössenwechsel, Handy 390×844 und 360×640 mit Touch-Ereignissen, Drehung, «Bewegung reduzieren», ausgefallenes Bild, langsames Netz | **36/36** |
+| **t38 Scrollfahrt (neu, 51 Prüfpunkte)** – echte Medien über HTTP: Start, 470 px, Anhalten, vorwärts/rückwärts alle Stationen, gleiche Position = gleiches Bild, Türmoment, Pause und Richtungswechsel in der Tür, Sprünge, Tastatur, Fokus, Leistungsnamen/Links je Station (1440×900, 1280×720), Punkte im Bild ohne Überschneidung, Anfrage mit Vorauswahl, Rückkehr von der Leistungsseite, Ende der Fahrt, «Tour überspringen», Grössenwechsel, Handy 390×844 und 360×640 mit Touch-Ereignissen, Drehung, «Bewegung reduzieren», ausgefallenes Bild, langsames Netz; dazu alle Befunde der unabhängigen Abnahme als feste Prüfpunkte | **51/51** |
 | **t39 Referenzen (neu)** – mit Prüfeintrag in temporärer Kopie: Bericht, Link an der Station, Karte, Ablehnung ohne Freigabe / mit Symbolbild / ohne Bildbeschreibung | **13/13** |
 | t35 Scrollfahrt mit Testclips – Video folgt der Scrollposition vor und zurück, wird erst in der Nähe geladen, ausgefallenes Video → Bilder | 19/19 |
 | t36 Bilder · t37 Team/Kennzeichnung | 13/13 · 16/16 |
 | Seitentests | test_rise 39/39 · t7 68/68 · t9 18/18 · t21 21/21 · t22 20/20 · t23 25/25 · t24 31/31 · t25 25/25 · t26 18/18 · t31 17/17 · t32 16/16 · t33 48/48 · t15 10/10 |
 | Gesamtprüfung `tools/site-audit.js` (23 Seiten × 5 Breiten, Links, Bilder, axe) | 0 Befunde (nach Korrektur einer Hotspot-Beschriftung) |
-| Release-Prüfung | {{REL}} |
-| Web-Komponente, iFrame-Schnittstelle, 3D-Fassung (`IR_NO_MEDIA=1`) | {{3D}} |
+| Release-Prüfung `tools/release-check.py` | bestanden (79 Dateien, 8 Seiten), Release nicht freigegeben |
+| Web-Komponente (t13), iFrame-Schnittstelle (t12), 3D-Fassung `IR_NO_MEDIA=1` | t12 14/14 · t13 24/24 · t11 38/38 · t14 28/28 · t16 19/19 · t17 18/18 · t18 17/17 · t27 23/23 · t28 51/51 |
+| 3D-Prüfungen mit Abweichung | t19 81/82 · t20 abgebrochen (Zeitüberschreitung) · t29 46/47 – **dieselben drei Abweichungen wie am Ausgangsstand** (am 29.11. gegen den unveränderten Commit vom 28.11. nachgewiesen: Testumgebung, nicht die Änderungen). Nicht als bestanden gezählt |
 
 **Womit geprüft:** Chromium über Playwright – Desktop real gerendert (ohne Grafikkarte), Handy als **Emulation** mit Touch-Ereignissen.
 **Nicht geprüft:** Safari/WebKit und Firefox (nicht installiert), echtes iPhone, echtes Android, echte Grafikkarte, echtes Mobilfunknetz.
-«Claude in Chrome» braucht Ihren verbundenen Computer (nicht verbunden). {{DEVTOOLS}}
+«Claude in Chrome» braucht Ihren verbundenen Computer (nicht verbunden). Der Chrome-DevTools-Konnektor startet in dieser Umgebung nicht
+(kein Bildschirmserver, läuft als root); die Messung erfolgte deshalb über Playwright mit den Browser-Schnittstellen für LCP,
+Layoutverschiebung, lange Aufgaben, Netzwerk und Bildabstände.
 
-{{ABNAHME}}
+## Unabhängige Abnahme (separater Agent, ohne Kenntnis der Umsetzung)
+
+Der Agent prüfte die gebaute Seite 22 Minuten lang nach Ihren Kriterien und fand Mängel, die meine eigenen Tests nicht abgedeckt
+hatten. Alle sind behoben und als feste Prüfpunkte in t38 aufgenommen:
+
+| Befund der Abnahme | Schwere | Behebung |
+|---|---|---|
+| Fällt ein Bild aus, blieb die Bühne an dieser Station dunkel | hoch | Es bleibt immer das zuletzt gezeigte bzw. nächstgelegene geladene Bild stehen; geprüft mit Ausfall von Bad, Halle und Türbild |
+| Handy: Stationsleiste abgeschnitten und nicht scrollbar; vier Stationen per Touch nicht erreichbar; Fokus verschob die ganze Bühne | hoch | Leiste passt in die Breite, scrollt waagrecht, aktive Station immer sichtbar; Bühne verschiebt sich nicht mehr |
+| Browser-Zurück landete in etwa jedem fünften Versuch am Seitenanfang | mittel | Die Stelle der Fahrt wird gemerkt und nach «Zurück» wiederhergestellt (8 von 8 Versuchen) |
+| An der Tür wechselte die Beschriftung, bevor das Bild wechselte | mittel | Beschriftung wechselt erst, wenn das neue Bild überwiegt; über die ganze Fahrt alle 60 px geprüft |
+| Bei verzögerten Bildern kurz leere Bühne | mittel | wie Bildausfall: gültiges Bild bleibt stehen |
+| Fokus fiel beim Scrollen ins Leere, wenn er in der Beschriftung lag | mittel | Fokus geht auf die Stationsleiste |
+| Station ging bei Grössenwechsel/Drehung verloren | mittel | Stelle der Fahrt bleibt erhalten, auch über die ruhige Darstellung hinweg |
+| Handy: Punkte im Bild ohne lesbaren Namen | mittel | Punkte sind beschriftet; stösst ein Etikett an, wandert es auf die andere Seite |
+| Punkte bei 1920×1080 und 1024×600 von der Leiste verdeckt | niedrig | Etiketten weichen automatisch aus; passt auch der Punkt nicht, wird er ausgeblendet (Leiste und Knöpfe führen an dieselben Ziele) |
+| 36 px dunkler Streifen unter der Bühne | niedrig | Bühne füllt die Fläche unter dem kompakten Kopf |
+| Drei schnelle Klicks auf «Weiter» zählten nur einmal; Pfeiltaste liess den Fokus zurück | niedrig | beides korrigiert |
+
+**Urteil des Prüfers zum Türmoment, unverändert gültig:** «Es wirkt wie ein gut gemachter Bildwechsel, nicht wie eine Fahrt durch die
+Tür.» Die Tür öffnet sich nicht sichtbar; man sieht erst die geschlossene, dann die offene Tür, dann die Halle. Die Motive passen
+zueinander, deshalb ist die Abfolge räumlich nachvollziehbar. Durch die geschlossene Glastür sieht man im ersten Bild aber einen
+dunklen Gang, der nicht zur Halle passt. Ich habe die Überblendung danach verkürzt (weniger Doppelbild), das Grundurteil bleibt:
+Eine echte Fahrt braucht einen Clip. **Nicht behoben** (ausserhalb der Vorgabe): Bei 320 px Breite fehlt der kurze Satz und das Bild
+ist klein. Von der Abnahme nicht prüfbar: Schwung beim Wischen, bewegliche Adressleiste, Bildrate.
 
 ## Eingesetzte Werkzeuge
 
 Git · Python/Node-Build des Projekts · Playwright (Chromium) · axe-core · Lighthouse-CLI · ffmpeg (Aufnahme nach MP4) ·
 Canva-Konnektor (1 Bild: Zwischenbild «offene Tür», 1 Export) · Higgsfield-Konnektor (nur Guthaben gelesen, nichts generiert) ·
-{{AGENT}}. Skills: Leitfaden «ReadyStudio Website-Prüfung» (Kriterien). Nicht eingesetzt: Explore-Agent (der Aufbau war aus den
+ein separater Abnahme-Agent. Skills: Leitfaden «ReadyStudio Website-Prüfung» (Kriterien). Nicht eingesetzt: Explore-Agent (der Aufbau war aus den
 vorherigen Arbeitsschritten bekannt), Claude in Chrome, SearchFit SEO (Überschriften, Alt-Texte und Links prüft die Gesamtprüfung).
 
 ## Leistungsseiten

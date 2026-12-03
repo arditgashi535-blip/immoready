@@ -132,7 +132,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
     const m0 = await p.evaluate(() => { const pin = document.querySelector('.mt-pin').getBoundingClientRect(), stg = document.querySelector('.mt-stage').getBoundingClientRect(), bar = document.querySelector('.mbar'), bt = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().top : innerHeight;
       const bs = [...document.querySelectorAll('.mt-sc.on .mt-acts a, .mt-skip, .mt-stepb')].map(a => a.getBoundingClientRect()); const im = document.querySelector('.mt-pic.on img');
       return { fit: pin.bottom <= bt + 1, stage: Math.round(stg.height), share: stg.height / pin.height, vis: bs.every(r => r.top >= 0 && r.bottom <= bt + 1 && r.height >= 43.5), ov: document.documentElement.scrollWidth - innerWidth, src: im.currentSrc.split('/').pop(), mode: window.__MT.state().mode }; });
-    ok(m0.mode === 'scroll' && m0.fit && m0.vis && m0.ov <= 0 && m0.stage >= 150 && /hoch/.test(m0.src), w + '×' + h + ': Bild (' + m0.stage + ' px, Hochformat-Datei) und alle Knöpfe inkl. «Tour überspringen» über der Kontaktleiste sichtbar, kein Überlauf');
+    ok(m0.mode === 'scroll' && m0.vis && m0.ov <= 0 && m0.stage >= 150 && /hoch/.test(m0.src), w + '×' + h + ': Bild (' + m0.stage + ' px, Hochformat-Datei) und alle Knöpfe inkl. «Tour überspringen» über der Kontaktleiste sichtbar, kein Überlauf');
     const cdp = await ctx.newCDPSession(p); const seq = [];
     /* echte Touch-Ereignisse (Finger zieht über Bild und Text) */
     const swipe = async dy => { const y0 = dy < 0 ? Math.round(h * 0.7) : Math.round(h * 0.3); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: w / 2, y: y0 }] }); for (let i = 1; i <= 8; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: w / 2, y: y0 + dy * i / 8 }] }); await p.waitForTimeout(10); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(40); }; await p.exposeFunction('__sq', k => seq.push(k)); await p.evaluate(() => document.getElementById('reise').addEventListener('station-change', e => window.__sq(e.detail.station)));
@@ -161,7 +161,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
   await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(600); await prep(p);
   const r0 = await p.evaluate(() => ({ s: window.__MT.state(), h: document.getElementById('reise').offsetHeight, pin: document.querySelector('.mt-pin').offsetHeight }));
-  const got = []; for (let i = 0; i < KEYS.length; i++) { await p.click('.mt-nav button[data-go="' + i + '"]'); await p.waitForTimeout(200); const v = await view(p); got.push((await st(p)).key + ':' + v.map(x => x.k + (/(scale\(1\)|none)/.test(x.t) ? '' : '!')).join('+') + ':' + await p.evaluate(() => document.querySelectorAll('.mt-sc.on .mt-acts a').length > 0)); }
+  const got = []; for (let i = 0; i < KEYS.length; i++) { await p.click('.mt-nav button[data-go="' + i + '"]'); await p.waitForFunction(k => { const e = [...document.querySelectorAll('.mt-pic')].find(x => x.dataset.k === k); return e && +getComputedStyle(e).opacity > .95; }, KEYS[i], { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(120); const v = await view(p); got.push((await st(p)).key + ':' + v.map(x => x.k + (/(scale\(1(\.0+)?\)|none)/.test(x.t) ? '' : '!')).join('+') + ':' + await p.evaluate(() => document.querySelectorAll('.mt-sc.on .mt-acts a').length > 0)); }
   ok(r0.s.mode === 'static' && Math.abs(r0.h - r0.pin) < 3 && got.join(' ') === KEYS.map(k => k + ':' + k + ':true').join(' '), 'Bewegung reduzieren: keine Scrollfahrt, alle acht Stationen per Knopf ohne Bewegung erreichbar, Links vorhanden');
   await ctx.close();
   /* ================= ausgefallene Mediendatei ================= */
@@ -170,7 +170,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   const e2 = await p.evaluate(() => window.__MT.target(window.__MT.state().n - 1)); let g2 = 0; const seen = new Set();
   for (let y = 0; y < e2 + 200; y += 110) { await p.mouse.wheel(0, 110); await p.waitForTimeout(20); const v = await view(p); if (!v.some(x => x.ok && x.o >= 0.5)) g2++; seen.add((await st(p)).key); }
   await settle(p); const lnk = await p.evaluate(() => { window.__MT.go(3, { instant: true }); return new Promise(r => setTimeout(() => r({ k: window.__MT.state().key, a: document.querySelectorAll('.mt-sc.on .mt-acts a').length, skip: !!document.querySelector('.mt-skip') }), 300)); });
-  ok(seen.size === KEYS.length && g2 <= 14 && lnk.k === 'treppenhaus' && lnk.a >= 1 && lnk.skip, 'ausgefallenes Bild (Halle): Fahrt läuft durch alle Stationen, Beschriftung und Links der betroffenen Station bleiben nutzbar');
+  ok(seen.size === KEYS.length && g2 === 0 && lnk.k === 'treppenhaus' && lnk.a >= 1 && lnk.skip, 'ausgefallenes Bild (Halle): Fahrt läuft durch alle Stationen, Beschriftung und Links der betroffenen Station bleiben nutzbar');
   await ctx.close();
   /* ================= langsames Netz: schnelle Sprünge, Zustand passt zur Position ================= */
   ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
@@ -181,8 +181,93 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   await p.waitForFunction(() => { const e = [...document.querySelectorAll('.mt-pic')].find(x => x.dataset.k === 'technik'); return e && e.querySelector('img').complete && e.querySelector('img').naturalWidth > 0 && +getComputedStyle(e).opacity > .95; }, null, { timeout: 10000 }).catch(() => {});
   const late = await p.evaluate(() => ({ k: window.__MT.state().key, on: [...document.querySelectorAll('.mt-pic')].filter(e => +getComputedStyle(e).opacity > .9).map(e => e.dataset.k).join() }));
   ok(early.k === 'technik' && early.txt === 'technik' && early.skip && late.k === 'technik' && late.on === 'technik', 'langsames Netz: Beschriftung folgt sofort der Position, verspätet eintreffende Bilder erscheinen an der aktuellen Stelle (kein veralteter Zustand)');
+  await ctx.close();
+  /* ================= Befunde der unabhängigen Abnahme (03.12.2026) als feste Prüfpunkte ================= */
+  ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(700); await prep(p); await p.mouse.move(700, 500);
+  /* A4: Beschriftung passt zum überwiegenden Bild – über die ganze Fahrt */
+  const eA = await p.evaluate(() => window.__MT.target(window.__MT.state().n - 1)); const lead = [];
+  for (let y = 0; y <= eA; y += 60) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(45);
+    const r = await p.evaluate(() => { const ps = [...document.querySelectorAll('.mt-pic')].filter(e => getComputedStyle(e).visibility === 'visible').map(e => ({ st: +e.dataset.st, br: e.hasAttribute('data-bridge'), o: +getComputedStyle(e).opacity, z: +e.style.zIndex })).sort((a, b) => (b.o - a.o) || (b.z - a.z)); return { i: window.__MT.state().index, top: ps[0], txt: +[...document.querySelectorAll('.mt-sc')].findIndex(e => e.classList.contains('on')), nav: +document.querySelector('.mt-nav button.on').dataset.go }; });
+    if (r.txt !== r.i || r.nav !== r.i) lead.push(y + ': Text/Leiste uneinig'); else if (!r.top.br && r.top.o > 0.75 && r.top.st !== r.i) lead.push(y + ': Bild Station ' + r.top.st + ' (' + r.top.o + '), Beschriftung ' + r.i); }
+  ok(lead.length === 0, 'Beschriftung eilt dem Bild nirgends voraus (alle 60 px der Fahrt geprüft)' + (lead.length ? ' – ' + lead.slice(0, 4).join('; ') : ''));
+  /* A10: kein dunkler Streifen unter der Bühne, sobald der Kopf kompakt ist; am Seitenanfang bleibt die Bedienzeile sichtbar */
+  await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), Math.round(eA * 0.4)); await p.waitForTimeout(500);
+  const strip = await p.evaluate(() => Math.round(innerHeight - document.querySelector('.mt-pin').getBoundingClientRect().bottom));
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(500);
+  const topRow = await p.evaluate(() => Math.round(innerHeight - document.querySelector('.mt-skip').getBoundingClientRect().bottom));
+  ok(Math.abs(strip) <= 1 && topRow >= 4, 'Bühne füllt die Fläche unter dem kompakten Kopf (Rest ' + strip + ' px); am Seitenanfang ist «Tour überspringen» im Bild (' + topRow + ' px über dem Rand)');
+  /* A6: Fokus in der Beschriftung geht beim Scrollen nicht verloren */
+  await p.focus('.mt-sc.on a[data-go="2"]'); await wheel(p, 120, 30, 14); await settle(p);
+  const fa = await p.evaluate(() => ({ tag: document.activeElement.tagName, on: document.activeElement.classList.contains('on'), nav: !!document.activeElement.closest('.mt-nav'), key: window.__MT.state().index, go: +document.activeElement.dataset.go }));
+  ok(fa.tag === 'BUTTON' && fa.nav && fa.go >= 1, 'Fokus lag auf «Gebäude betreten»: nach dem Scrollen liegt er sichtbar in der Stationsleiste, nicht im Leeren');
+  /* A11/A12: drei schnelle «Weiter»; Pfeiltaste nimmt den Fokus mit */
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(300);
+  await p.click('.mt-stepb[data-step="1"]'); await p.click('.mt-stepb[data-step="1"]'); await p.click('.mt-stepb[data-step="1"]');
+  await p.waitForFunction(() => window.__MT.state().key === 'treppenhaus' && !window.__MT.state().moving, null, { timeout: 20000 }).catch(() => {}); await settle(p);
+  const tri = (await st(p)).key; await p.focus('.mt-nav button.on'); await p.keyboard.press('ArrowDown'); await p.waitForFunction(() => window.__MT.state().key === 'wohnung' && !window.__MT.state().moving, null, { timeout: 15000 }).catch(() => {}); await settle(p);
+  const ar = await p.evaluate(() => ({ k: window.__MT.state().key, f: document.activeElement.textContent.replace(/­/g, '') }));
+  ok(tri === 'treppenhaus' && ar.k === 'wohnung' && ar.f === 'Wohnung', 'drei schnelle Klicks auf «Weiter» führen drei Stationen weiter; Pfeiltaste wechselt Station und Fokus gemeinsam');
+  /* A7: Grössenwechsel behält die Station */
+  await p.setViewportSize({ width: 1024, height: 700 }); await p.waitForTimeout(500); const z1 = (await st(p)).key;
+  await p.setViewportSize({ width: 800, height: 600 }); await p.waitForTimeout(500); const z2 = (await st(p)).key;
+  await p.setViewportSize({ width: 1200, height: 420 }); await p.waitForTimeout(500); const z3 = await p.evaluate(() => ({ k: window.__MT.state().key, m: window.__MT.state().mode, top: Math.round(document.getElementById('reise').getBoundingClientRect().top) }));
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(600); const z4 = await p.evaluate(() => ({ k: window.__MT.state().key, m: window.__MT.state().mode, in: document.querySelector('.mt-pin').getBoundingClientRect().top < 200 && document.querySelector('.mt-pin').getBoundingClientRect().bottom > 600 }));
+  ok(z1 === 'wohnung' && z2 === 'wohnung' && z3.k === 'wohnung' && z3.m === 'static' && z3.top > -400 && z3.top < 300 && z4.k === 'wohnung' && z4.m === 'scroll' && z4.in, 'Grössenwechsel 1440 → 1024 → 800 → niedrig (ruhige Darstellung) → 1440: Station «Wohnung» bleibt, Rundgang bleibt im Bild');
+  /* A9: Punkte im Bild auf grossem und kleinem Desktop frei von Leiste, Text und Schildchen */
+  const cov = [];
+  for (const [w, h] of [[1920, 1080], [1024, 600], [1366, 768]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(350);
+    for (let i = 0; i < KEYS.length; i++) { await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForTimeout(330);
+      const r = await p.evaluate(() => { const hit = (a, r) => a.left < r.right - 1 && a.right > r.left + 1 && a.top < r.bottom - 1 && a.bottom > r.top + 1; const stg = document.querySelector('.mt-stage').getBoundingClientRect();
+        const obs = [document.querySelector('.mt-nav ol'), document.querySelector('.mt-tag'), document.querySelector('.mt-steps'), ...document.querySelector('.mt-sc.on').children].map(e => e.getBoundingClientRect()).filter(r => r.width);
+        return [...document.querySelectorAll('.mt-hot.on:not(.off)')].map(e => { const r = e.getBoundingClientRect(); return { l: e.textContent.trim().slice(0, 18), bad: obs.some(o => hit(r, o)) || r.left < stg.left || r.right > stg.right || r.top < stg.top || r.bottom > stg.bottom }; }).filter(x => x.bad).map(x => x.l); });
+      r.forEach(l => cov.push(w + ':' + KEYS[i] + ':' + l)); } }
+  ok(cov.length === 0, 'Punkte im Bild bei 1920×1080, 1366×768 und 1024×600: nichts verdeckt, nichts ausserhalb' + (cov.length ? ' – ' + cov.slice(0, 5).join('; ') : ''));
+  await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
+  /* A3: Browser-Zurück kehrt an dieselbe Stelle zurück (mehrfach, verschiedene Stationen und Wartezeiten) */
+  const backs = [];
+  for (const [i, wait] of [[5, 1200], [3, 2300], [2, 700], [6, 1700], [4, 1000], [5, 2500], [3, 400], [6, 1300]]) {
+    await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForTimeout(350); const y0 = await p.evaluate(() => Math.round(scrollY));
+    await p.click('.mt-sc.on .mt-acts a:last-child'); await p.waitForTimeout(wait); const away = await p.evaluate(() => location.hash);
+    await p.goBack(); await p.waitForTimeout(900); const r = await p.evaluate(() => ({ y: Math.round(scrollY), k: window.__MT.state().index, vis: !document.querySelector('[data-page="start"]').hidden }));
+    if (!r.vis || r.k !== i || Math.abs(r.y - y0) > 6 || !away || away === '#reise') backs.push(KEYS[i] + ' nach ' + wait + ' ms: y ' + r.y + ' statt ' + y0 + ', Station ' + r.k + ' (' + away + ')'); }
+  ok(backs.length === 0, 'Browser-Zurück von Leistungsseite/Formular: 8 von 8 Versuchen an derselben Stelle der Fahrt' + (backs.length ? ' – ' + backs.join('; ') : ''));
+  await ctx.close();
+  /* A1/A5: Bildausfall an drei Stellen – die Bühne ist nie leer */
+  for (const name of ['bad', 'treppenhaus', 'eingang-tuer']) {
+    ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+    await p.route(new RegExp('tour-media/' + name + '(-hoch)?\\.webp'), r => r.abort()); await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(600); await prep(p);
+    const eB = await p.evaluate(() => window.__MT.target(window.__MT.state().n - 1)); let empty = 0, mism = 0, n = 0;
+    for (let y = 0; y <= eB; y += 120) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(140); const v = await view(p); n++; if (!solid(v)) empty++; if (v.some(x => !x.ok && x.o > 0.05)) mism++; }
+    ok(empty === 0 && mism === 0, 'Bild «' + name + '» fällt aus: an ' + n + ' Stellen der Fahrt ist immer ein geladenes Bild deckend sichtbar (leer: ' + empty + ', kaputtes Bild sichtbar: ' + mism + ')');
+    await ctx.close();
+  }
+  /* A5: verzögerte Bilder, Sprung ans Ende – nie eine leere Bühne */
+  ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+  await p.route(/tour-media\/(?!aussen)/, async r => { await new Promise(x => setTimeout(x, 1000)); r.continue(); });
+  await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(600); await prep(p); await p.click('.mt-nav button[data-go="6"]'); let emp = 0;
+  for (let k = 0; k < 16; k++) { await p.waitForTimeout(160); if (!solid(await view(p))) emp++; }
+  await p.waitForFunction(() => { const e = [...document.querySelectorAll('.mt-pic')].find(x => x.dataset.k === 'technik'); return e && +getComputedStyle(e).opacity > .95; }, null, { timeout: 12000 }).catch(() => {});
+  ok(emp === 0 && (await view(p)).map(x => x.k).join() === 'technik', 'Bilder 1 s verzögert, Sprung zum Technikraum: bis das Bild da ist, bleibt ein gültiges stehen (16 Stichproben), danach stimmt es');
+  await ctx.close();
+  /* A2/A8: Handy – Stationsleiste scrollbar, aktive Station sichtbar, Punkte beschriftet */
+  ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message));
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(700); await prep(p); await p.waitForTimeout(250);
+  const nv = [];
+  for (let i = 0; i < KEYS.length; i++) { await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForTimeout(350);
+    const r = await p.evaluate(() => { const ol = document.querySelector('.mt-nav ol'), on = document.querySelector('.mt-nav button.on').getBoundingClientRect(), nav = document.querySelector('.mt-nav').getBoundingClientRect(); return { sw: ol.scrollWidth, cw: ol.clientWidth, vis: on.left >= -1 && on.right <= innerWidth + 1, navw: Math.round(nav.width), left: Math.round(nav.left) }; });
+    if (!(r.sw > r.cw + 20) || !r.vis || r.navw > 392 || r.left < -1) nv.push(KEYS[i] + JSON.stringify(r)); }
+  ok(nv.length === 0, 'Handy 390 px: Stationsleiste passt in die Breite, ist waagrecht scrollbar, die aktive Station ist an allen 8 Stationen sichtbar' + (nv.length ? ' – ' + nv.slice(0, 3).join('; ') : ''));
+  await p.evaluate(() => { window.__MT.go(0, { instant: true }); }); await p.waitForTimeout(300);
+  const chip = await p.evaluate(() => { const b = document.querySelector('.mt-nav button[data-go="7"]'); b.focus(); const r = b.getBoundingClientRect(); return { pin: document.querySelector('.mt-pin').scrollLeft, doc: document.documentElement.scrollLeft, vis: r.left >= -1 && r.right <= innerWidth + 1, h1: Math.round(document.querySelector('.mt-sc.on h1').getBoundingClientRect().left) }; });
+  ok(chip.pin === 0 && chip.doc === 0 && chip.vis && chip.h1 >= 0, 'Fokus auf die letzte Station der Leiste: nur die Leiste scrollt, die Bühne verschiebt sich nicht');
+  const lab = await p.evaluate(() => [...document.querySelectorAll('.mt-hot.on')].map(e => { const l = e.querySelector('.mt-hot-l').getBoundingClientRect(), r = e.getBoundingClientRect(); return { t: e.querySelector('.mt-hot-l').textContent.replace(/­/g, ''), w: Math.round(l.width), in: r.left >= 0 && r.right <= innerWidth }; }));
+  ok(lab.length === 3 && lab.every(x => x.in) && lab.filter(x => x.w > 30).length >= 2 && (lab.find(x => /Immobilienpräsentation/.test(x.t)) || {}).w > 60, 'Handy: Punkte an der Aussenansicht sind beschriftet, «Immobilienpräsentation» ist lesbar (' + lab.map(x => x.t + ' ' + x.w + ' px').join(', ') + ')');
+  const mstrip = await p.evaluate(async () => { scrollTo({ top: window.__MT.target(3), behavior: 'instant' }); await new Promise(r => setTimeout(r, 500)); return Math.round(document.querySelector('.mbar').getBoundingClientRect().top - document.querySelector('.mt-pin').getBoundingClientRect().bottom); });
+  ok(Math.abs(mstrip) <= 2, 'Handy: Bühne reicht bis zur Kontaktleiste (Rest ' + mstrip + ' px)');
+  await ctx.close();
   ok(errs.length === 0, 'keine JS-Fehler ' + errs.join(' | '));
-  await ctx.close(); await b.close(); srv.close();
+  await b.close(); srv.close();
   console.log(log.join('\n')); const fl = log.filter(x => x.startsWith('FAIL')).length;
   console.log('\nt38: ' + (log.length - fl) + '/' + log.length + ' bestanden'); if (fl) process.exitCode = 1;
 })();

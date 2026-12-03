@@ -1,9 +1,9 @@
 {
  "desktop 1440×900": {
   "laden": {
-   "lcp": 196,
-   "cls": 0.0155,
-   "kb": 951,
+   "lcp": 192,
+   "cls": 0.0152,
+   "kb": 953,
    "anfragen": 10,
    "bilder": 5
   },
@@ -13,13 +13,13 @@
    "szene": "aussen"
   },
   "fahrt": {
-   "bilder": 922,
+   "bilder": 940,
    "median": 16.7,
-   "p95": 33.4,
+   "p95": 33.3,
    "p99": 33.4,
-   "max": 50.1,
-   "ueber33": 25,
-   "ueber50": 2,
+   "max": 33.5,
+   "ueber33": 19,
+   "ueber50": 0,
    "lange": 0,
    "langeSumme": 0,
    "stationen": [
@@ -39,19 +39,19 @@
     "garten",
     "aussen"
    ],
-   "cls": 0.0155,
+   "cls": 0.0551,
    "yStart": 0,
    "dauer_s": 17.7,
-   "tourEnde_px": 10334,
-   "yEnde": 10380,
-   "kbNachFahrt": 2375
+   "tourEnde_px": 10813,
+   "yEnde": 10860,
+   "kbNachFahrt": 2377
   }
  },
  "handy 390×844 (Emulation)": {
   "laden": {
-   "lcp": 144,
+   "lcp": 128,
    "cls": 0,
-   "kb": 636,
+   "kb": 638,
    "anfragen": 10,
    "bilder": 5
   },
@@ -61,7 +61,7 @@
    "szene": "aussen"
   },
   "fahrt": {
-   "bilder": 626,
+   "bilder": 653,
    "median": 16.7,
    "p95": 16.7,
    "p99": 16.8,
@@ -87,12 +87,12 @@
     "garten",
     "aussen"
    ],
-   "cls": 0,
+   "cls": 0.0676,
    "yStart": 0,
-   "dauer_s": 10.4,
-   "tourEnde_px": 7422,
-   "yEnde": 7440,
-   "kbNachFahrt": 1038
+   "dauer_s": 10.9,
+   "tourEnde_px": 7791,
+   "yEnde": 7800,
+   "kbNachFahrt": 1040
   }
  }
 }
