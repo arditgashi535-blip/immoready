@@ -113,7 +113,7 @@ if MEDIA:
     # Einzeldatei-Vorschau: Bilder eingebettet; Videos nur bis 1,5 MB je Datei (sonst Überblendung), damit die Datei handhabbar bleibt
     _v = {k: [[b64(f, _mime(f)), _mime(f)] for f in fs if os.path.getsize(f) <= 1500000] for k, fs in MEDIA['videos'].items()}
     html = html.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: b64(MEDIA['images'][k][1 if hoch else 0], _mime(MEDIA['images'][k][1 if hoch else 0])),
-                                              {k: v for k, v in _v.items() if v}))
+                                              {k: v for k, v in _v.items() if v}, set(MEDIA['images'])))
 else:
     html = html.replace(TOUR_PH, tour_markup(RISE, lambda i, s, portrait: PORTRAIT_DATA[i] if portrait else STILL_DATA[i],
                         vorher_src=lambda n, pt: b64(VORHER[(n, pt)], 'image/webp') if (n, pt) in VORHER else None))
@@ -150,13 +150,38 @@ LIVE_OK = RELEASE and CO['goLiveApproved'] and CO['status'] in LIVE_STATUS
 ROBOTS = '' if LIVE_OK else '<meta name="robots" content="noindex,nofollow,noarchive">'
 
 
+def _photo_uri(path):
+    try:
+        from PIL import Image
+        import io
+        im = Image.open(path).convert('RGB')
+        if im.width > 1800:
+            im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, 'JPEG', quality=82, optimize=True, progressive=True)
+        return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+    except ImportError:
+        return b64(path, 'image/jpeg')
+
+
+REF_OUT = None   # gesetzt in build_site(): Referenzfotos werden dorthin kopiert statt eingebettet
+
+
+def _ref_src(p):
+    if REF_OUT:
+        os.makedirs(REF_OUT + 'assets/referenzen', exist_ok=True)
+        shutil.copy(p, REF_OUT + 'assets/referenzen/')
+        return 'assets/referenzen/' + os.path.basename(p)
+    return _photo_uri(p)
+
+
 def firm(h):
     h = h.replace('<!--{{FIRM_IMPRINT}} (Unternehmensangaben aus rise.json → firm.company, erzeugt durch build.py)-->', FIRM['imprint'])
     h = h.replace('<!--{{FIRM_PRIVACY}}-->', FIRM['privacy']).replace('<!--{{FIRM_ADDRESS_NOTE}}-->', FIRM['address_note'])
     h = h.replace('<!--{{FIRM_FOOTER}}-->', FIRM['footer']).replace('{{FIRM_ROLE}}', RISE['firm']['role'])
     _ins = RISE['firm'].get('insurance', '[UNSPECIFIED]')
     h = h.replace('<!--{{INSURANCE}}-->', '' if '[UNSPECIFIED]' in _ins else '<li><i data-icon="check"></i>%s</li>' % _ins.replace('Betriebshaftpflichtversicherung', 'Betriebshaftpflicht&shy;versicherung'))
-    h = h.replace('<!--{{REFERENCES}}-->', references_markup(RISE))
+    h = h.replace('<!--{{REFERENCES}}-->', references_markup(RISE, _ref_src))
     h = h.replace('<!--{{TEAM}}-->', team_markup(RISE, RELEASE, lambda p: _photo_uri(p)))
     h = h.replace('<!--{{CAREERS}}-->', careers_markup(RISE)).replace('<!--{{PHOTO_CREDITS}}-->', photo_credits(RISE))
     h = h.replace('<!--{{TOUR_VIDEOS}}-->', videos_markup(RISE))
@@ -247,19 +272,6 @@ html = firm(html)
 PHOTOS = RISE['assets'].get('photos', {}).get('slots', [])
 
 
-def _photo_uri(path):
-    try:
-        from PIL import Image
-        import io
-        im = Image.open(path).convert('RGB')
-        if im.width > 1800:
-            im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
-        buf = io.BytesIO()
-        im.save(buf, 'JPEG', quality=82, optimize=True, progressive=True)
-        return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
-    except ImportError:
-        return b64(path, 'image/jpeg')
-
 
 def photos(h):
     """Bildflächen aus rise.json → assets.photos. Jede verwendete Fläche braucht ihre Datei (assets/photos/<id>.jpg oder «file»);
@@ -347,7 +359,9 @@ print('Komponente:', os.path.getsize(DIST + 'component/immoready-tour.js'), 'Byt
 # Dieselbe Seite wie die Vorschau, aber ohne eingebettete Base64-Blöcke: HTML, site.css, site.js und assets/
 # (Stationsbilder, Texturen und Lichtdaten werden erst bei Bedarf geladen; Fotos als eigene Dateien).
 def build_site():
+    global REF_OUT
     out = DIST + 'site/'
+    REF_OUT = out
     if os.path.isdir(out):
         shutil.rmtree(out)
     for d in ('assets/tour', 'assets/tex', 'assets/img', 'assets/bake'):
@@ -361,7 +375,7 @@ def build_site():
             for f_ in fs_:
                 shutil.copy(f_, out + 'assets/tour-media/')
         h = h.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: 'assets/tour-media/' + os.path.basename(MEDIA['images'][k][1 if hoch else 0]),
-                                            {k: [['assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}))
+                                            {k: [['assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}, set(MEDIA['images'])))
     else:
         h = h.replace(TOUR_PH,
                       tour_markup(RISE, lambda i, s, portrait: 'assets/tour/' + os.path.basename(PORTRAIT_FILES[i] if portrait else STILL_FILES[i]),

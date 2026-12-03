@@ -532,7 +532,7 @@
       }
     ],
     "media": {
-      "_note": "Medienrundgang (Cinematic Final): fotorealistische Bilder und kurze Übergangsvideos statt 3D. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.jpg (quer, 16:9) und <key>-hoch.jpg (hoch, 10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. Übergänge optional: assets/tour-media/<von>-<nach>.mp4 (+ .webm), stumm, 4–6 s. Hotspots in Prozent des Bildes (x, y; Hochformat xm, ym). fx = Effekt beim Betreten der Szene ohne Übergangsvideo (zoom: Hineingehen auf den Hotspot, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg; rückwärts immer Herauszoomen; bei «Bewegung reduzieren» Überblendung). Quelle der Medien: Canva (KI), Stand 28.11.2026; Higgsfield-Medien können dieselben Dateien später ersetzen – Kennzeichnung über label.",
+      "_note": "Scrollfahrt durchs Gebäude (src/tour/tour-media.js): ein Fortschrittswert aus der Scrollposition steuert Bild, Bewegung, Station, Beschriftung und Navigation. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.webp|jpg (quer 16:9) und <key>-hoch (10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. fx = Bewegung beim Eintritt in die Szene (zoom: auf den Blickpunkt der vorherigen Szene zu, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg, out: hinaus). focus = Blickpunkt [x, y] in Prozent, auf den die Kamera beim Verlassen der Szene zufährt (focusM fürs Hochformat). bridge = optionales Zwischenbild vor der Szene (Datei <file>.webp + -hoch, eigener focus) für eine räumlich zusammenhängende Fahrt. Übergangsvideos optional: assets/tour-media/<von>-<nach>.mp4|webm zwischen aufeinanderfolgenden Szenen – werden direkt über die Scrollposition gefahren (kurz, stumm, möglichst nur Schlüsselbilder). Hotspots in Prozent (x, y; Hochformat xm, ym) mit goTo (Station), service (Offerte mit Vorauswahl) oder href (Leistungsseite). Je Szene: Leistungsname, ein Satz, Link. Quelle der Bilder: Canva (KI).",
       "dir": "assets/tour-media",
       "label": "Illustrative Visualisierung · kein Referenzobjekt",
       "scenes": [
@@ -568,20 +568,36 @@
             {
               "x": 58,
               "y": 77,
-              "xm": 42,
-              "ym": 66,
+              "xm": 39,
+              "ym": 70,
               "label": "Garten",
               "goTo": 1
+            },
+            {
+              "x": 40,
+              "y": 16,
+              "xm": 30,
+              "ym": 18,
+              "label": "Immobilienpräsentation",
+              "href": "#fotografie"
             }
+          ],
+          "focus": [
+            63,
+            62
+          ],
+          "focusM": [
+            71,
+            62
           ]
         },
         {
           "key": "garten",
-          "fx": "pan",
+          "fx": "zoom",
           "nav": "Garten",
-          "kicker": "Garten",
-          "title": "Ein gepflegter erster Eindruck.",
-          "text": "Gartenunterhalt nach Pflegeplan – Rasen, Hecken, Rabatten und Wege.",
+          "kicker": "Gartenunterhalt",
+          "title": "Gartenunterhalt. Gepflegt durchs ganze Jahr.",
+          "text": "Rasen, Hecken, Rabatten und Wege – einmalig oder nach Pflegeplan.",
           "alt": "Gartenweg mit Rasen, Beeten und Hecke vor dem Mehrfamilienhaus",
           "ctas": [
             {
@@ -612,15 +628,23 @@
               "label": "Zum Eingang",
               "goTo": 2
             }
+          ],
+          "focus": [
+            63,
+            46
+          ],
+          "focusM": [
+            71,
+            46
           ]
         },
         {
           "key": "eingang",
           "fx": "zoom",
           "nav": "Eingang",
-          "kicker": "Hauseingang",
-          "title": "Willkommen in einer betreuten Liegenschaft.",
-          "text": "Hauswartung für Eingang und allgemeine Flächen, abgestimmt auf Ihr Objekt.",
+          "kicker": "Hauswartung",
+          "title": "Hauswartung. Ein Ansprechpartner fürs ganze Haus.",
+          "text": "Wir übernehmen Kontrollrundgänge, die Pflege von Eingang und allgemeinen Flächen und melden, was auffällt.",
           "alt": "Hauseingang mit Vordach, Glastür und Briefkastenanlage",
           "ctas": [
             {
@@ -644,15 +668,23 @@
               "label": "Eintreten",
               "goTo": 3
             }
+          ],
+          "focus": [
+            49,
+            46
+          ],
+          "focusM": [
+            50,
+            46
           ]
         },
         {
           "key": "treppenhaus",
-          "fx": "door",
+          "fx": "zoom",
           "nav": "Treppenhaus",
-          "kicker": "Treppenhaus",
-          "title": "Hauswartung, die den Überblick behält.",
-          "text": "Kontrollrundgänge, gepflegte Flächen und dokumentierte Rückmeldungen.",
+          "kicker": "Hauswartung · Treppenhaus",
+          "title": "Treppenhaus und allgemeine Räume im Blick.",
+          "text": "Regelmässige Kontrolle, kleinere Unterhaltsarbeiten und dokumentierte Rückmeldungen mit Foto.",
           "alt": "Helle Eingangshalle mit Lift, Briefkastenanlage und Treppe",
           "ctas": [
             {
@@ -660,6 +692,11 @@
               "service": "hauswartung",
               "mode": "laufend",
               "primary": true
+            },
+            {
+              "label": "Details",
+              "href": "#hauswartung",
+              "ghost": true
             }
           ],
           "hotspots": [
@@ -675,31 +712,49 @@
               "x": 5,
               "y": 34,
               "xm": 10,
-              "ym": 82,
+              "ym": 58,
               "label": "Technikraum",
               "goTo": 6
             }
-          ]
+          ],
+          "focus": [
+            50,
+            45
+          ],
+          "focusM": [
+            50,
+            45
+          ],
+          "bridge": {
+            "file": "eingang-tuer",
+            "alt": "Offene Haustür mit Blick in die Eingangshalle",
+            "focus": [
+              46,
+              46
+            ],
+            "focusM": [
+              44,
+              46
+            ]
+          }
         },
         {
           "key": "wohnung",
-          "fx": "zoom",
+          "fx": "pan",
           "nav": "Wohnung",
           "kicker": "Wohnung",
-          "title": "Bereit für den nächsten Schritt.",
-          "text": "Immobilienaufbereitung, Kleinreparaturen und Renovationen aus einer Hand.",
+          "title": "Aufbereitung, Reparaturen und Renovationen.",
+          "text": "Wir machen Wohnungen bereit für Übergabe, Vermietung oder Verkauf und erledigen Reparaturen aus derselben Hand.",
           "alt": "Helle Wohnung mit Küche, Esstisch und Parkett",
           "ctas": [
             {
-              "label": "Aufbereitung anfragen",
-              "service": "aufbereitung",
-              "mode": "einzel",
+              "label": "Immobilienaufbereitung",
+              "href": "#aufbereitung",
               "primary": true
             },
             {
-              "label": "Reparatur anfragen",
-              "service": "renovation",
-              "mode": "einzel",
+              "label": "Kleinreparaturen & Renovationen",
+              "href": "#renovation",
               "ghost": true
             }
           ],
@@ -711,14 +766,38 @@
               "ym": 42,
               "label": "Zum Bad",
               "goTo": 5
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "xm": 30,
+              "ym": 40,
+              "label": "Aufbereitung anfragen",
+              "service": "aufbereitung"
+            },
+            {
+              "x": 58,
+              "y": 62,
+              "xm": 60,
+              "ym": 66,
+              "label": "Reparatur anfragen",
+              "service": "renovation"
             }
+          ],
+          "focus": [
+            72,
+            40
+          ],
+          "focusM": [
+            80,
+            42
           ]
         },
         {
           "key": "bad",
           "fx": "pan",
           "nav": "Bad",
-          "kicker": "Badezimmer",
+          "kicker": "Sanitärarbeiten",
           "title": "Sanitärarbeiten. Sorgfältig bis ins Detail.",
           "text": "Tropfende Armatur, Siphon oder Spülkasten – wir klären Umfang und Ausführung.",
           "alt": "Badezimmer mit Waschtisch, Spiegelschrank und wandhängendem WC",
@@ -744,15 +823,23 @@
               "label": "Sanitärarbeiten",
               "service": "sanitaer"
             }
+          ],
+          "focus": [
+            53,
+            40
+          ],
+          "focusM": [
+            55,
+            40
           ]
         },
         {
           "key": "technik",
           "fx": "down",
           "nav": "Technikraum",
-          "kicker": "Technikraum",
+          "kicker": "Technischer Gebäudeunterhalt & Facility Management",
           "title": "Technik, die zuverlässig läuft.",
-          "text": "Technischer Gebäudeunterhalt: Kontrollgänge, Störungsmeldungen, Koordination der Servicefirmen.",
+          "text": "Kontrollgänge an der Haustechnik, Störungsmeldungen und die Koordination der Servicefirmen.",
           "alt": "Technikraum mit Wärmeerzeuger, Speicher, Heizungsverteiler und Umwälzpumpen",
           "ctas": [
             {
@@ -762,8 +849,8 @@
               "primary": true
             },
             {
-              "label": "Für Verwaltungen",
-              "href": "#verwaltungen",
+              "label": "Details",
+              "href": "#technik",
               "ghost": true
             }
           ],
@@ -775,6 +862,46 @@
               "ym": 42,
               "label": "Technischer Gebäudeunterhalt",
               "service": "technik"
+            }
+          ],
+          "focus": [
+            50,
+            50
+          ],
+          "focusM": [
+            50,
+            50
+          ]
+        },
+        {
+          "key": "abschluss",
+          "fx": "out",
+          "nav": "Vermittlung",
+          "kicker": "Bewertung & Vermittlung",
+          "title": "Bewertung und Vermittlung. Persönlich begleitet.",
+          "text": "Wenn Sie verkaufen oder vermieten möchten: von der ersten Einschätzung des Werts bis zur Vermittlung.",
+          "alt": "Mehrfamilienhaus mit Balkonen von der Strasse im Abendlicht",
+          "ctas": [
+            {
+              "label": "Verkauf besprechen",
+              "service": "verkauf",
+              "mode": "einzel",
+              "primary": true
+            },
+            {
+              "label": "Alle Leistungen",
+              "href": "#leistungswelt",
+              "ghost": true
+            }
+          ],
+          "hotspots": [
+            {
+              "x": 60,
+              "y": 40,
+              "xm": 62,
+              "ym": 40,
+              "label": "Bewertung & Vermittlung",
+              "href": "#verkauf"
             }
           ]
         }
@@ -814,7 +941,7 @@
     ]
   },
   "references": {
-    "_note": "Echte, abgeschlossene Aufträge mit schriftlicher Freigabe des Kunden. Leer = Abschnitt erscheint nicht. Pflicht je Eintrag: customerApproval true, Fotos nur status eigen. Keine KI-Bilder, keine erfundenen Objekte oder Zitate.",
+    "_note": "Echte, abgeschlossene Aufträge mit schriftlicher Freigabe des Kunden (docs/REFERENZEN.md). Leer = nichts erscheint. Pflicht je Eintrag: title, service (Leistungsschlüssel), place, year, text, customerApproval true, photo {file, status eigen, alt}. Für den Referenzbericht auf der Leistungsseite zusätzlich: situation (Ausgangslage), work (ausgeführte Arbeit), result (Ergebnis), photoBefore (Vorher-Foto DESSELBEN Projekts für den Vergleichsregler), credit (Bildnachweis). Fotos unter assets/referenzen/. Keine KI-Bilder, keine erfundenen Kunden, Orte oder Ergebnisse. Wirkung: Bericht auf der Leistungsseite, Karte auf der Startseite, in der Scrollfahrt an der passenden Station der Link «Ausgeführtes Projekt ansehen».",
     "items": []
   },
   "careers": {

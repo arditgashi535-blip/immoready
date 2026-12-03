@@ -8,14 +8,16 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, 'docs/cinematic/canva')
-SCENES = ['aussen', 'garten', 'eingang', 'treppenhaus', 'wohnung', 'bad', 'technik']
+# Szene bzw. Zwischenbild → Original (abschluss = Strassenansicht, eingang-tuer = Zwischenbild «offene Tür»)
+SCENES = {'aussen': 'aussen', 'garten': 'garten', 'eingang': 'eingang', 'eingang-tuer': 'eingang-tuer', 'treppenhaus': 'treppenhaus', 'wohnung': 'wohnung', 'bad': 'bad',
+          'technik': 'technik', 'abschluss': 'foto-hero'}
 # Bildfläche → Original (Szenenbilder werden mehrfach verwendet)
 PHOTOS = {'hero': 'foto-hero', 'hauswartung': 'treppenhaus', 'sanitaer': 'foto-sanitaer', 'garten': 'garten', 'reinigung': 'wohnung', 'eingang': 'eingang',
           'luft': 'foto-luft', 'karriere': 'foto-karriere', 'renovation': 'foto-renovation', 'technik': 'technik', 'vorher': 'foto-vorher'}
 tm, ph = os.path.join(HERE, 'assets/tour-media'), os.path.join(HERE, 'assets/photos')
 total = 0
-for k in SCENES:
-    im = Image.open(os.path.join(SRC, k + '.jpg')).convert('RGB')
+for k, src in SCENES.items():
+    im = Image.open(os.path.join(SRC, src + '.jpg')).convert('RGB')
     assert im.size == (1920, 1080), (k, im.size)
     w, h = im.size
     cw = int(h * 10 / 9)
@@ -30,4 +32,4 @@ for k in SCENES:
 for pid, src in PHOTOS.items():
     im = Image.open(os.path.join(SRC, src + '.jpg')).convert('RGB')
     im.save(os.path.join(ph, pid + '.jpg'), quality=84, optimize=True, progressive=True)
-print('Rundgang: %d Szenen × 2 als WebP, zusammen %d KB · Bildflächen: %d' % (len(SCENES), total // 1024, len(PHOTOS)))
+print('Rundgang: %d Bilder × 2 als WebP, zusammen %d KB · Bildflächen: %d' % (len(SCENES), total // 1024, len(PHOTOS)))

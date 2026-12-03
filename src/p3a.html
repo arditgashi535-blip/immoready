@@ -352,7 +352,7 @@ var PHALT={};
 var PHPOS={};
 /* Bildflächen aus rise.json → assets.photos (build.py setzt PHSLOT): echtes Foto oder gekennzeichnetes Übergangsbild */
 var PHS=(typeof PHSLOT!=='undefined')?PHSLOT:{alt:{},pos:{},tag:{},src:{}};
-function photo(k){var o=PHS.src[k]||k,t=(k in PHS.tag)?PHS.tag[k]:'Symbolbild',a=PHS.alt[k]||PHALT[o];return '<img class="ph" src="'+PH[k]+'" alt="'+a+(t?' ('+t+')':'')+'" decoding="async" style="object-position:'+(PHS.pos[k]||PHPOS[o])+'" data-slot="'+k+'">'+(t?'<span class="ph-tag">'+t+'</span>':'');}
+function photo(k){var o=PHS.src[k]||k,t=(k in PHS.tag)?PHS.tag[k]:'Symbolbild',a=PHS.alt[k]||PHALT[o];return '<img class="ph" src="'+PH[k]+'" alt="'+a+(t?' ('+t+')':'')+'" loading="lazy" decoding="async" style="object-position:'+(PHS.pos[k]||PHPOS[o])+'" data-slot="'+k+'">'+(t?'<span class="ph-tag">'+t+'</span>':'');}
 var MAP={house:'hero',facade:'hero',facade2:'hero',sale:'hero',stair:'hauswartung',stair2:'hauswartung',faucet:'sanitaer',faucet2:'sanitaer',garden:'garten',garden2:'garten',clean:'reinigung',clean2:'reinigung',room:'reinigung',entrance:'eingang',entrance2:'eingang',keys:'technik',keys2:'technik',tech:'technik',renov:'renovation',drone:'luft',aerial:'luft',career:'karriere'};
 Object.keys(MAP).forEach(function(k){ILLU[k]=function(){return photo(MAP[k]);};});
 /* ---- Cinematic (27.11.2026): lebendige Medien. Programmierte, dezente Bewegung auf vorhandenen Symbolbildern bzw. als

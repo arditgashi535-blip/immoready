@@ -897,6 +897,46 @@
                   },
                   "alt": {
                     "type": "string"
+                  },
+                  "width": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "situation": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 500
+              },
+              "work": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 500
+              },
+              "result": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 500
+              },
+              "credit": {
+                "type": "string"
+              },
+              "photoBefore": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file",
+                  "status"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "const": "eigen"
+                  },
+                  "alt": {
+                    "type": "string"
                   }
                 }
               }

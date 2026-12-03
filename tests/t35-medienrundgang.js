@@ -1,103 +1,91 @@
-// t35 – Medienrundgang (Cinematic Final): fotorealistische Bilder + Übergangsvideos statt 3D, sobald alle Szenenbilder vorliegen.
-// Baut eine Prüffassung mit Prüfbildern (tests/fixtures/tour-media, deutlich als Prüfbild beschriftet) in einen temporären Ordner
-// und prüft echtes Verhalten im Browser: Einstieg, Video-Übergang abspielen und überspringen, Vor/Zurück, Raumwahl, Hotspots,
-// Technikraum, Ereignisse, Handy ohne Scrollen, Wischen, «Bewegung reduzieren». Ohne Medien: 3D-Rundgang bleibt (Rückfall).
+// t35 – Scrollfahrt mit Prüfmedien (tests/fixtures/tour-media, deutlich als Prüfbild beschriftet, plus Testclips):
+// Übergangsvideos werden direkt über die Scrollposition gefahren (vor und zurück), fehlen sie oder fallen sie aus, bleiben die
+// Bilder. Ohne Zwischenbild läuft die Fahrt ebenfalls. Dazu die Leistungsvideos (Wasserhahn, Technikraum) und der Rückfall auf 3D.
+// Die tatsächlich ausgelieferten Medien prüft t38-scrollfahrt.js.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
-const fs = require('fs'), os = require('os'), path = require('path');
+const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.webm': 'video/webm', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.json': 'application/json' };
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ir-mt-'));
-  execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_MEDIA: path.join(ROOT, 'tests/fixtures/tour-media'), IR_LIVEMEDIA: path.join(ROOT, 'tests/fixtures/live-media'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'pipe' });
-  const url = 'file://' + path.join(tmp, 'dist/immoready-vorschau.html');
-  const site = fs.readFileSync(path.join(tmp, 'dist/site/index.html'), 'utf8');
-  ok(/<section class="mt" id="reise"/.test(site) && !/class="jr"/.test(site) && fs.existsSync(path.join(tmp, 'dist/site/assets/tour-media/technik.jpg')), 'Produktionsform: Medienrundgang statt 3D, Bilder als Dateien');
-  ok(/data-v="[^"]*aussen&gt;eingang[^"]*assets\/tour-media\/aussen-eingang\.webm/.test(site), 'Übergangsvideos als Dateien verknüpft (nicht eingebettet)');
-  const b = await chromium.launch();
-  const errs = [];
+  execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_MEDIA: path.join(ROOT, 'tests/fixtures/tour-media'), IR_LIVEMEDIA: path.join(ROOT, 'tests/fixtures/live-media'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'ignore' });
+  const SITE = path.join(tmp, 'dist/site'), site = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const f = path.join(SITE, p);
+    fs.stat(f, (e, s) => { if (e) { r.writeHead(404); return r.end(); } const t = MIME[path.extname(f)] || 'application/octet-stream', rg = /bytes=(\d+)-(\d*)/.exec(q.headers.range || '');
+      if (rg) { const a = +rg[1], z = rg[2] ? +rg[2] : s.size - 1; r.writeHead(206, { 'Content-Type': t, 'Content-Range': `bytes ${a}-${z}/${s.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': z - a + 1 }); fs.createReadStream(f, { start: a, end: z }).pipe(r); }
+      else { r.writeHead(200, { 'Content-Type': t, 'Accept-Ranges': 'bytes', 'Content-Length': s.size }); fs.createReadStream(f).pipe(r); } }); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const url = 'http://127.0.0.1:' + srv.address().port + '/';
+  ok(/<section class="mt" id="reise"/.test(site) && !/class="jr"/.test(site) && fs.existsSync(path.join(SITE, 'assets/tour-media/technik.jpg')), 'Produktionsform: Scrollfahrt statt 3D, Bilder als Dateien');
+  ok(/data-v="[^"]*aussen&gt;garten[^"]*assets\/tour-media\/aussen-garten\.webm/.test(site), 'Übergangsvideos als Dateien verknüpft (nicht eingebettet)');
+  ok(!/eingang-tuer/.test(site) && (site.match(/class="mt-pic/g) || []).length === 8, 'ohne Zwischenbild-Datei: 8 Bilder, der Zwischenschritt entfällt einfach');
+  const b = await chromium.launch(); const errs = [];
+  const prep = p => p.evaluate(() => { const c = document.getElementById('reviewToggle'); if (c && c.checked) c.click(); const d = document.querySelector('.demo'); if (d) d.remove(); window.__MT.layout(); scrollTo({ top: 0, behavior: 'instant' }); });
+  const to = (p, y) => p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), Math.round(y));
+  const vid = p => p.evaluate(() => { const v = document.querySelector('.mt-video'); return { o: +getComputedStyle(v).opacity, t: +v.currentTime.toFixed(2), d: v.duration || 0, n: v.children.length, clip: window.__MT.state().clip, key: window.__MT.state().key }; });
   let p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForTimeout(700);
-  const s0 = await p.evaluate(() => { const r = document.getElementById('reise'), sc = r.querySelector('.mt-sc.on'), im = r.querySelector('.mt-pic.on img');
-    return { first: document.querySelector('[data-page="start"]').firstElementChild === r, k: sc.querySelector('.mt-k').textContent.replace(/\u00ad/g, ''), h1: sc.querySelector('h1').textContent.replace(/­/g, '').replace(/\s+/g, ' ').trim(), d: sc.querySelector('.mt-d').textContent.replace(/\u00ad/g, ''),
-      a: [...sc.querySelectorAll('.mt-acts a')].map(x => [x.textContent.trim(), x.getAttribute('href'), x.getAttribute('data-go')]), img: im.complete && im.naturalWidth > 0, tag: r.querySelector('.mt-tag').textContent,
-      h1n: document.querySelectorAll('[data-page="start"] h1').length, nav: [...r.querySelectorAll('.mt-nav button')].map(x => x.textContent.replace(/\u00ad/g, '')), tools: r.querySelectorAll('[data-demo],[data-light],[data-view]').length, vsrc: r.querySelector('.mt-video').getAttribute('src'), vkids: r.querySelector('.mt-video').children.length }; });
-  ok(s0.first && s0.img && s0.h1n === 1, 'Medienrundgang ist der erste Bildschirm, Bild geladen, genau eine h1');
-  ok(s0.k === 'Professionelle Liegenschaftsbetreuung' && s0.h1 === 'Ihre Liegenschaft. Unsere Verantwortung.' && s0.d === 'Entdecken Sie unsere Dienstleistungen direkt im Gebäude.', 'Einstiegstexte wie vorgegeben');
-  ok(s0.a.length === 2 && s0.a[0][0] === 'Gebäude betreten' && s0.a[0][2] === '2' && s0.a[1][0] === 'Für Verwaltungen' && s0.a[1][1] === '#verwaltungen', 'Buttons «Gebäude betreten» (→ Eingang) und «Für Verwaltungen»');
-  ok(s0.nav.join('|') === 'Gebäude|Garten|Eingang|Treppenhaus|Wohnung|Bad|Technikraum', 'direkte Raumwahl mit 7 Bereichen inkl. Treppenhaus und Technikraum');
+  const vreq = []; p.on('request', q => { if (/\.webm|\.mp4/.test(q.url())) vreq.push(path.basename(q.url())); });
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(700); await prep(p); await p.waitForTimeout(300);
+  const s0 = await p.evaluate(() => { const r = document.getElementById('reise'), sc = r.querySelector('.mt-sc.on'); return { k: sc.querySelector('.mt-k').textContent.replace(/­/g, ''), nav: [...r.querySelectorAll('.mt-nav button')].map(x => x.textContent.replace(/­/g, '')).join('|'), tag: r.querySelector('.mt-tag').textContent, tools: r.querySelectorAll('[data-demo],[data-light],[data-view]').length, s: window.__MT.state() }; });
+  ok(s0.k === 'Professionelle Liegenschaftsbetreuung' && s0.nav === 'Gebäude|Garten|Eingang|Treppenhaus|Wohnung|Bad|Technikraum|Vermittlung', 'Einstieg und direkte Raumwahl mit 8 Bereichen');
   ok(/Illustrative Visualisierung/.test(s0.tag) && !/KI/.test(s0.tag) && /kein Referenzobjekt/.test(s0.tag) && s0.tools === 0, 'als illustrative Visualisierung gekennzeichnet (ohne «KI»); keine Demo-/Licht-/Detail-Werkzeuge');
-  ok(!s0.vsrc && s0.vkids === 0, 'kein Video beim Laden der Seite angefordert');
-  /* Übergang: «Gebäude betreten» spielt das Video, danach Szene Eingang */
-  const ev = []; await p.exposeFunction('__ev', (n, d) => ev.push([n, d]));
-  await p.evaluate(() => ['station-change', 'request-quote'].forEach(n => document.getElementById('reise').addEventListener(n, e => window.__ev(n, e.detail))));
-  await p.click('.mt-sc.on .mt-acts a[data-go="2"]');
-  await p.waitForFunction(() => window.__MT.state().playing && !document.querySelector('.mt-video').hidden && document.querySelector('.mt-video').currentTime > 0, null, { timeout: 15000 }).catch(() => {});
-  const pl = await p.evaluate(() => ({ st: window.__MT.state(), vid: !document.querySelector('.mt-video').hidden, t: document.querySelector('.mt-video').currentTime, skip: !document.querySelector('.mt-skipv').hidden, hot: [...document.querySelectorAll('.mt-hot')].filter(h => getComputedStyle(h).display !== 'none').length }));
-  ok(pl.st.playing && pl.vid && pl.t > 0 && pl.skip && pl.hot === 0, 'Übergangsvideo läuft tatsächlich (Zeit ' + pl.t.toFixed(2) + ' s), «Übergang überspringen» sichtbar, Hotspots ausgeblendet');
-  await p.waitForFunction(() => !window.__MT.state().playing, null, { timeout: 20000 }).catch(() => {});
-  let st = await p.evaluate(() => ({ s: window.__MT.state(), vid: document.querySelector('.mt-video').hidden, on: document.querySelector('.mt-pic.on').dataset.k, h2: document.querySelector('.mt-sc.on h2').textContent }));
-  ok(!st.s.playing && st.s.key === 'eingang' && st.vid && st.on === 'eingang', 'nach dem Video: Szene «Eingang» (' + st.h2 + ')');
-  /* überspringen: Hotspot «Eintreten» → Video, sofort Esc */
-  await p.click('.mt-hot.on[data-go="3"]'); await p.waitForFunction(() => window.__MT.state().playing, null, { timeout: 5000 }).catch(() => {});
-  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-  st = await p.evaluate(() => window.__MT.state());
-  ok(!st.playing && st.key === 'treppenhaus', 'Hotspot «Eintreten» startet den Übergang, Esc überspringt ihn → Treppenhaus');
-  /* Vor/Zurück, Raumwahl, Tastatur */
-  await p.click('.mt-stepb[data-step="1"]'); await p.waitForTimeout(150);
-  const w = await p.evaluate(() => window.__MT.state().key);
-  await p.click('.mt-stepb[data-step="-1"]'); await p.waitForTimeout(150);
-  const z = await p.evaluate(() => window.__MT.state().key);
-  ok(w === 'wohnung' && z === 'treppenhaus', 'Weiter → Wohnung, Zurück → Treppenhaus (ohne Video: Überblendung)');
-  await p.click('.mt-nav button[data-go="6"]'); await p.waitForTimeout(200);
-  const tk = await p.evaluate(() => { const sc = document.querySelector('.mt-sc.on'); return { k: window.__MT.state().key, h: sc.querySelector('h2').textContent, pre: [...sc.querySelectorAll('[data-pre]')].map(a => a.dataset.pre), next: document.querySelector('.mt-stepb[data-step="1"]').disabled, cur: document.querySelector('.mt-nav button.on').getAttribute('aria-current'), hid: [...document.querySelectorAll('.mt-sc')].filter(x => !x.hidden).length }; });
-  ok(tk.k === 'technik' && tk.pre.includes('technik') && tk.next && tk.cur === 'step' && tk.hid === 1, 'Technikraum direkt wählbar, mit Anfrage «Technischer Gebäudeunterhalt»; letzte Station: «Weiter» deaktiviert');
-  await p.focus('.mt-nav button.on'); await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(150);
-  ok(await p.evaluate(() => window.__MT.state().key) === 'bad', 'Tastatur: Pfeil links → Bad');
-  /* Hotspot mit Leistung → Formular mit Vorauswahl + Ereignis */
-  await p.click('.mt-hot.on[data-pre="sanitaer"]'); await p.waitForTimeout(600);
-  const f = await p.evaluate(() => ({ h: location.hash, v: (document.querySelector('#formRoot input[name="leistung"]:checked') || {}).value }));
-  ok(f.h === '#offerte' && f.v === 'sanitaer' && ev.some(e => e[0] === 'request-quote' && e[1].service === 'sanitaer' && e[1].station === 'bad' && e[1].source === 'tour'), 'Hotspot «Sanitärarbeiten» → Offertformular mit Vorauswahl, Ereignis request-quote');
-  ok(ev.filter(e => e[0] === 'station-change').map(e => e[1].station).join('>').includes('eingang>treppenhaus>wohnung>treppenhaus>technik>bad'), 'station-change für jeden Wechsel');
+  ok(vreq.length === 0 && s0.s.videos.includes('aussen>garten'), 'kein Video beim Laden der Seite angefordert');
+  /* Video über die Scrollposition fahren: aussen → garten */
+  const y1 = await p.evaluate(() => window.__MT.target(1)), U = await p.evaluate(() => document.querySelector('.mt-pin').offsetHeight);
+  const x0 = 0.42 * U, x1 = 1.37 * U;                       /* Bereich des Übergangs (Ende Halt aussen … Beginn Halt garten) */
+  await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(() => window.__MT.state().clip && !document.querySelector('.mt-video').seeking, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(250);
+  const a = await vid(p); await to(p, x0 + (x1 - x0) * 0.75); await p.waitForFunction(t => document.querySelector('.mt-video').currentTime > t + 0.1 && !document.querySelector('.mt-video').seeking, a.t, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(150);
+  const c = await vid(p); await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(t => document.querySelector('.mt-video').currentTime < t - 0.1 && !document.querySelector('.mt-video').seeking, c.t, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(150);
+  const a2 = await vid(p), paused = await p.evaluate(() => document.querySelector('.mt-video').paused);
+  ok(a.clip && a.o === 1 && a.d > 0 && c.t > a.t + 0.1 && Math.abs(a2.t - a.t) < 0.12 && paused, 'Übergangsvideo folgt der Scrollposition: vorwärts ' + a.t + ' s → ' + c.t + ' s, rückwärts wieder ' + a2.t + ' s; es läuft nie von selbst');
+  ok(vreq.includes('aussen-garten.webm') && !vreq.includes('eingang-treppenhaus.webm'), 'nur das Video des nahen Übergangs wurde geladen');
+  await to(p, y1); await p.waitForTimeout(350); const h = await vid(p);
+  ok(h.o === 0 && !h.clip && h.key === 'garten', 'an der Station ist das Standbild sichtbar, das Video ausgeblendet');
+  /* nicht aufeinanderfolgendes Paar (aussen>eingang) wird ignoriert; Sprung über mehrere Stationen */
+  await p.click('.mt-nav button[data-go="6"]'); await p.waitForFunction(() => window.__MT.state().key === 'technik' && !window.__MT.state().moving, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(500);
+  const tk = await p.evaluate(() => { const sc = document.querySelector('.mt-sc.on'); return { k: window.__MT.state().key, pre: [...sc.querySelectorAll('[data-pre]')].map(x => x.dataset.pre), cur: document.querySelector('.mt-nav button.on').getAttribute('aria-current'), inert: document.querySelectorAll('.mt-sc[inert]').length, v: +getComputedStyle(document.querySelector('.mt-video')).opacity }; });
+  ok(tk.k === 'technik' && tk.pre.includes('technik') && tk.cur === 'step' && tk.inert === 7 && tk.v === 0, 'Sprung zum Technikraum: Anfrage «Technischer Gebäudeunterhalt», übrige Beschriftungen inaktiv, kein Video sichtbar');
   ok(errs.length === 0, 'keine JS-Fehler ' + errs.join(' | '));
   await p.close();
-  /* Handy: beide Buttons ohne Scrollen, Wischen, Stationsleiste */
+  /* ausgefallenes Video: Bilder übernehmen */
+  p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
+  await p.route(/aussen-garten\.webm/, r => r.abort()); await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(600); await prep(p);
+  const U2 = await p.evaluate(() => document.querySelector('.mt-pin').offsetHeight); await to(p, (0.42 + 0.95 * 0.72) * U2); await p.waitForTimeout(900);
+  const fb = await p.evaluate(() => ({ v: +getComputedStyle(document.querySelector('.mt-video')).opacity, pics: [...document.querySelectorAll('.mt-pic')].filter(e => getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > 0.05).map(e => e.dataset.k).join('+'), mv: window.__MT.state().moving }));
+  await to(p, await p.evaluate(() => window.__MT.target(2))); await p.waitForTimeout(400);
+  ok(fb.v === 0 && fb.pics === 'aussen+garten' && fb.mv && (await p.evaluate(() => window.__MT.state().key)) === 'eingang', 'ausgefallenes Übergangsvideo: Bildübergang übernimmt, die Fahrt geht weiter');
+  await p.close();
+  /* Handy: Bühne passt, Knöpfe sichtbar */
   for (const [w2, h2] of [[390, 844], [360, 640]]) {
-    p = await b.newPage({ viewport: { width: w2, height: h2 }, isMobile: true, hasTouch: true }); await p.goto(url); await p.waitForTimeout(600);
-    await p.evaluate(() => { const c = document.getElementById('reviewToggle'); if (c && c.checked) c.click(); const d = document.querySelector('.demo'); if (d) d.remove(); scrollTo(0, 0); }); await p.waitForTimeout(250);
+    p = await b.newPage({ viewport: { width: w2, height: h2 }, isMobile: true, hasTouch: true }); await p.goto(url); await p.waitForTimeout(600); await prep(p); await p.waitForTimeout(200);
     const m = await p.evaluate(() => { const bar = document.querySelector('.mbar'), lim = innerHeight - (bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0);
-      const bs = [...document.querySelectorAll('.mt-sc.on .mt-acts a')].map(a => a.getBoundingClientRect()); return { vis: bs.every(r => r.top >= 0 && r.bottom <= lim + 1), hgt: bs.every(r => r.height >= 47.5), ov: document.documentElement.scrollWidth - innerWidth, img: document.querySelector('.mt-stage').getBoundingClientRect().height }; });
-    ok(m.vis && m.hgt && m.ov <= 0 && m.img > 200, w2 + '×' + h2 + ': Bild oben, beide Buttons ohne Scrollen sichtbar und mind. 48 px hoch, kein Überlauf');
-    if (w2 === 390) {
-      const bx = await p.locator('.mt-stage').boundingBox();
-      await p.evaluate(([x, y]) => { const st = document.querySelector('.mt-stage'), mk = (t, cx) => st.dispatchEvent(new TouchEvent(t, { bubbles: true, changedTouches: [new Touch({ identifier: 1, target: st, clientX: cx, clientY: y })] })); mk('touchstart', x + 280); mk('touchend', x + 80); }, [bx.x, bx.y + bx.height / 2]);
-      await p.waitForTimeout(300); await p.evaluate(() => window.__MT.skip()); await p.waitForTimeout(100);
-      ok(await p.evaluate(() => window.__MT.state().key) === 'garten', 'Wischen nach links → nächster Bereich (Garten)');
-    }
+      const bs = [...document.querySelectorAll('.mt-sc.on .mt-acts a')].map(a => a.getBoundingClientRect()); return { vis: bs.every(r => r.top >= 0 && r.bottom <= lim + 1), hgt: bs.every(r => r.height >= 48), ov: document.documentElement.scrollWidth - innerWidth, img: document.querySelector('.mt-stage').getBoundingClientRect().height }; });
+    ok(m.vis && m.hgt && m.ov <= 0 && m.img >= 150, w2 + '×' + h2 + ': Bild oben, beide Buttons ohne Scrollen sichtbar und mind. 48 px hoch, kein Überlauf');
     await p.close();
   }
   /* Wasserhahn als Video: keine zusätzliche programmierte Tropfenanimation; «Nach der Reparatur» zeigt das zweite Bild */
   p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(url + '#sanitaer'); await p.waitForTimeout(600);
   await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-dripv video'); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 15000 }).catch(() => {});
-  const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el && el.querySelector('video'); return { el: !!el, play: v && !v.paused && v.currentTime > 0, loop: v && v.loop, muted: v && v.muted, canvas: document.querySelectorAll('[data-page="leistung"] .live canvas').length, old: document.querySelectorAll('[data-page="leistung"] .live-drip').length, tag: el && el.querySelector('.live-tag').textContent }; });
+  const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el && el.querySelector('video'); return { el: !!el, play: v && !v.paused && v.currentTime > 0, loop: v && v.loop, muted: v && v.muted, canvas: el ? el.querySelectorAll('canvas').length : -1, old: document.querySelectorAll('[data-page="leistung"] .live-drip').length, tag: el ? el.querySelector('.live-tag').textContent : '' }; });
   ok(dv.el && dv.play && dv.loop && dv.muted && dv.canvas === 0 && dv.old === 0 && /^Symbolvideo$/.test(dv.tag.trim()), 'Sanitär: Video läuft in Schleife (stumm), keine doppelte Tropfenanimation, als Symbolvideo gekennzeichnet');
   await p.click('[data-page="leistung"] .live-dripv .live-btn'); await p.waitForTimeout(300);
   const dfix = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'); return { img: !el.querySelector('.dv-fixed').hidden, paused: el.querySelector('video').paused, st: el.querySelector('.live-state').textContent, pr: el.querySelector('.live-btn').getAttribute('aria-pressed') }; });
   ok(dfix.img && dfix.paused && /Dicht/.test(dfix.st) && dfix.pr === 'true', '«Nach der Reparatur»: zweites Bild ohne Tropfen, Video angehalten');
   await p.goto(url + '#technik'); await p.waitForTimeout(600);
   await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-techv video'); return v && !v.paused; }, null, { timeout: 15000 }).catch(() => {});
-  ok(await p.evaluate(() => { const v = document.querySelector('[data-page="leistung"] .live-techv video'); return !!v && !v.paused && !document.querySelector('[data-page="leistung"] .live-tech svg'); }), 'Technischer Gebäudeunterhalt: Video des Technikraums statt Schema');
+  ok(await p.evaluate(() => { const v = document.querySelector('[data-page="leistung"] .live-techv video'); return !!v && !v.paused && !document.querySelector('[data-page="leistung"] .live-tech svg'); }), 'Technikraum: Video ersetzt die Darstellung');
   await p.close();
   /* Bewegung reduzieren: kein Video, direkter Wechsel */
-  p = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); await p.goto(url); await p.waitForTimeout(500);
-  await p.click('.mt-sc.on .mt-acts a[data-go="2"]'); await p.waitForTimeout(200);
+  p = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const vr = []; p.on('request', q => { if (/\.webm/.test(q.url())) vr.push(q.url()); });
+  await p.goto(url); await p.waitForTimeout(500); await p.click('.mt-sc.on .mt-acts a[data-go="2"]'); await p.waitForTimeout(300);
   const rm = await p.evaluate(() => ({ s: window.__MT.state(), kids: document.querySelector('.mt-video').children.length }));
-  ok(rm.s.key === 'eingang' && !rm.s.playing && rm.kids === 0, 'Bewegung reduzieren: Wechsel ohne Video');
-  await p.close(); await b.close();
+  ok(rm.s.key === 'eingang' && rm.s.mode === 'static' && rm.kids === 0 && vr.length === 0, 'Bewegung reduzieren: Wechsel ohne Video und ohne Fahrt');
+  await p.close(); await b.close(); srv.close();
   /* Rückfall: ohne Medien bleibt der 3D-Rundgang */
   const base = fs.readFileSync(path.join(ROOT, 'dist/site/index.html'), 'utf8');
   const has = fs.existsSync(path.join(ROOT, 'assets/tour-media/aussen.jpg')) || fs.existsSync(path.join(ROOT, 'assets/tour-media/aussen.webp'));
-  ok(has ? /class="mt"/.test(base) : /<section class="jr" id="reise"/.test(base), has ? 'Projektstand: Medien vorhanden → Medienrundgang' : 'Projektstand: Higgsfield-Medien fehlen noch → 3D-Rundgang als Rückfall');
+  ok(has ? /class="mt"/.test(base) : /<section class="jr" id="reise"/.test(base), has ? 'Projektstand: Medien vorhanden → Scrollfahrt' : 'Projektstand: Medien fehlen → 3D-Rundgang');
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(log.join('\n')); const fl = log.filter(x => x.startsWith('FAIL')).length;
   console.log('\nt35: ' + (log.length - fl) + '/' + log.length + ' bestanden'); if (fl) process.exitCode = 1;

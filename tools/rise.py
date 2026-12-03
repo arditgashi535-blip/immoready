@@ -40,6 +40,13 @@ def validate(d):
             errors.append('Referenz «%s»: unbekannte Leistung %s' % (r['title'], r['service']))
         if not os.path.exists(os.path.join(ROOT, r['photo']['file'])):
             errors.append('Referenz «%s»: Foto %s fehlt' % (r['title'], r['photo']['file']))
+        for ph in (r['photo'], r.get('photoBefore')):
+            if ph and not ph['file'].startswith('assets/referenzen/'):
+                errors.append('Referenz «%s»: Fotos gehören nach assets/referenzen/ (%s)' % (r['title'], ph['file']))
+            if ph and not ph.get('alt'):
+                errors.append('Referenz «%s»: Bildbeschreibung (alt) fehlt für %s' % (r['title'], ph['file']))
+        if r.get('photoBefore') and not os.path.exists(os.path.join(ROOT, r['photoBefore']['file'])):
+            errors.append('Referenz «%s»: Vorher-Foto %s fehlt' % (r['title'], r['photoBefore']['file']))
     md = d['tour'].get('media')
     if md:
         n = len(md['scenes'])
@@ -51,6 +58,15 @@ def validate(d):
                     errors.append('Medienrundgang %s: goTo ausserhalb' % x['key'])
                 if c.get('service') and c['service'] not in svc_keys:
                     errors.append('Medienrundgang %s: unbekannte Leistung %s' % (x['key'], c['service']))
+            for h in x.get('hotspots', []):
+                if sum(k in h for k in ('goTo', 'service', 'href')) != 1:
+                    errors.append('Medienrundgang %s: Hotspot «%s» braucht genau eines von goTo, service, href' % (x['key'], h.get('label')))
+                if 'href' in h and not (h['href'].startswith('#') and h['href'][1:] in svc_keys | {'verwaltungen', 'leistungswelt', 'offerte'}):
+                    errors.append('Medienrundgang %s: Hotspot-Ziel %s unbekannt' % (x['key'], h['href']))
+            if x.get('fx', 'zoom') not in ('zoom', 'door', 'pan', 'down', 'out'):
+                errors.append('Medienrundgang %s: unbekannte Bewegung %s' % (x['key'], x.get('fx')))
+            if not (x.get('kicker') and x.get('text') and x.get('ctas')):
+                errors.append('Medienrundgang %s: Leistungsname (kicker), Satz (text) und Link (ctas) sind Pflicht' % x['key'])
         if 'kein Referenzobjekt' not in md.get('label', ''):
             errors.append('Medienrundgang: Kennzeichnung «kein Referenzobjekt» fehlt (label)')
     t = d['tour']
@@ -393,16 +409,43 @@ def videos_markup(d):
         if any(v['status'] == 'stock' for v in real) else 'Kurze Einblicke in typische Arbeiten an den Stationen des Rundgangs.', ''.join(cards))
 
 
-def references_markup(d):
-    """Referenzen: nur echte Aufträge mit Kundenfreigabe und eigenem Foto (Schema erzwingt beides). Ohne Einträge kein Abschnitt."""
+def references_markup(d, src=None):
+    """Referenzen: nur echte Aufträge mit Kundenfreigabe und eigenem Foto (Schema erzwingt beides). Ohne Einträge kein Abschnitt.
+    Startseite: Karten mit Link zum Bericht. Dazu je Leistung ein <template data-ref="<schlüssel>"> mit dem Referenzbericht
+    (Ausgangslage, ausgeführte Arbeit, Ergebnis, Foto, optional Vorher-Nachher mit Fotos desselben Projekts) – die Leistungsseite
+    (renderService in src/p3b.html) setzt ihn ein. src(pfad) -> Adresse des Fotos (Einbettung bzw. Datei)."""
     items = d.get('references', {}).get('items', [])
     if not items:
         return ''
-    cards = ''.join('<li class="ref"><img src="%s" alt="%s" loading="lazy"><div><span class="mono muted">%s · %s · %d</span><h3>%s</h3><p>%s</p></div></li>'
-                    % (_e(r['photo']['file']), _e(r['photo'].get('alt', r['title'])), _e(r['service']), _e(r['place']), r['year'], _e(r['title']), _e(r['text']))
+    src = src or (lambda p: p)
+    cards = ''.join('<li class="ref"><img src="%s" alt="%s" loading="lazy" decoding="async"><div><span class="mono muted">%s · %s · %d</span><h3>%s</h3><p>%s</p>'
+                    '<p><a class="tlink" href="#%s">Bericht ansehen</a></p></div></li>'
+                    % (_e(src(r['photo']['file'])), _e(r['photo'].get('alt', r['title'])), _e(next((x['label'] for x in d['services'] if x['key'] == r['service']), r['service'])), _e(r['place']), r['year'],
+                       _e(r['title']), _e(r['text']), _e(r['service']))
                     for r in items)
-    return ('<section class="sec" id="referenzen" aria-labelledby="h-refs"><div class="wrap"><p class="num reveal"><span>·</span>Referenzen</p>'
-            '<h2 class="display reveal" id="h-refs">Ausgewählte <b>Aufträge.</b></h2><ul class="refs reveal">%s</ul></div></section>' % cards)
+    out = ('<section class="sec" id="referenzen" aria-labelledby="h-refs"><div class="wrap"><p class="num reveal"><span>·</span>Referenzen</p>'
+           '<h2 class="display reveal" id="h-refs">Ausgewählte <b>Aufträge.</b></h2><ul class="refs reveal">%s</ul></div></section>' % cards)
+    by = {}
+    for r in items:
+        by.setdefault(r['service'], []).append(r)
+    for key, rs in by.items():
+        h = ''
+        for r in rs:
+            rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (lab, _e(r[k])) for k, lab in (('situation', 'Ausgangslage'), ('work', 'Ausgeführte Arbeit'), ('result', 'Ergebnis')) if r.get(k))
+            if not rows:
+                rows = '<div><dt>Auftrag</dt><dd>%s</dd></div>' % _e(r['text'])
+            after = '<img class="phx" src="%s" alt="%s" loading="lazy" decoding="async">' % (_e(src(r['photo']['file'])), _e(r['photo'].get('alt', r['title'])))
+            if r.get('photoBefore'):
+                fig = ('<div class="live live-ba refrep-ba" data-live="ba"><div class="lay before"><img class="phx" src="%s" alt="%s" loading="lazy" decoding="async"></div><div class="lay after">%s</div>'
+                       '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: %s"><span class="ba-line" aria-hidden="true"></span>'
+                       '<span class="lab l">Vorher</span><span class="lab r">Nachher</span></div>') % (_e(src(r['photoBefore']['file'])), _e(r['photoBefore'].get('alt', 'Vorher')), after, _e(r['title']))
+            else:
+                fig = '<div class="refrep-ph">%s</div>' % after
+            cred = ('<p class="refrep-c">Foto: %s</p>' % _e(r['credit'])) if r.get('credit') else '<p class="refrep-c">Foto: ImmoReady</p>'
+            h += ('<article class="refrep"><figure>%s%s</figure><div><p class="mono eyebrow">Ausgeführtes Projekt · %s · %d</p><h2 class="h2 refrep-h">%s</h2><dl class="refrep-dl">%s</dl></div></article>'
+                  % (fig, cred, _e(r['place']), r['year'], _e(r['title']), rows))
+        out += '<template data-ref="%s"><section class="sec paper refrep-sec" id="referenz-%s"><div class="wrap">%s</div></section></template>' % (_e(key), _e(key), h)
+    return out
 
 
 TEAM_ICON = ('<svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><rect width="120" height="150" fill="#EDE5DB"/>'
@@ -638,6 +681,11 @@ def media_files(d, root=None):
         if not a or not b:
             return None
         imgs[sc['key']] = (a, b)
+        br = sc.get('bridge')
+        if br:                                   # Zwischenbild ist freiwillig: fehlt die Datei, entfällt nur dieser Zwischenschritt
+            ba, bb = ext(br['file']), ext(br['file'] + '-hoch')
+            if ba and bb:
+                imgs[br['file']] = (ba, bb)
     vids, keys = {}, [sc['key'] for sc in m['scenes']]
     for x in keys:
         for y in keys:
@@ -648,50 +696,69 @@ def media_files(d, root=None):
     return {'images': imgs, 'videos': vids}
 
 
-def media_markup(d, img_src, vid_src):
-    """Medienrundgang <section class="mt" id="reise">: Bilder je Szene, Hotspots, Übergangsvideos, Navigation.
-    img_src(key, hoch) -> Adresse; vid_src -> {'von>nach': [[adresse, mime], …]}. Erste Szene trägt die h1 der Startseite."""
+def media_markup(d, img_src, vid_src, have=None):
+    """Scrollfahrt <section class="mt" id="reise">: stehende Bühne (.mt-pin) mit Bildern je Szene (+ Zwischenbilder), Hotspots,
+    Beschriftung, Stationsleiste. img_src(key, hoch) -> Adresse; vid_src -> {'von>nach': [[adresse, mime], …]}; have = Menge der
+    vorhandenen Bildschlüssel (für freiwillige Zwischenbilder). Erste Szene trägt die h1 der Startseite. Nur das erste Bild hat
+    eine src – alle weiteren lädt tour-media.js in der Nähe ihrer Verwendung (data-src)."""
     import json as _j
     m = d['tour']['media']
     sc = m['scenes']
     a = '<i class="a" aria-hidden="true"></i>'
     out = ['<section class="mt" id="reise" aria-labelledby="h-hero" data-i="0" data-v="%s">' % _e(_j.dumps(vid_src, separators=(',', ':'))),
-           '<div class="mt-stage">']
+           '<div class="mt-pin"><div class="mt-stage">']
+
+    def pic(key, st, fx, alt, focus, focusm, bridge, eager):
+        f, fm = focus or [50, 55], focusm or focus or [50, 55]
+        at = 'data-k="%s" data-st="%d" data-fx="%s" data-ox="%g" data-oy="%g" data-oxm="%g" data-oym="%g"%s' % (key, st, fx, f[0], f[1], fm[0], fm[1], ' data-bridge' if bridge else '')
+        if eager:
+            return ('<picture class="mt-pic on" %s><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative Visualisierung)" width="1920" height="1080" decoding="async" fetchpriority="high"></picture>'
+                    % (at, img_src(key, True), img_src(key, False), _e(alt)))
+        return ('<picture class="mt-pic" %s><source media="(max-width:700px)" data-srcset="%s"><img data-src="%s" alt="%s" width="1920" height="1080" decoding="async"></picture>'
+                % (at, img_src(key, True), img_src(key, False), '' if bridge else _e(alt) + ' (illustrative Visualisierung)'))
+
     for i, x in enumerate(sc):
-        out.append('<picture class="mt-pic%s" data-k="%s" data-fx="%s"><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative Visualisierung)" width="1920" height="1080" decoding="async"%s></picture>'
-                   % (' on' if i == 0 else '', x['key'], x.get('fx', 'zoom'), img_src(x['key'], True), img_src(x['key'], False), _e(x['alt']),
-                      ' fetchpriority="high"' if i == 0 else ' loading="lazy"'))
-    out.append('<video class="mt-video" muted playsinline preload="none" hidden aria-hidden="true" tabindex="-1"></video>')
+        br = x.get('bridge')
+        if br and (have is None or br['file'] in have):
+            out.append(pic(br['file'], i, 'zoom', br.get('alt', ''), br.get('focus'), br.get('focusM'), True, False))
+        out.append(pic(x['key'], i, x.get('fx', 'zoom'), x['alt'], x.get('focus'), x.get('focusM'), False, i == 0))
+    out.append('<video class="mt-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>')
     for i, x in enumerate(sc):
         for h in x.get('hotspots', []):
             st = '--x:%g%%;--y:%g%%;--xm:%g%%;--ym:%g%%' % (h['x'], h['y'], h.get('xm', h['x']), h.get('ym', h['y']))
+            dot = '<span class="mt-hot-d" aria-hidden="true"></span><span class="mt-hot-l">%s</span>' % _e(h['label'])
             if 'goTo' in h:
-                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#reise" data-go="%d"><span class="mt-hot-d" aria-hidden="true"></span><span class="mt-hot-l">%s</span></a>'
-                           % (i, st, h['goTo'], _e(h['label'])))
+                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#reise" data-go="%d">%s</a>' % (i, st, h['goTo'], dot))
+            elif 'href' in h:
+                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="%s">%s<span class="sr-only"> – Details</span></a>' % (i, st, _e(h['href']), dot))
             else:
-                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#offerte" data-pre="%s" aria-label="%s – Offerte anfragen"><span class="mt-hot-d" aria-hidden="true"></span><span class="mt-hot-l">%s</span></a>'
-                           % (i, st, h['service'], _e(h['label']), _e(h['label'])))
+                out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#offerte" data-pre="%s" aria-label="%s – Offerte anfragen">%s</a>' % (i, st, h['service'], _e(h['label']), dot))
     out.append('<span class="mt-tag">%s</span>' % _e(m['label']))
-    out.append('<span class="mt-load" role="status" hidden>Übergang lädt …</span>')
-    out.append('<button type="button" class="mt-skipv" hidden>Übergang überspringen</button></div>')
+    out.append('<span class="mt-prog" aria-hidden="true"><i></i></span></div>')
     out.append('<div class="mt-ui wrap"><div class="mt-texts">')
+    refs = {r['service'] for r in d.get('references', {}).get('items', [])}
     for i, x in enumerate(sc):
         parts = [q.strip() for q in x['title'].split('. ') if q.strip()]
         l1 = parts[0] + ('' if parts[0].endswith('.') else '.')
         l2 = ' '.join(parts[1:])
         tag = 'h1' if i == 0 else 'h2'
         hid = ' id="h-hero"' if i == 0 else ''
+        ctas = list(x['ctas'])
+        ref = next((c['service'] for c in ctas if c.get('service') in refs), None)       # echte, freigegebene Referenz zur Leistung dieser Station
+        if ref:
+            ctas.append({'label': 'Ausgeführtes Projekt ansehen', 'href': '#' + ref, 'ghost': True})
         out.append('<div class="mt-sc%s" data-k="%s"%s><p class="mono mt-k">%s</p><%s%s class="mt-t">%s%s</%s><p class="mt-d">%s</p><div class="mt-acts">%s</div></div>'
-                   % (' on' if i == 0 else '', x['key'], '' if i == 0 else ' hidden', _e(x['kicker']), tag, hid, _e(l1), (' <b>%s</b>' % _e(l2)) if l2 else '', tag, _e(x['text']),
-                      ''.join(_cta(c, False, False) for c in x['ctas'])))
+                   % (' on' if i == 0 else '', x['key'], '' if i == 0 else ' aria-hidden="true" inert', _e(x['kicker']), tag, hid, _e(l1), (' <b>%s</b>' % _e(l2)) if l2 else '', tag, _e(x['text']),
+                      ''.join(_cta(c, False, False) for c in ctas)))
     out.append('</div>')
     nav = ''.join('<li><button type="button" data-go="%d"%s>%s</button></li>' % (i, ' class="on" aria-current="step"' if i == 0 else '', _e(x['nav'])) for i, x in enumerate(sc))
     out.append('<nav class="mt-nav" aria-label="Bereiche des Gebäudes"><ol>%s</ol></nav>' % nav)
     out.append('<div class="mt-steps" role="group" aria-label="Rundgang steuern"><button type="button" class="mt-stepb" data-step="-1" aria-label="Zurück – vorheriger Bereich" disabled>← Zurück</button>'
                '<button type="button" class="mt-stepb" data-step="1" aria-label="Weiter – nächster Bereich">Weiter →</button>'
-               '<a href="#leistungswelt" class="mt-skip">Rundgang überspringen %s</a></div>' % a)
-    out.append('</div></section>')
-    return '\n'.join(out)
+               '<span class="mt-hint" aria-hidden="true">Scrollen Sie, um durchs Gebäude zu gehen</span>'
+               '<a href="#leistungswelt" class="mt-skip">Tour überspringen %s</a></div>' % a)
+    out.append('</div></div></section>')
+    return ''.join(out)
 
 
 def tour_markup(d, still_src, inline_arrow=False, page=True, vorher_src=None):

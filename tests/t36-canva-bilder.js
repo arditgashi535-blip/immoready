@@ -19,7 +19,7 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
   const sc = RISE.tour.media.scenes;
   const dims = JSON.parse(require('child_process').execFileSync('python3', ['-c', "import json,glob,os\nfrom PIL import Image\nprint(json.dumps({os.path.basename(f): Image.open(f).size for f in glob.glob('assets/tour-media/*.webp')}))"], { cwd: ROOT, encoding: 'utf8' }));
   const sbad = sc.filter(x => { const a = dims[x.key + '.webp'], h = dims[x.key + '-hoch.webp']; return !a || a[0] !== 1920 || a[1] !== 1080 || !h || h[0] !== 960 || h[1] !== 864; }).map(x => x.key);
-  ok(sc.length === 7 && sbad.length === 0, 'Rundgang: 7 Szenen als WebP, quer 1920×1080 und hoch 960×864' + (sbad.length ? ' – ' + sbad : ''));
+  ok(sc.length === 8 && sbad.length === 0 && dims['eingang-tuer.webp'] && dims['eingang-tuer-hoch.webp'], 'Rundgang: 8 Szenen und das Zwischenbild als WebP, quer 1920×1080 und hoch 960×864' + (sbad.length ? ' – ' + sbad : ''));
   const page = fs.readFileSync(path.join(ROOT, 'dist/immoready-vorschau.html'), 'utf8');
   ok(/<section class="mt" id="reise"/.test(page) && !/<section class="jr" id="reise"/.test(page), 'gebaute Seite: Bild-Rundgang ist der Einstieg (kein 3D-Rendering)');
   ok(/mit Canva erstellte KI-Bilder/.test(page) && !/Higgsfield/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'Bildnachweis nennt Canva (KI); «Higgsfield» erscheint nicht im sichtbaren Text');
@@ -27,65 +27,8 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
   const b = await chromium.launch();
   const errs = [];
   const off = async p => p.evaluate(() => { const c = document.getElementById('reviewToggle'); if (c && c.checked) c.click(); });
-  /* 2 Desktop: Bilder, Hotspots, Effekte */
-  for (const [w, h] of [[1440, 900], [1280, 720]]) {
-    const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => errs.push(e.message));
-    await p.goto(url); await p.waitForTimeout(700);
-    const res = [];
-    for (let i = 0; i < 7; i++) {
-      await p.evaluate(i => window.__MT.go(i, { instant: true }), i);
-      await p.waitForFunction(() => { const im = document.querySelector('.mt-pic.on img'); return im.complete && im.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
-      res.push(await p.evaluate(() => { const st = document.querySelector('.mt-stage').getBoundingClientRect(), im = document.querySelector('.mt-pic.on img');
-        const tx = [...document.querySelectorAll('.mt-sc.on > *')].map(e => e.getBoundingClientRect()).filter(r => r.width), nav = document.querySelector('.mt-nav ol').getBoundingClientRect(), stp = document.querySelector('.mt-steps').getBoundingClientRect();
-        const hit = (a, r) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
-        const hs = [...document.querySelectorAll('.mt-hot.on')].map(e => { const r = e.getBoundingClientRect(); return { l: e.textContent.trim(), in: r.left >= st.left && r.right <= st.right && r.top >= st.top && r.bottom <= st.bottom, free: !tx.some(t => hit(r, t)) && !hit(r, nav) && !hit(r, stp), top: document.elementFromPoint(r.left + 22, r.top + 22) === e || e.contains(document.elementFromPoint(r.left + 22, r.top + 22)) }; });
-        return { k: window.__MT.state().key, nw: im.naturalWidth, hs }; }));
-    }
-    const img = res.every(r => r.nw === 1920), hsb = res.flatMap(r => r.hs.filter(x => !x.in || !x.free || !x.top).map(x => r.k + ':' + x.l + (x.in ? '' : ' ausserhalb') + (x.free ? '' : ' überdeckt Text/Navigation') + (x.top ? '' : ' nicht klickbar')));
-    ok(img, w + '×' + h + ': alle 7 Szenenbilder geladen (1920 px)');
-    ok(res.every(r => r.hs.length >= 1) && hsb.length === 0, w + '×' + h + ': Hotspots in jeder Szene, im Bild, klickbar, ohne Überschneidung mit Text und Navigation' + (hsb.length ? ' – ' + hsb.join('; ') : ''));
-    if (w === 1440) {
-      await p.evaluate(() => window.__MT.go(0, { instant: true })); await p.waitForTimeout(100);
-      await p.click('.mt-sc.on .mt-acts a[data-go="2"]'); await p.waitForTimeout(250);
-      const a = await p.evaluate(() => { const l = document.querySelector('.mt-pic.fx-leave'), e = document.querySelector('.mt-pic.fx-enter'); return { fx: window.__MT.state().fx, key: window.__MT.state().key, lk: l && l.dataset.k, ek: e && e.dataset.k, ox: l && l.style.getPropertyValue('--ox'), sc: l && new DOMMatrix(getComputedStyle(l).transform).a, play: window.__MT.state().playing }; });
-      ok(a.fx === 'zoom' && a.lk === 'aussen' && a.ek === 'eingang' && a.sc > 1.01 && !a.play && parseFloat(a.ox) > 55 && parseFloat(a.ox) < 75, '«Gebäude betreten»: Aussenbild zoomt auf den Eingang (Ursprung ' + a.ox + ', Massstab ' + (a.sc || 0).toFixed(2) + '), ohne Video');
-      await p.waitForFunction(() => !window.__MT.state().fx, null, { timeout: 4000 }).catch(() => {});
-      const a2 = await p.evaluate(() => ({ s: window.__MT.state(), cls: document.querySelectorAll('.mt-pic[class*="fx-"]').length, on: document.querySelector('.mt-pic.on').dataset.k, op: getComputedStyle(document.querySelector('.mt-pic.on')).opacity }));
-      ok(a2.s.key === 'eingang' && a2.cls === 0 && a2.on === 'eingang' && a2.op === '1', 'Effekt endet sauber in der Szene «Eingang» (keine Restklassen)');
-      await p.click('.mt-hot.on[data-go="3"]'); await p.waitForTimeout(200);
-      const d = await p.evaluate(() => { const e = document.querySelector('.mt-pic.fx-enter'); return { fx: window.__MT.state().fx, clip: e && getComputedStyle(e).clipPath }; });
-      ok(d.fx === 'door' && /inset/.test(d.clip || ''), 'Hotspot «Eintreten»: Tür-Effekt (Bild öffnet sich aus der Mitte)');
-      await p.click('.mt-stepb[data-step="1"]'); await p.waitForTimeout(120);   // Eingabe während des Effekts löst ihn ab
-      const mid = await p.evaluate(() => ({ s: window.__MT.state(), lv: document.querySelectorAll('.mt-pic.fx-leave').length }));
-      ok(mid.s.key === 'wohnung' && mid.lv === 1, 'nächste Eingabe während des Effekts wird sofort übernommen (nie blockiert)');
-      await p.click('.mt-stepb[data-step="-1"]'); await p.waitForTimeout(150);
-      ok(await p.evaluate(() => window.__MT.state().fx) === 'back', 'Zurück: Herauszoomen');
-      const fxs = sc.map(x => x.fx);
-      ok(new Set(fxs).size >= 4 - 1 && fxs.every(f => ['zoom', 'door', 'pan', 'down'].includes(f)), 'verschiedene Effekte je Bereich: ' + fxs.join(', '));
-      await p.waitForTimeout(1300);
-      const kb = await p.evaluate(() => getComputedStyle(document.querySelector('.mt-pic.on img')).animationName);
-      ok(kb === 'mtDrift', 'ruhige Kamerabewegung auf dem aktiven Bild');
-    }
-    await p.close();
-  }
-  /* 3 Bewegung reduzieren */
-  let p = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); await p.goto(url); await p.waitForTimeout(500);
-  await p.click('.mt-sc.on .mt-acts a[data-go="2"]'); await p.waitForTimeout(150);
-  const rm = await p.evaluate(() => ({ s: window.__MT.state(), cls: document.querySelectorAll('.mt-pic[class*="fx-"]').length, an: getComputedStyle(document.querySelector('.mt-pic.on img')).animationName }));
-  ok(rm.s.key === 'eingang' && !rm.s.fx && rm.cls === 0 && rm.an === 'none', 'Bewegung reduzieren: direkter Wechsel ohne Effekt und ohne Kamerabewegung');
-  await p.close();
-  /* 4 Handy */
-  p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForTimeout(600);
-  const mres = [];
-  for (let i = 0; i < 7; i++) {
-    await p.evaluate(i => window.__MT.go(i, { instant: true }), i);
-    await p.waitForFunction(() => { const im = document.querySelector('.mt-pic.on img'); return im.complete && im.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
-    mres.push(await p.evaluate(() => { const st = document.querySelector('.mt-stage').getBoundingClientRect(), im = document.querySelector('.mt-pic.on img');
-      return { nw: im.naturalWidth, src: im.currentSrc.slice(0, 30), ov: document.documentElement.scrollWidth - innerWidth, hs: [...document.querySelectorAll('.mt-hot.on')].every(e => { const r = e.getBoundingClientRect(); return r.left >= st.left && r.right <= st.right && r.top >= st.top && r.bottom <= st.bottom && r.width >= 44 && r.height >= 44; }) }; }));
-  }
-  ok(mres.every(r => r.nw === 960 && r.ov <= 0 && r.hs), 'Handy 390 px: Hochformatbilder (960 px), Hotspots im Bild und mind. 44 px, kein Überlauf');
-  await p.close();
+  /* Fahrt, Hotspots, Handy und «Bewegung reduzieren» prüft seit 03.12.2026 tests/t38-scrollfahrt.js */
+  let p;
   /* 5 Leistungsseiten: neue Bilder, Kennzeichnung */
   p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
   const want = { hauswartung: 'hauswartung', technik: 'technik', sanitaer: 'sanitaer', renovation: 'renovation', gartenunterhalt: 'garten', aufbereitung: 'reinigung', fotografie: 'luft', verkauf: 'hero' };

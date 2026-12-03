@@ -150,6 +150,21 @@ und «vorher» am 29.11. neu erzeugt (frühere Fassungen `alt-*-v1.jpg`). **Team
 Anleitung `docs/TEAM.md`. **Gesamtprüfung:** `node tools/site-audit.js [ordner]` (alle Seiten × 5 Breiten: Konsole, Anfragen, Bilder, Überlauf,
 Link-Ziele, axe, «KI» sichtbar) – muss 0 Befunde melden; Prüfung t37. Leistungsbühne: verdeckte `.sx-layer` sind `inert`.
 
+**Scrollfahrt (03.12.2026):** Der Einstieg `#reise` ist scrollgesteuert. `src/tour/tour-media.js` rechnet aus der Scrollposition **einen**
+Fortschrittswert x (Einheit = Höhe der Bühne); daraus folgen Bild, Bewegung, aktive Station, Beschriftung, Navigation, Fortschrittsbalken.
+`.mt` ist um die Länge der Fahrt höher (JS setzt die Höhe), `.mt-pin` steht (`position:sticky`, Höhe = sichtbare Fläche unter `--mt-off`).
+Klicks/Tasten/Stationssprünge scrollen nur (`go()` → `scrollTo`, bei Sofortsprung `behavior:'instant'`, weil `html` weich scrollt) – kein
+zweiter Zustand, kein Abfangen von Mausrad oder Touch, kein Fokuswechsel. Zeitachse: Halt je Bild + Übergang zum nächsten (`F[]`, `first[]`).
+Bewegung je Szene `fx` (zoom|door|pan|down|out), Blickpunkt `focus`/`focusM`; **Zwischenbild** `scenes[].bridge` (heute `eingang-tuer`: offene Tür
+zwischen Eingang und Halle). 8 Szenen (neu `abschluss` = Bewertung & Vermittlung), alle 8 Leistungen sind aus der Fahrt erreichbar; Hotspots mit
+`goTo`, `service` oder `href`. Nur das erste Bild hat `src`, die übrigen `data-src` (laden ±2 Bilder um die Position, `decode()` vor dem
+Einblenden); Leistungsbilder `loading="lazy"`. Übergangsvideos `<von>-<nach>.mp4` (nur aufeinanderfolgende Szenen) werden über `currentTime`
+gefahren. Ruhige Darstellung (`.mt-static`): «Bewegung reduzieren» und Fensterhöhe < 430 px. Beschriftungen liegen gestapelt in einer
+Rasterzelle (`aria-hidden` + `inert` statt `hidden`), damit nichts springt. Prüfung `tests/t38-scrollfahrt.js` (echte Medien, über HTTP),
+`t35` (Testclips), Messung `node tools/fahrt-messung.js <site>` (Vorher/Nachher in `docs/scrollfahrt/`). **Referenzen:** `references.items` →
+Bericht auf der Leistungsseite (`<template data-ref>` + `renderService`), Link «Ausgeführtes Projekt ansehen» an der Station, Karte auf der
+Startseite; Fotos nur `assets/referenzen/`, Anleitung `docs/REFERENZEN.md`, Prüfung `t39`. Hotspots/Fokus bei Bildwechsel neu setzen.
+
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
 `tools/rise.py`). Firmen-/Kontaktdaten, Leistungsschlüssel, Stationen und Texte, Kameraroute, Türen,
 Hervorhebung, Ereignisse und Wix-Regeln werden **nur dort** geändert, nie direkt im erzeugten Code.

@@ -8,6 +8,29 @@ Stand 28.11.2026. **Mit Higgsfield erzeugte Assets: 0 · verbrauchte Credits: 0.
 > Übersicht `docs/cinematic/BILDER.md`, Originale `docs/cinematic/canva/`. **Videos wurden nicht erzeugt** (keine Freigabe; Übergänge sind
 > programmierte Effekte). Die Aufträge unten bleiben gültig: Higgsfield-Dateien mit denselben Namen ersetzen die Canva-Bilder beim Build.
 
+## Ein gezielter Auftrag für die Scrollfahrt: Clip «durch die Tür» (Stand 03.12.2026)
+
+Stand der Prüfung am 03.12.2026: Guthaben **3010 Credits** (Plan «ultra»), der Konnektor kann weiterhin **nicht generieren**
+(nur lesen und fertige Videos importieren). Der Clip müsste also von Ihnen in Higgsfield gestartet werden. Es wurde nichts generiert
+und kein Credit verbraucht.
+
+Die Scrollfahrt fährt heute mit drei Standbildern durch die Tür (`eingang` → Zwischenbild `eingang-tuer` → `treppenhaus`). Ein
+zusammenhängender Clip würde genau diesen Abschnitt ersetzen – die Technik ist vorbereitet:
+
+| Angabe | Wert |
+|---|---|
+| Startbild | `docs/cinematic/canva/eingang.jpg` (Tür geschlossen) |
+| Zwischenbild (optional als Keyframe) | `docs/cinematic/canva/eingang-tuer.jpg` (Tür offen, Schwelle) |
+| Endbild | `docs/cinematic/canva/treppenhaus.jpg` (Halle) |
+| Bewegung | langsame, gerade Kamerafahrt auf Augenhöhe auf die Tür zu, Tür öffnet nach innen, Fahrt über die Schwelle in die Halle; keine Personen, keine Schnitte, keine Schrift |
+| Länge und Format | 4–6 s, 16:9, 1920×1080, stumm |
+| Zieldatei | `assets/tour-media/eingang-treppenhaus.mp4` |
+| Kodierung fürs Scrollen | nur Schlüsselbilder, damit Vor- und Zurückspulen sofort reagiert: `ffmpeg -i clip.mp4 -an -c:v libx264 -g 1 -crf 24 -pix_fmt yuv420p -movflags +faststart assets/tour-media/eingang-treppenhaus.mp4` |
+
+Liegt die Datei vor, fährt `tour-media.js` sie beim Scrollen direkt über die Abspielzeit (vor und zurück). Bis sie geladen ist und bei
+Fehlern bleiben die Standbilder sichtbar. Vor der Übernahme prüfen: gleiche Tür und Fassade an beiden Enden, kalter Cache, rückwärts,
+Handy (ein Hochformat-Clip ist nicht vorgesehen – auf dem Handy wird der Clip beschnitten gezeigt).
+
 ## Blocker und geprüfte Wege
 
 | Weg | Ergebnis der Prüfung |

@@ -23,5 +23,6 @@ Erzeugt von `tools/bild-inventar.py`. **Offen: 0** · eingebettete Altbilder im 
 | wohnung | Canva (KI-generiert) | `assets/tour-media/wohnung.webp` + `-hoch.webp` | Rundgang, Bereich «Wohnung» | neu (Canva-KI) |
 | bad | Canva (KI-generiert) | `assets/tour-media/bad.webp` + `-hoch.webp` | Rundgang, Bereich «Bad» | neu (Canva-KI) |
 | technik | Canva (KI-generiert) | `assets/tour-media/technik.webp` + `-hoch.webp` | Rundgang, Bereich «Technikraum» | neu (Canva-KI) |
+| abschluss | Canva (KI-generiert) | `assets/tour-media/abschluss.webp` + `-hoch.webp` | Rundgang, Bereich «Vermittlung» | neu (Canva-KI) |
 | Wasserhahn-Video | programmierte Animation | `assets/media/sanitaer.mp4` | Leistungsseite, Leistungsbühne, Startseite | nicht produziert (kein Video freigegeben) – programmierter Effekt |
 | Technikraum-Video | programmierte Animation | `assets/media/technik.mp4` | Leistungsseite, Leistungsbühne, Startseite | nicht produziert (kein Video freigegeben) – programmierter Effekt |

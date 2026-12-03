@@ -1,0 +1,70 @@
+{
+ "desktop 1440×900": {
+  "laden": {
+   "lcp": 256,
+   "cls": 0.0112,
+   "kb": 2091,
+   "anfragen": 22,
+   "bilder": 17
+  },
+  "start": "aussen",
+  "nach470px": {
+   "y": 470,
+   "szene": "aussen"
+  },
+  "fahrt": {
+   "bilder": 148,
+   "median": 16.7,
+   "p95": 16.7,
+   "p99": 33.3,
+   "max": 33.3,
+   "ueber33": 0,
+   "ueber50": 0,
+   "lange": 0,
+   "langeSumme": 0,
+   "stationen": [
+    "aussen"
+   ],
+   "cls": 0.0112,
+   "yStart": 0,
+   "dauer_s": 2.6,
+   "tourEnde_px": 900,
+   "yEnde": 900,
+   "kbNachFahrt": 2091
+  }
+ },
+ "handy 390×844 (Emulation)": {
+  "laden": {
+   "lcp": 132,
+   "cls": 0,
+   "kb": 1624,
+   "anfragen": 22,
+   "bilder": 17
+  },
+  "start": "aussen",
+  "nach470px": {
+   "y": 0,
+   "szene": "aussen"
+  },
+  "fahrt": {
+   "bilder": 161,
+   "median": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 16.8,
+   "ueber33": 0,
+   "ueber50": 0,
+   "lange": 0,
+   "langeSumme": 0,
+   "stationen": [
+    "aussen"
+   ],
+   "cls": 0,
+   "yStart": 470,
+   "dauer_s": 2.7,
+   "tourEnde_px": 927,
+   "yEnde": 956,
+   "kbNachFahrt": 1624
+  }
+ }
+}
