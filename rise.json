@@ -88,7 +88,7 @@
   "services": [
     {"key": "hauswartung", "label": "Hauswartung", "priority": 1, "route": "#hauswartung"},
     {"key": "technik", "label": "Technischer Gebäudeunterhalt & Facility Management", "priority": 2, "route": "#technik"},
-    {"key": "sanitaer", "label": "Sanitärarbeiten", "priority": 3, "route": "#sanitaer", "note": "Detailumfang noch zu bestätigen; nicht bestätigte Einzelleistungen öffentlich ausgeblendet"},
+    {"key": "sanitaer", "label": "Sanitärarbeiten", "priority": 3, "route": "#sanitaer", "note": "Detailumfang vom Inhaber bestätigt am 13.12.2026 (Armaturen, Dichtungen/Siphons, WC-Spülkästen, kleinere Undichtigkeiten, Unterhalt Bad/Küche); weitergehende Facharbeiten werden koordiniert"},
     {"key": "renovation", "label": "Kleinreparaturen & Renovationen", "priority": 4, "route": "#renovation"},
     {"key": "gartenunterhalt", "label": "Gartenunterhalt", "priority": 5, "route": "#gartenunterhalt"},
     {"key": "aufbereitung", "label": "Immobilienaufbereitung", "priority": 6, "route": "#aufbereitung", "wixKey": "raeumung"},

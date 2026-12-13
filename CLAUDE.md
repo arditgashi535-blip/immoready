@@ -41,7 +41,8 @@ Inhaber ausdrücklich freigibt.
 - **Formular:** Vorschau im Demo-Modus. Release: Wix Forms auf der neuen Wix-Headless-Seite «ImmoReady»
   (`rise.json → wix.forms`: öffentliche OAuth-Client-ID und Formular-ID «Offertanfragen», anonymer Besucher-Token, `sendWixForm` in
   `p3c`), ohne Foto-Upload (Plan ohne Datei-Upload; Hinweis auf E-Mail). Erfolgsbestätigung nur nach Speicherung mit Referenz.
-  Sanitär-Detailleistungen sind als «zu bestätigen» markiert und öffentlich ausgeblendet.
+  Leistungsumfang von Technik/FM, Kleinreparaturen & Renovationen und Sanitär (inkl. der fünf Detailarbeiten) hat der Inhaber am 13.12.2026
+  bestätigt; die Sanitär-Detailleistungen sind seither öffentlich. Neue, unbestätigte Punkte weiterhin mit `'tbc'` in `S[...].scope` markieren.
 - **Leistungen (seit 27.11.2026, Auftrag «Cinematic»):** Hauswartung (wichtigste) · Technischer Gebäudeunterhalt & Facility
   Management (`technik`) · Sanitärarbeiten · Kleinreparaturen & Renovationen (`renovation`) · Gartenunterhalt ·
   Immobilienaufbereitung (`aufbereitung`) · Fotografie, Drohne & 360° · Bewertung & Vermittlung. **Öffentlich entfernt:**
