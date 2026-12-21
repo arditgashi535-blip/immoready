@@ -142,6 +142,16 @@ Referenz, 16:9) → `export-design` JPG 1920; mehrere Bilder in einem Design erg
 **Tests:** `npm test` = `tests/run-all.sh`: `dist/` (Bild-Rundgang: t36, t35, …) und `dist-3d/` (`IR_NO_MEDIA=1`, Variable `IR_3D`) für alle
 Prüfungen des 3D-Rundgangs bzw. des früheren Seitenaufbaus. Die Komponente `<immoready-tour>` und die iFrame-Einbettung bleiben 3D.
 
+**Higgsfield-Bildproduktion (21.12.2026, ersetzt die Canva-Bilder):** Alle 11 Bildflächen und die 8 Szenen + Zwischenbild des Rundgangs sind
+mit **Higgsfield** (Modell `nano_banana_3`, 2k) neu erzeugt: ein einheitliches sandfarbenes Mehrfamilienhaus mit Natursteinsockel (Sand-, Stein-,
+Salbeitöne, Tageslicht). Originale 1920×1080 in `docs/cinematic/higgsfield/` (gleiche Dateinamen wie `docs/cinematic/canva/`, das als frühere Fassung
+bleibt); `tools/bilder-optimieren.py` liest jetzt daraus (`HOCH` = Lage des Hochformat-Zuschnitts je Szene). Die Szenen sind Neufassungen mit dem
+**Bildaufbau der Canva-Bilder** (Referenzbild), deshalb gelten Hotspots, Blickpunkte und die Tropfen-Koordinaten unverändert (nachgemessen). Neu im
+Motiv: `hero`/`abschluss` (Strassenansicht), `luft`, `karriere` (Heckenschere auf Natursteinmauer), `renovation` (Hände am Türband), `technik`.
+Herkunft je Bild: `rise.json → assets.photos` (`source` Higgsfield, `sourceId` = Auftrags-ID). Bildnachweis nennt Higgsfield und «KI-generiert».
+Keine Videos erzeugt (ein 5-s-Clip kostet 35 Credits – nur nach Freigabe). Nicht veröffentlicht; `release.approved` bleibt false. Bericht:
+`docs/HIGGSFIELD-PRODUKTION.md` (Nachtrag 21.12.2026).
+
 **Auftrag 29.11.2026 (Realismus, Kennzeichnung, Team):** Auf den Bildern steht seit Entscheid des Inhabers nur noch **«Symbolbild»** bzw.
 «Illustrative Visualisierung · kein Referenzobjekt/kein Kundenergebnis» – **ohne «KI»** (auch Alt-Texte). Der Hinweis «KI-generiert, keine realen
 Objekte» bleibt im Impressum (`photo_credits`); er darf nicht entfallen. Originale der Bilder: `docs/cinematic/canva/` (1920×1080);

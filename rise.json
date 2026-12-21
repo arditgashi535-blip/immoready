@@ -10,7 +10,7 @@
     "id": "cinematic-2026-11",
     "approved": false,
     "approvedOn": null,
-    "openItems": ["Bilder sind mit Canva (KI) erzeugt, nicht mit Higgsfield – Higgsfield-Produktion und Übergangsvideos weiterhin offen (Zugang fehlt)", "Nutzungsbedingungen der Canva-KI-Bilder für die gewerbliche Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
+    "openItems": ["Bilder am 21.12.2026 mit Higgsfield neu erzeugt (einheitliches Gebäude) – Sichtabnahme durch den Inhaber offen", "Übergangsvideos nicht produziert (Preis je Clip genannt, Freigabe offen)", "Nutzungsbedingungen von Higgsfield für KI-Bilder auf der gewerblichen Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
   },
   "metadata": {
     "project": "ImmoReady Website-Relaunch",
@@ -140,18 +140,18 @@
     "stationStillsPortrait": "assets/tour/station-{nn}-{key}-hoch.webp",
     "stillSizePortrait": [960, 864],
     "photos": {
-      "_note": "Bildflächen der Website. status: ki-symbolbild (mit Canva erzeugtes KI-Bild, auf dem Bild gekennzeichnet als «Symbolbild», KI-Hinweis im Impressum) | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage) | fehlt. Datei unter assets/photos/<id>.jpg (Pflicht für jede verwendete Fläche; build.py bricht sonst ab). Die früheren, im Quelltext eingebetteten Canva-Bilder sind entfernt (28.11.2026).",
+      "_note": "Bildflächen der Website. status: ki-symbolbild (mit Higgsfield erzeugtes KI-Bild (seit 21.12.2026; Originale docs/cinematic/higgsfield/, frühere Canva-Fassungen docs/cinematic/canva/), auf dem Bild gekennzeichnet als «Symbolbild», KI-Hinweis im Impressum) | eigen (eigenes Foto, Rechte beim Inhaber) | stock (Fremdbild mit dokumentierter Nutzungsgrundlage) | fehlt. Datei unter assets/photos/<id>.jpg (Pflicht für jede verwendete Fläche; build.py bricht sonst ab). Die früheren, im Quelltext eingebetteten Canva-Bilder sind entfernt (28.11.2026).",
       "slots": [
         {
           "id": "hero",
           "motive": "Schweizer Mehrfamilienhaus von der Strasse (KI-Symbolbild)",
           "use": "Bewertung & Vermittlung, Vorschaubild (Open Graph)",
-          "alt": "Mehrfamilienhaus mit Balkonen und gepflegter Umgebung",
-          "pos": "55% 50%",
+          "alt": "Sandfarbenes Mehrfamilienhaus mit Balkonen und gepflegter Umgebung",
+          "pos": "72% 50%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKfZcT14",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "99b4b8f5-f647-4d15-938a-108c3114ba16",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -164,8 +164,8 @@
           "pos": "45% 50%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKUzv6IE",
+          "source": "Higgsfield (KI-generiert, 21.12.2026; Bildaufbau nach der Canva-Fassung vom 28./29.11.2026)",
+          "sourceId": "53f18e88-b850-4bb7-96b5-f5306e582c55",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -178,8 +178,8 @@
           "pos": "42% 45%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKTONIvQ",
+          "source": "Higgsfield (KI-generiert, 21.12.2026; Bildaufbau nach der Canva-Fassung vom 28./29.11.2026)",
+          "sourceId": "57c952c4-5072-4304-ad55-f328c2056422",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -192,8 +192,8 @@
           "pos": "40% 60%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKaUE2_Y",
+          "source": "Higgsfield (KI-generiert, 21.12.2026; Bildaufbau nach der Canva-Fassung vom 28./29.11.2026)",
+          "sourceId": "d5fbde5d-2e6a-4b18-a823-645ced3cce51",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -206,8 +206,8 @@
           "pos": "45% 55%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 29.11.2026)",
-          "sourceId": "MAHcUVp6QD0",
+          "source": "Higgsfield (KI-generiert, 21.12.2026; Bildaufbau nach der Canva-Fassung vom 28./29.11.2026)",
+          "sourceId": "91b82fe9-e209-464a-b8d5-28e18d135a25",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -220,8 +220,8 @@
           "pos": "50% 45%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKYyIDLQ",
+          "source": "Higgsfield (KI-generiert, 21.12.2026; Bildaufbau nach der Canva-Fassung vom 28./29.11.2026)",
+          "sourceId": "441e6d8b-57b0-491e-bf31-efb7d9fa58ef",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -231,53 +231,53 @@
           "motive": "Luftaufnahme einer Wohnüberbauung (KI-Symbolbild, keine eigene Drohnenaufnahme)",
           "use": "Immobilienpräsentation",
           "alt": "Luftaufnahme einer Wohnüberbauung mit Mehrfamilienhaus",
-          "pos": "60% 55%",
+          "pos": "55% 55%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKew8AMM",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "0749997b-38d9-4aff-9b8b-3b557012e558",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
         },
         {
           "id": "karriere",
-          "motive": "Arbeitsmaterial auf der Ladefläche: Heckenschere, Werkzeugkoffer, Handschuhe, Besen (KI-Symbolbild, ohne Personen)",
+          "motive": "Arbeitsmaterial für den Gartenunterhalt: Heckenschere, Handschuhe und Korb auf einer Natursteinmauer (KI-Symbolbild, ohne Personen)",
           "use": "Karrierebanner",
-          "alt": "Werkzeug und Arbeitsmaterial auf der Ladefläche eines Fahrzeugs",
-          "pos": "55% 60%",
+          "alt": "Heckenschere, Arbeitshandschuhe und Korb auf einer Natursteinmauer neben einer geschnittenen Hecke",
+          "pos": "65% 60%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKfUlh88",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "62ac309d-5e2e-4350-b08a-a477955b77bf",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
         },
         {
           "id": "renovation",
-          "motive": "Malerarbeiten: Farbwanne, Roller, Spachtel und Abdeckvlies vor ausgebesserter Wand (KI-Symbolbild)",
+          "motive": "Kleinreparatur: Hände ziehen mit dem Schraubenzieher ein Türband nach, Werkzeugtasche am Boden (KI-Symbolbild, ohne Gesicht)",
           "use": "Kleinreparaturen & Renovationen",
-          "alt": "Farbwanne, Roller und Spachtel vor einer ausgebesserten Wand",
-          "pos": "45% 60%",
+          "alt": "Hände ziehen mit einem Schraubenzieher das Band einer Zimmertür nach",
+          "pos": "65% 55%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKWk6Wdc",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "8b8a9227-97f5-478b-919b-02919bf8bec3",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
         },
         {
           "id": "technik",
-          "motive": "Technikraum mit Wärmeerzeuger, Speicher, Verteiler und Umwälzpumpen (KI-Symbolbild)",
+          "motive": "Technikraum mit Wärmeerzeuger, Heizungsverteiler und gedämmten Leitungen (KI-Symbolbild)",
           "use": "Technischer Gebäudeunterhalt",
-          "alt": "Technikraum mit Wärmeerzeuger, Speicher und Heizungsverteiler",
-          "pos": "60% 50%",
+          "alt": "Technikraum mit Wärmeerzeuger, Heizungsverteiler und gedämmten Leitungen",
+          "pos": "62% 45%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 28.11.2026)",
-          "sourceId": "MAHcKXvN9nM",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "95b54266-6cbe-4151-a1e3-c14657eafa96",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -290,8 +290,8 @@
           "pos": "45% 55%",
           "status": "ki-symbolbild",
           "file": "[UNSPECIFIED]",
-          "source": "Canva (KI-generiert, neu gestaltet 29.11.2026)",
-          "sourceId": "MAHcUQPg-UY",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "38cb3931-bb5e-46e5-ab20-267ec2525340",
           "author": "[UNSPECIFIED]",
           "license": "[UNSPECIFIED_TO_CHECK]",
           "credit": "[UNSPECIFIED]"
@@ -532,7 +532,7 @@
       }
     ],
     "media": {
-      "_note": "Scrollfahrt durchs Gebäude (src/tour/tour-media.js): ein Fortschrittswert aus der Scrollposition steuert Bild, Bewegung, Station, Beschriftung und Navigation. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.webp|jpg (quer 16:9) und <key>-hoch (10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. fx = Bewegung beim Eintritt in die Szene (zoom: auf den Blickpunkt der vorherigen Szene zu, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg, out: hinaus). focus = Blickpunkt [x, y] in Prozent, auf den die Kamera beim Verlassen der Szene zufährt (focusM fürs Hochformat). bridge = optionales Zwischenbild vor der Szene (Datei <file>.webp + -hoch, eigener focus) für eine räumlich zusammenhängende Fahrt. Übergangsvideos optional: assets/tour-media/<von>-<nach>.mp4|webm zwischen aufeinanderfolgenden Szenen – werden direkt über die Scrollposition gefahren (kurz, stumm, möglichst nur Schlüsselbilder). Hotspots in Prozent (x, y; Hochformat xm, ym) mit goTo (Station), service (Offerte mit Vorauswahl) oder href (Leistungsseite). Je Szene: Leistungsname, ein Satz, Link. Quelle der Bilder: Canva (KI).",
+      "_note": "Scrollfahrt durchs Gebäude (src/tour/tour-media.js): ein Fortschrittswert aus der Scrollposition steuert Bild, Bewegung, Station, Beschriftung und Navigation. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.webp|jpg (quer 16:9) und <key>-hoch (10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. fx = Bewegung beim Eintritt in die Szene (zoom: auf den Blickpunkt der vorherigen Szene zu, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg, out: hinaus). focus = Blickpunkt [x, y] in Prozent, auf den die Kamera beim Verlassen der Szene zufährt (focusM fürs Hochformat). bridge = optionales Zwischenbild vor der Szene (Datei <file>.webp + -hoch, eigener focus) für eine räumlich zusammenhängende Fahrt. Übergangsvideos optional: assets/tour-media/<von>-<nach>.mp4|webm zwischen aufeinanderfolgenden Szenen – werden direkt über die Scrollposition gefahren (kurz, stumm, möglichst nur Schlüsselbilder). Hotspots in Prozent (x, y; Hochformat xm, ym) mit goTo (Station), service (Offerte mit Vorauswahl) oder href (Leistungsseite). Je Szene: Leistungsname, ein Satz, Link. Quelle der Bilder: Higgsfield (KI), 21.12.2026 – Bildaufbau der Szenen nach den Canva-Fassungen, deshalb gelten Hotspots und Blickpunkte weiter.",
       "dir": "assets/tour-media",
       "label": "Illustrative Visualisierung · kein Referenzobjekt",
       "scenes": [
@@ -543,7 +543,7 @@
           "kicker": "Professionelle Liegenschaftsbetreuung",
           "title": "Ihre Liegenschaft. Unsere Verantwortung.",
           "text": "Entdecken Sie unsere Dienstleistungen direkt im Gebäude.",
-          "alt": "Weisses Mehrfamilienhaus mit Balkonen, Garten und Quartierstrasse in der Aussenansicht",
+          "alt": "Sandfarbenes Mehrfamilienhaus mit Balkonen, Garten und Quartierstrasse in der Aussenansicht",
           "ctas": [
             {
               "label": "Gebäude betreten",
@@ -840,7 +840,7 @@
           "kicker": "Technischer Gebäudeunterhalt & Facility Management",
           "title": "Technik, die zuverlässig läuft.",
           "text": "Kontrollgänge an der Haustechnik, Störungsmeldungen und die Koordination der Servicefirmen.",
-          "alt": "Technikraum mit Wärmeerzeuger, Speicher, Heizungsverteiler und Umwälzpumpen",
+          "alt": "Technikraum mit Wärmeerzeuger, Heizungsverteiler und gedämmten Leitungen",
           "ctas": [
             {
               "label": "Technischen Unterhalt anfragen",
@@ -880,7 +880,7 @@
           "kicker": "Bewertung & Vermittlung",
           "title": "Bewertung und Vermittlung. Persönlich begleitet.",
           "text": "Wenn Sie verkaufen oder vermieten möchten: von der ersten Einschätzung des Werts bis zur Vermittlung.",
-          "alt": "Mehrfamilienhaus mit Balkonen von der Strasse im Abendlicht",
+          "alt": "Sandfarbenes Mehrfamilienhaus mit Balkonen und Hecke von der Strasse",
           "ctas": [
             {
               "label": "Verkauf besprechen",

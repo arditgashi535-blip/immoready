@@ -407,7 +407,7 @@ function coverMap(img,W,H){var iw=img.naturalWidth||1920,ih=img.naturalHeight||1
   px=parseFloat(pos[0])/100,py=parseFloat(pos[1]||'50')/100;var ox=(W-iw*s)*(isNaN(px)?.5:px),oy=(H-ih*s)*(isNaN(py)?.5:py);return {s:s,x:function(v){return ox+v*s;},y:function(v){return oy+v*s;}};}
 
 /* Tropfender Wasserhahn: Tropfenbildung am Strahlregler, Ablösen, freier Fall (g = 9,81 m/s², Bildmassstab ≈ 5000 px/m),
-   Aufprall mit Krone und Ring. Gemessen im Bild sanitaer (1920×1080, Canva-KI 28.11.2026): Strahlregler x 1217 / y 548, Beckenfläche y 1040.
+   Aufprall mit Krone und Ring. Gemessen im Bild sanitaer (1920×1080, Canva-KI 28.11.2026; Higgsfield-Fassung vom 21.12.2026 deckungsgleich nachgemessen): Strahlregler x 1217 / y 548, Beckenfläche y 1040.
    K = Grössenfaktor der Tropfen gegenüber dem früheren Bild. Das Foto enthält keinen stehenden Tropfen (kein Überdecken nötig). */
 function dripSetup(c){var el=c.el,cv=el.querySelector('canvas'),img=el.querySelector('img.ph'),btn=el.querySelector('.live-btn'),st=el.querySelector('.live-state'),ctx=cv.getContext('2d');
   var SP={x:1217,y:548},FL=1040,G=9.81*5000,K=2,fixed=false,drop={phase:0,r:0,y:0,v:0,t:0},spl=[],ring=null,dpr=Math.min(2,window.devicePixelRatio||1),M=null,W=0,H=0;

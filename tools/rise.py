@@ -346,18 +346,18 @@ def photo_credits(d):
     for x in stock:
         parts.append('%s: %s, %s (%s).' % (_e(x['motive'].split(' (')[0]), _e(x['credit']), _e(x['source']), _e(x['license'])))
     if ki:
-        parts.append('Symbolbilder: mit Canva erstellt (KI-generiert) – sie zeigen keine realen Objekte, Kundenliegenschaften oder Mitarbeitenden.')
+        parts.append('Symbolbilder: mit Higgsfield erstellt (KI-generiert) – sie zeigen keine realen Objekte, Kundenliegenschaften oder Mitarbeitenden.')
     for v in video_slots(d):
         if v['status'] == 'stock':
             parts.append('Symbolvideo %s: %s, %s (%s).' % (_e(v['title']), _e(v['credit']), _e(v['source']), _e(v['license'])))
     if media_files(d):
-        parts.append('Rundgang durch das Gebäude: mit Canva erstellte KI-Bilder (illustrative Visualisierung), kein Referenzobjekt.')
+        parts.append('Rundgang durch das Gebäude: mit Higgsfield erstellte KI-Bilder (illustrative Visualisierung), kein Referenzobjekt.')
     else:
         parts.append('3D-Rundgang: illustrative Visualisierung, eigene Erstellung, kein Referenzobjekt.')
     h = '<p>%s</p>' % ' '.join(parts)
     if ki:
         h += ('<p class="review-only placeholder-box" style="margin-top:16px">Offen: %d Bildflächen zeigen KI-Symbolbilder (%s). '
-              'Ersetzen durch eigene oder nachweislich lizenzierte Fotos (rise.json → assets.photos); Nutzungsbedingungen der Canva-Bilder prüfen, solange sie verwendet werden.</p>') % (
+              'Ersetzen durch eigene oder nachweislich lizenzierte Fotos (rise.json → assets.photos); Nutzungsbedingungen von Higgsfield prüfen, solange sie verwendet werden.</p>') % (
             len(ki), ', '.join(x['id'] for x in ki))
     return h
 

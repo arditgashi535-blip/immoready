@@ -8,6 +8,16 @@ Stand 28.11.2026. **Mit Higgsfield erzeugte Assets: 0 · verbrauchte Credits: 0.
 > Übersicht `docs/cinematic/BILDER.md`, Originale `docs/cinematic/canva/`. **Videos wurden nicht erzeugt** (keine Freigabe; Übergänge sind
 > programmierte Effekte). Die Aufträge unten bleiben gültig: Higgsfield-Dateien mit denselben Namen ersetzen die Canva-Bilder beim Build.
 
+> **Nachtrag 21.12.2026 – Higgsfield-Produktion ausgeführt (nur Standbilder).** Der Konnektor kann inzwischen generieren. Erzeugt wurden
+> 19 Bilder mit `nano_banana_3` (2k) zu je 0,75 Credits = **14,25 Credits** (Guthaben vorher 1900,55): 8 freie Motive (3:2, Sand-/Stein-/Salbeitöne)
+> und 11 Bilder im Format 16:9 für die Website. 8 davon sind Neufassungen bisheriger Bilder mit gleichem Bildaufbau (Aussenansicht, Garten,
+> Eingang, offene Tür, Eingangshalle, Wohnung, Bad, Armatur); neu im Motiv sind Strassenansicht, Luftbild und «Wohnung vorher». Technikraum,
+> Reparatur und Arbeitsmaterial stammen aus den 8 freien Motiven (Zuschnitt auf 16:9). Alle Bildflächen und Szenen der Website zeigen jetzt
+> dasselbe sandfarbene Haus; Originale: `docs/cinematic/higgsfield/`, Auftrags-IDs: `rise.json → assets.photos[].sourceId`.
+> Nicht verwendet: Fassadendetail, Garten-Anlage, Eingang, Sanitär und Gebäude der ersten Serie (liegen in der Higgsfield-Bibliothek).
+> **Videos: nicht erzeugt.** Preisauskunft von Higgsfield: ein Clip 16:9, 5 s (`seedance_2_6`) = **35 Credits**. Start nur nach Freigabe.
+> Offen: Nutzungsbedingungen von Higgsfield für die gewerbliche Website bestätigen; Sichtabnahme durch den Inhaber.
+
 ## Ein gezielter Auftrag für die Scrollfahrt: Clip «durch die Tür» (Stand 03.12.2026)
 
 Stand der Prüfung am 03.12.2026: Guthaben **3010 Credits** (Plan «ultra»), der Konnektor kann weiterhin **nicht generieren**

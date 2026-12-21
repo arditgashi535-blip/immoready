@@ -40,14 +40,14 @@ mt = []
 for sc in m['scenes']:
     ok = have(sc['key']) and have(sc['key'] + '-hoch')
     offen += not ok
-    mt.append('| %s | Canva (KI-generiert) | `%s/%s.webp` + `-hoch.webp` | Rundgang, Bereich «%s» | %s |' % (sc['key'], m['dir'], sc['key'], sc['nav'], 'neu (Canva-KI)' if ok else 'OFFEN – Bild fehlt'))
+    mt.append('| %s | Higgsfield (KI-generiert, 21.12.2026) | `%s/%s.webp` + `-hoch.webp` | Rundgang, Bereich «%s» | %s |' % (sc['key'], m['dir'], sc['key'], sc['nav'], 'neu (Higgsfield-KI)' if ok else 'OFFEN – Bild fehlt'))
 vid = []
 for k, f in (('sanitaer', 'Wasserhahn-Video'), ('technik', 'Technikraum-Video')):
     ok = any(os.path.exists(os.path.join(HERE, 'assets/media', k + e)) for e in ('.mp4', '.webm'))
     vid.append('| %s | programmierte Animation | `assets/media/%s.mp4` | Leistungsseite, Leistungsbühne, Startseite | %s |' % (f, k, 'vorhanden' if ok else 'nicht produziert (kein Video freigegeben) – programmierter Effekt'))
 alt_b64 = len(re.findall(r'data:image/jpeg;base64', src['p3a.html']))
 offen += alt_b64
-out = ['# Bildinventar – Stand der visuellen Produktion', '', 'Erzeugt von `tools/bild-inventar.py`. **Offen: %d** · eingebettete Altbilder im Quelltext: %d · Higgsfield-Assets: 0 (alle Bilder: Canva-KI, 28.11.2026)' % (offen, alt_b64), '',
+out = ['# Bildinventar – Stand der visuellen Produktion', '', 'Erzeugt von `tools/bild-inventar.py`. **Offen: %d** · eingebettete Altbilder im Quelltext: %d · alle Bilder: Higgsfield-KI, 21.12.2026 (frühere Canva-Fassungen in docs/cinematic/canva/)' % (offen, alt_b64), '',
        '| Fläche | Quelle | Datei | Einsatzorte | Stand |', '|---|---|---|---|---|'] + rows + mt + vid
 os.makedirs(os.path.join(HERE, 'docs/cinematic'), exist_ok=True)
 open(os.path.join(HERE, 'docs/cinematic/BILDER.md'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')

@@ -1,4 +1,4 @@
-// t36 – Bildproduktion 28.11.2026: alle Bildflächen neu (Canva-KI), alte eingebettete Canva-Bilder entfernt, Gebäude betretbar
+// t36 – Bildproduktion (28.11.2026 Canva-KI, seit 21.12.2026 Higgsfield-KI): alle Bildflächen neu, alte eingebettete Canva-Bilder entfernt, Gebäude betretbar
 // mit programmierten Effekten (ohne Video). Prüft den tatsächlichen Projektstand (dist/, echte Bilder) im Browser.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -15,14 +15,14 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
   ok(slots.every(s => !('interim' in s)) && used.length === 11, 'rise.json: 11 Bildflächen mit Datei, keine Übergangsbilder (interim) mehr');
   const bad = used.filter(s => { const f = path.join(ROOT, 'assets/photos', s.id + '.jpg'); if (!fs.existsSync(f)) return true; const z = jpgSize(f); return !z || z[0] < 1600; }).map(s => s.id);
   ok(bad.length === 0, 'jede Bildfläche: Datei assets/photos/<id>.jpg, mind. 1600 px breit' + (bad.length ? ' – fehlt: ' + bad : ''));
-  ok(used.every(s => s.status === 'ki-symbolbild' && /Canva \(KI-generiert, neu gestaltet 2[89]\.11\.2026\)/.test(s.source) && /^MAH/.test(s.sourceId)), 'Herkunft dokumentiert: Canva (KI), Medien-ID je Bild – nicht als Higgsfield ausgegeben');
+  ok(used.every(s => s.status === 'ki-symbolbild' && /^Higgsfield \(KI-generiert, 21\.12\.2026/.test(s.source) && /^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(s.sourceId)), 'Herkunft dokumentiert: Higgsfield (KI), Auftrags-ID je Bild');
   const sc = RISE.tour.media.scenes;
   const dims = JSON.parse(require('child_process').execFileSync('python3', ['-c', "import json,glob,os\nfrom PIL import Image\nprint(json.dumps({os.path.basename(f): Image.open(f).size for f in glob.glob('assets/tour-media/*.webp')}))"], { cwd: ROOT, encoding: 'utf8' }));
   const sbad = sc.filter(x => { const a = dims[x.key + '.webp'], h = dims[x.key + '-hoch.webp']; return !a || a[0] !== 1920 || a[1] !== 1080 || !h || h[0] !== 960 || h[1] !== 864; }).map(x => x.key);
   ok(sc.length === 8 && sbad.length === 0 && dims['eingang-tuer.webp'] && dims['eingang-tuer-hoch.webp'], 'Rundgang: 8 Szenen und das Zwischenbild als WebP, quer 1920×1080 und hoch 960×864' + (sbad.length ? ' – ' + sbad : ''));
   const page = fs.readFileSync(path.join(ROOT, 'dist/immoready-vorschau.html'), 'utf8');
   ok(/<section class="mt" id="reise"/.test(page) && !/<section class="jr" id="reise"/.test(page), 'gebaute Seite: Bild-Rundgang ist der Einstieg (kein 3D-Rendering)');
-  ok(/mit Canva erstellte KI-Bilder/.test(page) && !/Higgsfield/.test(page.replace(/<script[\s\S]*?<\/script>/g, '')), 'Bildnachweis nennt Canva (KI); «Higgsfield» erscheint nicht im sichtbaren Text');
+  ok(/mit Higgsfield erstellte KI-Bilder/.test(page) && /mit Higgsfield erstellt \(KI-generiert\)/.test(page), 'Bildnachweis nennt Higgsfield und «KI-generiert»');
 
   const b = await chromium.launch();
   const errs = [];
