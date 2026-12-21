@@ -94,8 +94,8 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
   const img = await p.evaluate(() => Array.from(document.querySelectorAll('img.ph')).map(i => ({ slot: i.dataset.slot, tag: (i.nextElementSibling && i.nextElementSibling.classList.contains('ph-tag')) ? i.nextElementSibling.textContent : '', alt: i.alt })));
   const slots = RISE.assets.photos.slots;
   const byId = Object.fromEntries(slots.map(s => [s.id, s]));
-  const bad = img.filter(i => !byId[i.slot] || (byId[i.slot].status === 'ki-symbolbild' && i.tag !== 'Symbolbild') || !/Symbolbild/.test(i.alt) && byId[i.slot].status !== 'eigen');
-  ok(img.length >= 5 && bad.length === 0, 'Startseite: ' + img.length + ' Bilder, alle einer Bildfläche zugeordnet und als Symbolbild gekennzeichnet' + (bad.length ? ' – ' + JSON.stringify(bad.slice(0, 3)) : ''));
+  const bad = img.filter(i => !byId[i.slot] || i.tag || /Symbolbild/.test(i.alt));
+  ok(img.length >= 5 && bad.length === 0, 'Startseite: ' + img.length + ' Bilder, alle einer Bildfläche zugeordnet, ohne Schildchen (Hinweis im Impressum)' + (bad.length ? ' – ' + JSON.stringify(bad.slice(0, 3)) : ''));
   ok(await p.evaluate(() => { const i = document.querySelector('#reise img.jr-still.on'); return !!i && i.complete && i.naturalWidth > 0 && !document.querySelector('#einstieg'); }), 'Einstieg zeigt das Gebäude (Stationsbild geladen), kein Foto-Einstieg');
   ok(slots.every(s => s.motive && s.alt && s.status && 'license' in s && 'credit' in s && 'source' in s), 'rise.json: jede Bildfläche mit Motiv, Alternativtext, Status, Quelle, Lizenz und Bildnachweis');
   ok(slots.find(s => s.id === 'portraet').status === 'fehlt', 'Porträt: nur eigenes Foto vorgesehen, derzeit offen');

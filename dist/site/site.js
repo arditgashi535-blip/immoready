@@ -347,12 +347,12 @@ ILLU.keys2=function(){var w=U('w');
 ILLU.sale=function(){var s=ILLU.house();return s.replace('Illustration einer gepflegten Wohnliegenschaft','Wohnliegenschaft für Verkauf und Vermittlung');};
 
 /* ---- V6: Bildserie, mit Canva KI generiert (Symbolbilder) ---- */
-var PH={"hero": "assets/img/hero.jpg", "hauswartung": "assets/img/hauswartung.jpg", "sanitaer": "assets/img/sanitaer.jpg", "garten": "assets/img/garten.jpg", "reinigung": "assets/img/reinigung.jpg", "eingang": "assets/img/eingang.jpg", "luft": "assets/img/luft.jpg", "karriere": "assets/img/karriere.jpg", "renovation": "assets/img/renovation.jpg", "technik": "assets/img/technik.jpg", "vorher": "assets/img/vorher.jpg"};var PHSLOT={"alt": {"hero": "Sandfarbenes Mehrfamilienhaus mit Balkonen und gepflegter Umgebung", "hauswartung": "Helle Eingangshalle mit Lift, Briefkastenanlage und Treppe", "sanitaer": "Waschtischarmatur aus gebürstetem Stahl", "garten": "Gartenweg, Rasen und Beete vor einem Mehrfamilienhaus", "reinigung": "Aufbereitete, helle Wohnung mit Küche und Parkett", "eingang": "Hauseingang mit Vordach und Briefkastenanlage", "luft": "Luftaufnahme einer Wohnüberbauung mit Mehrfamilienhaus", "karriere": "Heckenschere, Arbeitshandschuhe und Korb auf einer Natursteinmauer neben einer geschnittenen Hecke", "renovation": "Hände ziehen mit einem Schraubenzieher das Band einer Zimmertür nach", "technik": "Technikraum mit Wärmeerzeuger, Heizungsverteiler und gedämmten Leitungen", "vorher": "Wohnung vor der Aufbereitung mit Gebrauchsspuren"}, "pos": {"hero": "72% 50%", "hauswartung": "45% 50%", "sanitaer": "42% 45%", "garten": "40% 60%", "reinigung": "45% 55%", "eingang": "50% 45%", "luft": "55% 55%", "karriere": "65% 60%", "renovation": "65% 55%", "technik": "62% 45%", "vorher": "45% 55%"}, "tag": {"hero": "Symbolbild", "hauswartung": "Symbolbild", "sanitaer": "Symbolbild", "garten": "Symbolbild", "reinigung": "Symbolbild", "eingang": "Symbolbild", "luft": "Symbolbild", "karriere": "Symbolbild", "renovation": "Symbolbild", "technik": "Symbolbild", "vorher": "Symbolbild"}, "src": {}};
+var PH={"hero": "assets/img/hero.jpg", "hauswartung": "assets/img/hauswartung.jpg", "sanitaer": "assets/img/sanitaer.jpg", "garten": "assets/img/garten.jpg", "reinigung": "assets/img/reinigung.jpg", "eingang": "assets/img/eingang.jpg", "luft": "assets/img/luft.jpg", "karriere": "assets/img/karriere.jpg", "renovation": "assets/img/renovation.jpg", "technik": "assets/img/technik.jpg", "vorher": "assets/img/vorher.jpg"};var PHSLOT={"alt": {"hero": "Sandfarbenes Mehrfamilienhaus mit Balkonen und gepflegter Umgebung", "hauswartung": "Helle Eingangshalle mit Lift, Briefkastenanlage und Treppe", "sanitaer": "Waschtischarmatur aus gebürstetem Stahl", "garten": "Gartenweg, Rasen und Beete vor einem Mehrfamilienhaus", "reinigung": "Aufbereitete, helle Wohnung mit Küche und Parkett", "eingang": "Hauseingang mit Vordach und Briefkastenanlage", "luft": "Luftaufnahme einer Wohnüberbauung mit Mehrfamilienhaus", "karriere": "Heckenschere, Arbeitshandschuhe und Korb auf einer Natursteinmauer neben einer geschnittenen Hecke", "renovation": "Hände ziehen mit einem Schraubenzieher das Band einer Zimmertür nach", "technik": "Technikraum mit Wärmeerzeuger, Heizungsverteiler und gedämmten Leitungen", "vorher": "Wohnung vor der Aufbereitung mit Gebrauchsspuren"}, "pos": {"hero": "72% 50%", "hauswartung": "45% 50%", "sanitaer": "42% 45%", "garten": "40% 60%", "reinigung": "45% 55%", "eingang": "50% 45%", "luft": "55% 55%", "karriere": "65% 60%", "renovation": "65% 55%", "technik": "62% 45%", "vorher": "45% 55%"}, "tag": {"hero": "", "hauswartung": "", "sanitaer": "", "garten": "", "reinigung": "", "eingang": "", "luft": "", "karriere": "", "renovation": "", "technik": "", "vorher": ""}, "src": {}};
 var PHALT={};
 var PHPOS={};
 /* Bildflächen aus rise.json → assets.photos (build.py setzt PHSLOT): echtes Foto oder gekennzeichnetes Übergangsbild */
 var PHS=(typeof PHSLOT!=='undefined')?PHSLOT:{alt:{},pos:{},tag:{},src:{}};
-function photo(k){var o=PHS.src[k]||k,t=(k in PHS.tag)?PHS.tag[k]:'Symbolbild',a=PHS.alt[k]||PHALT[o];return '<img class="ph" src="'+PH[k]+'" alt="'+a+(t?' ('+t+')':'')+'" loading="lazy" decoding="async" style="object-position:'+(PHS.pos[k]||PHPOS[o])+'" data-slot="'+k+'">'+(t?'<span class="ph-tag">'+t+'</span>':'');}
+function photo(k){var o=PHS.src[k]||k,t=(k in PHS.tag)?PHS.tag[k]:'',a=PHS.alt[k]||PHALT[o];return '<img class="ph" src="'+PH[k]+'" alt="'+a+(t?' ('+t+')':'')+'" loading="lazy" decoding="async" style="object-position:'+(PHS.pos[k]||PHPOS[o])+'" data-slot="'+k+'">'+(t?'<span class="ph-tag">'+t+'</span>':'');}
 var MAP={house:'hero',facade:'hero',facade2:'hero',sale:'hero',stair:'hauswartung',stair2:'hauswartung',faucet:'sanitaer',faucet2:'sanitaer',garden:'garten',garden2:'garten',clean:'reinigung',clean2:'reinigung',room:'reinigung',entrance:'eingang',entrance2:'eingang',keys:'technik',keys2:'technik',tech:'technik',renov:'renovation',drone:'luft',aerial:'luft',career:'karriere'};
 Object.keys(MAP).forEach(function(k){ILLU[k]=function(){return photo(MAP[k]);};});
 /* ---- Cinematic (27.11.2026): lebendige Medien. Programmierte, dezente Bewegung auf vorhandenen Symbolbildern bzw. als
@@ -361,12 +361,12 @@ Object.keys(MAP).forEach(function(k){ILLU[k]=function(){return photo(MAP[k]);};}
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 /* Higgsfield-Videos der Leistungen (build.py → assets/media/): sanitaer.mp4|webm + sanitaer-repariert.jpg, technik.mp4|webm + technik.jpg.
    Liegt ein Video vor, ersetzt es Foto und programmierte Animation (kein doppelter Tropfen). */
-var LIVEV={};
+var LIVEV={"sanitaer": {"src": [["assets/media/sanitaer.mp4", "video/mp4"]], "poster": "assets/media/sanitaer.jpg", "fixed": "assets/media/sanitaer-repariert.jpg"}, "technik": {"src": [["assets/media/technik.mp4", "video/mp4"]], "poster": "assets/media/technik.jpg"}};
 function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
 ILLU.drip=function(){var V=LIVEV.sanitaer;
-  if(V)return liveBox('dripv',liveVideo(V,'Symbolvideo: Wassertropfen fällt von einer Armatur ins Waschbecken')+(V.fixed?'<img class="phx dv-fixed" src="'+V.fixed+'" alt="Armatur nach der Reparatur, ohne Tropfen (illustrative Visualisierung)" loading="lazy" hidden>':''),
-    '<span class="live-tag">Symbolvideo</span><span class="live-state" aria-live="polite">Armatur tropft</span>'+(V.fixed?'<button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>':''));
+  if(V)return liveBox('dripv',liveVideo(V,'Wassertropfen fällt von einer Armatur ins Waschbecken')+(V.fixed?'<img class="phx dv-fixed" src="'+V.fixed+'" alt="Armatur nach der Reparatur, ohne Tropfen" loading="lazy" hidden>':''),
+    '<span class="live-state" aria-live="polite">Armatur tropft</span>'+(V.fixed?'<button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>':''));
   return liveBox('drip',photo('sanitaer'),'<canvas aria-hidden="true"></canvas><span class="live-state" aria-live="polite">Armatur tropft</span><button type="button" class="live-btn" aria-pressed="false">Nach der Reparatur</button>');};
 ILLU.drip2=ILLU.drip;ILLU.faucet=ILLU.drip;ILLU.faucet2=ILLU.drip;
 ILLU.wind=function(){var p=photo('garten');return liveBox('wind',p,'<div class="wl-wrap" aria-hidden="true">'+p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="wl"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'')+'</div>');};
@@ -375,10 +375,10 @@ ILLU.aerial=function(){return liveBox('aerial',photo('luft'));};ILLU.drone=ILLU.
 ILLU.renov=function(){return liveBox('renov',photo('renovation'));};
 ILLU.ba=function(){var strip=function(p){return p.replace(/<img class="ph"([^>]*?) alt="[^"]*"/,'<img class="phx"$1 alt=""').replace(/ data-slot="[^"]*"/,'').replace(/<span class="ph-tag">[^<]*<\/span>/,'');};
   return liveBox('ba','<div class="lay before">'+strip(photo('vorher'))+'</div><div class="lay after">'+photo('reinigung')+'</div>',
-    '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span><span class="live-tag">Illustrative Visualisierung · kein Kundenergebnis</span>');};
+    '<input type="range" min="0" max="100" value="50" aria-label="Vergleich vorher und nachher: Wohnung vor und nach der Aufbereitung"><span class="ba-line" aria-hidden="true"></span><span class="lab l">Vorher</span><span class="lab r">Nachher</span>');};
 ILLU.room=ILLU.ba;
 ILLU.tech=function(){
-  if(LIVEV.technik)return liveBox('techv',liveVideo(LIVEV.technik,'Symbolvideo: Technikraum mit Wärmepumpe, Speicher und Umwälzpumpen'),'<span class="live-tag">Symbolvideo · kein Referenzobjekt</span>');
+  if(LIVEV.technik)return liveBox('techv',liveVideo(LIVEV.technik,'Technikraum mit Wärmepumpe, Speicher und Umwälzpumpen'));
   return liveBox('techp',photo('technik'));};
 ILLU.keys=ILLU.tech;ILLU.keys2=ILLU.tech;
 
@@ -3530,9 +3530,9 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   });
   /* Übergangsvideos je Stationspaar: Bereich auf der Zeitachse vom Ende des Halts A bis zum Beginn des Halts B */
   var clips = [];
-  Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
+  Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], a: a, b: b, x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
 
-  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false;
+  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false, snap = true, lastT = 0, gl = 0, glT = 0;
   function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
   function ensure(i) {             /* Bilder in der Nähe laden (vorheriges, aktuelles, zwei nächste) */
@@ -3568,7 +3568,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
      linke Seite des Punkts; reicht das nicht, bleibt nur der Punkt (Name bleibt für Hilfstechnik erhalten) */
   function fitHots() {
     var stg = root.querySelector('.mt-stage').getBoundingClientRect(); if (!stg.width) return;
-    var obs = [root.querySelector('.mt-nav ol'), root.querySelector('.mt-tag'), root.querySelector('.mt-steps')].concat([].slice.call((texts[cur] || root).children)).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+    var obs = [root.querySelector('.mt-nav ol'), root.querySelector('.mt-steps')].concat([].slice.call((texts[cur] || root).children)).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
     var act = hots.filter(function (h) { return h.classList.contains('on'); }), done = [];
     var hit = function (a, r) { return a.left < r.right - 1 && a.right > r.left + 1 && a.top < r.bottom - 1 && a.bottom > r.top + 1; };
     var bad = function (h) { var r = h.getBoundingClientRect(); return r.left < stg.left || r.right > stg.right || r.top < stg.top || r.bottom > stg.bottom || obs.some(function (o) { return hit(r, o); }) || done.some(function (o) { return hit(r, o); }); };
@@ -3576,15 +3576,16 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   }
   /* ---- ein Bild aus dem Fortschritt x ---- */
   function render(x) {
-    X = x; var i = 0; while (i < F.length - 1 && x >= F[i].t1) i++;
+    X = x; var cl = showClip(x); if (cl) { renderClip(cl, x); return; }
+    var i = 0; while (i < F.length - 1 && x >= F[i].t1) i++;
     var a = F[i]; ensure(i);
     if (i === F.length - 1 || x <= a.h1) {                                   /* Halt: leichtes Näherkommen, sonst ruhig */
       var k = clamp((x - a.h0) / (a.h1 - a.h0), 0, 1);
       if (ok(a)) { held = i; pair(i, -1); put(a, 1, 'scale(' + (1 + 0.04 * k).toFixed(4) + ')'); } else alone(fallback(i));
-      root.classList.toggle('mt-moving', a.bridge); station(a.cap); showClip(x);   /* Zwischenbild: Punkte noch ausgeblendet */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return;
+      root.classList.toggle('mt-moving', a.bridge); station(a.cap);   /* Zwischenbild: Punkte noch ausgeblendet */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return;
     }
     var b = F[i + 1], u = clamp((x - a.t0) / (a.t1 - a.t0), 0, 1), fx = b.fx, e = u * u * (3 - 2 * u), rb = ok(b), ra = ok(a), th = fx === 'zoom' ? 0.68 : 0.5;
-    if (!ra) { alone(rb ? i + 1 : fallback(i)); root.classList.toggle('mt-moving', u > 0.06 && u < 0.94); station(u < th ? a.cap : b.cap); showClip(x); if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return; }
+    if (!ra) { alone(rb ? i + 1 : fallback(i)); root.classList.toggle('mt-moving', u > 0.06 && u < 0.94); station(u < th ? a.cap : b.cap); if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')'; return; }
     held = i; pair(i, i + 1);
     if (!rb) { put(a, 1, 'scale(' + (1.04 + 0.5 * e).toFixed(4) + ')'); put(b, 0); }   /* Zielbild noch nicht da: gültiges Bild bleibt stehen */
     else if (fx === 'door') {      /* durch die Tür: das vordere Bild fährt auf die Tür zu, das Innere öffnet sich aus der Türmitte */
@@ -3595,30 +3596,59 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     else if (fx === 'out') { put(a, 1 - sm(u, 0.3, 0.8), 'scale(' + (1.04 - 0.1 * e).toFixed(4) + ')'); put(b, sm(u, 0.15, 0.7), 'scale(' + (1.3 - 0.3 * e).toFixed(4) + ')'); }
     else { put(a, 1 - sm(u, 0.6, 0.86), 'scale(' + (1.04 + 1.45 * e * e).toFixed(4) + ')'); put(b, sm(u, 0.56, 0.84), 'scale(' + (1.2 - 0.2 * sm(u, 0.45, 1)).toFixed(4) + ')'); }   /* kurze Überblendung, wenn das Ziel fast bildfüllend ist */
     root.classList.toggle('mt-moving', u > 0.06 && u < 0.94);
-    station(u < th ? a.cap : b.cap); showClip(x);   /* Beschriftung wechselt, wenn das neue Bild überwiegt */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
+    station(u < th ? a.cap : b.cap);   /* Beschriftung wechselt, wenn das neue Bild überwiegt */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
   }
-  /* ---- Übergangsvideo direkt über die Scrollposition fahren (nur wenn vorhanden und bereit) ---- */
+  /* ---- Übergangsvideo direkt über die Scrollposition fahren (nur wenn vorhanden und bereit) ----
+     Die Clips werden nach dem Laden der Seite der Reihe nach vorab geholt (als Blob: vollständig im Speicher, Sprünge an jede
+     Stelle ohne Nachladen). Jeder Clip beginnt auf dem Bild der Station A und endet auf dem Bild der Station B; darunter liegt
+     immer das passende Standbild, an den Rändern wird kurz überblendet. */
+  var canV = function (m) { try { return !!document.createElement('video').canPlayType(m); } catch (e) { return false; } };
+  function fetchClip(c) {
+    if (c.req) return c.req; var s = null; for (var k = 0; k < c.src.length; k++) if (canV(c.src[k][1])) { s = c.src[k]; break; }
+    if (SAVE || !window.fetch || !window.URL || !s || /^data:|^blob:/.test(s[0])) { c.direct = 1; return (c.req = Promise.resolve()); }   /* eingebettete Clips: direkt */
+    return (c.req = fetch(s[0]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { c.blob = [[URL.createObjectURL(b), s[1]]]; schedule(); }, function () { c.direct = 1; schedule(); }));   /* kein Abruf möglich (z. B. Datei lokal geöffnet): Adresse direkt */
+  }
+  function prefetch() { var k = 0; (function next() { if (k >= clips.length || mode !== 'scroll') return; fetchClip(clips[k++]).then(next, next); })(); }
   function showClip(x) {
-    if (!video) return; var c = null;
-    if (mode === 'scroll' && !SAVE) for (var k = 0; k < clips.length; k++) if (x > clips[k].x0 - 0.25 && x < clips[k].x1 + 0.2 && !clipFail[clips[k].k]) { c = clips[k]; break; }
+    if (!video) return null; var c = null;
+    if (mode === 'scroll' && !SAVE) for (var k = 0; k < clips.length; k++) if (x > clips[k].x0 - 0.7 && x < clips[k].x1 + 0.2 && !clipFail[clips[k].k]) { c = clips[k]; break; }
+    if (c && !c.blob && !c.direct) { fetchClip(c); c = null; }   /* erst zeigen, wenn der Clip vollständig geladen ist */
     if (c !== clip) {
       video.style.opacity = 0; video.onerror = video.onloadeddata = null; try { video.pause(); } catch (e) { }
       while (video.firstChild) video.removeChild(video.firstChild); video.removeAttribute('src'); clip = c;
-      if (c) { c.ready = false; var left = c.src.length;
-        c.src.forEach(function (s) { var el = document.createElement('source'); el.src = s[0]; el.type = s[1]; el.onerror = function () { if (--left <= 0) clipFail[c.k] = 1; }; video.appendChild(el); });
+      if (c) { c.ready = false; var srcs = c.blob || c.src, left = srcs.length;
+        srcs.forEach(function (s) { var el = document.createElement('source'); el.src = s[0]; el.type = s[1]; el.onerror = function () { if (--left <= 0) clipFail[c.k] = 1; }; video.appendChild(el); });
         video.onloadeddata = function () { c.ready = true; schedule(); }; video.onerror = function () { clipFail[c.k] = 1; }; video.preload = 'auto'; try { video.load(); } catch (e) { clipFail[c.k] = 1; } }
       else { try { video.load(); } catch (e) { } }
     }
     var inside = !!(c && c.ready && x > c.x0 && x < c.x1 && video.duration > 0);
-    if (inside) { var t = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1) * (video.duration - 0.04); if (!video.seeking && Math.abs(video.currentTime - t) > 0.02) { try { video.currentTime = t; } catch (e) { } } }
-    video.style.opacity = inside ? 1 : 0; root.classList.toggle('mt-clip', inside);
+    if (!inside) { video.style.opacity = 0; root.classList.remove('mt-clip'); return null; }
+    return c;
+  }
+  /* Lage des Videos auf schmalen Bildschirmen: die Hochformatbilder sind ein Ausschnitt (10:9) des Querformats – das Video
+     (16:9, object-fit: cover) zeigt denselben Ausschnitt, damit an den Rändern des Clips nichts springt */
+  function vpos(f) { if (!MOB.matches) return 50; var hx = parseFloat(f.el.getAttribute('data-hx')); if (isNaN(hx)) hx = 0.5;
+    var st = pin.getBoundingClientRect(), w = Math.min(1, (st.width / Math.max(1, st.height)) / (16 / 9)), cx = hx * 0.375 + 0.3125; return w >= 0.999 ? 50 : clamp((cx - w / 2) / (1 - w), 0, 1) * 100; }
+  function renderClip(c, x) {
+    var u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), ia = first[c.a], ib = first[c.b], A = F[ia], B = F[ib]; ensure(ia); ensure(ib);
+    var t = u * (video.duration - 0.04); if (!video.seeking && Math.abs(video.currentTime - t) > 0.012) { try { video.currentTime = t; } catch (e) { } }
+    /* darunter: bis zur Mitte das Bild der Station A (Stand am Ende ihres Halts), danach das Bild der Station B */
+    var rb = ok(B), sb = u >= 0.5 && rb;   /* Beschriftung wechselt erst, wenn auch das Standbild der Station B bereit ist */
+    if (!sb) { if (ok(A)) { held = ia; pair(ia, -1); put(A, 1, 'scale(1.04)'); } else alone(fallback(ia)); }
+    else { held = ib; pair(ib, -1); put(B, 1, 'scale(1)'); }
+    var pa = vpos(A), pb = vpos(B); video.style.objectPosition = (pa + (pb - pa) * u).toFixed(2) + '% 50%';
+    video.style.transformOrigin = origin(A); video.style.transform = 'scale(' + (1 + 0.04 * (1 - sm(u, 0, 0.3))).toFixed(4) + ')';
+    video.style.opacity = clamp(Math.min(u / 0.045, (1 - u) / 0.045), 0, 1).toFixed(3);
+    root.classList.add('mt-clip'); root.classList.toggle('mt-moving', u > 0.06 && u < 0.94); station(sb ? c.b : c.a);
+    if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
   }
   /* ---- Scrollposition ↔ Fortschritt ---- */
   function pinTop() { return parseFloat(getComputedStyle(pin).top) || 0; }
   function layout() {
+    var gg = gl ? goal : -1; if (gl) { cancelAnimationFrame(gl); gl = 0; goal = -1; }   /* laufende Gleitfahrt: ihre Pixelziele gelten nach dem Grössenwechsel nicht mehr – direkt ans Ziel */
     var st = staticMode(), wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
     if (st) { var keepTop = !wasStatic && root.offsetParent && X > 0.02;
-      root.style.height = ''; lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); fitHots();
+      root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots();
       if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
       return; }
     if (!root.offsetParent) return;                     /* Seite gerade nicht sichtbar */
@@ -3630,11 +3660,14 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     var was = mode === 'scroll' && U > 1 && X > 0.02 && X < L ? X : (wasStatic && cur > 0 ? F[first[cur]].h0 + 0.25 : -1);   /* Stelle der Fahrt merken */
     U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2;
     if (was >= 0 && Math.abs(progress() - was) > 0.03) { try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
-    update(); fitHots();
+    snap = true; update(); fitHots(); if (gg >= 0) go(gg, { instant: true });
   }
   function progress() { var r = root.getBoundingClientRect(); return clamp((pinTop() - r.top) / U, 0, L); }
   function update() { raf = 0; if (!root.offsetParent) return; if (mode !== 'scroll') { lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }   /* ruhige Darstellung: nachgeladenes Bild einsetzen */
-    render(progress()); lastY = window.pageYOffset || document.documentElement.scrollTop; }
+    /* weiche Nachführung: das Bild folgt der Scrollposition ohne Stufen (Mausrad), die Seite selbst scrollt unverändert */
+    var t = progress(), now = (window.performance && performance.now) ? performance.now() : Date.now(), dt = Math.min(120, Math.max(8, now - lastT)), d = t - X; lastT = now;
+    if (snap || Math.abs(d) < 0.003 || Math.abs(d) > 1.8) { snap = false; render(t); } else { render(X + d * (1 - Math.exp(-dt / 75))); schedule(); }
+    lastY = window.pageYOffset || document.documentElement.scrollTop; }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
   function target(i) { var f = F[first[i]], r = root.getBoundingClientRect(); return Math.round(r.top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + (i === 0 ? 0 : (f.h0 + (f.h1 - f.h0) * 0.45) * U)); }
   function go(i, opt) {
@@ -3643,8 +3676,23 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     goal = i; clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 1400);
     var y = target(i), inst = (opt && opt.instant) || (RMQ && RMQ.matches);
     try { window.scrollTo({ top: y, behavior: inst ? 'instant' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }   /* 'instant': html hat scroll-behavior:smooth */
-    if (inst) update();
+    if (inst) { snap = true; update(); }
   }
+  /* Gleitfahrt: ruhige, gleichmässige Fahrt an eine Station (Knöpfe «Gebäude betreten», Weiter/Zurück, Punkte im Bild) – die
+     Übergangsvideos laufen dabei sichtbar ab statt in einem Sekundenbruchteil. Jede Eingabe (Mausrad, Finger, Taste, Klick)
+     beendet sie sofort; es wird nur gescrollt, nichts abgefangen. */
+  function stopGlide(e) { if (gl && !(e && e.type && performance.now() - glT < 120)) { cancelAnimationFrame(gl); gl = 0; clearTimeout(goalT); if (e && e.type) goalT = setTimeout(function () { goal = -1; }, 400); else goal = -1; } }   /* Ziel kurz merken: ein Klick auf «Weiter» während der Fahrt zählt von dort weiter */   /* die Eingabe, die die Fahrt gerade ausgelöst hat, zählt nicht */
+  function glide(i, cap) {
+    i = clamp(i, 0, N - 1);
+    if (mode === 'static' || (RMQ && RMQ.matches) || !window.performance) { go(i); return; }
+    stopGlide(); clearTimeout(goalT); goal = i; glT = performance.now();
+    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 1700, 700, cap || 11000), t0 = performance.now();
+    if (Math.abs(y1 - y0) < 2) { goal = -1; return; }
+    (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      try { window.scrollTo({ top: Math.round(y0 + (y1 - y0) * e), behavior: 'instant' }); } catch (x) { window.scrollTo(0, y0 + (y1 - y0) * e); }
+      if (k < 1) gl = requestAnimationFrame(step); else { gl = 0; goalT = setTimeout(function () { goal = -1; }, 260); } })();
+  }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopGlide, { passive: true }); });
   window.addEventListener('scroll', function () { schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); } }, { passive: true });
   window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); window.addEventListener('popstate', function () { pop = true; });
   /* zurück von einer Leistungsseite oder vom Formular (Browser-Zurück): an dieselbe Stelle der Fahrt, nicht an den Seitenanfang */
@@ -3653,17 +3701,18 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); }).observe(pin);
   F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; f.bad = true; f.el.classList.add('mt-bad'); schedule(); }); });
   root.addEventListener('click', function (e) {
-    var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); go(+g.getAttribute('data-go')); return; }
-    var s = e.target.closest('[data-step]'); if (s) { go((goal >= 0 ? goal : cur) + (+s.getAttribute('data-step'))); return; }
+    var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); glide(+g.getAttribute('data-go'), g.closest('.mt-nav') ? 2600 : 0); return; }
+    var s = e.target.closest('[data-step]'); if (s) { glide((goal >= 0 ? goal : cur) + (+s.getAttribute('data-step'))); return; }
     var a = e.target.closest('a[data-pre]'); if (a && root.contains(a)) emit('request-quote', { service: a.getAttribute('data-pre'), station: keys[cur], source: 'tour', version: 1 });
   });
   root.querySelector('.mt-nav').addEventListener('keydown', function (e) {       /* nur in der Stationsleiste; Seite scrollt sonst wie gewohnt */
     var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (!d) return;
-    var n = clamp((goal >= 0 ? goal : cur) + d, 0, N - 1); go(n); e.preventDefault(); try { navb[n].focus({ preventScroll: true }); } catch (x) { }   /* Fokus wandert mit */
+    var n = clamp((goal >= 0 ? goal : cur) + d, 0, N - 1); glide(n, 2600); e.preventDefault(); try { navb[n].focus({ preventScroll: true }); } catch (x) { }   /* Fokus wandert mit */
   });
   F[0].loaded = true; F[0].ready = true; layout(); if (cur < 0) station(0);
+  if (clips.length) { var pf = function () { setTimeout(prefetch, 500); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }
   root.__mt = true;
-  window.__MT = { go: go, skip: function () { }, layout: layout, target: target,
+  window.__MT = { go: go, glide: glide, skip: function () { }, layout: layout, target: target,
     state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), moving: root.classList.contains('mt-moving'), clip: root.classList.contains('mt-clip'), playing: false, fx: null, videos: Object.keys(VIDS), frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
   window.__jrGo = function (i) { go(i); };
 })();

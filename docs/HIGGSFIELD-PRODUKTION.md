@@ -191,3 +191,30 @@ Kamera: statisch, Makro 100 mm · 6 s Schleife.
 
 Bitte bestätigen: «Higgsfield-Produktion A1–A13 mit seedance_2_5 und gpt_image_2_6 freigegeben, sofern 0 Credits.»
 Produktion danach in der Higgsfield-Oberfläche (oder mit einem schreibfähigen Konnektor); die Dateien werden wie oben eingebaut.
+
+
+## Nachtrag 2 (21.12.2026): Übergangsvideos, Schildchen entfernt
+
+Auftrag des Inhabers: mehr Videos, flüssiger Ablauf, «ins Gebäude hinein», keine «Symbolbild»-Schildchen mehr (Hinweis nur im Impressum),
+Budget bis 800 Credits.
+
+| Übergang | Datei | Higgsfield-Auftrag |
+|---|---|---|
+| Aussenansicht → Garten | `assets/tour-media/aussen-garten.mp4` | 5f4a1de5-bcb9-47e5-a51b-d60243cc4e92 |
+| Garten → Eingang | `garten-eingang.mp4` | 4326fb17-5bca-4d2e-83ce-a62fa7262d5f |
+| Eingang → Eingangshalle (Tür öffnet sich) | `eingang-treppenhaus.mp4` | 70df9c1b-65b9-45b5-b7d4-359d003e9b6e |
+| Eingangshalle → Wohnung | `treppenhaus-wohnung.mp4` | 4b55ee0f-b7b9-451b-9d01-02496575d418 |
+| Wohnung → Bad | `wohnung-bad.mp4` | 511c2b9e-ed63-4be0-8086-057a8285fdd8 |
+| Bad → Technikraum | `bad-technik.mp4` | 222465aa-809a-44e9-88a1-7e9751405e4b |
+| Technikraum → Strassenansicht | `technik-abschluss.mp4` | f04cde1d-59f9-471e-8daf-8c6a2c4c6124 |
+
+- Modell `seedance_2_6` (Modus `omni_reference`), 720p, 5 s, ohne Ton, Startbild = Szene A, Endbild = Szene B. 35 Credits je Clip, zusammen 245.
+- Kodierung für die Scrollfahrt: `ffmpeg -an -c:v libx264 -preset slow -crf 25 -g 1 -pix_fmt yuv420p -movflags +faststart` (zusammen ca. 22 MB,
+  werden erst nach dem Laden der Seite der Reihe nach geholt).
+- Nicht veröffentlicht; `release.approved` bleibt false. Nutzungsbedingungen von Higgsfield für die gewerbliche Nutzung sind nicht geprüft.
+- **Schleifenvideos der Leistungen** (je 35 Credits, zusammen 70): `assets/media/sanitaer.mp4` (tropfender Hahn, Auftrag
+  69f24ee7-9550-42c7-a0be-eccc7d6d6ae6) und `assets/media/technik.mp4` (Technikraum, Auftrag 64e8318e-9282-40a6-aaae-e96ec625acc1), kodiert mit
+  crf 27; Standbilder `sanitaer.jpg`, `sanitaer-repariert.jpg`, `technik.jpg`. Einbindung über `build.py → live_videos` (`LIVEV`).
+- **Gesamtkosten dieses Auftrags: 315 Credits** (7 × 35 + 2 × 35) von bewilligten 800.
+- Prüfung: t35, t36, t37, t38 und `node tools/site-audit.js dist/site` (80 Ansichten, 0 Befunde). Nicht geprüft: echte Geräte (iPhone Safari,
+  Android), Ladezeit im Mobilnetz.

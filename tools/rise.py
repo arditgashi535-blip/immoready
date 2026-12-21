@@ -346,12 +346,12 @@ def photo_credits(d):
     for x in stock:
         parts.append('%s: %s, %s (%s).' % (_e(x['motive'].split(' (')[0]), _e(x['credit']), _e(x['source']), _e(x['license'])))
     if ki:
-        parts.append('Symbolbilder: mit Higgsfield erstellt (KI-generiert) – sie zeigen keine realen Objekte, Kundenliegenschaften oder Mitarbeitenden.')
+        parts.append('Alle Bilder und Videos dieser Website sind Symbolbilder: mit Higgsfield erstellt (KI-generiert) – sie zeigen keine realen Objekte, Kundenliegenschaften, Referenzobjekte oder Mitarbeitenden. Der Vorher-Nachher-Vergleich ist eine illustrative Visualisierung und kein Kundenergebnis.')
     for v in video_slots(d):
         if v['status'] == 'stock':
             parts.append('Symbolvideo %s: %s, %s (%s).' % (_e(v['title']), _e(v['credit']), _e(v['source']), _e(v['license'])))
     if media_files(d):
-        parts.append('Rundgang durch das Gebäude: mit Higgsfield erstellte KI-Bilder (illustrative Visualisierung), kein Referenzobjekt.')
+        parts.append('Rundgang durch das Gebäude: mit Higgsfield erstellte KI-Bilder und KI-Videos (illustrative Visualisierung), kein Referenzobjekt.')
     else:
         parts.append('3D-Rundgang: illustrative Visualisierung, eigene Erstellung, kein Referenzobjekt.')
     h = '<p>%s</p>' % ' '.join(parts)
@@ -710,7 +710,7 @@ def media_markup(d, img_src, vid_src, have=None):
 
     def pic(key, st, fx, alt, focus, focusm, bridge, eager):
         f, fm = focus or [50, 55], focusm or focus or [50, 55]
-        at = 'data-k="%s" data-st="%d" data-fx="%s" data-ox="%g" data-oy="%g" data-oxm="%g" data-oym="%g"%s' % (key, st, fx, f[0], f[1], fm[0], fm[1], ' data-bridge' if bridge else '')
+        at = 'data-k="%s" data-st="%d" data-fx="%s" data-ox="%g" data-oy="%g" data-oxm="%g" data-oym="%g"%s' % (key, st, fx, f[0], f[1], fm[0], fm[1], ' data-bridge' if bridge else '') + (' data-hx="%g"' % m['hochX'][key] if key in m.get('hochX', {}) else '')
         if eager:
             return ('<picture class="mt-pic on" %s><source media="(max-width:700px)" srcset="%s"><img src="%s" alt="%s (illustrative Visualisierung)" width="1920" height="1080" decoding="async" fetchpriority="high"></picture>'
                     % (at, img_src(key, True), img_src(key, False), _e(alt)))
@@ -733,7 +733,7 @@ def media_markup(d, img_src, vid_src, have=None):
                 out.append('<a class="mt-hot" data-sc="%d" style="%s" href="%s">%s<span class="sr-only"> – Details</span></a>' % (i, st, _e(h['href']), dot))
             else:
                 out.append('<a class="mt-hot" data-sc="%d" style="%s" href="#offerte" data-pre="%s" aria-label="%s – Offerte anfragen">%s</a>' % (i, st, h['service'], _e(h['label']), dot))
-    out.append('<span class="mt-tag">%s</span>' % _e(m['label']))
+    # seit 21.12.2026 kein Schildchen auf der Bühne (Entscheid des Inhabers); m['label'] steht im Impressum (photo_credits)
     out.append('<span class="mt-prog" aria-hidden="true"><i></i></span></div>')
     out.append('<div class="mt-ui wrap"><div class="mt-texts">')
     refs = {r['service'] for r in d.get('references', {}).get('items', [])}

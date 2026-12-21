@@ -36,19 +36,28 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
   for (const k of Object.keys(want)) {
     await p.goto(url + '#' + k); await p.waitForTimeout(500); await off(p);
     await p.waitForFunction(() => { const im = document.querySelector('[data-page="leistung"] img.ph'); return im && im.complete && im.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
-    pg[k] = await p.evaluate(() => { const im = document.querySelector('[data-page="leistung"] img.ph'), t = im && im.parentNode.querySelector('.ph-tag'); return im ? { slot: im.dataset.slot, nw: im.naturalWidth, alt: im.alt, tag: t && t.textContent, vis: t && getComputedStyle(t).display !== 'none', svg: document.querySelectorAll('[data-page="leistung"] .live svg').length } : null; });
+    pg[k] = await p.evaluate(() => { const im = document.querySelector('[data-page="leistung"] img.ph'), t = im && im.parentNode.querySelector('.ph-tag'); return im ? { slot: im.dataset.slot, nw: im.naturalWidth, alt: im.alt, tag: t && t.textContent, vis: t && getComputedStyle(t).display !== 'none', svg: document.querySelectorAll('[data-page="leistung"] .live svg').length } : (document.querySelector('[data-page="leistung"] .live video') ? { video: true, svg: document.querySelectorAll('[data-page="leistung"] .live svg').length, tag: document.querySelectorAll('[data-page="leistung"] .live-tag').length || null } : null); });
   }
-  const pbad = Object.keys(want).filter(k => !pg[k] || pg[k].slot !== want[k] || pg[k].nw < 1600 || !/\(Symbolbild\)/.test(pg[k].alt) || /KI/.test(pg[k].alt) || pg[k].tag !== 'Symbolbild' || !pg[k].vis);
-  ok(pbad.length === 0, 'alle 8 Leistungsseiten: neues Bild der richtigen Fläche, sichtbar als «Symbolbild» gekennzeichnet (ohne «KI»)' + (pbad.length ? ' – ' + pbad.map(k => k + ' ' + JSON.stringify(pg[k])).join('; ') : ''));
+  const pbad = Object.keys(want).filter(k => { const g = pg[k]; if (!g) return true; if (g.video) return !!g.tag || !['sanitaer', 'technik'].includes(k); return g.slot !== want[k] || g.nw < 1600 || /Symbolbild|KI/.test(g.alt) || !!g.tag; });
+  ok(pbad.length === 0, 'alle 8 Leistungsseiten: neues Bild der richtigen Fläche (Sanitär und Technik: Schleifen-Video), ohne Schildchen und ohne «Symbolbild»/«KI» im Alternativtext (Hinweis im Impressum)' + (pbad.length ? ' – ' + pbad.map(k => k + ' ' + JSON.stringify(pg[k])).join('; ') : ''));
   ok(pg.technik && pg.technik.svg === 0, 'Technischer Gebäudeunterhalt: Bild des Technikraums statt Schema-Zeichnung');
   /* Vorher-Nachher: zwei verschiedene Bilder derselben Wohnung, Regler bedienbar */
   await p.goto(url + '#aufbereitung'); await p.waitForTimeout(600); await off(p);
   const ba = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-ba'), a = el.querySelector('.before img'), n = el.querySelector('.after img'), r = el.querySelector('input[type=range]');
     r.value = 20; r.dispatchEvent(new Event('input', { bubbles: true }));
-    return { two: a.src !== n.src, la: a.complete && a.naturalWidth, ln: n.complete && n.naturalWidth, pos: el.style.getPropertyValue('--pos'), tag: el.querySelector('.live-tag').textContent, altA: a.alt, lab: [...el.querySelectorAll('.lab')].map(x => x.textContent).join('/') }; });
-  ok(ba.two && ba.la >= 1600 && ba.ln >= 1600 && ba.pos === '20%' && /kein Kundenergebnis/.test(ba.tag) && ba.altA === '' && ba.lab === 'Vorher/Nachher', 'Aufbereitung: Vorher-Nachher aus zwei eigenen Bildern, Regler bedienbar, «kein Kundenergebnis»');
+    return { two: a.src !== n.src, la: a.complete && a.naturalWidth, ln: n.complete && n.naturalWidth, pos: el.style.getPropertyValue('--pos'), tag: el.querySelectorAll('.live-tag').length, altA: a.alt, lab: [...el.querySelectorAll('.lab')].map(x => x.textContent).join('/') }; });
+  ok(ba.two && ba.la >= 1600 && ba.ln >= 1600 && ba.pos === '20%' && ba.tag === 0 && ba.altA === '' && ba.lab === 'Vorher/Nachher', 'Aufbereitung: Vorher-Nachher aus zwei eigenen Bildern, Regler bedienbar, ohne Schildchen');
   /* Tropfen an der neuen Armatur */
   await p.goto(url + '#sanitaer'); await p.waitForTimeout(600); await off(p);
+  if (await p.evaluate(() => !!document.querySelector('[data-page="leistung"] .live-dripv'))) {   /* seit 21.12.2026: Schleifen-Video statt gezeichnetem Tropfen */
+    await p.locator('[data-page="leistung"] .live-dripv').scrollIntoViewIfNeeded();
+    const pl = await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-dripv video'); return v && !v.paused && v.currentTime > 0.2; }, null, { timeout: 12000 }).then(() => true).catch(() => false);
+    const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el.querySelector('video'); return { loop: v.loop, muted: v.muted, cv: el.querySelectorAll('canvas').length, tag: el.querySelectorAll('.live-tag').length }; });
+    ok(pl && dv.loop && dv.muted && dv.cv === 0 && dv.tag === 0, 'Sanitär: Tropfen-Video läuft stumm in Schleife, ohne Schildchen und ohne doppelte Tropfenzeichnung');
+    await p.click('[data-page="leistung"] .live-dripv .live-btn'); await p.waitForTimeout(400);
+    const fx = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), f = el.querySelector('.dv-fixed'); return { shown: !f.hidden && f.complete && f.naturalWidth > 0, paused: el.querySelector('video').paused, st: el.querySelector('.live-state').textContent }; });
+    ok(fx.shown && fx.paused && /Dicht/.test(fx.st), '«Nach der Reparatur»: Bild der dichten Armatur, Video hält an');
+  } else {
   await p.locator('[data-page="leistung"] .live-drip').scrollIntoViewIfNeeded();
   const seen = await p.waitForFunction(() => { const el = document.querySelector('[data-page="leistung"] .live-drip'), cv = el.querySelector('canvas'), img = el.querySelector('img.ph'); if (!cv.width) return false;
     const W = cv.clientWidth, H = cv.clientHeight, s = Math.max(W / img.naturalWidth, H / img.naturalHeight), pos = img.style.objectPosition.split(' '), ox = (W - img.naturalWidth * s) * parseFloat(pos[0]) / 100, oy = (H - img.naturalHeight * s) * parseFloat(pos[1]) / 100;
@@ -57,6 +66,7 @@ const jpgSize = f => { const b = fs.readFileSync(f); let i = 2; while (i < b.len
   await p.click('[data-page="leistung"] .live-drip .live-btn'); await p.waitForTimeout(300);
   const fx = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-drip'), cv = el.querySelector('canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 20) n++; return { n, st: el.querySelector('.live-state').textContent }; });
   ok(fx.n === 0 && /Dicht/.test(fx.st), '«Nach der Reparatur»: kein Tropfen mehr');
+  }
   ok(errs.length === 0, 'keine JS-Fehler ' + errs.join(' | '));
   await p.close(); await b.close();
   console.log(log.join('\n')); const fl = log.filter(x => x.startsWith('FAIL')).length;

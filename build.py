@@ -110,8 +110,9 @@ TOUR_PH = '<!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->'
 MEDIA_JS = read('src/tour/tour-media.js')
 if MEDIA:
     print('Medienrundgang aktiv: %d Szenen, %d Übergangsvideos' % (len(MEDIA['images']), len(MEDIA['videos'])))
-    # Einzeldatei-Vorschau: Bilder eingebettet; Videos nur bis 1,5 MB je Datei (sonst Überblendung), damit die Datei handhabbar bleibt
-    _v = {k: [[b64(f, _mime(f)), _mime(f)] for f in fs if os.path.getsize(f) <= 1500000] for k, fs in MEDIA['videos'].items()}
+    # Einzeldatei-Vorschau: Bilder eingebettet; Videos bis 1,5 MB eingebettet, grössere als Verweis auf die Produktionsform
+    # daneben (dist/site/assets/tour-media/) – fehlt sie, bleibt es bei der Überblendung der Bilder
+    _v = {k: [[b64(f, _mime(f)) if os.path.getsize(f) <= 1500000 else 'site/assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}
     html = html.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: b64(MEDIA['images'][k][1 if hoch else 0], _mime(MEDIA['images'][k][1 if hoch else 0])),
                                               {k: v for k, v in _v.items() if v}, set(MEDIA['images'])))
 else:
@@ -288,7 +289,7 @@ def photos(h):
         ph[sl['id']] = _photo_uri(fn)
         alt[sl['id']] = sl['alt']
         pos[sl['id']] = sl['pos']
-        tag[sl['id']] = '' if sl['status'] == 'eigen' else 'Symbolbild'   # seit 29.11.2026 ohne «(KI)» auf dem Bild (Entscheid des Inhabers); der KI-Hinweis steht im Impressum (photo_credits)
+        tag[sl['id']] = ''   # seit 21.12.2026 kein Schildchen mehr auf den Bildern (Entscheid des Inhabers); der Hinweis «KI-generiert, keine realen Objekte» steht im Impressum (photo_credits)
     return (h[:i] + 'var PH=' + json.dumps(ph) + ';var PHSLOT=' + json.dumps({'alt': alt, 'pos': pos, 'tag': tag, 'src': {}}, ensure_ascii=False) + h[j + 1:])
 
 

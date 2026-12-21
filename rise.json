@@ -10,7 +10,8 @@
     "id": "cinematic-2026-11",
     "approved": false,
     "approvedOn": null,
-    "openItems": ["Bilder am 21.12.2026 mit Higgsfield neu erzeugt (einheitliches Gebäude) – Sichtabnahme durch den Inhaber offen", "Übergangsvideos nicht produziert (Preis je Clip genannt, Freigabe offen)", "Nutzungsbedingungen von Higgsfield für KI-Bilder auf der gewerblichen Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
+    "openItems": ["Bilder am 21.12.2026 mit Higgsfield neu erzeugt (einheitliches Gebäude) – Sichtabnahme durch den Inhaber offen", "7 Übergangsvideos und 2 Schleifenvideos (Sanitär, Technik) am 21.12.2026 mit Higgsfield produziert – Sichtabnahme durch den Inhaber offen",
+      "Schildchen auf Bildern und Videos auf Entscheid des Inhabers entfernt; Hinweis steht im Impressum", "Nutzungsbedingungen von Higgsfield für KI-Bilder und KI-Videos auf der gewerblichen Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
   },
   "metadata": {
     "project": "ImmoReady Website-Relaunch",
@@ -534,6 +535,7 @@
     "media": {
       "_note": "Scrollfahrt durchs Gebäude (src/tour/tour-media.js): ein Fortschrittswert aus der Scrollposition steuert Bild, Bewegung, Station, Beschriftung und Navigation. Aktiv nur, wenn zu JEDER Szene assets/tour-media/<key>.webp|jpg (quer 16:9) und <key>-hoch (10:9) vorliegen (build.py); sonst bleibt der 3D-Rundgang. fx = Bewegung beim Eintritt in die Szene (zoom: auf den Blickpunkt der vorherigen Szene zu, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg, out: hinaus). focus = Blickpunkt [x, y] in Prozent, auf den die Kamera beim Verlassen der Szene zufährt (focusM fürs Hochformat). bridge = optionales Zwischenbild vor der Szene (Datei <file>.webp + -hoch, eigener focus) für eine räumlich zusammenhängende Fahrt. Übergangsvideos optional: assets/tour-media/<von>-<nach>.mp4|webm zwischen aufeinanderfolgenden Szenen – werden direkt über die Scrollposition gefahren (kurz, stumm, möglichst nur Schlüsselbilder). Hotspots in Prozent (x, y; Hochformat xm, ym) mit goTo (Station), service (Offerte mit Vorauswahl) oder href (Leistungsseite). Je Szene: Leistungsname, ein Satz, Link. Quelle der Bilder: Higgsfield (KI), 21.12.2026 – Bildaufbau der Szenen nach den Canva-Fassungen, deshalb gelten Hotspots und Blickpunkte weiter.",
       "dir": "assets/tour-media",
+      "hochX": {"abschluss": 1},
       "label": "Illustrative Visualisierung · kein Referenzobjekt",
       "scenes": [
         {
@@ -547,7 +549,7 @@
           "ctas": [
             {
               "label": "Gebäude betreten",
-              "goTo": 2,
+              "goTo": 3,
               "primary": true
             },
             {

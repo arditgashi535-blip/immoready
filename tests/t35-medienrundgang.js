@@ -27,10 +27,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   let p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
   const vreq = []; p.on('request', q => { if (/\.webm|\.mp4/.test(q.url())) vreq.push(path.basename(q.url())); });
   await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(700); await prep(p); await p.waitForTimeout(300);
-  const s0 = await p.evaluate(() => { const r = document.getElementById('reise'), sc = r.querySelector('.mt-sc.on'); return { k: sc.querySelector('.mt-k').textContent.replace(/­/g, ''), nav: [...r.querySelectorAll('.mt-nav button')].map(x => x.textContent.replace(/­/g, '')).join('|'), tag: r.querySelector('.mt-tag').textContent, tools: r.querySelectorAll('[data-demo],[data-light],[data-view]').length, s: window.__MT.state() }; });
+  const s0 = await p.evaluate(() => { const r = document.getElementById('reise'), sc = r.querySelector('.mt-sc.on'); return { k: sc.querySelector('.mt-k').textContent.replace(/­/g, ''), nav: [...r.querySelectorAll('.mt-nav button')].map(x => x.textContent.replace(/­/g, '')).join('|'), tag: r.querySelectorAll('.mt-tag,.ph-tag').length, tools: r.querySelectorAll('[data-demo],[data-light],[data-view]').length, s: window.__MT.state() }; });
   ok(s0.k === 'Professionelle Liegenschaftsbetreuung' && s0.nav === 'Gebäude|Garten|Eingang|Treppenhaus|Wohnung|Bad|Technikraum|Vermittlung', 'Einstieg und direkte Raumwahl mit 8 Bereichen');
-  ok(/Illustrative Visualisierung/.test(s0.tag) && !/KI/.test(s0.tag) && /kein Referenzobjekt/.test(s0.tag) && s0.tools === 0, 'als illustrative Visualisierung gekennzeichnet (ohne «KI»); keine Demo-/Licht-/Detail-Werkzeuge');
-  ok(vreq.length === 0 && s0.s.videos.includes('aussen>garten'), 'kein Video beim Laden der Seite angefordert');
+  ok(s0.tag === 0 && s0.tools === 0, 'kein Schildchen auf der Bühne (Hinweis steht im Impressum); keine Demo-/Licht-/Detail-Werkzeuge');
+  ok(s0.s.videos.includes('aussen>garten') && !s0.s.clip, 'Übergangsvideos sind bekannt, beim Start ist das Standbild zu sehen (Videos werden erst nach dem Laden der Seite der Reihe nach geholt)');
   /* Video über die Scrollposition fahren: aussen → garten */
   const y1 = await p.evaluate(() => window.__MT.target(1)), U = await p.evaluate(() => document.querySelector('.mt-pin').offsetHeight);
   const x0 = 0.42 * U, x1 = 1.37 * U;                       /* Bereich des Übergangs (Ende Halt aussen … Beginn Halt garten) */
@@ -39,7 +39,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   const c = await vid(p); await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(t => document.querySelector('.mt-video').currentTime < t - 0.1 && !document.querySelector('.mt-video').seeking, c.t, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(150);
   const a2 = await vid(p), paused = await p.evaluate(() => document.querySelector('.mt-video').paused);
   ok(a.clip && a.o === 1 && a.d > 0 && c.t > a.t + 0.1 && Math.abs(a2.t - a.t) < 0.12 && paused, 'Übergangsvideo folgt der Scrollposition: vorwärts ' + a.t + ' s → ' + c.t + ' s, rückwärts wieder ' + a2.t + ' s; es läuft nie von selbst');
-  ok(vreq.includes('aussen-garten.webm') && !vreq.includes('eingang-treppenhaus.webm'), 'nur das Video des nahen Übergangs wurde geladen');
+  ok(vreq.includes('aussen-garten.webm') && vreq.every((x, i) => vreq.indexOf(x) === i), 'das Video des Übergangs wurde geladen, jedes Video höchstens einmal (' + vreq.join(', ') + ')');
   await to(p, y1); await p.waitForTimeout(350); const h = await vid(p);
   ok(h.o === 0 && !h.clip && h.key === 'garten', 'an der Station ist das Standbild sichtbar, das Video ausgeblendet');
   /* nicht aufeinanderfolgendes Paar (aussen>eingang) wird ignoriert; Sprung über mehrere Stationen */
@@ -67,8 +67,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   /* Wasserhahn als Video: keine zusätzliche programmierte Tropfenanimation; «Nach der Reparatur» zeigt das zweite Bild */
   p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(url + '#sanitaer'); await p.waitForTimeout(600);
   await p.waitForFunction(() => { const v = document.querySelector('[data-page="leistung"] .live-dripv video'); return v && !v.paused && v.currentTime > 0; }, null, { timeout: 15000 }).catch(() => {});
-  const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el && el.querySelector('video'); return { el: !!el, play: v && !v.paused && v.currentTime > 0, loop: v && v.loop, muted: v && v.muted, canvas: el ? el.querySelectorAll('canvas').length : -1, old: document.querySelectorAll('[data-page="leistung"] .live-drip').length, tag: el ? el.querySelector('.live-tag').textContent : '' }; });
-  ok(dv.el && dv.play && dv.loop && dv.muted && dv.canvas === 0 && dv.old === 0 && /^Symbolvideo$/.test(dv.tag.trim()), 'Sanitär: Video läuft in Schleife (stumm), keine doppelte Tropfenanimation, als Symbolvideo gekennzeichnet');
+  const dv = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'), v = el && el.querySelector('video'); return { el: !!el, play: v && !v.paused && v.currentTime > 0, loop: v && v.loop, muted: v && v.muted, canvas: el ? el.querySelectorAll('canvas').length : -1, old: document.querySelectorAll('[data-page="leistung"] .live-drip').length, tag: el ? el.querySelectorAll('.live-tag').length : -1 }; });
+  ok(dv.el && dv.play && dv.loop && dv.muted && dv.canvas === 0 && dv.old === 0 && dv.tag === 0, 'Sanitär: Video läuft in Schleife (stumm), keine doppelte Tropfenanimation, ohne Schildchen');
   await p.click('[data-page="leistung"] .live-dripv .live-btn'); await p.waitForTimeout(300);
   const dfix = await p.evaluate(() => { const el = document.querySelector('[data-page="leistung"] .live-dripv'); return { img: !el.querySelector('.dv-fixed').hidden, paused: el.querySelector('video').paused, st: el.querySelector('.live-state').textContent, pr: el.querySelector('.live-btn').getAttribute('aria-pressed') }; });
   ok(dfix.img && dfix.paused && /Dicht/.test(dfix.st) && dfix.pr === 'true', '«Nach der Reparatur»: zweites Bild ohne Tropfen, Video angehalten');
@@ -78,9 +78,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   await p.close();
   /* Bewegung reduzieren: kein Video, direkter Wechsel */
   p = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const vr = []; p.on('request', q => { if (/\.webm/.test(q.url())) vr.push(q.url()); });
-  await p.goto(url); await p.waitForTimeout(500); await p.click('.mt-sc.on .mt-acts a[data-go="2"]'); await p.waitForTimeout(300);
+  await p.goto(url); await p.waitForTimeout(500); await p.click('.mt-sc.on .mt-acts a[data-go="3"]'); await p.waitForTimeout(300);
   const rm = await p.evaluate(() => ({ s: window.__MT.state(), kids: document.querySelector('.mt-video').children.length }));
-  ok(rm.s.key === 'eingang' && rm.s.mode === 'static' && rm.kids === 0 && vr.length === 0, 'Bewegung reduzieren: Wechsel ohne Video und ohne Fahrt');
+  ok(rm.s.key === 'treppenhaus' && rm.s.mode === 'static' && rm.kids === 0 && vr.length === 0, 'Bewegung reduzieren: Wechsel ohne Video und ohne Fahrt');
   await p.close(); await b.close(); srv.close();
   /* Rückfall: ohne Medien bleibt der 3D-Rundgang */
   const base = fs.readFileSync(path.join(ROOT, 'dist/site/index.html'), 'utf8');

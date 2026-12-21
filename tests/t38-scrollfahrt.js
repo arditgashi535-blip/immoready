@@ -29,7 +29,8 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
     return { first: document.querySelector('[data-page="start"]').firstElementChild === r, img: im.complete && im.naturalWidth, h1: h1.length, h1t: h1[0].textContent.replace(/­/g, '').replace(/\s+/g, ' ').trim(), enter: vis(r.querySelector('.mt-sc.on a[data-go]')), skip: vis(r.querySelector('.mt-skip')), skipT: r.querySelector('.mt-skip').textContent.trim(), skipH: r.querySelector('.mt-skip').getAttribute('href'), lazy: r.querySelectorAll('img[data-src]').length }; });
   ok(first.first && first.img === 1920 && s0.key === 'aussen' && s0.mode === 'scroll' && v0.length === 1 && v0[0].k === 'aussen', 'Start: Aussenansicht des Hauses sofort sichtbar, Scroll-Antrieb aktiv');
   ok(first.h1 === 1 && first.h1t === 'Ihre Liegenschaft. Unsere Verantwortung.' && first.enter && first.skip && /^Tour überspringen/.test(first.skipT) && first.skipH === '#leistungswelt', 'Hauptüberschrift, «Gebäude betreten» und «Tour überspringen» ohne Scrollen nutzbar');
-  ok(reqs.length <= 3 && reqs[0] === 'aussen.webp' && first.lazy >= s0.frames - 3, 'Laden: nur das Startbild und die zwei nächsten Bilder angefordert (' + reqs.join(', ') + '), übrige erst bei Bedarf');
+  const rImg = reqs.filter(x => !/\.(mp4|webm)$/.test(x));
+  ok(rImg.length <= 3 && reqs[0] === 'aussen.webp' && first.lazy >= s0.frames - 3, 'Laden: zuerst das Startbild, nur die zwei nächsten Bilder angefordert (' + rImg.join(', ') + '), übrige erst bei Bedarf; Übergangsvideos werden erst nach dem Laden der Seite der Reihe nach geholt');
   await prep(p); await p.mouse.move(700, 500); const foc0 = await p.evaluate(() => document.activeElement.tagName);
   /* 470 px scrollen: Bild bewegt sich */
   await wheel(p, 47, 10, 25); await settle(p);
@@ -59,9 +60,11 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   const tx = await p.evaluate(() => { const F = [...document.querySelectorAll('.mt-pic')].map(e => e.dataset.k); return { F, i: F.indexOf('eingang-tuer') }; });
   ok(tx.i === tx.F.indexOf('eingang') + 1 && tx.F[tx.i + 1] === 'treppenhaus', 'Zwischenbild «offene Tür» liegt zwischen Eingang und Halle');
   const yE = await p.evaluate(() => window.__MT.target(2)), yH = await p.evaluate(() => window.__MT.target(3)); const door = [];
-  for (let k = 0; k <= 16; k++) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), Math.round(yE + (yH - yE) * k / 16)); await p.waitForTimeout(90); const v = await view(p), s = await st(p); door.push({ k: v.map(x => x.k).join('+'), s: s.key, sc: Math.max(...v.map(x => parseFloat((x.t.match(/scale\(([\d.]+)/) || [0, 1])[1]))), solid: solid(v) }); }
+  for (let k = 0; k <= 16; k++) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), Math.round(yE + (yH - yE) * k / 16)); await p.waitForTimeout(90); const v = await view(p), s = await st(p); door.push({ c: s.clip, vt: await p.evaluate(() => document.querySelector('.mt-video').currentTime), k: v.map(x => x.k).join('+'), s: s.key, sc: Math.max(...v.map(x => parseFloat((x.t.match(/scale\(([\d.]+)/) || [0, 1])[1]))), solid: solid(v) }); }
   const dk = door.map(x => x.k), flips = door.map(x => x.s).filter((x, i, a) => i === 0 || a[i - 1] !== x);
-  ok(dk.includes('eingang+eingang-tuer') && dk.includes('eingang-tuer+treppenhaus') && dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && Math.max(...door.map(x => x.sc)) > 1.6, 'Türmoment: Kamera fährt sichtbar auf die Tür zu (Massstab bis ' + Math.max(...door.map(x => x.sc)).toFixed(2) + '), durch die offene Tür in die Halle');
+  const dc = door.filter(x => x.c);   /* mit Übergangsvideo: der Clip fährt durch die Tür; ohne: Bildbewegung mit Zwischenbild */
+  if (dc.length) ok(dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && dc.length >= 6 && dc[dc.length - 1].vt > dc[0].vt + 2, 'Türmoment: Übergangsvideo fährt über die Scrollposition durch die Tür in die Halle (' + dc.length + ' Stichproben im Clip, Videozeit ' + dc[0].vt.toFixed(1) + ' → ' + dc[dc.length - 1].vt.toFixed(1) + ' s), darunter immer ein deckendes Standbild');
+  else ok(dk.includes('eingang+eingang-tuer') && dk.includes('eingang-tuer+treppenhaus') && dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && Math.max(...door.map(x => x.sc)) > 1.6, 'Türmoment: Kamera fährt sichtbar auf die Tür zu (Massstab bis ' + Math.max(...door.map(x => x.sc)).toFixed(2) + '), durch die offene Tür in die Halle');
   ok(flips.join('>') === 'eingang>treppenhaus', 'Beschriftung wechselt in der Tür genau einmal von «Eingang» zur Halle');
   /* Pause mitten in der Tür und sofortiger Richtungswechsel */
   const yM = Math.round(yE + (yH - yE) * 0.3); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yM); await p.waitForTimeout(300); const m1 = JSON.stringify(await view(p)); await p.waitForTimeout(600);
@@ -69,9 +72,9 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   ok(m1 === m2 && m1 === JSON.stringify(await view(p)) && (await st(p)).moving, 'Pause in der Tür: Bild bleibt stehen; nach schnellem Richtungswechsel wieder exakt derselbe Zustand');
   /* Stationsleiste, Knöpfe, Tastatur – alles über dieselbe Scrollposition */
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(200);
-  await p.click('.mt-sc.on a[data-go="2"]'); await p.waitForFunction(y => Math.abs(scrollY - y) < 2, yE, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(250);
+  const yHalle = await p.evaluate(() => window.__MT.target(3)); await p.click('.mt-sc.on a[data-go="3"]'); await p.waitForFunction(y => Math.abs(scrollY - y) < 2, yHalle, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(600);
   const g1 = await st(p), yNow = await p.evaluate(() => Math.round(scrollY));
-  ok(g1.key === 'eingang' && Math.abs(yNow - yE) < 4, '«Gebäude betreten» fährt (per Scroll) zum Eingang');
+  ok(g1.key === 'treppenhaus' && Math.abs(yNow - yHalle) < 4, '«Gebäude betreten» fährt (per Scroll, als ruhige Gleitfahrt) durch die Tür in die Eingangshalle');
   await p.click('.mt-nav button[data-go="5"]'); await p.waitForFunction(() => window.__MT.state().key === 'bad' && !window.__MT.state().moving, null, { timeout: 15000 }).catch(() => {}); await settle(p);
   const n1 = await p.evaluate(() => ({ s: window.__MT.state(), cur: document.querySelector('.mt-nav button.on').textContent.replace(/­/g, ''), ac: document.querySelector('.mt-nav button[aria-current]').dataset.go, pic: [...document.querySelectorAll('.mt-pic')].filter(e => +getComputedStyle(e).opacity > .9).map(e => e.dataset.k).join(), txt: document.querySelector('.mt-sc.on').dataset.k, foc: document.activeElement.dataset.go }));
   ok(n1.s.key === 'bad' && n1.cur === 'Bad' && n1.ac === '5' && n1.pic === 'bad' && n1.txt === 'bad' && n1.foc === '5', 'Sprung zu «Bad»: Bild, Beschriftung und aktive Station stimmen überein, Fokus bleibt auf dem Knopf');
@@ -86,7 +89,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
     for (let i = 0; i < KEYS.length; i++) {
       await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForFunction(() => { const im = [...document.querySelectorAll('.mt-pic')].find(e => +getComputedStyle(e).opacity > .9); return im && im.querySelector('img').complete; }, null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(320);
       const r = await p.evaluate(() => { const sc = document.querySelector('.mt-sc.on'), stg = document.querySelector('.mt-stage').getBoundingClientRect(); const hit = (a, r) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
-        const tx = [...sc.children].map(e => e.getBoundingClientRect()).filter(r => r.width), nav = document.querySelector('.mt-nav ol').getBoundingClientRect(), stp = document.querySelector('.mt-steps').getBoundingClientRect(), tag = document.querySelector('.mt-tag').getBoundingClientRect();
+        const tx = [...sc.children].map(e => e.getBoundingClientRect()).filter(r => r.width), nav = document.querySelector('.mt-nav ol').getBoundingClientRect(), stp = document.querySelector('.mt-steps').getBoundingClientRect(), tag = { left: -9, right: -9, top: -9, bottom: -9, width: 0, height: 0 } /* seit 21.12.2026 kein Schildchen auf der Bühne */;
         const hs = [...document.querySelectorAll('.mt-hot.on')].map(e => { const r = e.getBoundingClientRect(), el = document.elementFromPoint(r.left + 22, r.top + 22); return { l: e.textContent.trim(), in: r.left >= stg.left && r.right <= stg.right && r.top >= stg.top && r.bottom <= stg.bottom, free: !tx.some(t => hit(r, t)) && !hit(r, nav) && !hit(r, stp) && !hit(r, tag), top: el === e || e.contains(el), href: e.getAttribute('href'), pre: e.dataset.pre || '' }; });
         const fit = [...sc.children].every(e => { const b = e.getBoundingClientRect(); return b.top >= stg.top - 1 && b.bottom <= stg.bottom + 1; });
         return { k: sc.dataset.k, kicker: sc.querySelector('.mt-k').textContent.replace(/­/g, '').trim(), d: sc.querySelector('.mt-d').textContent.trim().length, links: [...sc.querySelectorAll('.mt-acts a')].map(a => [a.textContent.replace(/­/g, '').trim(), a.getAttribute('href'), a.dataset.pre || '', a.dataset.go || '']), hs, fit, hid: document.querySelectorAll('.mt-sc[inert]').length }; });
@@ -145,7 +148,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
     if (w === 390) {
       const hb = [];
       for (let i = 0; i < KEYS.length; i++) { await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForTimeout(380);
-        const r = await p.evaluate(() => { const stg = document.querySelector('.mt-stage').getBoundingClientRect(), tag = document.querySelector('.mt-tag').getBoundingClientRect(), bar = document.querySelector('.mbar').getBoundingClientRect(); const hit = (a, r) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
+        const r = await p.evaluate(() => { const stg = document.querySelector('.mt-stage').getBoundingClientRect(), tag = { left: -9, right: -9, top: -9, bottom: -9, width: 0, height: 0 } /* seit 21.12.2026 kein Schildchen auf der Bühne */, bar = document.querySelector('.mbar').getBoundingClientRect(); const hit = (a, r) => a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top;
           const hs = [...document.querySelectorAll('.mt-hot.on')].map(e => e.getBoundingClientRect()); const sc = document.querySelector('.mt-sc.on'); const last = [...sc.querySelectorAll('.mt-acts a')].pop().getBoundingClientRect();
           return { k: sc.dataset.k, hs: hs.length > 0 && hs.every(r => r.left >= stg.left && r.right <= stg.right && r.top >= stg.top && r.bottom <= stg.bottom && r.width >= 44 && r.height >= 44 && !hit(r, tag)) && hs.every((r, i) => hs.every((q, j) => i === j || !hit(r, q))), cta: last.bottom <= bar.top + 1, ov: document.documentElement.scrollWidth - innerWidth }; });
         if (!r.hs || !r.cta || r.ov > 0) hb.push(r.k + JSON.stringify(r)); }
@@ -198,7 +201,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   const topRow = await p.evaluate(() => Math.round(innerHeight - document.querySelector('.mt-skip').getBoundingClientRect().bottom));
   ok(Math.abs(strip) <= 1 && topRow >= 4, 'Bühne füllt die Fläche unter dem kompakten Kopf (Rest ' + strip + ' px); am Seitenanfang ist «Tour überspringen» im Bild (' + topRow + ' px über dem Rand)');
   /* A6: Fokus in der Beschriftung geht beim Scrollen nicht verloren */
-  await p.focus('.mt-sc.on a[data-go="2"]'); await wheel(p, 120, 30, 14); await settle(p);
+  await p.focus('.mt-sc.on a[data-go="3"]'); await wheel(p, 120, 30, 14); await settle(p);
   const fa = await p.evaluate(() => ({ tag: document.activeElement.tagName, on: document.activeElement.classList.contains('on'), nav: !!document.activeElement.closest('.mt-nav'), key: window.__MT.state().index, go: +document.activeElement.dataset.go }));
   ok(fa.tag === 'BUTTON' && fa.nav && fa.go >= 1, 'Fokus lag auf «Gebäude betreten»: nach dem Scrollen liegt er sichtbar in der Stationsleiste, nicht im Leeren');
   /* A11/A12: drei schnelle «Weiter»; Pfeiltaste nimmt den Fokus mit */
@@ -219,7 +222,7 @@ const settle = p => p.waitForFunction(() => { const y = scrollY; return new Prom
   for (const [w, h] of [[1920, 1080], [1024, 600], [1366, 768]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(350);
     for (let i = 0; i < KEYS.length; i++) { await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForTimeout(330);
       const r = await p.evaluate(() => { const hit = (a, r) => a.left < r.right - 1 && a.right > r.left + 1 && a.top < r.bottom - 1 && a.bottom > r.top + 1; const stg = document.querySelector('.mt-stage').getBoundingClientRect();
-        const obs = [document.querySelector('.mt-nav ol'), document.querySelector('.mt-tag'), document.querySelector('.mt-steps'), ...document.querySelector('.mt-sc.on').children].map(e => e.getBoundingClientRect()).filter(r => r.width);
+        const obs = [document.querySelector('.mt-nav ol'), document.querySelector('.mt-steps'), ...document.querySelector('.mt-sc.on').children].map(e => e.getBoundingClientRect()).filter(r => r.width);
         return [...document.querySelectorAll('.mt-hot.on:not(.off)')].map(e => { const r = e.getBoundingClientRect(); return { l: e.textContent.trim().slice(0, 18), bad: obs.some(o => hit(r, o)) || r.left < stg.left || r.right > stg.right || r.top < stg.top || r.bottom > stg.bottom }; }).filter(x => x.bad).map(x => x.l); });
       r.forEach(l => cov.push(w + ':' + KEYS[i] + ':' + l)); } }
   ok(cov.length === 0, 'Punkte im Bild bei 1920×1080, 1366×768 und 1024×600: nichts verdeckt, nichts ausserhalb' + (cov.length ? ' – ' + cov.slice(0, 5).join('; ') : ''));

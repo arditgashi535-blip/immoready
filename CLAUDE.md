@@ -152,6 +152,19 @@ Herkunft je Bild: `rise.json → assets.photos` (`source` Higgsfield, `sourceId`
 Keine Videos erzeugt (ein 5-s-Clip kostet 35 Credits – nur nach Freigabe). Nicht veröffentlicht; `release.approved` bleibt false. Bericht:
 `docs/HIGGSFIELD-PRODUKTION.md` (Nachtrag 21.12.2026).
 
+**Übergangsvideos und Kennzeichnung (21.12.2026, Entscheid des Inhabers):** Auf Bildern und Videos steht **kein Schildchen mehr** – weder
+«Symbolbild» noch «Illustrative Visualisierung · kein Referenzobjekt/kein Kundenergebnis» (auch nicht im Alt-Text «Symbolbild»/«KI»). Der Hinweis
+steht **nur im Impressum** (`photo_credits`: KI-generiert mit Higgsfield, keine realen Objekte, kein Referenzobjekt, kein Kundenergebnis) und darf
+dort nicht entfallen; t37 prüft beides. Das hebt die früheren Regeln zur sichtbaren Kennzeichnung auf (der 3D-Rundgang in `dist-3d/` und der
+Komponente trägt sein Schildchen weiter). **7 Übergangsvideos** `assets/tour-media/<von>-<nach>.mp4` (Higgsfield `seedance_2_6`, 720p, 5 s, erstes Bild =
+Szene A, letztes = Szene B; kodiert `ffmpeg -an -c:v libx264 -preset slow -crf 25 -g 1`, jedes Bild ein Schlüsselbild). `tour-media.js`: Clips werden
+nach dem Laden der Reihe nach als Blob geholt (`fetchClip`/`prefetch`, Springen ohne Nachladen; lokal geöffnet oder eingebettet = direkt), `renderClip`
+fährt sie über die Scrollposition, darunter liegt das passende Standbild, an den Rändern kurze Überblendung; `data-hx` (`tour.media.hochX`) legt das Video
+auf dem Handy wie den Hochformat-Zuschnitt. Weiche Nachführung der Position (`update`, kein Abfangen des Mausrads). **Gleitfahrt** `glide(i)`: Knöpfe
+(«Gebäude betreten» → Eingangshalle, Weiter/Zurück, Punkte, Stationsleiste) fahren ruhig per `scrollTo`; jede Eingabe hält sie an. Einzeldatei-Vorschau
+verweist für Videos auf `site/assets/tour-media/`. Dazu zwei Schleifenvideos der Leistungen
+`assets/media/sanitaer|technik.mp4` (+ Standbilder `.jpg`, `build.py → live_videos`; t36 prüft `.live-dripv`). Kosten: 315 Credits. Bericht: `docs/HIGGSFIELD-PRODUKTION.md` (Nachtrag 2).
+
 **Auftrag 29.11.2026 (Realismus, Kennzeichnung, Team):** Auf den Bildern steht seit Entscheid des Inhabers nur noch **«Symbolbild»** bzw.
 «Illustrative Visualisierung · kein Referenzobjekt/kein Kundenergebnis» – **ohne «KI»** (auch Alt-Texte). Der Hinweis «KI-generiert, keine realen
 Objekte» bleibt im Impressum (`photo_credits`); er darf nicht entfallen. Originale der Bilder: `docs/cinematic/canva/` (1920×1080);
