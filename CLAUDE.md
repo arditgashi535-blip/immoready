@@ -162,7 +162,10 @@ nach dem Laden der Reihe nach als Blob geholt (`fetchClip`/`prefetch`, Springen 
 fährt sie über die Scrollposition, darunter liegt das passende Standbild, an den Rändern kurze Überblendung; `data-hx` (`tour.media.hochX`) legt das Video
 auf dem Handy wie den Hochformat-Zuschnitt. Weiche Nachführung der Position (`update`, kein Abfangen des Mausrads). **Gleitfahrt** `glide(i)`: Knöpfe
 («Gebäude betreten» → Eingangshalle, Weiter/Zurück, Punkte, Stationsleiste) fahren ruhig per `scrollTo`; jede Eingabe hält sie an. Einzeldatei-Vorschau
-verweist für Videos auf `site/assets/tour-media/`. Dazu zwei Schleifenvideos der Leistungen
+verweist für Videos auf `site/assets/tour-media/`. **Flüssige Fahrt (22.12.2026):** vorwärts spielt das Video selbst (`play()`,
+`playbackRate` hält es an der Scrollposition), rückwärts/im Stand wird `currentTime` gesetzt; Tempogrenze im Clip `limit(d)` (2,5-fach, ab Rückstand
+0,5 Bühnenhöhen ohne Grenze); Gleitfahrt 2500 ms je Bühnenhöhe; `state().lag` = Rückstand des Bilds – Tests warten darauf (`settle` in t38).
+Messung der Bildfolge: `requestVideoFrameCallback` (vorher rund 111, jetzt rund 300 von 363 Videobildern bei «Gebäude betreten»). Dazu zwei Schleifenvideos der Leistungen
 `assets/media/sanitaer|technik.mp4` (+ Standbilder `.jpg`, `build.py → live_videos`; t36 prüft `.live-dripv`). Kosten: 315 Credits. Bericht: `docs/HIGGSFIELD-PRODUKTION.md` (Nachtrag 2).
 
 **Auftrag 29.11.2026 (Realismus, Kennzeichnung, Team):** Auf den Bildern steht seit Entscheid des Inhabers nur noch **«Symbolbild»** bzw.

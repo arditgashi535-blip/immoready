@@ -6600,13 +6600,13 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     var t = progress(), now = (window.performance && performance.now) ? performance.now() : Date.now(), dt = Math.min(120, Math.max(8, now - lastT)), d = t - X; lastT = now;
     if (snap || Math.abs(d) > 1.8) { snap = false; DT = 0; vT = -1; render(t); }
     else if (Math.abs(d) < 0.002) { DT = dt; render(t); if ((clip && video && !video.paused) || now < idleT) schedule(); }   /* kurz weiterprüfen: der Kopf ändert seine Höhe ohne Scroll-Ereignis */
-    else { var st = d * (1 - Math.exp(-dt / 90)), lim = limit(d) * dt; if (Math.abs(st) > lim) st = d < 0 ? -lim : lim; DT = dt; idleT = now + 600; render(X + st); schedule(); }
+    else { var st = d * (1 - Math.exp(-dt / 70)), lim = limit(d) * dt; if (Math.abs(st) > lim) st = d < 0 ? -lim : lim; DT = dt; idleT = now + 600; render(X + st); schedule(); }
     lastY = window.pageYOffset || document.documentElement.scrollTop; }
   /* Tempogrenze im Übergangsvideo: das Bild folgt der Scrollposition höchstens mit 2,5-facher Abspielgeschwindigkeit (bei
      Rückstand schneller, bei schnellem Scrollen ohne Grenze) – ein Mausrad-Schritt oder eine Gleitfahrt ergibt eine gleichmässige Fahrt statt eines Sprungs. Die Seite
      scrollt unverändert; nur das Bild holt auf. */
   function limit(d) { var c = clip; if (!c || !c.ready || !video || !(video.duration > 0) || X < c.x0 - 0.01 || X > c.x1 + 0.01) return Infinity;
-    var ad = Math.abs(d); if (ad > 0.9) return Infinity;   /* schnelles Scrollen: das Bild folgt direkt, nichts hängt nach */
+    var ad = Math.abs(d); if (ad > 0.5) return Infinity;   /* schnelles Scrollen: das Bild folgt direkt, nichts hängt nach */
     return (c.x1 - c.x0) / (video.duration * 1000) * clamp(2.5 + (ad - 0.15) * 40, 2.5, 24); }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
   function target(i) { var f = F[first[i]], r = root.getBoundingClientRect(); return Math.round(r.top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + (i === 0 ? 0 : (f.h0 + (f.h1 - f.h0) * 0.45) * U)); }
