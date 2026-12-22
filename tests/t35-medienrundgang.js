@@ -40,7 +40,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   const a2 = await vid(p), paused = await p.evaluate(() => document.querySelector('.mt-video').paused);
   ok(a.clip && a.o === 1 && a.d > 0 && c.t > a.t + 0.1 && Math.abs(a2.t - a.t) < 0.12 && paused, 'Übergangsvideo folgt der Scrollposition: vorwärts ' + a.t + ' s → ' + c.t + ' s, rückwärts wieder ' + a2.t + ' s; es läuft nie von selbst');
   ok(vreq.includes('aussen-garten.webm') && vreq.every((x, i) => vreq.indexOf(x) === i), 'das Video des Übergangs wurde geladen, jedes Video höchstens einmal (' + vreq.join(', ') + ')');
-  await to(p, y1); await p.waitForTimeout(350); const h = await vid(p);
+  await to(p, y1); await p.waitForFunction(() => !(window.__MT.state().lag > 0.004), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(350); const h = await vid(p);
   ok(h.o === 0 && !h.clip && h.key === 'garten', 'an der Station ist das Standbild sichtbar, das Video ausgeblendet');
   /* nicht aufeinanderfolgendes Paar (aussen>eingang) wird ignoriert; Sprung über mehrere Stationen */
   await p.click('.mt-nav button[data-go="6"]'); await p.waitForFunction(() => window.__MT.state().key === 'technik' && !window.__MT.state().moving, null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(500);

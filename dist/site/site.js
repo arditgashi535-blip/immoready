@@ -3532,7 +3532,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   var clips = [];
   Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], a: a, b: b, x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
 
-  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false, snap = true, lastT = 0, gl = 0, glT = 0;
+  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false, snap = true, lastT = 0, gl = 0, glT = 0, DT = 0, vT = -1, vS = 0, vC = null, noPlay = 0, idleT = 0;
   function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
   function ensure(i) {             /* Bilder in der Nähe laden (vorheriges, aktuelles, zwei nächste) */
@@ -3631,7 +3631,15 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     var st = pin.getBoundingClientRect(), w = Math.min(1, (st.width / Math.max(1, st.height)) / (16 / 9)), cx = hx * 0.375 + 0.3125; return w >= 0.999 ? 50 : clamp((cx - w / 2) / (1 - w), 0, 1) * 100; }
   function renderClip(c, x) {
     var u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), ia = first[c.a], ib = first[c.b], A = F[ia], B = F[ib]; ensure(ia); ensure(ib);
-    var t = u * (video.duration - 0.04); if (!video.seeking && Math.abs(video.currentTime - t) > 0.012) { try { video.currentTime = t; } catch (e) { } }
+    var dur = video.duration, t = u * (dur - 0.04), ct = video.currentTime, er = t - ct;
+    /* vorwärts läuft das Video selbst (jedes Bild, gleichmässig) und wird über die Abspielgeschwindigkeit an der Position gehalten;
+       rückwärts, im Stand und nach Sprüngen wird die Stelle direkt gesetzt */
+    var v = (vC === c && vT >= 0 && DT > 0) ? (t - vT) / (DT / 1000) : 0; vS = vC === c ? vS * 0.6 + v * 0.4 : 0; vT = t; vC = c;
+    if (!noPlay && DT > 0 && vS > 0.15 && er > -0.1 && er < 1.4 && ct < dur - 0.08) {
+      var r = clamp(vS + er * 5, 0.25, 8);
+      if (video.paused) { try { video.playbackRate = r; var pr = video.play(); if (pr && pr.catch) pr.catch(function (e) { if (e && e.name === 'NotAllowedError') noPlay = 1; }); } catch (e) { noPlay = 1; } }
+      else if (Math.abs(video.playbackRate - r) > 0.06 * r) { try { video.playbackRate = r; } catch (e) { } }
+    } else { if (!video.paused) { try { video.pause(); } catch (e) { } } if (!video.seeking && Math.abs(er) > 0.012) { try { video.currentTime = t; } catch (e) { } } }
     /* darunter: bis zur Mitte das Bild der Station A (Stand am Ende ihres Halts), danach das Bild der Station B */
     var rb = ok(B), sb = u >= 0.5 && rb;   /* Beschriftung wechselt erst, wenn auch das Standbild der Station B bereit ist */
     if (!sb) { if (ok(A)) { held = ia; pair(ia, -1); put(A, 1, 'scale(1.04)'); } else alone(fallback(ia)); }
@@ -3666,14 +3674,22 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   function update() { raf = 0; if (!root.offsetParent) return; if (mode !== 'scroll') { lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }   /* ruhige Darstellung: nachgeladenes Bild einsetzen */
     /* weiche Nachführung: das Bild folgt der Scrollposition ohne Stufen (Mausrad), die Seite selbst scrollt unverändert */
     var t = progress(), now = (window.performance && performance.now) ? performance.now() : Date.now(), dt = Math.min(120, Math.max(8, now - lastT)), d = t - X; lastT = now;
-    if (snap || Math.abs(d) < 0.003 || Math.abs(d) > 1.8) { snap = false; render(t); } else { render(X + d * (1 - Math.exp(-dt / 75))); schedule(); }
+    if (snap || Math.abs(d) > 1.8) { snap = false; DT = 0; vT = -1; render(t); }
+    else if (Math.abs(d) < 0.002) { DT = dt; render(t); if ((clip && video && !video.paused) || now < idleT) schedule(); }   /* kurz weiterprüfen: der Kopf ändert seine Höhe ohne Scroll-Ereignis */
+    else { var st = d * (1 - Math.exp(-dt / 90)), lim = limit(d) * dt; if (Math.abs(st) > lim) st = d < 0 ? -lim : lim; DT = dt; idleT = now + 600; render(X + st); schedule(); }
     lastY = window.pageYOffset || document.documentElement.scrollTop; }
+  /* Tempogrenze im Übergangsvideo: das Bild folgt der Scrollposition höchstens mit 2,5-facher Abspielgeschwindigkeit (bei
+     Rückstand schneller, bei schnellem Scrollen ohne Grenze) – ein Mausrad-Schritt oder eine Gleitfahrt ergibt eine gleichmässige Fahrt statt eines Sprungs. Die Seite
+     scrollt unverändert; nur das Bild holt auf. */
+  function limit(d) { var c = clip; if (!c || !c.ready || !video || !(video.duration > 0) || X < c.x0 - 0.01 || X > c.x1 + 0.01) return Infinity;
+    var ad = Math.abs(d); if (ad > 0.9) return Infinity;   /* schnelles Scrollen: das Bild folgt direkt, nichts hängt nach */
+    return (c.x1 - c.x0) / (video.duration * 1000) * clamp(2.5 + (ad - 0.15) * 40, 2.5, 24); }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
   function target(i) { var f = F[first[i]], r = root.getBoundingClientRect(); return Math.round(r.top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + (i === 0 ? 0 : (f.h0 + (f.h1 - f.h0) * 0.45) * U)); }
   function go(i, opt) {
     i = clamp(i, 0, N - 1);
     if (mode === 'static') { lastA = lastB = -2; render(F[first[i]].h0); return; }
-    goal = i; clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 1400);
+    stopGlide(); goal = i; clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 1400);
     var y = target(i), inst = (opt && opt.instant) || (RMQ && RMQ.matches);
     try { window.scrollTo({ top: y, behavior: inst ? 'instant' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }   /* 'instant': html hat scroll-behavior:smooth */
     if (inst) { snap = true; update(); }
@@ -3686,9 +3702,9 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     i = clamp(i, 0, N - 1);
     if (mode === 'static' || (RMQ && RMQ.matches) || !window.performance) { go(i); return; }
     stopGlide(); clearTimeout(goalT); goal = i; glT = performance.now();
-    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 1700, 700, cap || 11000), t0 = performance.now();
+    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = 0.16, vm = 1 / (1 - ra);
     if (Math.abs(y1 - y0) < 2) { goal = -1; return; }
-    (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < ra ? vm * k * k / (2 * ra) : k > 1 - ra ? 1 - vm * (1 - k) * (1 - k) / (2 * ra) : vm * (k - ra / 2);   /* gleichmässiges Tempo, sanft an und aus */
       try { window.scrollTo({ top: Math.round(y0 + (y1 - y0) * e), behavior: 'instant' }); } catch (x) { window.scrollTo(0, y0 + (y1 - y0) * e); }
       if (k < 1) gl = requestAnimationFrame(step); else { gl = 0; goalT = setTimeout(function () { goal = -1; }, 260); } })();
   }
@@ -3713,7 +3729,7 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   if (clips.length) { var pf = function () { setTimeout(prefetch, 500); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }
   root.__mt = true;
   window.__MT = { go: go, glide: glide, skip: function () { }, layout: layout, target: target,
-    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), moving: root.classList.contains('mt-moving'), clip: root.classList.contains('mt-clip'), playing: false, fx: null, videos: Object.keys(VIDS), frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
+    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: root.classList.contains('mt-clip'), playing: false, fx: null, videos: Object.keys(VIDS), frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
   window.__jrGo = function (i) { go(i); };
 })();
 
