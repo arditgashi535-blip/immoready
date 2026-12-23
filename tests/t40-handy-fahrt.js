@@ -1,0 +1,172 @@
+// t40 – Fahrt auf dem Handy (Auftrag vom 23.12.2026): was t38/t35 nicht abdecken.
+// Stationsnummern 01–08 (auch bei «Im Alltag»), «Im Rundgang ansehen», Videos weiter unten laden nicht mit dem Rundgang,
+// hängender Abruf einer Bildfolge, Drehen (Bildformate ohne Umschalten, Stelle der Fahrt, Lesestelle unterhalb der Fahrt),
+// «Tour überspringen» während einer laufenden Fahrt, niedrige Fenster, Fotoprüfung im Formular.
+// Chromium-Simulation über HTTP (dist/site): «Drehen» = Fenstergrösse tauschen. Aufruf: node tests/t40-handy-fahrt.js
+const path = require('path'), fs = require('fs');
+const L = require('../tools/abnahme/lib.js');
+const ROOT = path.resolve(__dirname, '..'), SITE = path.join(ROOT, process.env.IR_SITE || 'dist/site');
+const RISE = JSON.parse(fs.readFileSync(path.join(ROOT, 'rise.json'), 'utf8'));
+const KEYS = RISE.tour.media.scenes.map(s => s.key);
+const NAMES = ['Gebäude', 'Garten', 'Eingang', 'Treppenhaus', 'Wohnung', 'Bad', 'Technikraum', 'Vermittlung'];
+const log = []; const ok = (c, m) => log.push((c ? 'PASS ' : 'FAIL ') + m);
+const pad = n => (n < 10 ? '0' : '') + n;
+
+/* Server mit Eingriff: Abrufe zählen; einzelne Dateien hängen lassen (Verbindung offen, keine Antwort) */
+const S = { hits: {}, hang: null, hangLeft: 0, held: [] };
+const hook = (pth, rq, rs) => { const f = pth.split('/').slice(-2).join('/'); S.hits[f] = (S.hits[f] || 0) + 1;
+  if (S.hang && S.hang.test(pth) && S.hangLeft > 0) { S.hangLeft--; S.held.push(rs); return true; } return false; };
+const hits = re => Object.keys(S.hits).filter(k => re.test(k));
+
+const st = p => p.evaluate(() => window.__MT.state());
+const rest = async (p, key) => { let ly = -1, same = 0; for (let i = 0; i < 220; i++) { await p.waitForTimeout(120);
+    const s = await p.evaluate(() => { const t = window.__MT.state(); return { key: t.key, lag: t.lag, y: Math.round(scrollY) }; });
+    if ((!key || s.key === key) && !(s.lag > 0.003) && s.y === ly) { if (++same >= 3) return true; } else same = 0; ly = s.y; } return false; };
+/* sichtbare Bilddatei(en) der Bühne: nur deckende Bilder, je <picture> nur das nicht verborgene <img> */
+const shown = p => p.evaluate(() => [...document.querySelectorAll('#reise .mt-pic')].filter(e => getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > 0.5)
+  .map(e => [...e.querySelectorAll('img')].filter(i => !i.hidden).map(i => (i.currentSrc || i.src).split('/').pop() + ':' + i.naturalWidth)).reduce((a, x) => a.concat(x), []));
+/* Station, Beschriftung und Stationsleiste zeigen dasselbe? */
+const agree = p => p.evaluate(() => { const s = window.__MT.state(), r = document.getElementById('reise'), tx = [...r.querySelectorAll('.mt-sc')], nb = [...r.querySelectorAll('.mt-nav button')];
+  const t = tx.map((e, i) => e.classList.contains('on') ? i : -1).filter(i => i >= 0), n = nb.map((e, i) => e.getAttribute('aria-current') === 'step' ? i : -1).filter(i => i >= 0);
+  return { ok: t.length === 1 && n.length === 1 && t[0] === s.index && n[0] === s.index, i: s.index, key: s.key, x: s.x, clip: s.clip, mode: s.mode }; });
+const open = async (b, w, h, touch, hash) => { const c = await L.ctx(b, w, h, touch), p = await c.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errs.push(m.text().slice(0, 140)); });
+  await p.goto(URL + (hash || ''), { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.waitForTimeout(700); return { c, p, errs }; };
+const turn = async (p, w, h, ms) => { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(ms || 1100); };
+let URL = '';
+
+(async () => {
+  const { srv, url } = await L.serve(SITE, hook); URL = url; const b = await L.chromium.launch(); const ERR = [];
+
+  /* ============ 1 · Stationsnummern, Einblicke, Videos weiter unten (Handy 390×844) ============ */
+  { S.hits = {}; const { c, p, errs } = await open(b, 390, 844, true); await p.waitForTimeout(1600);
+    const nav = await p.evaluate(() => { const ol = document.querySelector('#reise .mt-nav ol'); return { reset: getComputedStyle(ol).counterReset, items: [...ol.querySelectorAll('li')].map(li => { const bt = li.querySelector('button'); return { inc: getComputedStyle(li).counterIncrement, before: getComputedStyle(bt, '::before').content, t: bt.textContent.replace(/\u00ad/g, '').trim(), go: bt.getAttribute('data-go') }; }) }; });
+    ok(nav.items.length === 8 && /mtn/.test(nav.reset) && nav.items.every((x, i) => /mtn/.test(x.inc) && /counter\(mtn, ?decimal-leading-zero\)/.test(x.before) && x.t === NAMES[i] && +x.go === i),
+      'Stationsleiste: acht Stationen in der Reihenfolge ' + NAMES.map((n, i) => pad(i + 1) + ' ' + n).join(' · ') + ', Nummer je Eintrag aus dem Zähler (' + nav.items.map(x => x.t).join(', ') + ')');
+    const slots = RISE.assets.videos.slots, cl = await p.evaluate(() => [...document.querySelectorAll('#einblicke figure.vclip')].map(f => ({ id: f.dataset.vid, k: f.querySelector('figcaption .mono').textContent.replace(/\u00ad/g, '').trim(), go: +f.querySelector('a[data-mt-go]').dataset.mtGo, t: f.querySelector('h3').textContent.trim() })));
+    const want = cl.map(x => { const sl = slots.find(s => s.id === x.id), i = sl ? KEYS.indexOf(sl.scene) : -1; return { i, k: 'Station ' + pad(i + 1) + ' · ' + NAMES[i] }; });
+    const byId = id => cl.find(x => x.id === id) || {};
+    ok(cl.length === 4 && cl.every((x, i) => want[i].i >= 0 && x.k === want[i].k && x.go === want[i].i) && /^Station 05 · Wohnung$/.test(byId('wohnung').k) && /^Station 06 · Bad$/.test(byId('sanitaer').k) && /^Station 04 · Treppenhaus$/.test(byId('treppenhaus').k) && /^Station 02 · Garten$/.test(byId('garten').k),
+      '«Was an den Stationen anfällt»: Nummer, Name und Sprungziel stimmen mit der Fahrt überein – ' + cl.map(x => x.k + ' → ' + (x.go + 1)).join(' | '));
+    const early = hits(/^(videos|media)\/.*\.mp4$/).concat(hits(/^videos\/.*\.jpg$/));
+    const playing0 = await p.evaluate(() => [...document.querySelectorAll('video')].filter(v => !v.paused).length);
+    ok(early.length === 0 && playing0 === 0, 'solange der Rundgang im Bild ist: kein Video weiter unten geladen (auch kein Standbild der Einblicke), keines spielt' + (early.length ? ' – geladen: ' + early.join(', ') : ''));
+    /* zu den Einblicken: auf dem Handy spielt höchstens ein Clip */
+    await p.evaluate(() => document.querySelector('#einblicke figure[data-vid="wohnung"]').scrollIntoView({ behavior: 'instant', block: 'center' })); await p.waitForTimeout(900);
+    const plays = () => p.evaluate(() => [...document.querySelectorAll('#einblicke figure.vclip')].filter(f => { const v = f.querySelector('video'); return !v.paused && !v.ended; }).map(f => f.dataset.vid));
+    /* Der Knopf schaltet um (ein sichtbarer Clip läuft von selbst an): erst sicher anhalten, dann von Hand starten */
+    let most = 0; const sample = async () => { const a = await plays(); most = Math.max(most, a.length); return a; };
+    const startByHand = async id => { const sel = '#einblicke figure[data-vid="' + id + '"]';
+      await p.evaluate(sel => document.querySelector(sel).scrollIntoView({ behavior: 'instant', block: 'center' }), sel); for (let i = 0; i < 8; i++) { await p.waitForTimeout(150); await sample(); }
+      if ((await sample()).includes(id)) { await p.locator(sel + ' .vclip-play').tap(); for (let i = 0; i < 20 && (await sample()).includes(id); i++) await p.waitForTimeout(150); }
+      await p.locator(sel + ' .vclip-play').tap(); let a = []; for (let i = 0; i < 40; i++) { await p.waitForTimeout(150); a = await sample(); if (a.length === 1 && a[0] === id) break; } return a; };
+    const a1 = await startByHand('wohnung'), a2 = await startByHand('sanitaer');
+    ok(a1.join() === 'wohnung' && a2.join() === 'sanitaer' && most === 1, 'Handy: es spielt immer nur ein Einblick-Clip – von Hand gestartet «' + a1.join(',') + '», danach nur «' + a2.join(',') + '» (in allen Stichproben höchstens ' + most + ' gleichzeitig)');
+    /* «Im Rundgang ansehen» am Sanitärclip → Bad 06 */
+    await p.locator('#einblicke figure[data-vid="sanitaer"] a[data-mt-go]').tap(); const r1 = await rest(p, 'bad'); const g = await agree(p);
+    const at = await p.evaluate(() => { const pin = document.querySelector('#reise .mt-pin').getBoundingClientRect(), hd = document.querySelector('header').getBoundingClientRect(), nb = document.querySelectorAll('#reise .mt-nav button')[5];
+      return { top: Math.round(pin.top), hd: Math.round(hd.bottom), focus: document.activeElement === nb, playing: [...document.querySelectorAll('video')].filter(v => !v.paused).length }; });
+    await p.waitForTimeout(600); const playing1 = await p.evaluate(() => [...document.querySelectorAll('video')].filter(v => !v.paused).length);
+    ok(r1 && g.ok && g.key === 'bad' && g.i === 5 && at.top >= 0 && at.top <= at.hd + 4 && at.focus && playing1 === 0,
+      '«Im Rundgang ansehen» am Sanitärclip öffnet direkt Station 06 Bad: Bild, Text und Stationsanzeige passen, Bühne unter dem Kopf (' + at.top + ' px), Fokus auf dem Stationsknopf, Clip unten angehalten');
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 2 · hängender Abruf einer Bildfolge (Handy) ============ */
+  { S.hits = {}; S.hang = /eingang-treppenhaus\.m1\.bin$/; S.hangLeft = 1; const { c, p, errs } = await open(b, 390, 844, true);
+    const t0 = Date.now(); await p.evaluate(() => window.__MT.show(2)); await rest(p, 'eingang');
+    const seq = () => p.evaluate(() => (window.__MT.state().seqs || []).filter(q => q[0] === 'eingang>treppenhaus')[0] || null);
+    let q0 = null; for (let i = 0; i < 40; i++) { q0 = await seq(); if (q0 && q0[1] === 1) break; await p.waitForTimeout(150); }
+    /* mitten in den Übergang: ohne Bildfolge müssen Standbilder stehen, Text und Anzeige passen */
+    await p.evaluate(() => { const a = window.__MT.target(2), z = window.__MT.target(3); window.scrollTo({ top: Math.round(a + (z - a) * 0.5), behavior: 'instant' }); }); await p.waitForTimeout(700);
+    const mid = await agree(p), pics = await shown(p), s1 = await st(p);
+    ok(q0 && q0[1] === 1 && mid.ok && !s1.clip && pics.length >= 1 && pics.every(x => +x.split(':')[1] > 0),
+      'Bildfolge Eingang → Treppenhaus hängt: mitten im Übergang stehen Standbilder (' + pics.map(x => x.split(':')[0]).join(' + ') + '), kein Film, Text und Stationsanzeige passen (' + mid.key + ')');
+    /* der Wächter bricht den hängenden Abruf ab, der nächste Versuch lädt die Folge – ohne ihn bliebe der Ladeplatz für immer belegt */
+    let q1 = null, sec = 0; for (let i = 0; i < 110; i++) { q1 = await seq(); if (q1 && q1[1] === 2) { sec = (Date.now() - t0) / 1000; break; } await p.waitForTimeout(500); }
+    let film = false; for (let i = 0; i < 30 && !film; i++) { await p.waitForTimeout(200); film = !!(await st(p)).clip; }
+    const after = await agree(p), n = S.hits['tour-media/eingang-treppenhaus.m1.bin'] || 0;
+    ok(q1 && q1[1] === 2 && sec >= 13 && sec <= 50 && n === 2 && film && after.ok && after.key === mid.key && Math.abs(after.x - mid.x) < 0.01,
+      'hängender Abruf wird nach rund 15 s abgebrochen und neu versucht: Folge nach ' + sec.toFixed(0) + ' s da (' + n + ' Abrufe), der Film blendet an derselben Stelle ein – Station ' + after.key + ', Lage unverändert (' + mid.x.toFixed(3) + ' → ' + after.x.toFixed(3) + ')');
+    S.hang = null; S.held.forEach(r => { try { r.destroy(); } catch (e) { } }); S.held = []; ERR.push(...errs); await c.close(); }
+
+  /* ============ 3 · Handy drehen: Bildformate, Station ============ */
+  { S.hits = {}; const { c, p, errs } = await open(b, 390, 844, true);
+    await p.evaluate(() => window.__MT.show(4)); await rest(p, 'wohnung'); await p.waitForTimeout(500);
+    const a = await shown(p), n0 = (await st(p)).imgs;
+    await turn(p, 844, 390); const q = await shown(p), sq = await agree(p), n1 = (await st(p)).imgs;
+    await turn(p, 390, 844); const z = await shown(p), sz = await agree(p), n2 = (await st(p)).imgs;
+    for (let i = 0; i < 3; i++) { await turn(p, 844, 390, 800); await turn(p, 390, 844, 800); }
+    const e = await shown(p), se = await agree(p), n3 = (await st(p)).imgs;
+    const multi = Object.keys(S.hits).filter(k => /^tour-media\/.*\.webp$/.test(k) && S.hits[k] > 1);
+    const src = await p.evaluate(() => [...document.querySelectorAll('#reise .mt-pic')].filter(pc => pc.querySelectorAll('img').length > 1 && pc.querySelector('source')).length);
+    ok(a.join() === 'wohnung-hoch.webp:960' && q.join() === 'wohnung.webp:1920' && z.join() === 'wohnung-hoch.webp:960' && e.join() === 'wohnung-hoch.webp:960' && sq.ok && sq.key === 'wohnung' && sz.ok && sz.key === 'wohnung' && sz.mode === 'scroll' && se.ok && se.key === 'wohnung',
+      'Handy gedreht an der Station Wohnung: hochkant ' + a.join() + ', quer ' + q.join() + ' (' + sq.mode + '), wieder hochkant ' + z.join() + '; Station, Text und Anzeige bleiben Wohnung');
+    ok(n1 > n0 && n2 === n1 && n3 === n1 && multi.length === 0 && src === 0,
+      'Bildformate ohne Umschalten im selben Element: zweites Bild je Station einmal angelegt (' + n0 + ' → ' + n1 + ' Bildelemente, nach vier weiteren Drehungen ' + n3 + '), keine Bilddatei doppelt geladen' + (multi.length ? ' – doppelt: ' + multi.join(', ') : ''));
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 4 · Tablet drehen: Stelle der Fahrt bleibt, auch nach mehreren Drehungen ============ */
+  { const { c, p, errs } = await open(b, 768, 1024, true);
+    await p.evaluate(() => window.__MT.show(4)); await rest(p, 'wohnung'); await p.waitForTimeout(600); const x0 = (await st(p)).x;
+    for (let i = 0; i < 3; i++) { await turn(p, 1024, 768); await turn(p, 768, 1024); } const s1 = await agree(p);
+    await p.evaluate(() => window.scrollBy({ top: Math.round(innerHeight * 0.55), behavior: 'instant' })); await p.waitForTimeout(900); const m0 = await agree(p);
+    for (let i = 0; i < 2; i++) { await turn(p, 1024, 768); await turn(p, 768, 1024); } const m1 = await agree(p);
+    ok(s1.ok && s1.key === 'wohnung' && s1.mode === 'scroll' && Math.abs(s1.x - x0) < 0.02 && m1.ok && Math.abs(m1.x - m0.x) < 0.02,
+      'Tablet 768×1024 dreimal gedreht: Fahrt steht weiter an der Station (x ' + x0.toFixed(3) + ' → ' + s1.x.toFixed(3) + '); mitten im Übergang nach zwei Drehungen x ' + m0.x.toFixed(3) + ' → ' + m1.x.toFixed(3));
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 5 · Lesestelle unterhalb der Fahrt beim Drehen (Handy) ============ */
+  { const { c, p, errs } = await open(b, 390, 844, true);
+    await p.locator('#reise .mt-skip').tap(); await p.waitForTimeout(700);
+    await p.evaluate(() => { document.getElementById('ablauf').scrollIntoView({ behavior: 'instant', block: 'start' }); window.scrollBy({ top: 220, behavior: 'instant' }); }); await p.waitForTimeout(800);
+    await p.evaluate(() => { const hd = document.querySelector('header').getBoundingClientRect().bottom; let best = null, bd = 1e9; document.querySelectorAll('[data-page="start"] h2,[data-page="start"] h3,[data-page="start"] p,[data-page="start"] li').forEach(e => { if (!e.offsetParent || e.closest('#reise')) return; const r = e.getBoundingClientRect(); if (r.height < 8) return; const d = r.top - hd - 20; if (d >= 0 && d < bd) { bd = d; best = e; } }); window.__REF = best; });
+    const top = () => p.evaluate(() => Math.round(window.__REF.getBoundingClientRect().top)); const t0 = await top(), T = [];
+    for (let i = 0; i < 3; i++) { await turn(p, 844, 390); await turn(p, 390, 844); T.push(await top()); }
+    ok(Math.abs(T[0] - t0) <= 60 && Math.abs(T[2] - T[0]) <= 6 && T[2] > 0 && T[2] < 844,
+      'unterhalb der Fahrt lesen (Ablauf), dreimal drehen: die Stelle bleibt im Bild (Bezugstext bei ' + t0 + ' px, danach ' + T.join(' / ') + ' px)');
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 6 · «Tour überspringen» während einer laufenden Fahrt, zweiter Tipp mit gleichem Sprungziel ============ */
+  { const { c, p, errs } = await open(b, 390, 844, true);
+    await p.locator('#reise .mt-sc.on a[data-go]').first().tap(); let run = 0; for (let i = 0; i < 40 && run < 120; i++) { await p.waitForTimeout(100); run = await p.evaluate(() => Math.round(scrollY)); }
+    const tSkip = Date.now(); await p.locator('#reise .mt-skip').tap();
+    const head = () => p.evaluate(() => { const h = document.querySelector('#leistungswelt h2'), r = h.getBoundingClientRect(); return { top: Math.round(r.top), y: Math.round(scrollY), t: h.textContent.replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim(), vh: innerHeight, hash: location.hash }; });
+    let h1 = null, ms = 0; for (let i = 0; i < 30; i++) { h1 = await head(); if (h1.top > 0 && h1.top < h1.vh * 0.6) { ms = Date.now() - tSkip; break; } await p.waitForTimeout(50); }
+    await p.waitForTimeout(900); const h2 = await head(); await p.waitForTimeout(500); const h3 = await head();
+    ok(run >= 120 && ms > 0 && ms < 1500 && h1.hash === '#leistungswelt' && /Acht Leistungen\. Ein Partner\./.test(h1.t) && Math.abs(h3.y - h2.y) < 2 && h3.top > 0 && h3.top < h3.vh * 0.6,
+      '«Tour überspringen» mitten in der Gleitfahrt (Seite schon bei ' + run + ' px): «' + (h1 ? h1.t : '') + '» nach ' + ms + ' ms im Bild, die Fahrt ist beendet (Seite steht bei ' + h3.y + ' px)');
+    await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(500); const tS2 = Date.now(); await p.locator('#reise .mt-skip').tap();
+    let h4 = null, ms2 = 0; for (let i = 0; i < 30; i++) { h4 = await head(); if (h4.top > 0 && h4.top < h4.vh * 0.6) { ms2 = Date.now() - tS2; break; } await p.waitForTimeout(50); }
+    ok(ms2 > 0 && ms2 < 1500, 'zweiter Tipp auf «Tour überspringen» (Sprungziel steht schon in der Adresse) führt wieder sofort hin (' + ms2 + ' ms)');
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 7 · niedrige Fenster: Bedienzeile und Stationsleiste im Bild ============ */
+  { const res = [];
+    for (const [w, h] of [[1024, 500], [720, 540]]) { const { c, p, errs } = await open(b, w, h, false);
+      for (const i of [0, 4]) { if (i) { await p.evaluate(i => window.__MT.show(i), i); await rest(p, KEYS[i]); await p.waitForTimeout(400); }
+        const o = await p.evaluate(() => { const r = document.getElementById('reise'), hd = document.querySelector('header').getBoundingClientRect().bottom, vh = innerHeight, bar = document.querySelector('.mbar'), bt = bar && getComputedStyle(bar).display !== 'none' && getComputedStyle(bar).visibility !== 'hidden' ? bar.getBoundingClientRect().top : vh;
+          const els = [r.querySelector('.mt-skip')].concat([...r.querySelectorAll('.mt-stepb')], [...r.querySelectorAll('.mt-sc.on .mt-acts a')], [r.querySelector('.mt-nav button[aria-current="step"]')]).filter(Boolean);
+          const out = els.filter(e => { const b = e.getBoundingClientRect(); return !(b.width > 0 && b.top >= hd - 1 && b.bottom <= Math.min(vh, bt) + 1); }).map(e => e.textContent.trim().slice(0, 24));
+          return { mode: window.__MT.state().mode, n: els.length, out }; });
+        res.push(w + '×' + h + ' Station ' + pad(i + 1) + ': ' + (o.mode === 'scroll' && o.n >= 4 && !o.out.length ? 'ok' : 'FEHLT ' + o.mode + ' ' + o.out.join(', '))); }
+      ERR.push(...errs); await c.close(); }
+    ok(res.every(x => / ok$/.test(x)), 'niedrige Fenster: «Tour überspringen», Weiter/Zurück, Knöpfe der Station und die aktive Station der Leiste liegen ganz im Bild – ' + res.join(' · ')); }
+
+  /* ============ 8 · Formular: Fotos (JPG, PNG, HEIC; höchstens 5; je höchstens 10 MB), Meldung bleibt stehen ============ */
+  { const { c, p, errs } = await open(b, 390, 844, true, '#offerte'); await p.waitForSelector('#fotos', { state: 'attached' });
+    await p.fill('#ort', '8105 Regensdorf');
+    const F = (name, mimeType, kb) => ({ name, mimeType, buffer: Buffer.alloc(Math.round(kb * 1024), 1) });
+    await p.setInputFiles('#fotos', [F('bad.heic', 'application/octet-stream', 3), F('plan.pdf', 'application/pdf', 2), F('kueche.png', 'image/png', 2)]);
+    const read = () => p.evaluate(() => ({ n: document.querySelectorAll('#fileList li').length, names: [...document.querySelectorAll('#fileList li span')].map(e => e.textContent.split(' · ')[0]).join(','), msg: document.getElementById('fotos_e').textContent.trim(), vis: !!document.getElementById('fotos_e').offsetParent, ort: document.getElementById('ort').value }));
+    const f1 = await read(); await p.waitForTimeout(1500); const f1b = await read();
+    await p.setInputFiles('#fotos', [F('gross.jpg', 'image/jpeg', 10.5 * 1024)]); const f2 = await read();
+    await p.setInputFiles('#fotos', [F('a.jpg', 'image/jpeg', 2), F('b.jpeg', 'image/jpeg', 2), F('c.png', 'image/png', 2), F('d.jpg', 'image/jpeg', 2)]); const f3 = await read();
+    ok(f1.n === 2 && f1.names === 'bad.heic,kueche.png' && /plan\.pdf ist kein JPG-, PNG- oder HEIC-Bild/.test(f1.msg) && f1.vis && f1b.msg === f1.msg && f1b.vis && f2.n === 2 && /gross\.jpg ist grösser als 10 MB/.test(f2.msg) && f3.n === 5 && /Maximal 5 Fotos – d\.jpg/.test(f3.msg) && f3.ort === '8105 Regensdorf',
+      'Fotos im Offertformular: HEIC und PNG angenommen, PDF abgelehnt («' + f1.msg + '», bleibt stehen), 10,5 MB abgelehnt, höchstens fünf (' + f3.n + '); übrige Eingaben bleiben erhalten');
+    ERR.push(...errs); await c.close(); }
+
+  ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));
+  await b.close(); srv.close();
+  console.log(log.join('\n')); const fl = log.filter(x => x.startsWith('FAIL')).length;
+  console.log('\nt40: ' + (log.length - fl) + '/' + log.length + ' bestanden'); if (fl) process.exitCode = 1;
+})();

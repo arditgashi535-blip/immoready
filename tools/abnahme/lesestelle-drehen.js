@@ -1,0 +1,12 @@
+// Lesestelle beim Drehen: Wo steht ein Bezugselement vor dem Drehen, quer, und wieder hochkant? (Chromium-Simulation über die Fenstergrösse)
+const L = require('./lib.js'); const W = +(process.argv[3] || 390), HH = { 360: 740, 390: 844, 768: 1024 }[W] || 844; const SELS = (process.argv[4] || '#leistungswelt,#fuer-verwaltungen,#sanitaer-start,#einblicke,#ueber-immoready,#ablauf,#karriere,#anfrage').split(',');
+(async () => { const { srv, url } = await L.serve(process.argv[2]); const b = await L.chromium.launch();
+  for (const sel of SELS) { const c = await L.ctx(b, W, HH, true), p = await c.newPage(); await p.goto(url, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await p.waitForTimeout(900);
+    await p.evaluate(sel => { const e = document.querySelector(sel); e.scrollIntoView({ behavior: 'instant', block: 'start' }); window.scrollBy({ top: 260, behavior: 'instant' }); }, sel); await p.waitForTimeout(700);
+    // Bezug: das Textelement, das am nächsten unter der Kopfzeile beginnt
+    await p.evaluate(() => { const hd = document.querySelector('header').getBoundingClientRect().bottom; let best = null, bd = 1e9; document.querySelectorAll('[data-page="start"] h2,[data-page="start"] h3,[data-page="start"] p,[data-page="start"] li').forEach(e => { if (!e.offsetParent || e.closest('#reise')) return; const r = e.getBoundingClientRect(); if (r.height < 8) return; const d = r.top - hd - 20; if (d >= 0 && d < bd) { bd = d; best = e; } }); window.__REF = best; });
+    const pos = () => p.evaluate(() => { const r = window.__REF.getBoundingClientRect(); return { top: Math.round(r.top), y: Math.round(scrollY), vh: innerHeight, vis: r.bottom > 0 && r.top < innerHeight, t: window.__REF.textContent.replace(/\s+/g, ' ').trim().slice(0, 34), mode: window.__MT.state().mode, doc: document.documentElement.scrollHeight }; });
+    const a = await pos(); const o = [];
+    for (let r = 0; r < 3; r++) { await p.setViewportSize({ width: HH, height: W }); await p.waitForTimeout(1100); const q = await pos(); await p.setViewportSize({ width: W, height: HH }); await p.waitForTimeout(1100); const z = await pos(); o.push(`quer ${q.top} px${q.vis ? '' : ' (NICHT im Bild)'} → hoch ${z.top} px (${z.top - a.top >= 0 ? '+' : ''}${z.top - a.top})`); }
+    console.log(`${W}×${HH} ${sel.padEnd(18)} «${a.t}» Start ${a.top} px | ${o.join(' | ')}`); await c.close(); }
+  await b.close(); srv.close(); })();

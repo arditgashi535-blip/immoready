@@ -1,0 +1,16 @@
+// Kontrolle: leere Seite mit EINEM <picture> (Hochformat ≤ 700 px, sonst Querformat) – wächst der Speicher beim Drehen auch ohne unseren Code?
+const L = require('./lib.js'); const { execSync } = require('child_process'); const KIND = process.argv[3] || 'picture', N = +(process.argv[4] || 8);
+(async () => { const PAGES = {
+    picture: '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0}img{width:100vw;height:100vh;object-fit:cover;display:block}</style><picture><source media="(max-width:700px)" srcset="assets/tour-media/aussen-hoch.webp"><img src="assets/tour-media/aussen.webp" alt=""></picture>',
+    img: '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0}img{width:100vw;height:100vh;object-fit:cover;display:block}</style><img src="assets/tour-media/aussen.webp" alt="">',
+    jssrc: '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0}img{width:100vw;height:100vh;object-fit:cover;display:block}</style><img id=i alt=""><script>var m=matchMedia("(max-width:700px)"),i=document.getElementById("i");function s(){var u="assets/tour-media/aussen"+(m.matches?"-hoch":"")+".webp";if(i.getAttribute("src")!==u)i.src=u}s();m.addEventListener("change",s)</script>',
+    twoimg: '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0}img{width:100vw;height:100vh;object-fit:cover;display:block}.q{display:none}@media (min-width:701px){.h{display:none}.q{display:block}}</style><img class=h src="assets/tour-media/aussen-hoch.webp" alt=""><img class=q src="assets/tour-media/aussen.webp" alt="">',
+    layer: '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0}img{width:100vw;height:100vh;object-fit:cover;display:block;will-change:transform,opacity;transform:scale(1.02)}</style><picture><source media="(max-width:700px)" srcset="assets/tour-media/aussen-hoch.webp"><img src="assets/tour-media/aussen.webp" alt=""></picture>' };
+  const hook = (p, rq, rs) => { if (p !== '/__t.html') return false; rs.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); rs.end(PAGES[KIND]); return true; };
+  const { srv, url } = await L.serve(process.argv[2], hook); const b = await L.chromium.launch(); const c = await L.ctx(b, 390, 844, true), p = await c.newPage(); const cdp = await c.newCDPSession(p);
+  await p.goto(url + '__t.html', { waitUntil: 'load' }); await p.waitForTimeout(800);
+  const rss = () => { let s = 0; execSync("ps -eo rss,args").toString().split('\n').forEach(l => { const m = /^\s*(\d+)\s+(.*)$/.exec(l); if (m && /--type=renderer/.test(m[2])) s += Math.round(m[1] / 1024); }); return s; };
+  const gc = async () => { await p.waitForTimeout(500); await cdp.send('HeapProfiler.collectGarbage'); await p.waitForTimeout(300); };
+  await gc(); const o = ['Start ' + rss()];
+  for (let r = 1; r <= N; r++) { await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(900); await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(900); await gc(); o.push(rss()); }
+  console.log(KIND + ': Seitenprozess (RSS, MB) ' + o.join(' → ')); await b.close(); srv.close(); })();

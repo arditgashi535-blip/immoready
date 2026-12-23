@@ -156,7 +156,8 @@ Herkunft je Bild: `rise.json → assets.photos` (`source` Higgsfield, `sourceId`
 Keine Videos erzeugt (ein 5-s-Clip kostet 35 Credits – nur nach Freigabe). Nicht veröffentlicht; `release.approved` bleibt false. Bericht:
 `docs/HIGGSFIELD-PRODUKTION.md` (Nachtrag 21.12.2026).
 
-**Übergangsvideos und Kennzeichnung (21.12.2026, Entscheid des Inhabers):** Auf Bildern und Videos steht **kein Schildchen mehr** – weder
+**Übergangsvideos und Kennzeichnung (21.12.2026, Entscheid des Inhabers; die hier beschriebene Videotechnik der Fahrt ist seit 23.12.2026
+durch Bildfolgen ersetzt – siehe «Fahrt auf dem Handy»):** Auf Bildern und Videos steht **kein Schildchen mehr** – weder
 «Symbolbild» noch «Illustrative Visualisierung · kein Referenzobjekt/kein Kundenergebnis» (auch nicht im Alt-Text «Symbolbild»/«KI»). Der Hinweis
 steht **nur im Impressum** (`photo_credits`: KI-generiert mit Higgsfield, keine realen Objekte, kein Referenzobjekt, kein Kundenergebnis) und darf
 dort nicht entfallen; t37 prüft beides. Das hebt die früheren Regeln zur sichtbaren Kennzeichnung auf (der 3D-Rundgang in `dist-3d/` und der
@@ -201,6 +202,42 @@ Rasterzelle (`aria-hidden` + `inert` statt `hidden`), damit nichts springt. Prü
 `t35` (Testclips), Messung `node tools/fahrt-messung.js <site>` (Vorher/Nachher in `docs/scrollfahrt/`). **Referenzen:** `references.items` →
 Bericht auf der Leistungsseite (`<template data-ref>` + `renderService`), Link «Ausgeführtes Projekt ansehen» an der Station, Karte auf der
 Startseite; Fotos nur `assets/referenzen/`, Anleitung `docs/REFERENZEN.md`, Prüfung `t39`. Hotspots/Fokus bei Bildwechsel neu setzen.
+
+**Fahrt auf dem Handy (23.12.2026, Auftrag «Masterprompt»; ersetzt die Videotechnik der Fahrt vom 21./22.12.):** Die Übergänge laufen
+als **Bildfolgen auf einem Canvas** (`canvas.mt-film`), nicht mehr über `<video>` (`.mt-video`, `fetchClip`, Tempostufen und die 14 MP4 in
+`assets/tour-media/` gibt es nicht mehr). Je Übergang `assets/tour-media/<von>-<nach>.m1.bin/.m2.bin` (Handy ≤ 700 px: 720×648, 100 Bilder)
+und `.d1.bin/.d2.bin` (Tablet/Desktop: 1280×720, 150 Bilder), Kopf `IRSQ`; Teil 1 = jedes 4. Bild (damit ist der Übergang schon fahrbar),
+Teil 2 = der Rest. Erzeugen: `python3 tools/fahrt-sequenzen.py` aus `docs/cinematic/higgsfield/clips/<von>-<nach>.mp4` – das erste und das
+letzte Bild der Folge IST das Standbild der Station (Ausschnitt, Helligkeit und Kamerabewegung angeglichen; Passung je Rand in
+`docs/scrollfahrt/raender.json`); `--roh` für die Prüfclips in `tests/fixtures/tour-media`. **Laden** (`wants()`/`queue()`/`load()`):
+höchstens zwei Abrufe, zuerst der aktuelle, dann der vorherige, bei guter Verbindung Teil 1 des nächsten Übergangs; Datensparmodus und 2G
+laden keine Bildfolge (Standbild-Übergänge `fx`), 3G oder gemessen langsam nur Teil 1 (`net()`); drei Versuche; ein Abruf, der 15 s kein
+Byte liefert, wird abgebrochen. Höchstens `CAP` = 24 dekodierte Bilder (16 bei ≤ 2 GB). Über `file:` (Einzeldatei) nur Standbild-Übergänge.
+Film oder Standbild wird beim Eintritt in den Übergang entschieden (`seqC`/`stillC`); trifft die Folge ein, während man im Übergang steht,
+blendet der Film weich ein – ein verspäteter Clip ändert nie Station, Lage oder Beschriftung. `state()`: `clip`, `film`, `still`, `cache`,
+`seqs` ([Schlüssel, Teil 1, Teil 2, geladene Bilder, Bilder, …]; 0 offen, 1 lädt, 2 da, −1 gescheitert), `net`, `lag`, `moving`, `imgs`.
+**Stationen 01–08** (Gebäude · Garten · Eingang · Treppenhaus · Wohnung · Bad · Technikraum · Vermittlung): Nummern aus einem CSS-Zähler in der
+Stationsleiste; «Im Alltag» nimmt Nummer, Name und Sprungziel aus `rise.json → assets.videos.slots[].scene` (der Clip «Hauswartung im
+Treppenhaus» gehört zu 04). «Im Rundgang ansehen» (`[data-mt-go]` → `__MT.show(i)`) springt sofort an die Station (`go(i, {instant})`,
+`settle()` stellt die Lage einmal nach, Fokus auf dem Stationsknopf). «Tour überspringen» und jedes Sprungziel ausserhalb der Fahrt führen
+sofort hin und beenden eine laufende Gleitfahrt (`hashchange` in `tour-media.js`; gleicher Hash ein zweites Mal: Klick-Handler in `p3b`);
+das geht schon während des Ladens (kleines Skript im Abschnitt setzt `--mt-off`/`--mt-gap`). Seitenwechsel beginnen sofort oben (`toTop()`).
+Zurück im Verlauf wird über `history.state.irN` erkannt (nicht `popstate`) – die Fahrt steht dann wieder an ihrer Stelle, der Fokus auf
+dem auslösenden Knopf. **Bedienzeile immer im Bild:** `--mt-gap`/`--mt-lift` (`lift()`, `refit()`) heben
+Text und Knöpfe, solange der Kopf noch nicht kompakt ist; die Kontaktleiste (`.mbar`) ist im Finale `visibility:hidden` (nicht nur
+weggeschoben), 701–760 px und niedrige Fenster (430–580 px hoch) haben eigene Regeln, Tablet hochkant (≥ 701 px, ≥ 820 px hoch) zeigt das
+ganze 16:9-Bild oben und den Text darunter. **Punkte im Bild** folgen dem Bildausschnitt (`placeHots()`), weichen Text, Stationsleiste und
+Knöpfen genau aus (`fitHots()`: normal · gespiegelt · nur Punkt `.dot` · aus `.off`); nur die Kinder von `.mt-steps` fangen Klicks.
+**Drehen:** Hoch- und Querformat eines Stationsbilds liegen als zwei `<img>` im `<picture>` (`vr()`, `pick()`; das `<source>` wird nach dem
+ersten Laden entfernt) – das Umschalten im selben Element liess den Arbeitsspeicher in Chromium je Drehung um rund 20 MB wachsen.
+Mehrere `layout()`-Durchgänge einer Grössenänderung halten denselben Fortschritt (`keepX`, nur wenn die Seite ruhte); wer unterhalb der Fahrt
+liest, bleibt an seiner Stelle (`ancRec()`: gemerktes Element unter dem Kopf; `seenPast`). Eingaben haben immer Vorrang. **Videos weiter
+unten:** Standbilder der Einblicke erst bei Bedarf (`data-poster`), auf dem Handy spielt ein Clip gleichzeitig (`ONE`), Pause wenn unsichtbar,
+wenn der Rundgang im Bild ist oder der Tab verborgen; Schleifenvideos achten auf Datensparmodus (`LSAVE`). **Formular:** Fotos nur JPG, PNG,
+HEIC/HEIF (`fotoOk`), höchstens 5, je 10 MB; die Meldung zu abgelehnten Dateien bleibt stehen, Eingaben bleiben bei Fehlern erhalten.
+**Abnahme:** `tools/abnahme/` (Fälle A–E und Einzelprüfungen, README dort), Ergebnisse `docs/scrollfahrt/abnahme/`, Messungen
+`tools/fahrt-messung.js`, `tools/fahrt-handy-messung.js`. Alles in Chromium simuliert – echte Geräte und Safari sind nicht geprüft.
+Offen (nur mit neuem Clip lösbar, 35 Credits nach Freigabe): Garten → Eingang beginnt der Film in einer anderen Einstellung als das Standbild.
 
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
 `tools/rise.py`). Firmen-/Kontaktdaten, Leistungsschlüssel, Stationen und Texte, Kameraroute, Türen,
