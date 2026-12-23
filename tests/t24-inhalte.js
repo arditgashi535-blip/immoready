@@ -78,7 +78,7 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
   await p.goto(url + '#karriere'); await p.waitForTimeout(500);
   const ca = await p.evaluate(() => { const s = document.getElementById('karriere'), a = s.querySelector('a[data-career]'); return { t: s.textContent.replace(/\u00ad/g, '').replace(/\s+/g, ' '), href: a.getAttribute('href'), pre: a.hasAttribute('data-pre'), vis: !!s.offsetParent, top: s.getBoundingClientRect().top, hdr: document.querySelector('.hdr').getBoundingClientRect().bottom }; });
   ok(ca.vis && /Arbeiten bei ImmoReady/.test(ca.t) && /Gemeinsam anpacken\./.test(ca.t) && /Initiativ bewerben/.test(ca.t), 'Karrierebanner mit Überzeile, Überschrift und Knopf');
-  ok(ca.href === 'mailto:info.immoready@gmail.com?subject=' + encodeURIComponent('Initiativbewerbung ImmoReady') && !ca.pre, 'Knopf: E-Mail an info.immoready@gmail.com mit Betreff, nicht als Offertanfrage');
+  ok(ca.href === 'mailto:info@immoready.ch?subject=' + encodeURIComponent('Initiativbewerbung ImmoReady') && !ca.pre, 'Knopf: E-Mail an info@immoready.ch mit Betreff, nicht als Offertanfrage');
   ok(/öffnet Ihr E-Mail-Programm/.test(ca.t) && !/Pensum|Lohn|%|Stelle als/.test(ca.t), 'Hinweis auf E-Mail-Programm, keine erfundenen Stellen, Pensen oder Löhne');
   ok(ca.top >= ca.hdr - 1, 'Anker #karriere landet unter dem Kopf');
   const before = await p.evaluate(() => document.getElementById('result') ? document.getElementById('result').hidden : true);

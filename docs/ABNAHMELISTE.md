@@ -23,7 +23,7 @@ Browseremulation für Smartphone/Tablet. **Kein echtes Smartphone, kein Safari, 
 | Skip-Link | erster Tabstopp, führt zum Inhalt der aktuellen Seite | t20 | ✓ | – |
 | FAQ-Akkordeon | öffnet/schliesst, unterbrechbar, nichts abgeschnitten | t7 | ✓ | – |
 | Leistungswahl / Vorauswahl | Leistungslink, Abschluss-Chip, jede Station (Garten, Eingang, Wohnung ×3, Bad; Gebäude/Abschluss ohne), Hotspots wählen Leistung im Formular vor | t7, t11, t21, t22 (8 Fälle) | ✓ | – |
-| Telefon / E-Mail | einheitlich `tel:+41763404401`, `mailto:info.immoready@gmail.com` | t20 | ✓ | – |
+| Telefon / E-Mail | einheitlich `tel:+41786309333`, `mailto:info@immoready.ch` | t20 | ✓ | – |
 | Terminlink | führt zu Wix Bookings (`/book-online`, Beratungsgespräch) | t20 (Format), Wix-API: 8 Bookings-Dienste vorhanden | ✓ (Ziel vorhanden) | Erreichbarkeit der Live-Seite aus dieser Umgebung nicht prüfbar (Proxy sperrt Domain) |
 | Rundgang 6 Stationen | vorwärts/rückwärts, Sprünge, Türen rechtzeitig offen, keine Kollisionen (4000 Punkte), Nahebene frei | t11, t14, t16–t19 | ✓ | – |
 | Tour überspringen | «Direkt zu den Leistungen» springt ohne Blockade | t11, t14 | ✓ | – |

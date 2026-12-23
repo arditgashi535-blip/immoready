@@ -10,8 +10,8 @@
     "id": "cinematic-2026-11",
     "approved": false,
     "approvedOn": null,
-    "openItems": ["Bilder am 21.12.2026 mit Higgsfield neu erzeugt (einheitliches Gebäude) – Sichtabnahme durch den Inhaber offen", "7 Übergangsvideos und 2 Schleifenvideos (Sanitär, Technik) am 21.12.2026 mit Higgsfield produziert – Sichtabnahme durch den Inhaber offen",
-      "Schildchen auf Bildern und Videos auf Entscheid des Inhabers entfernt; Hinweis steht im Impressum", "Nutzungsbedingungen von Higgsfield für KI-Bilder und KI-Videos auf der gewerblichen Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern"]
+    "openItems": ["Bilder am 21.12.2026 mit Higgsfield neu erzeugt (einheitliches Gebäude) – Sichtabnahme durch den Inhaber offen", "7 Übergangsvideos, 2 Schleifenvideos (Sanitär, Technik) und 4 Videos «Im Alltag» am 21./22.12.2026 mit Higgsfield produziert – Sichtabnahme durch den Inhaber offen",
+      "Schildchen auf Bildern und Videos auf Entscheid des Inhabers entfernt; Hinweis steht im Impressum", "Nutzungsbedingungen von Higgsfield für KI-Bilder und KI-Videos auf der gewerblichen Website bestätigen", "Gerätetest iPhone Safari / Android", "Wix-Formular: Auswahl der Leistungen erweitern", "Kontakt am 22.12.2026 auf info@immoready.ch und 078 630 93 33 umgestellt – Postfach und Benachrichtigung des Wix-Formulars an die neue Adresse vor der Veröffentlichung prüfen; Anbieter des Postfachs in der Datenschutzerklärung nennen"]
   },
   "metadata": {
     "project": "ImmoReady Website-Relaunch",
@@ -60,9 +60,9 @@
     ]
   },
   "contact": {
-    "phone": "+41 76 340 44 01",
-    "phoneDisplay": "076 340 44 01",
-    "email": "info.immoready@gmail.com",
+    "phone": "+41 78 630 93 33",
+    "phoneDisplay": "078 630 93 33",
+    "email": "info@immoready.ch",
     "tone": "formell, Sie-Anrede",
     "orthography": "Schweizer Hochdeutsch, ss statt ß",
     "booking": "https://www.immoready.ch/book-online",
@@ -314,12 +314,72 @@
       ]
     },
     "videos": {
-      "_note": "Kurze Clips zum Rundgang (Abschnitt «Im Alltag», direkt vor #reise). status: fehlt | stock (Fremdvideo mit dokumentierter Nutzungsgrundlage: file, source, sourceId, license, credit) | eigen. Datei assets/videos/<id>.mp4 (H.264) oder .webm (VP9), stumm, ≤ 12 s, ≤ 4 MB, Standbild optional assets/videos/<id>.jpg. Öffentlich erscheint ein Clip erst mit Datei; Kennzeichnung «Symbolvideo» bei Stock. Keine Personen als eigene Mitarbeitende, keine Objekte als Referenz.",
+      "_note": "Kurze Clips zum Rundgang (Abschnitt «Im Alltag», direkt vor #reise). status: fehlt | ki-symbolvideo (mit Higgsfield erzeugt, source + sourceId = Auftrags-ID, ohne Schildchen, Hinweis im Impressum) | stock (Fremdvideo mit dokumentierter Nutzungsgrundlage: file, source, sourceId, license, credit) | eigen. Datei assets/videos/<id>.mp4 (H.264) oder .webm (VP9), stumm, ≤ 12 s, ≤ 4 MB, Standbild optional assets/videos/<id>.jpg. Öffentlich erscheint ein Clip erst mit Datei; Kennzeichnung «Symbolvideo» bei Stock. Keine Personen als eigene Mitarbeitende, keine Objekte als Referenz.",
       "slots": [
-        {"id": "garten", "station": 1, "service": "gartenunterhalt", "motive": "Gartenpflege an einer Wohnliegenschaft: Hecke schneiden oder Rasen mähen, ohne erkennbare Gesichter", "title": "Gartenunterhalt", "alt": "Symbolvideo: Heckenschnitt an einer Wohnliegenschaft", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
-        {"id": "treppenhaus", "station": 2, "service": "hauswartung", "motive": "Gepflegtes Treppenhaus mit Tageslicht, Kontrollrundgang der Hauswartung", "title": "Hauswartung im Treppenhaus", "alt": "Symbolvideo: gepflegtes Treppenhaus einer Wohnliegenschaft", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
-        {"id": "wohnung", "station": 3, "service": "aufbereitung", "motive": "Leere, helle Wohnung nach der Aufbereitung, ruhige Kamerafahrt", "title": "Wohnung aufbereitet", "alt": "Symbolvideo: aufbereitete, leere Wohnung", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"},
-        {"id": "sanitaer", "station": 4, "service": "sanitaer", "motive": "Nahaufnahme: Hände mit Werkzeug an Waschtischarmatur oder Siphon", "title": "Sanitärarbeiten", "alt": "Symbolvideo: Arbeit an einer Waschtischarmatur", "status": "fehlt", "file": "[UNSPECIFIED]", "poster": "[UNSPECIFIED]", "source": "[UNSPECIFIED]", "sourceId": "[UNSPECIFIED]", "author": "[UNSPECIFIED]", "license": "[UNSPECIFIED]", "credit": "[UNSPECIFIED]"}
+        {
+          "id": "garten",
+          "station": 1,
+          "service": "gartenunterhalt",
+          "motive": "Gartenpflege an einer Wohnliegenschaft: Hecke schneiden oder Rasen mähen, ohne erkennbare Gesichter",
+          "title": "Gartenunterhalt",
+          "alt": "Heckenschnitt mit der Heckenschere vor einem Mehrfamilienhaus",
+          "status": "ki-symbolvideo",
+          "file": "assets/videos/garten.mp4",
+          "poster": "assets/videos/garten.jpg",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "01ba7318-a140-474a-be0e-44393c13c249",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "treppenhaus",
+          "station": 2,
+          "service": "hauswartung",
+          "motive": "Gepflegtes Treppenhaus mit Tageslicht, Kontrollrundgang der Hauswartung",
+          "title": "Hauswartung im Treppenhaus",
+          "alt": "Gepflegte Eingangshalle mit Lift und Briefkästen",
+          "status": "ki-symbolvideo",
+          "file": "assets/videos/treppenhaus.mp4",
+          "poster": "assets/videos/treppenhaus.jpg",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "c5c8f108-1b0b-4a7d-89e2-400d8c9e9a61",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "wohnung",
+          "station": 3,
+          "service": "aufbereitung",
+          "motive": "Helle, gepflegte Wohnung nach der Aufbereitung, ruhige Kamerafahrt",
+          "title": "Gepflegte Wohnung",
+          "alt": "Helle, gepflegte Wohnung mit Küche und Essplatz",
+          "status": "ki-symbolvideo",
+          "file": "assets/videos/wohnung.mp4",
+          "poster": "assets/videos/wohnung.jpg",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "ee0caa01-4945-4cd4-89c8-413c836fa3af",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        },
+        {
+          "id": "sanitaer",
+          "station": 4,
+          "service": "sanitaer",
+          "motive": "Nahaufnahme: Hände mit Werkzeug an Waschtischarmatur oder Siphon",
+          "title": "Sanitärarbeiten",
+          "alt": "Hände ziehen mit einem Rollgabelschlüssel eine Waschtischarmatur an",
+          "status": "ki-symbolvideo",
+          "file": "assets/videos/sanitaer.mp4",
+          "poster": "assets/videos/sanitaer.jpg",
+          "source": "Higgsfield (KI-generiert, 21.12.2026)",
+          "sourceId": "a098586e-522f-446c-a842-19ad73bcb53c",
+          "author": "[UNSPECIFIED]",
+          "license": "[UNSPECIFIED_TO_CHECK]",
+          "credit": "[UNSPECIFIED]"
+        }
       ]
     }
   },
@@ -951,7 +1011,7 @@
     "kicker": "Arbeiten bei ImmoReady",
     "text": "Sie arbeiten sorgfältig, sind zuverlässig und haben Freude an gepflegten Liegenschaften? Wir freuen uns, Sie kennenzulernen. Erzählen Sie uns kurz von Ihrer Erfahrung und dem Bereich, in dem Sie mitarbeiten möchten.",
     "cta": "Initiativ bewerben",
-    "email": "info.immoready@gmail.com",
+    "email": "info@immoready.ch",
     "subject": "Initiativbewerbung ImmoReady",
     "vacancies": [],
     "upload": false,

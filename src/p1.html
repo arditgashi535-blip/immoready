@@ -2357,4 +2357,11 @@ body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var
 .mt-static .mt-pin{position:relative;top:auto;height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
 @media (max-height:429px){.mt-pin{position:relative;top:auto;height:auto;min-height:0;display:block}.mt-stage{position:relative;inset:auto;aspect-ratio:16/7}.mt-ui{background:#1d1c1b}.mt-d{display:none}}
 @media (prefers-reduced-motion:reduce){.mt-hot,.mt-sc{transition:none}}
+/* «Im Alltag» mit vier Videos (22.12.2026): helle Schrift auf dunklem Grund, vier Spalten auf dem Desktop */
+.vclips .display{color:var(--ivory)}.vclips .display b{color:var(--lime)}
+.vclips-k{color:var(--lime);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.vclips-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.vclips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vclips-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:601px){.vclip-acts .btn{padding-inline:16px}}
 </style>

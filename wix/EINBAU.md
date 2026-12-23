@@ -82,10 +82,10 @@ Es gibt also noch keinen Empfänger für Offertanfragen; die Vorschau bleibt bis
 |---|---|---|
 | 1 | CMS-Sammlung **`Offertanfragen`** anlegen. Felder: `leistung`, `auftrag`, `ort`, `beschreibung`, `name`, `email`, `tel` (Text), `fotos` (Array/Objekt), `quelle`, `status` (Text). Berechtigungen: Lesen/Schreiben nur Admin (Einträge schreibt der Backend-Code mit `auth.elevate`). | Änderung an der Site → **Freigabe nötig** |
 | 2 | `wix/backend/http-functions.js` als **Backend → http-functions.js** einfügen (Endpunkte `/_functions/offerte`, `/_functions/offerteUpload`, CORS nur für immoready.ch). | Freigabe nötig |
-| 3 | Wix-Automation «Neuer Eintrag in Offertanfragen → E-Mail an info.immoready@gmail.com» einrichten. **Annahme (Eintrag gespeichert) und Benachrichtigung sind getrennte Prüfschritte.** | Freigabe nötig |
+| 3 | Wix-Automation «Neuer Eintrag in Offertanfragen → E-Mail an info@immoready.ch» einrichten. **Annahme (Eintrag gespeichert) und Benachrichtigung sind getrennte Prüfschritte.** | Freigabe nötig |
 | 4 | Site veröffentlichen (HTTP-Funktionen sind erst auf der veröffentlichten Site erreichbar). | **ausdrückliche Freigabe** |
 | 5 | In `rise.json → wix.formEndpoint` die Basisadresse eintragen (`https://www.immoready.ch/_functions`), `python3 build.py`. Danach verschwindet der Demo-Hinweis. | lokal |
-| 6 | Testversand mit einer eigenen Adresse (z. B. info.immoready@gmail.com), keine Kundendaten: Eintrag in der Sammlung sichtbar? E-Mail angekommen? Foto im Media Manager unter `/offerten`? | Freigabe für den Testversand |
+| 6 | Testversand mit einer eigenen Adresse (z. B. info@immoready.ch), keine Kundendaten: Eintrag in der Sammlung sichtbar? E-Mail angekommen? Foto im Media Manager unter `/offerten`? | Freigabe für den Testversand |
 
 Verhalten im Browser (getestet gegen einen simulierten Endpunkt, `tests/t21-fertigstellung.js`): Fotos werden einzeln über eine
 vom Server erzeugte Upload-Adresse hochgeladen (keine Schlüssel im Browser), danach wird die Anfrage gesendet. Erfolg erscheint
@@ -130,6 +130,6 @@ Der Stationsmodus («Weiter»/«Zurück», Stationspunkte, Tastatur) funktionier
 1. Hosting für Komponente und Bilder festlegen (Wix `public/` bzw. Medienverwaltung oder eigene HTTPS-Adresse).
 2. Pfade der Offert- und Kontaktseite in Wix bestätigen und im Velo-Code eintragen.
 3. Formular an Wix Forms anbinden und einen echten Testversand prüfen (Eintrag gespeichert, Benachrichtigung an
-   info.immoready@gmail.com); bis dahin bleibt es als Demo gekennzeichnet (keine Erfolgsmeldung ohne Versand).
+   info@immoready.ch); bis dahin bleibt es als Demo gekennzeichnet (keine Erfolgsmeldung ohne Versand).
 4. Impressum: Adresse, Rechtsform und UID eintragen (in `rise.json` noch `[UNSPECIFIED]`).
 5. Test auf echtem iPhone (Safari) und Android-Gerät (Chrome) – bisher nur Browser-Emulation.

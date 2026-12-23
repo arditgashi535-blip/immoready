@@ -66,7 +66,7 @@ const visible = () => document.body.innerText.replace(/­/g, '');
     const st = await z.evaluate(() => ({ review: document.body.classList.contains('review'), demo: !!document.querySelector('.demo-flag'), up: !!document.getElementById('fotos'),
       vis: document.body.innerText }));
     ok(!st.review && !st.demo, 'Release: öffentliche Ansicht, kein Demo-Hinweis im Formular');
-    ok(!st.up && /per E-Mail an info\.immoready@gmail\.com senden/.test(st.vis), 'Release: kein Foto-Upload (Wix Forms ohne Datei-Upload), Hinweis auf E-Mail');
+    ok(!st.up && /per E-Mail an info@immoready\.ch senden/.test(st.vis), 'Release: kein Foto-Upload (Wix Forms ohne Datei-Upload), Hinweis auf E-Mail');
     await z.goto('file://' + path.join(RD, 'site/index.html') + '#umsetzung'); await z.waitForTimeout(300);
     ok(await z.evaluate(() => !document.querySelector('[data-page="umsetzung"]')), 'Release: #umsetzung zeigt keine interne Mappe');
     ok(errs.length === 0, 'Release: keine JS-Fehler ' + errs.join('|'));

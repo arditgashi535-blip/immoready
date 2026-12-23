@@ -4,7 +4,7 @@ Aufruf:  python3 tools/rise.py            -> prüft rise.json (Schema + inhaltli
          python3 tools/rise.py --launch   -> zusätzlich: offene Punkte vor der Veröffentlichung (GmbH, Recht, Formular, Freigabe)
 Import:  from tools.rise import load, tour_config, tour_markup
 """
-import html, json, os, sys
+import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARR = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
@@ -227,13 +227,19 @@ def _photo_career_rules(d):
             e.append('Porträt nur als eigenes Foto (kein Stock- oder KI-Bild)')
     for v in d['assets'].get('videos', {}).get('slots', []):
         st = v['status']
-        if st not in ('fehlt', 'stock', 'eigen'):
-            e.append('Video %s: unbekannter Status %s (KI-Videos sind nicht vorgesehen)' % (v['id'], st))
+        if st not in ('fehlt', 'stock', 'eigen', 'ki-symbolvideo'):
+            e.append('Video %s: unbekannter Status %s' % (v['id'], st))
+        if st == 'ki-symbolvideo':                       # KI-Video (Higgsfield): Herkunft belegt, Hinweis steht im Impressum, kein Schildchen
+            miss = [k for k in ('file', 'source', 'sourceId') if UNSPEC(v.get(k, '[UNSPECIFIED]'))]
+            if miss:
+                e.append('KI-Video %s: Herkunft fehlt (%s)' % (v['id'], ', '.join(miss)))
+            if re.search(r'Symbol|\bKI\b', v.get('alt', '')):
+                e.append('KI-Video %s: Alt-Text ohne «Symbolvideo»/«KI» (Hinweis steht im Impressum)' % v['id'])
         if st == 'stock':
             miss = [k for k in ('file', 'source', 'sourceId', 'license', 'credit') if UNSPEC(v.get(k, '[UNSPECIFIED]'))]
             if miss:
                 e.append('Fremdvideo %s: Nachweis fehlt (%s)' % (v['id'], ', '.join(miss)))
-        if st in ('stock', 'eigen') and UNSPEC(v.get('file', '[UNSPECIFIED]')):
+        if st in ('stock', 'eigen', 'ki-symbolvideo') and UNSPEC(v.get('file', '[UNSPECIFIED]')):
             e.append('Video %s: Datei fehlt' % v['id'])
         if v.get('service') and v['service'] not in [x['key'] for x in d['services']]:
             e.append('Video %s: unbekannte Leistung %s' % (v['id'], v['service']))
@@ -367,7 +373,7 @@ def video_slots(d, exists=None):
     import os
     ex = exists or os.path.exists
     return [v for v in d['assets'].get('videos', {}).get('slots', [])
-            if v['status'] in ('stock', 'eigen') and not UNSPEC(v.get('file', '[UNSPECIFIED]')) and ex(v['file'])]
+            if v['status'] in ('stock', 'eigen', 'ki-symbolvideo') and not UNSPEC(v.get('file', '[UNSPECIFIED]')) and ex(v['file'])]
 
 
 def videos_markup(d):
@@ -387,13 +393,13 @@ def videos_markup(d):
                 '<code>rise.json → assets.videos</code> eintragen. Motive:</p><ul>%s</ul></div></div></section>') % rows
     cards = []
     for v in real:
-        tag = 'Symbolvideo' if v['status'] == 'stock' else 'Eigenes Video'
+        tag = {'stock': '<span class="ph-tag">Symbolvideo</span>', 'eigen': '<span class="ph-tag">Eigenes Video</span>'}.get(v['status'], '')   # KI-Video: kein Schildchen, Hinweis im Impressum
         cred = ('<span class="vclip-cred">%s · %s</span>' % (_e(v['credit']), _e(v['source']))) if v['status'] == 'stock' else ''
         poster = ' poster="{{VPOSTER:%s}}"' % v['id'] if not UNSPEC(v.get('poster', '[UNSPECIFIED]')) else ''
         cards.append(
             '<figure class="vclip reveal" data-vid="%s">'
             '<div class="vclip-media"><video muted loop playsinline preload="none"%s data-src="{{VSRC:%s}}" aria-label="%s"></video>'
-            '<span class="ph-tag">%s</span>'
+            '%s'
             '<button type="button" class="vclip-play" aria-pressed="false" aria-label="Video abspielen"><span aria-hidden="true"></span></button></div>'
             '<figcaption><p class="mono">Station %d · %s</p><h3>%s</h3>%s'
             '<div class="vclip-acts"><a class="btn sm ghost" href="#reise" data-jr-go="%d">Im Rundgang ansehen</a>'
@@ -401,7 +407,7 @@ def videos_markup(d):
                 _e(v['id']), poster, _e(v['id']), _e(v['alt']), tag, v['station'] + 1, _e(st[v['station']]['nav']), _e(v['title']), cred,
                 v['station'], _e(v['service']), _e(lab.get(v['service'], v['title']).split(' (')[0])))
     return ('<section class="sec dark vclips" id="einblicke" aria-labelledby="h-vclips"><div class="wrap">'
-            '<p class="num reveal"><span>Im Alltag</span>Kurze Einblicke zu den Stationen des Rundgangs</p>'
+            '<p class="mono reveal vclips-k">Im Alltag · Kurze Einblicke zu den Stationen des Rundgangs</p>'
             '<h2 class="display reveal" id="h-vclips">Was an den Stationen <b>anfällt.</b></h2>'
             '<p class="lead reveal">%s</p>'
             '<div class="vclips-grid">%s</div></div></section>') % (
@@ -723,6 +729,7 @@ def media_markup(d, img_src, vid_src, have=None):
             out.append(pic(br['file'], i, 'zoom', br.get('alt', ''), br.get('focus'), br.get('focusM'), True, False))
         out.append(pic(x['key'], i, x.get('fx', 'zoom'), x['alt'], x.get('focus'), x.get('focusM'), False, i == 0))
     out.append('<video class="mt-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>')
+    out.append('<video class="mt-video mt-video-r" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>')
     for i, x in enumerate(sc):
         for h in x.get('hotspots', []):
             st = '--x:%g%%;--y:%g%%;--xm:%g%%;--ym:%g%%' % (h['x'], h['y'], h.get('xm', h['x']), h.get('ym', h['y']))

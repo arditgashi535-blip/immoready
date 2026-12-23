@@ -11,7 +11,7 @@ Die Website zeigt dieselben 8 Schritte (Startseite «So läuft eine Zusammenarbe
 
 ## 1. Anfrage
 
-Kanäle: Website-Formular (Wix Forms «Offertanfragen»), Telefon 076 340 44 01, E-Mail info.immoready@gmail.com, Plattformen.
+Kanäle: Website-Formular (Wix Forms «Offertanfragen»), Telefon 078 630 93 33, E-Mail info@immoready.ch, Plattformen.
 
 Das Formular erfasst: Leistung · Einmalig/Regelmässig · Ort · **Projektkonfigurator** (Objektart, Grösse, Intervall bei regelmässig,
 Wunschtermin – alle optional) · Beschreibung · Name, E-Mail, Telefon. Die Konfigurator-Angaben stehen in der ersten Zeile der

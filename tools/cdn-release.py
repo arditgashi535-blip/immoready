@@ -79,12 +79,12 @@ LOADER = '''<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta 
 <link rel="icon" type="image/png" href="{{FAV}}">
 <style>body{margin:0;background:#FCF8F5;color:#3B3A39;font:16px/1.5 system-ui,sans-serif}.ld{padding:48px 16px;text-align:center}.ld a{color:#7E6343}</style>
 </head><body><p class="ld" id="ld">ImmoReady wird geladen …</p>
-<noscript><p class="ld">ImmoReady · Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug · <a href="tel:+41763404401">076 340 44 01</a> · <a href="mailto:info.immoready@gmail.com">info.immoready@gmail.com</a></p></noscript>
+<noscript><p class="ld">ImmoReady · Hauswartung, Sanitär und Unterhalt in Zürich, Aargau und Zug · <a href="tel:+41786309333">078 630 93 33</a> · <a href="mailto:info@immoready.ch">info@immoready.ch</a></p></noscript>
 <script>
 (function () {
   fetch('{{PAGE}}').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) { document.open(); document.write(t); document.close(); })
-    .catch(function () { document.getElementById('ld').innerHTML = 'Die Seite konnte nicht geladen werden. Kontakt: <a href="tel:+41763404401">076 340 44 01</a> · <a href="mailto:info.immoready@gmail.com">info.immoready@gmail.com</a>'; });
+    .catch(function () { document.getElementById('ld').innerHTML = 'Die Seite konnte nicht geladen werden. Kontakt: <a href="tel:+41786309333">078 630 93 33</a> · <a href="mailto:info@immoready.ch">info@immoready.ch</a>'; });
 })();
 </script></body></html>
 '''

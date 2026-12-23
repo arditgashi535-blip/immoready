@@ -18,16 +18,26 @@ const rules = rise => execFileSync('python3', ['-c', 'import json,sys;sys.path.i
   try {
     /* 1 Standardbuild: keine Datei → nichts Öffentliches */
     const html = fs.readFileSync(process.env.IR_3D || path.join(ROOT, 'dist/immoready-vorschau.html'), 'utf8');
-    ok(!/id="einblicke"/.test(html) && /vclips-open/.test(html), 'ohne Videodatei: kein öffentlicher Abschnitt, nur Prüfhinweis');
-    ok(R.assets.videos.slots.length === 4 && R.assets.videos.slots.every(v => v.status === 'fehlt'), '4 Videoflächen vorbereitet, alle «fehlt» (keine erfundenen Quellen)');
+    const sec = (html.match(/<section class="sec dark vclips"[\s\S]*?<\/section>/) || [''])[0];
+    ok(/id="einblicke"/.test(html) && !/vclips-open/.test(html) && (sec.match(/class="vclip reveal"/g) || []).length === 4 && !/ph-tag|Symbolvideo|\bKI\b/.test(sec), 'Abschnitt «Im Alltag» mit 4 Videos, ohne Schildchen, kein Prüfhinweis mehr');
+    ok(R.assets.videos.slots.length === 4 && R.assets.videos.slots.every(v => v.status === 'ki-symbolvideo' && /^Higgsfield/.test(v.source) && /^[0-9a-f-]{36}$/.test(v.sourceId) && fs.existsSync(path.join(ROOT, v.file)) && fs.statSync(path.join(ROOT, v.file)).size <= 4e6), '4 Videos mit Herkunft (Higgsfield, Auftrags-ID), Datei ≤ 4 MB');
+    ok(/KI-generiert/.test(html) && /Alle Bilder und Videos dieser Website sind Symbolbilder/.test(html), 'Hinweis auf KI-Bilder und -Videos steht im Impressum');
+    /* Für die Regel- und Stockprüfung: Ausgangslage ohne Videodateien */
+    const N = JSON.parse(JSON.stringify(R)); N.assets.videos.slots.forEach(v => Object.assign(v, { status: 'fehlt', file: '[UNSPECIFIED]', poster: '[UNSPECIFIED]', source: '[UNSPECIFIED]', sourceId: '[UNSPECIFIED]' }));
+    fs.writeFileSync(path.join(tmp, 'leer.json'), JSON.stringify(N));
+    execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_NO_MEDIA: '1', IR_RISE: path.join(tmp, 'leer.json'), IR_DIST: path.join(tmp, 'dist0') }, stdio: 'pipe' });
+    const h0 = fs.readFileSync(path.join(tmp, 'dist0/immoready-vorschau.html'), 'utf8');
+    ok(!/id="einblicke"/.test(h0) && /vclips-open/.test(h0), 'ohne Videodatei: kein öffentlicher Abschnitt, nur Prüfhinweis');
     /* 2 Regeln */
-    const bad = JSON.parse(JSON.stringify(R)); Object.assign(bad.assets.videos.slots[0], { status: 'stock', file: 'tests/fixtures/testclip.webm' });
+    const bad = JSON.parse(JSON.stringify(N)); Object.assign(bad.assets.videos.slots[0], { status: 'stock', file: 'tests/fixtures/testclip.webm' });
     fs.writeFileSync(path.join(tmp, 'bad.json'), JSON.stringify(bad));
     ok(/Fremdvideo garten: Nachweis fehlt/.test(rules(path.join(tmp, 'bad.json'))), 'Regel: Stockvideo ohne Nachweis abgelehnt');
     bad.assets.videos.slots[0].status = 'ki-video'; fs.writeFileSync(path.join(tmp, 'bad.json'), JSON.stringify(bad));
-    ok(/unbekannter Status/.test(rules(path.join(tmp, 'bad.json'))), 'Regel: KI-Video nicht zulässig');
+    ok(/unbekannter Status/.test(rules(path.join(tmp, 'bad.json'))), 'Regel: unbekannter Status abgelehnt');
     /* 3 Testbuild mit synthetischem Clip */
-    const good = JSON.parse(JSON.stringify(R));
+    bad.assets.videos.slots[0].status = 'ki-symbolvideo'; fs.writeFileSync(path.join(tmp, 'bad.json'), JSON.stringify(bad));
+    ok(/KI-Video garten: Herkunft fehlt/.test(rules(path.join(tmp, 'bad.json'))), 'Regel: KI-Video ohne Herkunft (Quelle, Auftrags-ID) abgelehnt');
+    const good = JSON.parse(JSON.stringify(N));
     Object.assign(good.assets.videos.slots[1], { status: 'stock', file: 'tests/fixtures/testclip.webm', source: 'Prüfdatei', sourceId: 'testsrc2', author: 'ffmpeg', license: 'Prüfmuster, nicht veröffentlichen', credit: 'Testmuster' });
     fs.writeFileSync(path.join(tmp, 'good.json'), JSON.stringify(good));
     execFileSync('python3', ['build.py'], { cwd: ROOT, env: { ...process.env, IR_NO_MEDIA: '1', IR_RISE: path.join(tmp, 'good.json'), IR_DIST: path.join(tmp, 'dist') }, stdio: 'pipe' });

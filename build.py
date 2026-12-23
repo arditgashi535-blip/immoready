@@ -112,7 +112,7 @@ if MEDIA:
     print('Medienrundgang aktiv: %d Szenen, %d Übergangsvideos' % (len(MEDIA['images']), len(MEDIA['videos'])))
     # Einzeldatei-Vorschau: Bilder eingebettet; Videos bis 1,5 MB eingebettet, grössere als Verweis auf die Produktionsform
     # daneben (dist/site/assets/tour-media/) – fehlt sie, bleibt es bei der Überblendung der Bilder
-    _v = {k: [[b64(f, _mime(f)) if os.path.getsize(f) <= 1500000 else 'site/assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}
+    _v = {k: [[b64(f, _mime(f)) if os.path.getsize(f) <= 300000 else 'site/assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}
     html = html.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: b64(MEDIA['images'][k][1 if hoch else 0], _mime(MEDIA['images'][k][1 if hoch else 0])),
                                               {k: v for k, v in _v.items() if v}, set(MEDIA['images'])))
 else:
@@ -215,6 +215,7 @@ RELEASE_TEXT = [
     ('Hosting der Website, Speicherung der Offertanfragen und Fotos, Terminbuchung.', 'Hosting der Website und Speicherung der Offertanfragen (Wix Forms). Wix prüft eingehende Anfragen automatisch auf Spam (auch mit automatisierter Textprüfung) und legt zu einer Anfrage einen Kontakt mit Ihrer E-Mail-Adresse an. Die Terminbuchung läuft über Wix Bookings auf unserer bisherigen Wix-Seite.'),
     (' <span class="missing">Alternative: Schrift selbst hosten – vor der Veröffentlichung entscheiden</span></li>', '</li>\n      <li><b>jsDelivr und GitHub</b> – Gestaltung, Programmcode und Bilder dieser Website werden über das Auslieferungsnetz jsDelivr aus unserem GitHub-Verzeichnis geladen; dabei wird Ihre IP-Adresse an diese Anbieter übermittelt (unter anderem in die USA). Es werden keine Cookies gesetzt.</li>'),
     (' <span class="missing">Garantien gemäss Wix-Vertrag ergänzen</span>', ''),
+    (' <span class="missing">Anbieter des Postfachs ergänzen</span>', ''),
     ('      <li><span class="missing">Weitere Dienste (z. B. eine Automatisierung) nur aufführen, falls sie tatsächlich eingesetzt werden</span></li>\n', ''),
     ('löschen wir <span class="missing">Frist festlegen, z. B. nach 12 Monaten</span>', 'löschen wir, sobald sie für die Bearbeitung nicht mehr benötigt werden'),
     (' Der Hosting-Anbieter kann technisch notwendige Cookies setzen. <span class="missing">Mit der Cookie-Konfiguration der Wix-Website abgleichen</span>',
@@ -222,8 +223,8 @@ RELEASE_TEXT = [
     (' <span class="missing">Mit der Cookie-Konfiguration der Wix-Website abgleichen</span>', ''),
     ("'datenschutz','umsetzung'];", "'datenschutz'];"),
     # Release ohne Foto-Upload (Wix-Gratisplan): Texte, die den Upload versprechen, anpassen
-    ('Ja. Im Anfrageformular können Sie bis zu fünf Fotos hochladen oder sie später per E-Mail nachreichen.', 'Ja, gerne – senden Sie Fotos nach Ihrer Anfrage per E-Mail an info.immoready@gmail.com. Sie helfen uns bei der Einschätzung.'),
-    ('Ja. Im Formular können Sie bis zu fünf Fotos hochladen. Ein Foto', 'Ja, gerne per E-Mail an info.immoready@gmail.com nach Ihrer Anfrage. Ein Foto'),
+    ('Ja. Im Anfrageformular können Sie bis zu fünf Fotos hochladen oder sie später per E-Mail nachreichen.', 'Ja, gerne – senden Sie Fotos nach Ihrer Anfrage per E-Mail an info@immoready.ch. Sie helfen uns bei der Einschätzung.'),
+    ('Ja. Im Formular können Sie bis zu fünf Fotos hochladen. Ein Foto', 'Ja, gerne per E-Mail an info@immoready.ch nach Ihrer Anfrage. Ein Foto'),
     ('Mit Foto-Upload, rund zwei Minuten', 'Kurzes Formular, rund zwei Minuten'),
 ]
 

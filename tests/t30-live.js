@@ -22,7 +22,7 @@ const report = { axe: {}, links: {} };
     const c = await b.newContext({ javaScriptEnabled: false }); const p = await c.newPage();
     await p.goto(BASE, { waitUntil: 'load' });
     const t = await p.evaluate(() => ({ h1: (document.querySelector('h1') || {}).textContent || '', body: document.body.innerText }));
-    ok(/Liegenschaft/.test(t.h1) && /076 340 44 01/.test(t.body), 'ohne JavaScript: H1 und Telefonnummer im HTML (' + (t.h1 || 'keine H1').trim().slice(0, 40) + ')');
+    ok(/Liegenschaft/.test(t.h1) && /078 630 93 33/.test(t.body), 'ohne JavaScript: H1 und Telefonnummer im HTML (' + (t.h1 || 'keine H1').trim().slice(0, 40) + ')');
     await c.close();
   }
   for (const [w, h] of WIDTHS) {
@@ -80,7 +80,7 @@ const report = { axe: {}, links: {} };
       const deadHash = links.filter(l => l.startsWith('#') && l.length > 1 && !ids.includes(l.slice(1)));
       ok(deadHash.length === 0, 'interne Links: alle ' + links.filter(l => l.startsWith('#')).length + ' Sprungziele vorhanden' + (deadHash.length ? ' – fehlen: ' + deadHash.join(', ') : ''));
       const tel = links.filter(l => l.startsWith('tel:')), mail = links.filter(l => l.startsWith('mailto:'));
-      ok(tel.every(l => l === 'tel:+41763404401') && mail.every(l => /^mailto:info\.immoready@gmail\.com(\?|$)/.test(l)), 'Telefon- und E-Mail-Links einheitlich (' + tel.length + '/' + mail.length + ')');
+      ok(tel.every(l => l === 'tel:+41786309333') && mail.every(l => /^mailto:info@immoready\.ch(\?|$)/.test(l)), 'Telefon- und E-Mail-Links einheitlich (' + tel.length + '/' + mail.length + ')');
       const ext = links.filter(l => /^https?:/.test(l));
       const dead = [];
       const lp = await b.newPage();

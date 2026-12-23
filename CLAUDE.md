@@ -31,7 +31,7 @@ Inhaber ausdrücklich freigibt.
 - **Familienbetrieb, Qualifikation:** ImmoReady ist ein Familienbetrieb (`firm.businessType`). Bestätigte Qualifikation: nur
   Fachmann Betriebsunterhalt EFZ (WSF wurde auf Wunsch des Inhabers entfernt und darf nicht wieder erscheinen; Schema und Regeln sperren es).
   Funktion von Ardit Gashi in der GmbH erst nach Bestätigung nennen; bis dahin «Ihr Ansprechpartner».
-- **Kontakt:** 076 340 44 01 · info.immoready@gmail.com · Zürich und Aargau.
+- **Kontakt:** 078 630 93 33 · info@immoready.ch · Zürich und Aargau.
 - **Bilder:** Bildflächen nur über `rise.json → assets.photos` (ID, Motiv, Status ki-symbolbild|eigen|stock|fehlt, Quelle, Lizenz,
   Bildnachweis); Datei `assets/photos/<id>.jpg` ersetzt das Übergangsbild beim Build (`build.py → photos()`), Impressum-Bildnachweis
   wird erzeugt (`photo_credits`). Fotoliste: `docs/FOTOLISTE.md`. Kein Stock- oder KI-Porträt.
@@ -165,7 +165,13 @@ auf dem Handy wie den Hochformat-Zuschnitt. Weiche Nachführung der Position (`u
 verweist für Videos auf `site/assets/tour-media/`. **Flüssige Fahrt (22.12.2026):** vorwärts spielt das Video selbst (`play()`,
 `playbackRate` hält es an der Scrollposition), rückwärts/im Stand wird `currentTime` gesetzt; Tempogrenze im Clip `limit(d)` (2,5-fach, ab Rückstand
 0,5 Bühnenhöhen ohne Grenze); Gleitfahrt 2500 ms je Bühnenhöhe; `state().lag` = Rückstand des Bilds – Tests warten darauf (`settle` in t38).
-Messung der Bildfolge: `requestVideoFrameCallback` (vorher rund 111, jetzt rund 300 von 363 Videobildern bei «Gebäude betreten»). Dazu zwei Schleifenvideos der Leistungen
+Messung der Bildfolge: `requestVideoFrameCallback` (vorher rund 111, jetzt rund 300 von 363 Videobildern bei «Gebäude betreten»). **Natives Abspielen in beide Richtungen (22.12.2026, nach Rückmeldung «ruckelt noch»):** Clips bewegungskompensiert auf 60 Bilder/s
+(`ffmpeg minterpolate`, `-g 60`, faststart), je Übergang zusätzlich die **rückwärts kodierte Datei** `<nach>-<von>.mp4` (14 Dateien). Zwei Videoelemente
+(`.mt-video` vorwärts, `.mt-video-r` rückwärts; `E[]`, `manage`, `assign`): das Video läuft als normale Wiedergabe in festen Tempostufen 0,5/1/2/4
+und gibt den Takt (X folgt `currentTime`), gespult wird nur im Stand; ab etwa 4,6 s Rückstand im Clip übernimmt der Bildübergang ohne Video (`fast`).
+`state()` meldet `playing`, `rate`, `fast`, `rev`. Messung: 445–528 Videobilder je Gleitfahrt über drei Stationen, Abstand im Median 17 ms.
+**Videos «Im Alltag»** `assets/videos/garten|treppenhaus|wohnung|sanitaer.mp4` (+ `.jpg`): Higgsfield, Status `ki-symbolvideo` in `rise.json → assets.videos`
+(ohne Schildchen, Hinweis im Impressum; nur Hände, keine Gesichter). Kosten bisher 455 Credits. Dazu zwei Schleifenvideos der Leistungen
 `assets/media/sanitaer|technik.mp4` (+ Standbilder `.jpg`, `build.py → live_videos`; t36 prüft `.live-dripv`). Kosten: 315 Credits. Bericht: `docs/HIGGSFIELD-PRODUKTION.md` (Nachtrag 2).
 
 **Auftrag 29.11.2026 (Realismus, Kennzeichnung, Team):** Auf den Bildern steht seit Entscheid des Inhabers nur noch **«Symbolbild»** bzw.
@@ -462,7 +468,7 @@ node tests/bench-frames.js <html> …  # Bildzeiten (Testumgebung)
 
 ## Offene Punkte
 
-- Formular an Wix Forms anbinden (Benachrichtigung an info.immoready@gmail.com; Bestätigung erst nach dem
+- Formular an Wix Forms anbinden (Benachrichtigung an info@immoready.ch; Bestätigung erst nach dem
   Speichern).
 - GmbH-Angaben nach der Eintragung (Firmenname, Sitz, Adresse, UID, Handelsregister, Vertretung, MWST, Funktion von Ardit Gashi) –
   `rise.json → firm.company`, offene Punkte: `npm run launch:check`.

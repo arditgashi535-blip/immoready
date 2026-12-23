@@ -218,3 +218,15 @@ Budget bis 800 Credits.
 - **Gesamtkosten dieses Auftrags: 315 Credits** (7 × 35 + 2 × 35) von bewilligten 800.
 - Prüfung: t35, t36, t37, t38 und `node tools/site-audit.js dist/site` (80 Ansichten, 0 Befunde). Nicht geprüft: echte Geräte (iPhone Safari,
   Android), Ladezeit im Mobilnetz.
+
+## Nachtrag 3 (22.12.2026): Videos «Im Alltag», Fahrt mit 60 Bildern pro Sekunde
+
+- **Vier Videos** für den Abschnitt «Im Alltag» (`assets/videos/`, je 5 s, 720p, `seedance_2_6`, je 35 Credits = 140 Credits):
+  `garten` (Auftrag 01ba7318-a140-474a-be0e-44393c13c249, Heckenschnitt, nur Hände), `treppenhaus` (c5c8f108-1b0b-4a7d-89e2-400d8c9e9a61),
+  `wohnung` (ee0caa01-4945-4cd4-89c8-413c836fa3af; zeigt die möblierte Wohnung der Szene, deshalb Titel «Gepflegte Wohnung»),
+  `sanitaer` (a098586e-522f-446c-a842-19ad73bcb53c, Hände mit Rollgabelschlüssel an der Armatur). Keine Gesichter, keine Schildchen;
+  Hinweis im Impressum. Status in `rise.json`: `ki-symbolvideo`.
+- **Übergangsvideos:** ohne neue Generierung auf 60 Bilder/s umgerechnet (bewegungskompensierte Zwischenbilder mit ffmpeg) und zusätzlich
+  rückwärts kodiert; die Seite spielt sie in beide Richtungen als normale Wiedergabe ab.
+- **Kosten gesamt:** 455 Credits (245 Übergänge, 70 Schleifen, 140 «Im Alltag»).
+- Nicht geprüft: echte Geräte (iPhone, Android), Nutzungsbedingungen von Higgsfield.

@@ -18,7 +18,7 @@ auf der Wix-Headless-Seite `f486f5d5-a0d6-45e5-80a7-44befc45746e`.
 |---|---|
 | Spam-Schutz | `ADVANCED` (Sperrlisten, Häufung gleicher E-Mail, KI-Textprüfung). Echte Adressen kommen durch; Tests aus Rechenzentren oder mit Beispieladressen landen im Spam. |
 | Kontakt anlegen | ja: Die E-Mail-Adresse jeder Anfrage wird als Wix-Kontakt gespeichert. |
-| E-Mail-Benachrichtigung an ImmoReady | **nicht im Formular hinterlegt** – im Dashboard einschalten: Wix-Dashboard der neuen Seite → Formulare → Formular «Offertanfragen» → Einstellungen/Benachrichtigungen (bzw. Automatisierungen) → Empfänger info.immoready@gmail.com. Kostenlos im Wix-Forms-Grundumfang; falls Wix dafür einen Plan verlangt: nicht buchen, melden. |
+| E-Mail-Benachrichtigung an ImmoReady | **nicht im Formular hinterlegt** – im Dashboard einschalten: Wix-Dashboard der neuen Seite → Formulare → Formular «Offertanfragen» → Einstellungen/Benachrichtigungen (bzw. Automatisierungen) → Empfänger info@immoready.ch. Kostenlos im Wix-Forms-Grundumfang; falls Wix dafür einen Plan verlangt: nicht buchen, melden. |
 | Fotos | keine Upload-Funktion (Wix verlangt dafür einen bezahlten Plan). Hinweis im Formular: Fotos per E-Mail senden. |
 
 Dashboard: https://manage.wix.com/dashboard/f486f5d5-a0d6-45e5-80a7-44befc45746e
@@ -38,7 +38,7 @@ Prüfpunkte:
 | 1 | Bestätigung «Vielen Dank für Ihre Anfrage» mit «Anfrage gespeichert · Referenz …» | auf der Seite; Referenz notieren |
 | 2 | Anfrage gespeichert, gleiche Referenz | Dashboard → Formulare → «Offertanfragen» → Einsendungen |
 | 3 | korrekt klassifiziert: unter Einsendungen, **nicht** im Spam-Ordner; alle Felder richtig zugeordnet | dieselbe Ansicht, Spam-Ordner kontrollieren |
-| 4 | interne Benachrichtigung angekommen | Postfach info.immoready@gmail.com (auch Spam-Ordner von Gmail) |
+| 4 | interne Benachrichtigung angekommen | Postfach info@immoready.ch (auch Spam-Ordner von Gmail) |
 | 5 | genau **eine** Einsendung, kein Duplikat | Anzahl Einsendungen = 1 |
 
 Danach die Testanfrage im Dashboard löschen (und den Testkontakt unter Kontakte, falls er stört).

@@ -33,9 +33,9 @@
   });
   /* Übergangsvideos je Stationspaar: Bereich auf der Zeitachse vom Ende des Halts A bis zum Beginn des Halts B */
   var clips = [];
-  Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], a: a, b: b, x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
+  Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], rsrc: VIDS[ab[1] + '>' + ab[0]] || null, a: a, b: b, x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
 
-  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clip = null, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false, snap = true, lastT = 0, gl = 0, glT = 0, DT = 0, vT = -1, vS = 0, vC = null, noPlay = 0, idleT = 0;
+  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false, snap = true, lastT = 0, gl = 0, glT = 0, idleT = 0, act = null, vis = null, fast = false, rate = 1, stillT = 0, noPlay = 0;
   function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
   function ensure(i) {             /* Bilder in der Nähe laden (vorheriges, aktuelles, zwei nächste) */
@@ -79,7 +79,7 @@
   }
   /* ---- ein Bild aus dem Fortschritt x ---- */
   function render(x) {
-    X = x; var cl = showClip(x); if (cl) { renderClip(cl, x); return; }
+    X = x; if (vis && vis.c && vis.el) { renderClip(vis.c, vis.el, x); return; } hideVids();
     var i = 0; while (i < F.length - 1 && x >= F[i].t1) i++;
     var a = F[i]; ensure(i);
     if (i === F.length - 1 || x <= a.h1) {                                   /* Halt: leichtes Näherkommen, sonst ruhig */
@@ -106,50 +106,56 @@
      Stelle ohne Nachladen). Jeder Clip beginnt auf dem Bild der Station A und endet auf dem Bild der Station B; darunter liegt
      immer das passende Standbild, an den Rändern wird kurz überblendet. */
   var canV = function (m) { try { return !!document.createElement('video').canPlayType(m); } catch (e) { return false; } };
-  function fetchClip(c) {
-    if (c.req) return c.req; var s = null; for (var k = 0; k < c.src.length; k++) if (canV(c.src[k][1])) { s = c.src[k]; break; }
-    if (SAVE || !window.fetch || !window.URL || !s || /^data:|^blob:/.test(s[0])) { c.direct = 1; return (c.req = Promise.resolve()); }   /* eingebettete Clips: direkt */
-    return (c.req = fetch(s[0]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { c.blob = [[URL.createObjectURL(b), s[1]]]; schedule(); }, function () { c.direct = 1; schedule(); }));   /* kein Abruf möglich (z. B. Datei lokal geöffnet): Adresse direkt */
+  function fetchOne(src, done) {
+    var s = null; if (src) for (var k = 0; k < src.length; k++) if (canV(src[k][1])) { s = src[k]; break; }
+    if (!s) { done(null, 0); return Promise.resolve(); }
+    if (SAVE || !window.fetch || !window.URL || /^data:|^blob:/.test(s[0])) { done(null, 1); return Promise.resolve(); }   /* eingebettete Clips: direkt */
+    return fetch(s[0]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { done([[URL.createObjectURL(b), s[1]]], 0); schedule(); }, function () { done(null, 1); schedule(); });   /* kein Abruf möglich (z. B. Datei lokal geöffnet): Adresse direkt */
   }
-  function prefetch() { var k = 0; (function next() { if (k >= clips.length || mode !== 'scroll') return; fetchClip(clips[k++]).then(next, next); })(); }
-  function showClip(x) {
-    if (!video) return null; var c = null;
-    if (mode === 'scroll' && !SAVE) for (var k = 0; k < clips.length; k++) if (x > clips[k].x0 - 0.7 && x < clips[k].x1 + 0.2 && !clipFail[clips[k].k]) { c = clips[k]; break; }
-    if (c && !c.blob && !c.direct) { fetchClip(c); c = null; }   /* erst zeigen, wenn der Clip vollständig geladen ist */
-    if (c !== clip) {
-      video.style.opacity = 0; video.onerror = video.onloadeddata = null; try { video.pause(); } catch (e) { }
-      while (video.firstChild) video.removeChild(video.firstChild); video.removeAttribute('src'); clip = c;
-      if (c) { c.ready = false; var srcs = c.blob || c.src, left = srcs.length;
-        srcs.forEach(function (s) { var el = document.createElement('source'); el.src = s[0]; el.type = s[1]; el.onerror = function () { if (--left <= 0) clipFail[c.k] = 1; }; video.appendChild(el); });
-        video.onloadeddata = function () { c.ready = true; schedule(); }; video.onerror = function () { clipFail[c.k] = 1; }; video.preload = 'auto'; try { video.load(); } catch (e) { clipFail[c.k] = 1; } }
-      else { try { video.load(); } catch (e) { } }
-    }
-    var inside = !!(c && c.ready && x > c.x0 && x < c.x1 && video.duration > 0);
-    if (!inside) { video.style.opacity = 0; root.classList.remove('mt-clip'); return null; }
-    return c;
+  function fetchClip(c) { return c.req || (c.req = fetchOne(c.src, function (b, d) { c.blob = b; c.direct = d; })); }
+  function fetchRev(c) { return c.rreq || (c.rreq = fetchOne(c.rsrc, function (b, d) { c.rblob = b; c.rdirect = d; })); }
+  function prefetch() { var k = 0, n = clips.length; (function next() { if (k >= 2 * n || mode !== 'scroll') return; var c = clips[k % n], p = k < n ? fetchClip(c) : fetchRev(c); k++; p.then(next, next); })(); }   /* erst alle vorwärts, dann rückwärts */
+  /* Zwei Videoelemente: E[0] hält den Clip, der vorwärts als nächster kommt (oder in dem die Fahrt steht), E[1] die rückwärts
+     laufende Fassung des Clips dahinter. Beide stehen bereit, bevor sie gebraucht werden. */
+  var E = [{ el: video, rev: false, c: null, ready: false, u: null }, { el: root.querySelector('.mt-video-r'), rev: true, c: null, ready: false, u: null }];
+  function srcOf(c, rev) { if (!c || clipFail[c.k]) return null; return rev ? (c.rblob || (c.rdirect ? c.rsrc : null)) : (c.blob || (c.direct ? c.src : null)); }
+  function assign(e, c) {
+    if (!e.el) return; var srcs = srcOf(c, e.rev); if (!srcs) { if (c) (e.rev ? fetchRev : fetchClip)(c); c = null; }
+    if (e.c === c && e.u === srcs) return;
+    if (act === e) act = null; if (vis === e) vis = null;
+    var v = e.el; v.style.opacity = 0; v.onerror = v.onloadeddata = null; try { v.pause(); } catch (x) { }
+    while (v.firstChild) v.removeChild(v.firstChild); v.removeAttribute('src'); e.c = c; e.u = srcs; e.ready = false;
+    if (c) { var left = srcs.length;
+      srcs.forEach(function (s) { var el = document.createElement('source'); el.src = s[0]; el.type = s[1]; el.onerror = function () { if (--left <= 0 && !e.rev) clipFail[c.k] = 1; }; v.appendChild(el); });
+      v.onloadeddata = function () { e.ready = true; schedule(); }; v.onerror = function () { if (!e.rev) clipFail[c.k] = 1; }; v.preload = 'auto'; try { v.load(); } catch (x) { if (!e.rev) clipFail[c.k] = 1; } }
+    else { try { v.load(); } catch (x) { } }
   }
+  function manage(x) {
+    var a = null, b = null, k;
+    if (mode === 'scroll' && !SAVE) { for (k = 0; k < clips.length; k++) if (x < clips[k].x1 - 1e-6 && x > clips[k].x0 - 0.9) { a = clips[k]; break; }
+      for (k = clips.length - 1; k >= 0; k--) if (x > clips[k].x0 + 1e-6 && x < clips[k].x1 + 0.9) { b = clips[k]; break; } }
+    assign(E[0], a); assign(E[1], b);
+  }
+  function usable(e, c) { return !!(e && e.el && c && e.c === c && e.ready && e.el.duration > 0); }
+  function clipAt(x, d) { for (var k = 0; k < clips.length; k++) { var c = clips[k]; if ((x > c.x0 + 1e-6 && x < c.x1 - 1e-6) || (d > 0 && x >= c.x0 - 1e-6 && x < c.x1 - 1e-6) || (d < 0 && x <= c.x1 + 1e-6 && x > c.x0 + 1e-6)) return c; } return null; }
+  function want(e, c, x) { var u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), d = e.el.duration - 0.02; return clamp((e.rev ? 1 - u : u) * d, 0, d); }
+  function xOf(e, c) { var u = clamp(e.el.currentTime / (e.el.duration - 0.02), 0, 1); return c.x0 + (e.rev ? 1 - u : u) * (c.x1 - c.x0); }
+  function stopVid() { E.forEach(function (e) { if (e.el && !e.el.paused) { try { e.el.pause(); } catch (x) { } } }); }
+  function hideVids() { E.forEach(function (e) { if (e.el && e.el.style.opacity !== '0') e.el.style.opacity = 0; }); root.classList.remove('mt-clip'); }
   /* Lage des Videos auf schmalen Bildschirmen: die Hochformatbilder sind ein Ausschnitt (10:9) des Querformats – das Video
      (16:9, object-fit: cover) zeigt denselben Ausschnitt, damit an den Rändern des Clips nichts springt */
   function vpos(f) { if (!MOB.matches) return 50; var hx = parseFloat(f.el.getAttribute('data-hx')); if (isNaN(hx)) hx = 0.5;
     var st = pin.getBoundingClientRect(), w = Math.min(1, (st.width / Math.max(1, st.height)) / (16 / 9)), cx = hx * 0.375 + 0.3125; return w >= 0.999 ? 50 : clamp((cx - w / 2) / (1 - w), 0, 1) * 100; }
-  function renderClip(c, x) {
+  function renderClip(c, v, x) {
     var u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), ia = first[c.a], ib = first[c.b], A = F[ia], B = F[ib]; ensure(ia); ensure(ib);
-    var dur = video.duration, t = u * (dur - 0.04), ct = video.currentTime, er = t - ct;
-    /* vorwärts läuft das Video selbst (jedes Bild, gleichmässig) und wird über die Abspielgeschwindigkeit an der Position gehalten;
-       rückwärts, im Stand und nach Sprüngen wird die Stelle direkt gesetzt */
-    var v = (vC === c && vT >= 0 && DT > 0) ? (t - vT) / (DT / 1000) : 0; vS = vC === c ? vS * 0.6 + v * 0.4 : 0; vT = t; vC = c;
-    if (!noPlay && DT > 0 && vS > 0.15 && er > -0.1 && er < 1.4 && ct < dur - 0.08) {
-      var r = clamp(vS + er * 5, 0.25, 8);
-      if (video.paused) { try { video.playbackRate = r; var pr = video.play(); if (pr && pr.catch) pr.catch(function (e) { if (e && e.name === 'NotAllowedError') noPlay = 1; }); } catch (e) { noPlay = 1; } }
-      else if (Math.abs(video.playbackRate - r) > 0.06 * r) { try { video.playbackRate = r; } catch (e) { } }
-    } else { if (!video.paused) { try { video.pause(); } catch (e) { } } if (!video.seeking && Math.abs(er) > 0.012) { try { video.currentTime = t; } catch (e) { } } }
     /* darunter: bis zur Mitte das Bild der Station A (Stand am Ende ihres Halts), danach das Bild der Station B */
     var rb = ok(B), sb = u >= 0.5 && rb;   /* Beschriftung wechselt erst, wenn auch das Standbild der Station B bereit ist */
     if (!sb) { if (ok(A)) { held = ia; pair(ia, -1); put(A, 1, 'scale(1.04)'); } else alone(fallback(ia)); }
     else { held = ib; pair(ib, -1); put(B, 1, 'scale(1)'); }
-    var pa = vpos(A), pb = vpos(B); video.style.objectPosition = (pa + (pb - pa) * u).toFixed(2) + '% 50%';
-    video.style.transformOrigin = origin(A); video.style.transform = 'scale(' + (1 + 0.04 * (1 - sm(u, 0, 0.3))).toFixed(4) + ')';
-    video.style.opacity = clamp(Math.min(u / 0.045, (1 - u) / 0.045), 0, 1).toFixed(3);
+    var pa = vpos(A), pb = vpos(B); v.style.objectPosition = (pa + (pb - pa) * u).toFixed(2) + '% 50%';
+    v.style.transformOrigin = origin(A); v.style.transform = 'scale(' + (1 + 0.04 * (1 - sm(u, 0, 0.3))).toFixed(4) + ')';
+    v.style.opacity = clamp(Math.min(u / 0.045, (1 - u) / 0.045), 0, 1).toFixed(3);
+    E.forEach(function (e) { if (e.el && e.el !== v && e.el.style.opacity !== '0') e.el.style.opacity = 0; });
     root.classList.add('mt-clip'); root.classList.toggle('mt-moving', u > 0.06 && u < 0.94); station(sb ? c.b : c.a);
     if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
   }
@@ -175,18 +181,46 @@
   }
   function progress() { var r = root.getBoundingClientRect(); return clamp((pinTop() - r.top) / U, 0, L); }
   function update() { raf = 0; if (!root.offsetParent) return; if (mode !== 'scroll') { lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }   /* ruhige Darstellung: nachgeladenes Bild einsetzen */
-    /* weiche Nachführung: das Bild folgt der Scrollposition ohne Stufen (Mausrad), die Seite selbst scrollt unverändert */
-    var t = progress(), now = (window.performance && performance.now) ? performance.now() : Date.now(), dt = Math.min(120, Math.max(8, now - lastT)), d = t - X; lastT = now;
-    if (snap || Math.abs(d) > 1.8) { snap = false; DT = 0; vT = -1; render(t); }
-    else if (Math.abs(d) < 0.002) { DT = dt; render(t); if ((clip && video && !video.paused) || now < idleT) schedule(); }   /* kurz weiterprüfen: der Kopf ändert seine Höhe ohne Scroll-Ereignis */
-    else { var st = d * (1 - Math.exp(-dt / 70)), lim = limit(d) * dt; if (Math.abs(st) > lim) st = d < 0 ? -lim : lim; DT = dt; idleT = now + 600; render(X + st); schedule(); }
+    /* Das Bild folgt der Scrollposition; die Seite selbst scrollt unverändert. Zwischen zwei Stationen läuft das Übergangsvideo
+       als ganz normale Wiedergabe (vorwärts die eine Datei, rückwärts die gespiegelte) in festen Tempostufen – nichts wird Bild
+       für Bild gespult. Erst bei sehr schnellem Scrollen übernimmt der Bildübergang ohne Video. */
+    var T = progress(), now = (window.performance && performance.now) ? performance.now() : Date.now(), dt = Math.min(120, Math.max(8, now - lastT)), d = T - X; lastT = now;
+    manage(X);
+    if (snap || Math.abs(d) > 1.8) { snap = false; act = vis = null; fast = false; stopVid(); render(T); manage(T); lastY = window.pageYOffset || document.documentElement.scrollTop; return; }
+    var c = clipAt(X, d), dir = d > 0 ? 1 : -1, e = c ? E[dir > 0 ? 0 : 1] : null;
+    if (c && X > c.x0 + 1e-6 && X < c.x1 - 1e-6 && Math.abs(d) < 0.006) {            /* steht im Clip: Bild anhalten, danach genau auf die Stelle setzen */
+      fast = false; stopVid(); if (!stillT) stillT = now;
+      var h = act && usable(act, c) ? act : (usable(E[0], c) ? E[0] : null);
+      if (h) { var w = want(h, c, T), off = Math.abs(h.el.currentTime - w);
+        if (off > 0.004 && now - stillT > 200 && !h.el.seeking) { try { h.el.currentTime = w; } catch (x) { } }
+        if (vis === h || (off <= 0.03 && !h.el.seeking)) { act = vis = h; }
+        if (off <= 0.004 && !h.el.seeking && vis === h) { render(T); var o = E[h.rev ? 0 : 1]; if (usable(o, c) && !o.el.seeking && Math.abs(o.el.currentTime - want(o, c, T)) > 0.03) { try { o.el.currentTime = want(o, c, T); } catch (x) { } } }
+        else { render(X); schedule(); } }
+      else { vis = null; render(T); }
+      lastY = window.pageYOffset || document.documentElement.scrollTop; return; }
+    stillT = 0;
+    if (c && usable(e, c) && !fast && !noPlay) {
+      var dur = e.el.duration, lagS = Math.abs(d) / (c.x1 - c.x0) * dur;
+      if (lagS > 4.6) fast = true;
+      else {
+        if (act !== e) {                                                                /* Einstieg oder Richtungswechsel: erst an die Stelle, dann umschalten */
+          if (Math.abs(e.el.currentTime - want(e, c, X)) > 0.03 || e.el.seeking) { if (!e.el.seeking) { try { e.el.currentTime = want(e, c, X); } catch (x) { } } stopVid(); render(X); schedule(); return; }
+          stopVid(); act = e; }
+        var r = lagS > (rate >= 4 ? 1.6 : 2.3) ? 4 : lagS > (rate >= 2 ? 0.45 : 0.85) ? 2 : lagS > (rate >= 1 ? 0.1 : 0.2) ? 1 : 0.5;
+        if (r !== rate || e.el.playbackRate !== r) { rate = r; try { e.el.playbackRate = r; } catch (x) { } }
+        if (e.el.paused && !e.el.ended) { try { var pr = e.el.play(); if (pr && pr.catch) pr.catch(function (er) { if (er && er.name === 'NotAllowedError') noPlay = 1; }); } catch (x) { noPlay = 1; } }
+        var nx = e.el.ended ? (dir > 0 ? c.x1 : c.x0) : xOf(e, c); nx = dir > 0 ? Math.max(X, nx) : Math.min(X, nx);
+        if (dir * (T - nx) <= 0) { try { e.el.pause(); } catch (x) { } }
+        vis = e; idleT = now + 600; render(nx); schedule(); lastY = window.pageYOffset || document.documentElement.scrollTop; return; }
+    }
+    if (fast && !c) fast = false;
+    if (act || vis) { act = vis = null; stopVid(); }
+    if (Math.abs(d) < 0.002) { render(T); if (now < idleT) schedule(); }   /* kurz weiterprüfen: der Kopf ändert seine Höhe ohne Scroll-Ereignis */
+    else { var st = d * (1 - Math.exp(-dt / 70)), nxt = X + st;
+      if (!fast && !noPlay && Math.abs(d) < 0.9) for (var k = 0; k < clips.length; k++) { var q = clips[k], bd = dir > 0 ? q.x0 : q.x1;   /* an der Grenze eines bereiten Clips anhalten: er beginnt mit seinem ersten Bild */
+        if (usable(E[dir > 0 ? 0 : 1], q) && dir * (bd - X) >= 0 && dir * (nxt - bd) > 0) { nxt = bd; break; } }
+      idleT = now + 600; render(nxt); schedule(); }
     lastY = window.pageYOffset || document.documentElement.scrollTop; }
-  /* Tempogrenze im Übergangsvideo: das Bild folgt der Scrollposition höchstens mit 2,5-facher Abspielgeschwindigkeit (bei
-     Rückstand schneller, bei schnellem Scrollen ohne Grenze) – ein Mausrad-Schritt oder eine Gleitfahrt ergibt eine gleichmässige Fahrt statt eines Sprungs. Die Seite
-     scrollt unverändert; nur das Bild holt auf. */
-  function limit(d) { var c = clip; if (!c || !c.ready || !video || !(video.duration > 0) || X < c.x0 - 0.01 || X > c.x1 + 0.01) return Infinity;
-    var ad = Math.abs(d); if (ad > 0.5) return Infinity;   /* schnelles Scrollen: das Bild folgt direkt, nichts hängt nach */
-    return (c.x1 - c.x0) / (video.duration * 1000) * clamp(2.5 + (ad - 0.15) * 40, 2.5, 24); }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
   function target(i) { var f = F[first[i]], r = root.getBoundingClientRect(); return Math.round(r.top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + (i === 0 ? 0 : (f.h0 + (f.h1 - f.h0) * 0.45) * U)); }
   function go(i, opt) {
@@ -232,6 +266,6 @@
   if (clips.length) { var pf = function () { setTimeout(prefetch, 500); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }
   root.__mt = true;
   window.__MT = { go: go, glide: glide, skip: function () { }, layout: layout, target: target,
-    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: root.classList.contains('mt-clip'), playing: false, fx: null, videos: Object.keys(VIDS), frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
+    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: root.classList.contains('mt-clip'), playing: !!(act && act.el && !act.el.paused), rate: rate, fast: fast, rev: !!(vis && vis.rev), fx: null, videos: Object.keys(VIDS), frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
   window.__jrGo = function (i) { go(i); };
 })();

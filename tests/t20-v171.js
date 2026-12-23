@@ -142,7 +142,7 @@ function pageFacts() {
       const r = await p.evaluate(h => { const m = /\broute-(\S+)/.exec(document.body.className); return { page: m && m[1], el: !!document.getElementById(h.slice(1)) }; }, h);
       if (r.page === 'start' && h !== '#start' && !r.el) dead.push(h); }
     ok(hashes.length >= 15 && dead.length === 0, `Alle ${hashes.length} Seitenanker führen über den Router zu einer Seite oder einem Element${dead.length ? ' – tot: ' + dead.join(', ') : ''}`);
-    ok(L.tel.length === 1 && L.tel[0] === 'tel:+41763404401' && L.mail.every(m => m === 'mailto:info.immoready@gmail.com' || m === 'mailto:info.immoready@gmail.com?subject=' + encodeURIComponent('Initiativbewerbung ImmoReady')) && L.mail.includes('mailto:info.immoready@gmail.com'), `Telefon- und E-Mail-Links einheitlich (Karriere mit Betreff) (${L.tel.join(', ')} · ${L.mail.join(', ')})`);
+    ok(L.tel.length === 1 && L.tel[0] === 'tel:+41786309333' && L.mail.every(m => m === 'mailto:info@immoready.ch' || m === 'mailto:info@immoready.ch?subject=' + encodeURIComponent('Initiativbewerbung ImmoReady')) && L.mail.includes('mailto:info@immoready.ch'), `Telefon- und E-Mail-Links einheitlich (Karriere mit Betreff) (${L.tel.join(', ')} · ${L.mail.join(', ')})`);
     ok(L.termin > 0 && L.ext.every(h => /^https:\/\/(www\.)?immoready\.ch\//.test(h) || /^https:\/\/readystudio\.ch\/?$/.test(h) || /^https:\/\/fonts\./.test(h)), `Terminlink vorhanden (${L.termin}×), externe Links nur HTTPS auf immoready.ch und readystudio.ch`);
     await p.goto(url + '#leistungen'); await p.waitForTimeout(400); await p.goto(url + '#kontakt'); await p.waitForTimeout(400);
     await p.evaluate(() => { location.hash = '#sanitaer'; }); await p.waitForTimeout(400);

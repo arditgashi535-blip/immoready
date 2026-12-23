@@ -34,11 +34,13 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   /* Video über die Scrollposition fahren: aussen → garten */
   const y1 = await p.evaluate(() => window.__MT.target(1)), U = await p.evaluate(() => document.querySelector('.mt-pin').offsetHeight);
   const x0 = 0.42 * U, x1 = 1.37 * U;                       /* Bereich des Übergangs (Ende Halt aussen … Beginn Halt garten) */
-  await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(() => window.__MT.state().clip && !document.querySelector('.mt-video').seeking, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(250);
-  const a = await vid(p); await to(p, x0 + (x1 - x0) * 0.75); await p.waitForFunction(t => document.querySelector('.mt-video').currentTime > t + 0.1 && !document.querySelector('.mt-video').seeking, a.t, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(150);
-  const c = await vid(p); await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(t => document.querySelector('.mt-video').currentTime < t - 0.1 && !document.querySelector('.mt-video').seeking, c.t, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(150);
-  const a2 = await vid(p), paused = await p.evaluate(() => document.querySelector('.mt-video').paused);
-  ok(a.clip && a.o === 1 && a.d > 0 && c.t > a.t + 0.1 && Math.abs(a2.t - a.t) < 0.12 && paused, 'Übergangsvideo folgt der Scrollposition: vorwärts ' + a.t + ' s → ' + c.t + ' s, rückwärts wieder ' + a2.t + ' s; es läuft nie von selbst');
+  const rest = async () => { for (let i = 0; i < 150; i++) { const s = await p.evaluate(() => { const s = window.__MT.state(); return s.lag <= 0.004 && !s.playing && ![...document.querySelectorAll('.mt-video')].some(v => v.seeking); }); if (s) return; await p.waitForTimeout(100); } };
+  const vis = p => p.evaluate(() => { const s = window.__MT.state(), vs = [...document.querySelectorAll('.mt-video')], v = vs.filter(x => +getComputedStyle(x).opacity > 0.9)[0]; return { clip: s.clip, x: s.x, rev: s.rev, o: v ? 1 : 0, d: v ? v.duration || 0 : 0, t: v ? +v.currentTime.toFixed(2) : -1, paused: vs.every(x => x.paused), two: vs.length }; });
+  await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(() => window.__MT.state().clip, null, { timeout: 15000 }).catch(() => {}); await rest();
+  const a = await vis(p); await to(p, x0 + (x1 - x0) * 0.75); await rest();
+  const c = await vis(p); await to(p, x0 + (x1 - x0) * 0.25); await rest();
+  const a2 = await vis(p);
+  ok(a.clip && a.o === 1 && a.d > 0 && a.two === 2 && c.t > a.t + 0.1 && c.x > a.x + 0.3 && Math.abs(a2.x - a.x) < 0.02 && a.paused && c.paused && a2.paused, 'Übergangsvideo folgt der Scrollposition: vorwärts ' + a.t + ' s → ' + c.t + ' s (x ' + a.x + ' → ' + c.x + '), rückwärts wieder x ' + a2.x + '; im Stand läuft kein Video');
   ok(vreq.includes('aussen-garten.webm') && vreq.every((x, i) => vreq.indexOf(x) === i), 'das Video des Übergangs wurde geladen, jedes Video höchstens einmal (' + vreq.join(', ') + ')');
   await to(p, y1); await p.waitForFunction(() => !(window.__MT.state().lag > 0.004), null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(350); const h = await vid(p);
   ok(h.o === 0 && !h.clip && h.key === 'garten', 'an der Station ist das Standbild sichtbar, das Video ausgeblendet');
