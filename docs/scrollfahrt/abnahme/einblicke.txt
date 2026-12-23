@@ -1,0 +1,42 @@
+== 390×844 · normal
+  Start (3 s): Anfragen Videos/Standbilder ["tour-media/aussen-garten.m1.bin"], Bildfolgen 1, spielt: –, Standbild gesetzt: 0/6
+  Fahrt (scroll, endet abschluss): Anfragen Einblicke/Leistungsvideos ["tour-media/garten-eingang.m1.bin","tour-media/aussen-garten.m2.bin","tour-media/garten-eingang.m2.bin","tour-media/eingang-treppenhaus.m1.bin","tour-media/eingang-treppenhaus.m2.bin","tour-media/treppenhaus-wohnung.m1.bin","tour-media/treppenhaus-wohnung.m2.bin","tour-media/wohnung-bad.m1.bin","tour-media/wohnung-bad.m2.bin","tour-media/bad-technik.m1.bin","tour-media/bad-technik.m2.bin","tour-media/technik-abschluss.m1.bin","tour-media/technik-abschluss.m2.bin"], Bildfolgen 13, gleichzeitig spielende Videos max. 0
+  bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg","videos/garten.mp4"]; spielt garten; Standbilder 4
+  je Clip mittig: garten | treppenhaus | wohnung | sanitaer; mp4 insgesamt ["videos/garten.mp4","videos/treppenhaus.mp4","videos/wohnung.mp4","videos/sanitaer.mp4"]
+  Tab hidden: spielt –; wieder sichtbar: sanitaer; Abspielknopf true→false (wohnung); zurück im Rundgang: –
+  Abschnitt Sanitär: Anfragen ["media/sanitaer.jpg","media/sanitaer.mp4"]; spielt video; Fehler keine
+== 390×844 · reduziert
+  Start (3 s): Anfragen Videos/Standbilder [], Bildfolgen 0, spielt: –, Standbild gesetzt: 0/6
+  Fahrt (static, endet aussen): Anfragen Einblicke/Leistungsvideos [], Bildfolgen 0, gleichzeitig spielende Videos max. 0
+  bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg"]; spielt –; Standbilder 4
+  je Clip mittig: – | – | – | –; mp4 insgesamt []
+  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: sanitaer
+  Abschnitt Sanitär: Anfragen ["media/sanitaer.jpg"]; spielt –; Fehler keine
+== 390×844 · datensparen
+  Start (3 s): Anfragen Videos/Standbilder [], Bildfolgen 0, spielt: –, Standbild gesetzt: 0/6
+  Fahrt (scroll, endet abschluss): Anfragen Einblicke/Leistungsvideos [], Bildfolgen 0, gleichzeitig spielende Videos max. 0
+  bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg"]; spielt –; Standbilder 4
+  je Clip mittig: – | – | – | –; mp4 insgesamt []
+  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: –
+  Abschnitt Sanitär: Anfragen ["media/sanitaer.jpg"]; spielt –; Fehler keine
+== 1440×900 · normal
+  Start (3 s): Anfragen Videos/Standbilder ["tour-media/aussen-garten.d1.bin"], Bildfolgen 1, spielt: –, Standbild gesetzt: 0/8
+  Fahrt (scroll, endet abschluss): Anfragen Einblicke/Leistungsvideos ["tour-media/garten-eingang.d1.bin","tour-media/aussen-garten.d2.bin","tour-media/garten-eingang.d2.bin","tour-media/eingang-treppenhaus.d1.bin","tour-media/eingang-treppenhaus.d2.bin","tour-media/treppenhaus-wohnung.d1.bin","tour-media/treppenhaus-wohnung.d2.bin","tour-media/wohnung-bad.d1.bin","tour-media/wohnung-bad.d2.bin","tour-media/bad-technik.d1.bin","tour-media/bad-technik.d2.bin","tour-media/technik-abschluss.d1.bin","tour-media/technik-abschluss.d2.bin","media/technik.jpg","media/sanitaer.jpg"], Bildfolgen 13, gleichzeitig spielende Videos max. 0
+  bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg","videos/garten.mp4","videos/treppenhaus.mp4","videos/wohnung.mp4","videos/sanitaer.mp4"]; spielt video,garten,treppenhaus,wohnung,sanitaer; Standbilder 7
+  je Clip mittig: garten,treppenhaus,wohnung,sanitaer | garten,treppenhaus,wohnung,sanitaer | garten,treppenhaus,wohnung,sanitaer | garten,treppenhaus,wohnung,sanitaer; mp4 insgesamt ["videos/garten.mp4","videos/treppenhaus.mp4","videos/wohnung.mp4","videos/sanitaer.mp4"]
+  Tab hidden: spielt –; wieder sichtbar: garten,treppenhaus,wohnung,sanitaer; Abspielknopf true→false (garten,treppenhaus,wohnung); zurück im Rundgang: –
+  Abschnitt Sanitär: Anfragen []; spielt video; Fehler keine
+== 1440×900 · reduziert
+  Start (3 s): Anfragen Videos/Standbilder ["media/technik.jpg","media/sanitaer.jpg"], Bildfolgen 0, spielt: –, Standbild gesetzt: 2/8
+  Fahrt (static, endet aussen): Anfragen Einblicke/Leistungsvideos [], Bildfolgen 0, gleichzeitig spielende Videos max. 0
+  bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg"]; spielt –; Standbilder 7
+  je Clip mittig: – | – | – | –; mp4 insgesamt []
+  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: sanitaer
+  Abschnitt Sanitär: Anfragen []; spielt –; Fehler keine
+== 1440×900 · datensparen
+  Start (3 s): Anfragen Videos/Standbilder [], Bildfolgen 0, spielt: –, Standbild gesetzt: 0/8
+  Fahrt (scroll, endet abschluss): Anfragen Einblicke/Leistungsvideos ["media/technik.jpg","media/sanitaer.jpg"], Bildfolgen 0, gleichzeitig spielende Videos max. 0
+  bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg"]; spielt –; Standbilder 7
+  je Clip mittig: – | – | – | –; mp4 insgesamt []
+  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: –
+  Abschnitt Sanitär: Anfragen []; spielt –; Fehler keine

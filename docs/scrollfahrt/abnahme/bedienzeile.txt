@@ -1,0 +1,10 @@
+320x568: Leiste ab 512, Kopf bis 71, Bühnenbild 122px, Modus scroll; Seitenanfang ok (Kopf bis 97, Bild 96px) → ok
+360x640: Leiste ab 584, Kopf bis 71, Bühnenbild 169px, Modus scroll; Seitenanfang ok (Kopf bis 97, Bild 169px) → ok (zweizeilige Knöpfe an 8 Stationen)
+360x740: Leiste ab 684, Kopf bis 71, Bühnenbild 240px, Modus scroll; Seitenanfang ok (Kopf bis 97, Bild 214px) → ok (zweizeilige Knöpfe an 8 Stationen)
+360x800: Leiste ab 744, Kopf bis 71, Bühnenbild 269px, Modus scroll; Seitenanfang ok (Kopf bis 97, Bild 269px) → ok (zweizeilige Knöpfe an 8 Stationen)
+375x667: Leiste ab 611, Kopf bis 71, Bühnenbild 178px, Modus scroll; Seitenanfang ok (Kopf bis 97, Bild 178px) → ok (zweizeilige Knöpfe an 8 Stationen)
+390x844: Leiste ab 788, Kopf bis 79, Bühnenbild 284px, Modus scroll; Seitenanfang ok (Kopf bis 105, Bild 284px) → ok (zweizeilige Knöpfe an 7 Stationen)
+412x915: Leiste ab 859, Kopf bis 79, Bühnenbild 312px, Modus scroll; Seitenanfang ok (Kopf bis 105, Bild 312px) → ok (zweizeilige Knöpfe an 6 Stationen)
+414x736: Leiste ab 680, Kopf bis 79, Bühnenbild 218px, Modus scroll; Seitenanfang ok (Kopf bis 105, Bild 192px) → ok (zweizeilige Knöpfe an 6 Stationen)
+768x1024: Leiste ab 1024, Kopf bis 83, Bühnenbild 432px, Modus scroll; Seitenanfang ok (Kopf bis 109, Bild 432px) → ok
+1440x900: Leiste ab 900, Kopf bis 97, Bühnenbild 803px, Modus scroll; Seitenanfang ok (Kopf bis 133, Bild 803px) → ok

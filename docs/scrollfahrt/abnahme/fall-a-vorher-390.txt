@@ -1,0 +1,10 @@
+390×844 · Fast 3G
+  erstes Bild des Browsers (FCP) 1968 ms; «Tour überspringen» ganz im Bild nach 4151 ms (bis dahin 602 kB: index.html 18k, css2 1k, sanitaer.jpg 31k, treppenhaus.jpg 35k, wohnung.jpg 40k, site.css 41k, garten.jpg 55k, aussen-hoch.webp 133k, k3kQo8UDI-1M0wlSfdnoLg.woff2 89k, site.js 158k); erstes Bild da: true; Skript da: true
+  getippt bei 4286 ms → #offerte / Seite offerte; Überschrift im Bild nach -1 ms; Lage danach ? px über 0.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 0
+  Leistung #hauswartung: Link nicht erreichbar – Seite steht bei #offerte / offerte
+  übertragen nach rund 12 s: 1.30 MB · Fehler: keine · fehlgeschlagen: keine
+390×844 · Slow 3G
+  erstes Bild des Browsers (FCP) 5680 ms; «Tour überspringen» ganz im Bild nach 11585 ms (bis dahin 444 kB: index.html 18k, css2 1k, sanitaer.jpg 31k, treppenhaus.jpg 35k, site.css 41k, wohnung.jpg 40k, garten.jpg 55k, aussen-hoch.webp 133k, k3kQo8UDI-1M0wlSfdnoLg.woff2 89k); erstes Bild da: true; Skript da: false
+  getippt bei 11634 ms → #offerte / Seite start; Überschrift im Bild nach -1 ms; Lage danach ? px über 0.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 5
+  Leistung #hauswartung: Link nicht erreichbar – Seite steht bei #offerte / offerte
+  übertragen nach rund 12 s: 0.68 MB · Fehler: keine · fehlgeschlagen: keine

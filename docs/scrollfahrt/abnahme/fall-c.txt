@@ -1,0 +1,190 @@
+== 360×740 · blockiert: 404 · Abrufe der Datei: eingang-treppenhaus.m1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 360×740 · blockiert: abbruch · Abrufe der Datei: eingang-treppenhaus.m1.bin (11)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 360×740 · blockiert: abgeschnitten · Abrufe der Datei: eingang-treppenhaus.m1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,3,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 360×740 · blockiert: haengt · Abrufe der Datei: eingang-treppenhaus.m1.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Hängender Abruf wird abgebrochen (Wächter), andere Bildfolgen laden weiter: Zustand der blockierten Folge: -1 (−1 = gescheitert, 0 = neuer Versuch offen), 36 s nach dem Start; Nachbarfolge 100/100 Bilder
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 360×740 · blockiert: spaet · Abrufe der Datei: eingang-treppenhaus.m1.bin (1)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Verspätete Bildfolge trifft ein, während man schon im Treppenhaus steht: Station, Text und Lage bleiben: vorher treppenhaus x 5.5558 y 2829 → nachher treppenhaus x 5.5558 y 2829; 20 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung oder eingeblendetem Film; Bilder der Folge jetzt 26/100 (1 offene Abrufe freigegeben, 11.2 s nach dem Start)
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2483 y 3659 → 2,5 s später wohnung x 7.2483 y 3659
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 9 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 360×740 · blockiert: spaetmitte · Abrufe der Datei: eingang-treppenhaus.m1.bin (1)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,100]
+  ok   Clip trifft ein, während man mitten im Übergang steht: Film blendet ein, Station, Text und Lage bleiben: vorher eingang x 4.3874 y 2256 (Standbild) → nachher eingang x 4.3874 y 2256, Film sichtbar; 29 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung; Bildfolge 26/100 Bilder
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2483 y 3659 → 2,5 s später wohnung x 7.2483 y 3659
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 9 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 390×844 · blockiert: 404 · Abrufe der Datei: eingang-treppenhaus.m1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 390×844 · blockiert: abbruch · Abrufe der Datei: eingang-treppenhaus.m1.bin (11)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 390×844 · blockiert: abgeschnitten · Abrufe der Datei: eingang-treppenhaus.m1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,3,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 390×844 · blockiert: haengt · Abrufe der Datei: eingang-treppenhaus.m1.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Hängender Abruf wird abgebrochen (Wächter), andere Bildfolgen laden weiter: Zustand der blockierten Folge: -1 (−1 = gescheitert, 0 = neuer Versuch offen), 38 s nach dem Start; Nachbarfolge 100/100 Bilder
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 390×844 · blockiert: spaet · Abrufe der Datei: eingang-treppenhaus.m1.bin (1)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,100]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Verspätete Bildfolge trifft ein, während man schon im Treppenhaus steht: Station, Text und Lage bleiben: vorher treppenhaus x 5.5742 y 3251 → nachher treppenhaus x 5.5742 y 3251; 20 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung oder eingeblendetem Film; Bilder der Folge jetzt 26/100 (1 offene Abrufe freigegeben, 12.4 s nach dem Start)
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2491 y 4201 → 2,5 s später wohnung x 7.2491 y 4201
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 9 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 390×844 · blockiert: spaetmitte · Abrufe der Datei: eingang-treppenhaus.m1.bin (1)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,100]
+  ok   Clip trifft ein, während man mitten im Übergang steht: Film blendet ein, Station, Text und Lage bleiben: vorher eingang x 4.3965 y 2583 (Standbild) → nachher eingang x 4.3965 y 2583, Film sichtbar; 29 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung; Bildfolge 26/100 Bilder
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,100,100])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2491 y 4201 → 2,5 s später wohnung x 7.2491 y 4201
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 10 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 768×1024 · blockiert: 404 · Abrufe der Datei: eingang-treppenhaus.d1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 768×1024 · blockiert: abbruch · Abrufe der Datei: eingang-treppenhaus.d1.bin (8)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 768×1024 · blockiert: abgeschnitten · Abrufe der Datei: eingang-treppenhaus.d1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,5,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 768×1024 · blockiert: haengt · Abrufe der Datei: eingang-treppenhaus.d1.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Hängender Abruf wird abgebrochen (Wächter), andere Bildfolgen laden weiter: Zustand der blockierten Folge: -1 (−1 = gescheitert, 0 = neuer Versuch offen), 39 s nach dem Start; Nachbarfolge 150/150 Bilder
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 768×1024 · blockiert: spaet · Abrufe der Datei: eingang-treppenhaus.d1.bin (1)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Verspätete Bildfolge trifft ein, während man schon im Treppenhaus steht: Station, Text und Lage bleiben: vorher treppenhaus x 5.6148 y 5376 → nachher treppenhaus x 5.6148 y 5376; 20 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung oder eingeblendetem Film; Bilder der Folge jetzt 39/150 (1 offene Abrufe freigegeben, 18.6 s nach dem Start)
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2492 y 6914 → 2,5 s später wohnung x 7.2492 y 6914
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 10 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 768×1024 · blockiert: spaetmitte · Abrufe der Datei: eingang-treppenhaus.d1.bin, eingang-treppenhaus.d2.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,150]
+  ok   Clip trifft ein, während man mitten im Übergang steht: Film blendet ein, Station, Text und Lage bleiben: vorher eingang x 4.4171 y 4249 (Standbild) → nachher eingang x 4.4171 y 4249, Film sichtbar; 29 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung; Bildfolge 150/150 Bilder
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 17 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2492 y 6914 → 2,5 s später wohnung x 7.2492 y 6914
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 10 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 1440×900 · blockiert: 404 · Abrufe der Datei: eingang-treppenhaus.d1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 1440×900 · blockiert: abbruch · Abrufe der Datei: eingang-treppenhaus.d1.bin (10)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 1440×900 · blockiert: abgeschnitten · Abrufe der Datei: eingang-treppenhaus.d1.bin (3)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [-1,0,5,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 3 Meldung(en) des Browsers zur blockierten Datei)
+== 1440×900 · blockiert: haengt · Abrufe der Datei: eingang-treppenhaus.d1.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   Stationsleiste «Eingang»: Fahrt zurück ohne Film dieses Übergangs: Station eingang, Text 3, Anzeige 3, Film in der Tür in 0 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Hängender Abruf wird abgebrochen (Wächter), andere Bildfolgen laden weiter: Zustand der blockierten Folge: -1 (−1 = gescheitert, 0 = neuer Versuch offen), 38 s nach dem Start; Nachbarfolge 150/150 Bilder
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 1440×900 · blockiert: spaet · Abrufe der Datei: eingang-treppenhaus.d1.bin, eingang-treppenhaus.d2.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,150]
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Verspätete Bildfolge trifft ein, während man schon im Treppenhaus steht: Station, Text und Lage bleiben: vorher treppenhaus x 5.68 y 4635 → nachher treppenhaus x 5.68 y 4635; 22 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung oder eingeblendetem Film; Bilder der Folge jetzt 150/150 (1 offene Abrufe freigegeben, 11.9 s nach dem Start)
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2491 y 5895 → 2,5 s später wohnung x 7.2491 y 5895
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 10 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+== 1440×900 · blockiert: spaetmitte · Abrufe der Datei: eingang-treppenhaus.d1.bin, eingang-treppenhaus.d2.bin (2)
+  ok   Mitten im blockierten Übergang: Standbild statt Film, Bild sichtbar: Film aus, 1 Standbild(er) sichtbar, Station eingang, Text 3, Anzeige 3; Bildfolge [1,0,0,150]
+  ok   Clip trifft ein, während man mitten im Übergang steht: Film blendet ein, Station, Text und Lage bleiben: vorher eingang x 4.4496 y 3647 (Standbild) → nachher eingang x 4.4496 y 3647, Film sichtbar; 29 Stichproben, davon 0 mit anderer Station/Lage/Beschriftung; Bildfolge 150/150 Bilder
+  ok   Angekommen im Treppenhaus: Text, Stationsanzeige und Punkte passen: Station treppenhaus (4), Text 4, Anzeige 4, Punkte: Zur Wohnung, Technikraum
+  ok   Punkt «Zur Wohnung» führt in die Wohnung; der Film dieses Übergangs läuft: Station wohnung, Film im Übergang Treppenhaus → Wohnung in 16 Stichproben sichtbar (Bildfolge [2,2,150,150])
+  ok   In der Wohnung: Station und Lage bleiben stehen: vorher wohnung x 7.2491 y 5895 → 2,5 s später wohnung x 7.2491 y 5895
+  ok   Stationsleiste «Eingang»: Fahrt zurück, jetzt mit dem nachgeladenen Film: Station eingang, Text 3, Anzeige 3, Film in der Tür in 10 Stichproben
+  ok   «Hauswartung anfragen» öffnet die Offertanfrage; zurück steht die Fahrt wieder am Eingang: Seite offerte, gewählt hauswartung; zurück: Seite start, Station eingang, Lage +0 px
+  ok   Keine Skriptfehler: Konsole sauber (nur 0 Meldung(en) des Browsers zur blockierten Datei)
+
+alle Prüfungen bestanden

@@ -239,7 +239,11 @@ unten:** Standbilder der Einblicke erst bei Bedarf (`data-poster`), auf dem Hand
 wenn der Rundgang im Bild ist oder der Tab verborgen; Schleifenvideos achten auf Datensparmodus (`LSAVE`). **Formular:** Fotos nur JPG, PNG,
 HEIC/HEIF (`fotoOk`), höchstens 5, je 10 MB; die Meldung zu abgelehnten Dateien bleibt stehen, Eingaben bleiben bei Fehlern erhalten.
 **Abnahme:** `tools/abnahme/` (Fälle A–E und Einzelprüfungen, README dort), Ergebnisse `docs/scrollfahrt/abnahme/`, Messungen
-`tools/fahrt-messung.js`, `tools/fahrt-handy-messung.js`. Alles in Chromium simuliert – echte Geräte und Safari sind nicht geprüft.
+`tools/fahrt-messung.js`, `tools/fahrt-handy-messung.js` (vorher/nachher in `docs/scrollfahrt/*.json`), Aufnahme desselben Wisch-Ablaufs
+vorher/nachher `docs/scrollfahrt/handy-vorher-nachher.mp4` (`tools/abnahme/aufnahme.js`, `nebeneinander.sh`), Bericht
+`docs/scrollfahrt/BERICHT-HANDY-FAHRT.md`. Alles in Chromium simuliert – echte Geräte und Safari sind nicht geprüft.
+Der Verschiebungswert des Browsers (CLS) zählt die am Seitenanfang stehende Bedienzeile mit (in der Vorschau wegen des Hinweisbands
+über eine längere Strecke); je Bild steht sie still – `tools/abnahme/start-verschiebung.js`.
 Offen (nur mit neuem Clip lösbar, 35 Credits nach Freigabe): Garten → Eingang beginnt der Film in einer anderen Einstellung als das Standbild.
 
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
@@ -528,3 +532,8 @@ python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als 
 - Texturen sind prozedural (eigene Werke); fotografische, lizenzierte Materialscans könnten den Realismus weiter
   steigern (Lizenz und Kosten vorher klären – nur nach Freigabe).
 - Echte GPUs (Mac/Windows, iPhone/Android im Querformat-Tablet) noch nicht gemessen.
+- Fahrt auf dem Handy: echtes iPhone (Safari) und echtes Android-Gerät (Chrome) prüfen – bisher nur Chromium-Simulation.
+  Garten → Eingang: neuer Clip nötig (35 Higgsfield-Credits, nur nach Freigabe). Auf Tablet und Desktop spielen mehrere
+  Einblick-Clips gleichzeitig, wenn sie zusammen im Bild sind.
+- t19 «Geometrie nicht pauschal erhöht» schlägt fehl (502 386 Eckpunkte, Grenze 451 680) – bestand schon vor dem Auftrag
+  «Masterprompt»; Grenze oder Szene klären (die Prüfung wurde nicht angepasst).

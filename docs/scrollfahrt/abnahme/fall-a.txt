@@ -1,0 +1,30 @@
+360×740 · Fast 3G
+  erstes Bild des Browsers (FCP) 1188 ms; «Tour überspringen» ganz im Bild nach 1504 ms (bis dahin 63 kB: index.html 18k, css2 1k, site.css 43k); erstes Bild da: false; Skript da: false
+  getippt bei 1540 ms → #leistungswelt / Seite start; Überschrift im Bild nach 292 ms; Lage danach 200–247 px über 12.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 5
+  Leistung #hauswartung: «Hauswartung mit festem Ansprechpartner.» sichtbar true, y 0, nach 326 ms
+  übertragen nach rund 12 s: 2.15 MB · Fehler: keine · fehlgeschlagen: keine
+360×740 · Slow 3G
+  erstes Bild des Browsers (FCP) 3448 ms; «Tour überspringen» ganz im Bild nach 3789 ms (bis dahin 63 kB: index.html 18k, css2 1k, site.css 43k); erstes Bild da: false; Skript da: false
+  getippt bei 3825 ms → #leistungswelt / Seite start; Überschrift im Bild nach 288 ms; Lage danach 200–247 px über 12.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 36
+  Leistung #hauswartung: «Hauswartung mit festem Ansprechpartner.» sichtbar true, y 0, nach 314 ms
+  übertragen nach rund 12 s: 0.49 MB · Fehler: keine · fehlgeschlagen: keine
+390×844 · Fast 3G
+  erstes Bild des Browsers (FCP) 1188 ms; «Tour überspringen» ganz im Bild nach 1509 ms (bis dahin 63 kB: index.html 18k, css2 1k, site.css 43k); erstes Bild da: false; Skript da: false
+  getippt bei 1543 ms → #leistungswelt / Seite start; Überschrift im Bild nach 286 ms; Lage danach 199–288 px über 12.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 5
+  Leistung #hauswartung: «Hauswartung mit festem Ansprechpartner.» sichtbar true, y 0, nach 359 ms
+  übertragen nach rund 12 s: 2.37 MB · Fehler: keine · fehlgeschlagen: keine
+390×844 · Slow 3G
+  erstes Bild des Browsers (FCP) 3424 ms; «Tour überspringen» ganz im Bild nach 3769 ms (bis dahin 63 kB: index.html 18k, css2 1k, site.css 43k); erstes Bild da: false; Skript da: false
+  getippt bei 3798 ms → #leistungswelt / Seite start; Überschrift im Bild nach 283 ms; Lage danach 199–288 px über 12.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 36
+  Leistung #hauswartung: «Hauswartung mit festem Ansprechpartner.» sichtbar true, y 0, nach 245 ms
+  übertragen nach rund 12 s: 0.49 MB · Fehler: keine · fehlgeschlagen: keine
+768×1024 · Fast 3G
+  erstes Bild des Browsers (FCP) 996 ms; «Tour überspringen» ganz im Bild nach 1298 ms (bis dahin 63 kB: index.html 18k, css2 1k, site.css 43k); erstes Bild da: false; Skript da: false
+  getippt bei 1330 ms → #leistungswelt / Seite start; Überschrift im Bild nach 285 ms; Lage danach 201–346 px über 12.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 9
+  Leistung #hauswartung: «Hauswartung mit festem Ansprechpartner.» sichtbar true, y 0, nach 287 ms
+  übertragen nach rund 12 s: 2.73 MB · Fehler: keine · fehlgeschlagen: keine
+1440×900 · Fast 3G
+  erstes Bild des Browsers (FCP) 1144 ms; «Tour überspringen» ganz im Bild nach 1447 ms (bis dahin 63 kB: index.html 18k, css2 1k, site.css 43k); erstes Bild da: false; Skript da: false
+  getippt bei 1473 ms → #leistungswelt / Seite start; Überschrift im Bild nach 282 ms; Lage danach 259–354 px über 12.0 s (0 Messungen ausserhalb des Bilds), Skript ab Messung 7
+  Leistung #hauswartung: «Hauswartung mit festem Ansprechpartner.» sichtbar true, y 0, nach 311 ms
+  übertragen nach rund 12 s: 1.52 MB · Fehler: keine · fehlgeschlagen: keine

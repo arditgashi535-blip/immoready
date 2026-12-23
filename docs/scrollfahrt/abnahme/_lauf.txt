@@ -1,0 +1,21 @@
+fall-a: Ende mit 0 nach 101 s
+fall-b: Ende mit 0 nach 246 s
+fall-c: Ende mit 0 nach 734 s
+fall-d: Ende mit 0 nach 52 s
+fall-e: Ende mit 0 nach 441 s
+wege: Ende mit 0 nach 157 s
+formular: Ende mit 0 nach 56 s
+navigation: Ende mit 0 nach 110 s
+einblicke: Ende mit 0 nach 153 s
+punkte: Ende mit 0 nach 20 s
+bedienzeile: Ende mit 0 nach 35 s
+start-verschiebung: Ende mit 0 nach 38 s
+stabil: Ende mit 0 nach 39 s
+fahrt-drehen: Ende mit 0 nach 19 s
+fahrt-drehen-mitte: Ende mit 0 nach 19 s
+lesestelle-360: Ende mit 0 nach 72 s
+lesestelle-390: Ende mit 0 nach 73 s
+lesestelle-768: Ende mit 0 nach 71 s
+bildformate: Ende mit 0 nach 18 s
+speicher-drehen: Ende mit 0 nach 43 s
+fertig

@@ -1,0 +1,8 @@
+768×1024 #leistungswelt     «Haus­wartung» Start 531 px | quer 0 px (NICHT im Bild) → hoch 531 px (+0) | quer 0 px (NICHT im Bild) → hoch 531 px (+0) | quer 0 px (NICHT im Bild) → hoch 531 px (+0)
+768×1024 #fuer-verwaltungen «AObjektbetreuungRegelmässige Haus­» Start 199 px | quer 267 px → hoch 236 px (+37) | quer 267 px → hoch 236 px (+37) | quer 267 px → hoch 236 px (+37)
+768×1024 #sanitaer-start    «04Sanitär­arbeiten» Start 433 px | quer -61 px (NICHT im Bild) → hoch 457 px (+24) | quer -61 px (NICHT im Bild) → hoch 457 px (+24) | quer -61 px (NICHT im Bild) → hoch 457 px (+24)
+768×1024 #einblicke         «Station 02 · Garten» Start 500 px | quer 675 px → hoch 540 px (+40) | quer 675 px → hoch 540 px (+40) | quer 675 px → hoch 540 px (+40)
+768×1024 #ueber-immoready   «QualitätsanspruchSorgfältige Arbei» Start 204 px | quer -63 px → hoch 228 px (+24) | quer -63 px → hoch 228 px (+24) | quer -63 px → hoch 228 px (+24)
+768×1024 #ablauf            «3BesichtigungWenn nötig schauen wi» Start 300 px | quer 111 px → hoch 336 px (+36) | quer 111 px → hoch 336 px (+36) | quer 111 px → hoch 336 px (+36)
+768×1024 #karriere          «08Arbeiten bei ImmoReady» Start 403 px | quer -63 px (NICHT im Bild) → hoch 427 px (+24) | quer -63 px (NICHT im Bild) → hoch 427 px (+24) | quer -63 px (NICHT im Bild) → hoch 427 px (+24)
+768×1024 #anfrage           «Erzählen Sie uns von Ihrem Objekt » Start 105 px | quer 132 px → hoch 142 px (+37) | quer 132 px → hoch 142 px (+37) | quer 132 px → hoch 142 px (+37)

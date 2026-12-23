@@ -1,0 +1,11 @@
+Start     x 7.2487 wohnung scroll y 6847 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 1    x 7.2489 wohnung scroll y 4900 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 1    x 7.2487 wohnung scroll y 6847 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 2    x 7.2489 wohnung scroll y 4900 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 2    x 7.2471 wohnung scroll y 6831 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 3    x 7.2474 wohnung scroll y 4899 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 3    x 7.2460 wohnung scroll y 6830 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 4    x 7.2459 wohnung scroll y 4898 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 4    x 7.2455 wohnung scroll y 6844 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 5    x 7.2459 wohnung scroll y 4898 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 5    x 7.2439 wohnung scroll y 6828 Kopf 109 pinTop 83px Bühne 941 768×1024

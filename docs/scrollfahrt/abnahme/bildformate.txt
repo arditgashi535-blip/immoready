@@ -1,0 +1,10 @@
+Start hoch: Station aussen mode scroll imgs 9 loaded 1 | sichtbar: aussen-hoch.webp 960x864 block | <source> übrig: 6
+quer: Station aussen mode static imgs 12 loaded 1 | sichtbar: aussen.webp 1920x1080 block | <source> übrig: 6
+zurück hoch: Station aussen mode scroll imgs 12 loaded 1 | sichtbar: aussen-hoch.webp 960x864 block | <source> übrig: 6
+Wohnung hoch: Station wohnung mode scroll imgs 12 loaded 5 | sichtbar: wohnung-hoch.webp 960x864 block | <source> übrig: 1
+Wohnung quer: Station wohnung mode static imgs 16 loaded 5 | sichtbar: wohnung.webp 1920x1080 block | <source> übrig: 1
+Wohnung hoch: Station wohnung mode scroll imgs 16 loaded 5 | sichtbar: wohnung-hoch.webp 960x864 block | <source> übrig: 1
+nach 4 weiteren Drehungen: Station wohnung mode scroll imgs 16 loaded 5 | sichtbar: wohnung-hoch.webp 960x864 block | <source> übrig: 1
+Abrufe je Bilddatei: 15 Dateien; keine Datei mehrfach abgerufen
+Dateien: aussen-hoch.webp aussen.webp bad-hoch.webp bad.webp eingang-hoch.webp eingang-tuer-hoch.webp eingang.webp garten-hoch.webp garten.webp technik-hoch.webp technik.webp treppenhaus-hoch.webp treppenhaus.webp wohnung-hoch.webp wohnung.webp
+Fehler: keine

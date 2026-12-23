@@ -1,0 +1,8 @@
+360×740 #leistungswelt     «Haus­wartung» Start 306 px | quer 526 px (NICHT im Bild) → hoch 322 px (+16) | quer 526 px (NICHT im Bild) → hoch 322 px (+16) | quer 526 px (NICHT im Bild) → hoch 322 px (+16)
+360×740 #fuer-verwaltungen «Wir entlasten die Bewirtschaftung:» Start 95 px | quer 55 px → hoch 111 px (+16) | quer 55 px → hoch 111 px (+16) | quer 55 px → hoch 111 px (+16)
+360×740 #sanitaer-start    «04Sanitär­arbeiten» Start 141 px | quer 156 px → hoch 157 px (+16) | quer 140 px → hoch 157 px (+16) | quer 140 px → hoch 157 px (+16)
+360×740 #einblicke         «Station 02 · Garten» Start 331 px | quer 573 px (NICHT im Bild) → hoch 363 px (+32) | quer 557 px (NICHT im Bild) → hoch 363 px (+32) | quer 557 px (NICHT im Bild) → hoch 363 px (+32)
+360×740 #ueber-immoready   «QualitätsanspruchSorgfältige Arbei» Start 236 px | quer 231 px → hoch 265 px (+29) | quer 231 px → hoch 265 px (+29) | quer 231 px → hoch 265 px (+29)
+360×740 #ablauf            «1AnfragePer Formular, Telefon oder» Start 92 px | quer 102 px → hoch 118 px (+26) | quer 102 px → hoch 118 px (+26) | quer 102 px → hoch 118 px (+26)
+360×740 #karriere          «08Arbeiten bei ImmoReady» Start 138 px | quer 159 px → hoch 160 px (+22) | quer 143 px → hoch 160 px (+22) | quer 143 px → hoch 160 px (+22)
+360×740 #anfrage           «ImmoReadyEinsatz­gebiet Zürich, Aa» Start 911 px | quer 594 px (NICHT im Bild) → hoch 940 px (+29) | quer 594 px (NICHT im Bild) → hoch 940 px (+29) | quer 594 px (NICHT im Bild) → hoch 940 px (+29)

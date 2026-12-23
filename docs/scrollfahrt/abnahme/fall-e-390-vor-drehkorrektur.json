@@ -1,0 +1,149 @@
+{
+ "390×844": {
+  "start": {
+   "heapMB": 1.73,
+   "knoten": 4168,
+   "zuhoerer": 143,
+   "dokumente": 1,
+   "rssMB": 234,
+   "bitmaps": 4,
+   "bilderInFolgen": 26,
+   "elemente": 1660,
+   "videosMitQuelle": 0
+  },
+  "runden": [
+   {
+    "runde": 1,
+    "sek": 40,
+    "stationsmeldungen": 14,
+    "doppelt": 0,
+    "folge": "12345676543210",
+    "ok": true,
+    "kB": 12828,
+    "m": {
+     "heapMB": 3.05,
+     "knoten": 4374,
+     "zuhoerer": 157,
+     "dokumente": 1,
+     "rssMB": 435,
+     "bitmaps": 24,
+     "bilderInFolgen": 700,
+     "elemente": 1792,
+     "videosMitQuelle": 0
+    },
+    "quer": "static"
+   },
+   {
+    "runde": 2,
+    "sek": 40,
+    "stationsmeldungen": 14,
+    "doppelt": 0,
+    "folge": "12345676543210",
+    "ok": true,
+    "kB": 0,
+    "m": {
+     "heapMB": 3.12,
+     "knoten": 4374,
+     "zuhoerer": 157,
+     "dokumente": 1,
+     "rssMB": 453,
+     "bitmaps": 24,
+     "bilderInFolgen": 700,
+     "elemente": 1792,
+     "videosMitQuelle": 0
+    },
+    "quer": "static"
+   },
+   {
+    "runde": 3,
+    "sek": 39,
+    "stationsmeldungen": 14,
+    "doppelt": 0,
+    "folge": "12345676543210",
+    "ok": true,
+    "kB": 0,
+    "m": {
+     "heapMB": 3.2,
+     "knoten": 4374,
+     "zuhoerer": 157,
+     "dokumente": 1,
+     "rssMB": 472,
+     "bitmaps": 24,
+     "bilderInFolgen": 700,
+     "elemente": 1792,
+     "videosMitQuelle": 0
+    },
+    "quer": "static"
+   },
+   {
+    "runde": 4,
+    "sek": 40,
+    "stationsmeldungen": 14,
+    "doppelt": 0,
+    "folge": "12345676543210",
+    "ok": true,
+    "kB": 0,
+    "m": {
+     "heapMB": 3.22,
+     "knoten": 4374,
+     "zuhoerer": 157,
+     "dokumente": 1,
+     "rssMB": 492,
+     "bitmaps": 24,
+     "bilderInFolgen": 700,
+     "elemente": 1792,
+     "videosMitQuelle": 0
+    },
+    "quer": "static"
+   },
+   {
+    "runde": 5,
+    "sek": 40,
+    "stationsmeldungen": 14,
+    "doppelt": 0,
+    "folge": "12345676543210",
+    "ok": true,
+    "kB": 0,
+    "m": {
+     "heapMB": 3.24,
+     "knoten": 4374,
+     "zuhoerer": 157,
+     "dokumente": 1,
+     "rssMB": 512,
+     "bitmaps": 24,
+     "bilderInFolgen": 700,
+     "elemente": 1792,
+     "videosMitQuelle": 0
+    },
+    "quer": "static"
+   },
+   {
+    "runde": 6,
+    "sek": 40,
+    "stationsmeldungen": 14,
+    "doppelt": 0,
+    "folge": "12345676543210",
+    "ok": true,
+    "kB": 0,
+    "m": {
+     "heapMB": 3.23,
+     "knoten": 4374,
+     "zuhoerer": 157,
+     "dokumente": 1,
+     "rssMB": 531,
+     "bitmaps": 24,
+     "bilderInFolgen": 700,
+     "elemente": 1792,
+     "videosMitQuelle": 0
+    },
+    "quer": "static"
+   }
+  ],
+  "stichproben": 1138,
+  "widersprueche": 0,
+  "maxBitmaps": 24,
+  "konsole": [],
+  "fehlend": [],
+  "mehrfach": {}
+ }
+}

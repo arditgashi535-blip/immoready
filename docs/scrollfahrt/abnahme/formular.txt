@@ -1,0 +1,48 @@
+== 360×740
+  ok   Sanitäranfrage übernimmt die Leistung: gewählt «sanitaer»; Hinweis: «Vorschau – Formular nicht verbundenEingaben werden geprüft, aber nicht gesendet und nicht gespei»
+  ok   Leer absenden: Pflichtfelder gemeldet: 4 Meldungen (Bitte geben Sie den Ort oder die P | Bitte beschreiben Sie Ihr Anliegen | Bitte geben Sie Ihren Namen an. | Bitte prüfen Sie die E-Mail-Adress), Fokus auf «ort» im Bild
+  ok   Ungültige Eingaben: genaue Meldungen, Eingaben bleiben: beschreibung=Bitte beschreiben Sie Ihr Anliegen in ein paar  · email=Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispi · tel=Bitte prüfen Sie die Telefonnummer, z. B. 079 123 45 67. · Fokus «beschreibung»
+  ok   Korrektur: Meldungen verschwinden beim Tippen: alle weg
+  ok   Fotos: nur JPG/PNG/HEIC, je ≤ 10 MB, höchstens 5: 1. Wahl: 3 angenommen («animation.gif ist kein JPG-, PNG- oder HEIC-Bild. plan.pdf ist kein JPG-, PNG- oder HEIC-Bild. gross.jpg ist g»); 2. Wahl: bad1.jpg, bad2.png, bad3.HEIC, bad4.jpeg, bad5.heif («Maximal 5 Fotos – bad6.png wurde nicht hinzugefügt. Maximal 5 Fotos – bad7.png wurde nicht»); nach «Entfernen»: bad1.jpg, bad3.HEIC, bad4.jpeg, bad5.heif
+  ok   Demo-Fehler: Meldung, Eingaben und Auswahl bleiben: «Ihre Anfrage konnte nicht gesendet werden.Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns » · Felder unverändert: true · Fotos 4 · Leistung sanitaer
+  ok   Demo-Modus: keine Versandbestätigung, nichts gesendet, nichts gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In der Wix-Ve…» · Anfragen ausser GET: 0 · fremde Adressen: keine · Speicher des Browsers ohne Formulardaten: true
+  ok   «Angaben bearbeiten»: Formular wieder da, alles erhalten: 4 Fotos, Leistung sanitaer, Ort Baden
+  ok   «Portfolio besprechen» öffnet die Verwaltungsanfrage: Seite verwaltungen, Anliegen «Portfolio besprechen», Formular bei 430 px
+  ok   Verwaltungsanfrage: Pflichtfelder, Fehler, Demo-Ergebnis: leer: 3 Meldungen, Fokus «vw_ort»; ungültige E-Mail: «Bitte geben Sie eine gültige E-Mail-Adresse an.», Eingaben erhalten; Ergebnis: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.I…»
+  Konsole/Fehler: keine
+== 390×844
+  ok   Sanitäranfrage übernimmt die Leistung: gewählt «sanitaer»; Hinweis: «Vorschau – Formular nicht verbundenEingaben werden geprüft, aber nicht gesendet und nicht gespei»
+  ok   Leer absenden: Pflichtfelder gemeldet: 4 Meldungen (Bitte geben Sie den Ort oder die P | Bitte beschreiben Sie Ihr Anliegen | Bitte geben Sie Ihren Namen an. | Bitte prüfen Sie die E-Mail-Adress), Fokus auf «ort» im Bild
+  ok   Ungültige Eingaben: genaue Meldungen, Eingaben bleiben: beschreibung=Bitte beschreiben Sie Ihr Anliegen in ein paar  · email=Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispi · tel=Bitte prüfen Sie die Telefonnummer, z. B. 079 123 45 67. · Fokus «beschreibung»
+  ok   Korrektur: Meldungen verschwinden beim Tippen: alle weg
+  ok   Fotos: nur JPG/PNG/HEIC, je ≤ 10 MB, höchstens 5: 1. Wahl: 3 angenommen («animation.gif ist kein JPG-, PNG- oder HEIC-Bild. plan.pdf ist kein JPG-, PNG- oder HEIC-Bild. gross.jpg ist g»); 2. Wahl: bad1.jpg, bad2.png, bad3.HEIC, bad4.jpeg, bad5.heif («Maximal 5 Fotos – bad6.png wurde nicht hinzugefügt. Maximal 5 Fotos – bad7.png wurde nicht»); nach «Entfernen»: bad1.jpg, bad3.HEIC, bad4.jpeg, bad5.heif
+  ok   Demo-Fehler: Meldung, Eingaben und Auswahl bleiben: «Ihre Anfrage konnte nicht gesendet werden.Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns » · Felder unverändert: true · Fotos 4 · Leistung sanitaer
+  ok   Demo-Modus: keine Versandbestätigung, nichts gesendet, nichts gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In der Wix-Ve…» · Anfragen ausser GET: 0 · fremde Adressen: keine · Speicher des Browsers ohne Formulardaten: true
+  ok   «Angaben bearbeiten»: Formular wieder da, alles erhalten: 4 Fotos, Leistung sanitaer, Ort Baden
+  ok   «Portfolio besprechen» öffnet die Verwaltungsanfrage: Seite verwaltungen, Anliegen «Portfolio besprechen», Formular bei 425 px
+  ok   Verwaltungsanfrage: Pflichtfelder, Fehler, Demo-Ergebnis: leer: 3 Meldungen, Fokus «vw_ort»; ungültige E-Mail: «Bitte geben Sie eine gültige E-Mail-Adresse an.», Eingaben erhalten; Ergebnis: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.I…»
+  Konsole/Fehler: keine
+== 768×1024
+  ok   Sanitäranfrage übernimmt die Leistung: gewählt «sanitaer»; Hinweis: «Vorschau – Formular nicht verbundenEingaben werden geprüft, aber nicht gesendet und nicht gespei»
+  ok   Leer absenden: Pflichtfelder gemeldet: 4 Meldungen (Bitte geben Sie den Ort oder die P | Bitte beschreiben Sie Ihr Anliegen | Bitte geben Sie Ihren Namen an. | Bitte prüfen Sie die E-Mail-Adress), Fokus auf «ort» im Bild
+  ok   Ungültige Eingaben: genaue Meldungen, Eingaben bleiben: beschreibung=Bitte beschreiben Sie Ihr Anliegen in ein paar  · email=Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispi · tel=Bitte prüfen Sie die Telefonnummer, z. B. 079 123 45 67. · Fokus «beschreibung»
+  ok   Korrektur: Meldungen verschwinden beim Tippen: alle weg
+  ok   Fotos: nur JPG/PNG/HEIC, je ≤ 10 MB, höchstens 5: 1. Wahl: 3 angenommen («animation.gif ist kein JPG-, PNG- oder HEIC-Bild. plan.pdf ist kein JPG-, PNG- oder HEIC-Bild. gross.jpg ist g»); 2. Wahl: bad1.jpg, bad2.png, bad3.HEIC, bad4.jpeg, bad5.heif («Maximal 5 Fotos – bad6.png wurde nicht hinzugefügt. Maximal 5 Fotos – bad7.png wurde nicht»); nach «Entfernen»: bad1.jpg, bad3.HEIC, bad4.jpeg, bad5.heif
+  ok   Demo-Fehler: Meldung, Eingaben und Auswahl bleiben: «Ihre Anfrage konnte nicht gesendet werden.Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns » · Felder unverändert: true · Fotos 4 · Leistung sanitaer
+  ok   Demo-Modus: keine Versandbestätigung, nichts gesendet, nichts gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In der Wix-Ve…» · Anfragen ausser GET: 0 · fremde Adressen: keine · Speicher des Browsers ohne Formulardaten: true
+  ok   «Angaben bearbeiten»: Formular wieder da, alles erhalten: 4 Fotos, Leistung sanitaer, Ort Baden
+  ok   «Portfolio besprechen» öffnet die Verwaltungsanfrage: Seite verwaltungen, Anliegen «Portfolio besprechen», Formular bei 245 px
+  ok   Verwaltungsanfrage: Pflichtfelder, Fehler, Demo-Ergebnis: leer: 3 Meldungen, Fokus «vw_ort»; ungültige E-Mail: «Bitte geben Sie eine gültige E-Mail-Adresse an.», Eingaben erhalten; Ergebnis: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.I…»
+  Konsole/Fehler: keine
+== 1440×900
+  ok   Sanitäranfrage übernimmt die Leistung: gewählt «sanitaer»; Hinweis: «Vorschau – Formular nicht verbundenEingaben werden geprüft, aber nicht gesendet und nicht gespei»
+  ok   Leer absenden: Pflichtfelder gemeldet: 4 Meldungen (Bitte geben Sie den Ort oder die P | Bitte beschreiben Sie Ihr Anliegen | Bitte geben Sie Ihren Namen an. | Bitte prüfen Sie die E-Mail-Adress), Fokus auf «ort» im Bild
+  ok   Ungültige Eingaben: genaue Meldungen, Eingaben bleiben: beschreibung=Bitte beschreiben Sie Ihr Anliegen in ein paar  · email=Bitte prüfen Sie die E-Mail-Adresse, z. B. name@beispi · tel=Bitte prüfen Sie die Telefonnummer, z. B. 079 123 45 67. · Fokus «beschreibung»
+  ok   Korrektur: Meldungen verschwinden beim Tippen: alle weg
+  ok   Fotos: nur JPG/PNG/HEIC, je ≤ 10 MB, höchstens 5: 1. Wahl: 3 angenommen («animation.gif ist kein JPG-, PNG- oder HEIC-Bild. plan.pdf ist kein JPG-, PNG- oder HEIC-Bild. gross.jpg ist g»); 2. Wahl: bad1.jpg, bad2.png, bad3.HEIC, bad4.jpeg, bad5.heif («Maximal 5 Fotos – bad6.png wurde nicht hinzugefügt. Maximal 5 Fotos – bad7.png wurde nicht»); nach «Entfernen»: bad1.jpg, bad3.HEIC, bad4.jpeg, bad5.heif
+  ok   Demo-Fehler: Meldung, Eingaben und Auswahl bleiben: «Ihre Anfrage konnte nicht gesendet werden.Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns » · Felder unverändert: true · Fotos 4 · Leistung sanitaer
+  ok   Demo-Modus: keine Versandbestätigung, nichts gesendet, nichts gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In der Wix-Ve…» · Anfragen ausser GET: 0 · fremde Adressen: keine · Speicher des Browsers ohne Formulardaten: true
+  ok   «Angaben bearbeiten»: Formular wieder da, alles erhalten: 4 Fotos, Leistung sanitaer, Ort Baden
+  ok   «Portfolio besprechen» öffnet die Verwaltungsanfrage: Seite verwaltungen, Anliegen «Portfolio besprechen», Formular bei 203 px
+  ok   Verwaltungsanfrage: Pflichtfelder, Fehler, Demo-Ergebnis: leer: 3 Meldungen, Fokus «vw_ort»; ungültige E-Mail: «Bitte geben Sie eine gültige E-Mail-Adresse an.», Eingaben erhalten; Ergebnis: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.I…»
+  Konsole/Fehler: keine

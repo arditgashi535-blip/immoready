@@ -1,0 +1,89 @@
+== 360×740
+  ok   Menü öffnet: 15 Links ( · Leistungen → · Haus­wartung · Technischer Gebäude­unterhalt · Sanitär­arbeiten · Klein­reparaturen & Reno­vationen · Garten­unterhalt · Immobilien­auf­bereitung · Fotografie, Drohne & 360° · Bewertung & Ver­mittlung · Für Verwaltungen → · Über ImmoReady → · Kontakt → · Offerte anfragen)
+  ok   Menü: Tastaturfokus bleibt im Menü
+  ok   Menü: Escape schliesst, Fokus zurück auf dem Knopf
+  ok   Menü → «Leistungen»: Seite leistungen, y 0
+  ok   Übersicht: Karten aller acht Leistungen: alle acht
+  ok   Leistung hauswartung: «Hauswartung mit festem Ansprechpartner», 3 Abschnitte, y 0 → Offerte: offerte / gewählt hauswartung → zurück: leistung «Hauswartung mit festem», Lage +0 px
+  ok   Leistung technik: «Technischer Gebäudeunterhalt und Facil», 3 Abschnitte, y 0 → Offerte: offerte / gewählt technik → zurück: leistung «Technischer Gebäudeunt», Lage +0 px
+  ok   Leistung sanitaer: «Sanitärarbeiten und Unterhalt in Bad u», 3 Abschnitte, y 0 → Offerte: offerte / gewählt sanitaer → zurück: leistung «Sanitärarbeiten und Un», Lage +0 px
+  ok   Leistung renovation: «Kleinreparaturen und Renovationen.», 3 Abschnitte, y 0 → Offerte: offerte / gewählt renovation → zurück: leistung «Kleinreparaturen und R», Lage +0 px
+  ok   Leistung gartenunterhalt: «Gartenunterhalt – einmalig oder das ga», 4 Abschnitte, y 0 → Offerte: offerte / gewählt gartenunterhalt → zurück: leistung «Gartenunterhalt – einm», Lage +0 px
+  ok   Leistung aufbereitung: «Immobilienaufbereitung für den nächste», 3 Abschnitte, y 0 → Offerte: offerte / gewählt aufbereitung → zurück: leistung «Immobilienaufbereitung», Lage +0 px
+  ok   Leistung fotografie: «Ihre Immobilie wirkungsvoll präsentier», 3 Abschnitte, y 0 → Offerte: offerte / gewählt fotografie → zurück: leistung «Ihre Immobilie wirkung», Lage +0 px
+  ok   Leistung verkauf: «Verkauf, Vermittlung und Bewertung.», 4 Abschnitte, y 0 → Offerte: offerte / gewählt verkauf → zurück: leistung «Verkauf, Vermittlung u», Lage +0 px
+  ok   Vorher-Nachher-Regler: Wert 50 → 62 (Pfeiltasten) → 18 (Zeiger); Linie 169 → 210 → 61 px von 338
+  ok   Häufige Fragen: 6/6 öffnen (Klick und Enter)
+  ok   Kontaktlinks: 16 Links · tel:+41786309333 · mailto:info@immoready.ch · Schreibweise 078 630 93 33 Anrufen | 078 630 93 33 | Telefon078 630 93 33+41 78 630 93 33 | +41 78 630 93 33
+  ok   Kontaktleiste verdeckt am Seitenende nichts: #start frei · #leistungen frei · #sanitaer frei · #ueber frei · #kontakt frei · #offerte keine Leiste (Formularseite, so vorgesehen) · #impressum frei · #datenschutz frei
+  ok   Kontaktleiste: Anrufen / Offerte: tel:+41786309333 · Seite offerte
+  ok   Tastaturweg #start: 114 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #offerte: 43 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #kontakt: 31 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #sanitaer: 38 Ziele, alle sichtbar und frei
+  Konsole/Fehler: keine · fehlgeschlagene Anfragen: keine
+== 390×844
+  ok   Menü öffnet: 15 Links ( · Leistungen → · Haus­wartung · Technischer Gebäude­unterhalt · Sanitär­arbeiten · Klein­reparaturen & Reno­vationen · Garten­unterhalt · Immobilien­auf­bereitung · Fotografie, Drohne & 360° · Bewertung & Ver­mittlung · Für Verwaltungen → · Über ImmoReady → · Kontakt → · Offerte anfragen)
+  ok   Menü: Tastaturfokus bleibt im Menü
+  ok   Menü: Escape schliesst, Fokus zurück auf dem Knopf
+  ok   Menü → «Leistungen»: Seite leistungen, y 0
+  ok   Übersicht: Karten aller acht Leistungen: alle acht
+  ok   Leistung hauswartung: «Hauswartung mit festem Ansprechpartner», 3 Abschnitte, y 0 → Offerte: offerte / gewählt hauswartung → zurück: leistung «Hauswartung mit festem», Lage +0 px
+  ok   Leistung technik: «Technischer Gebäudeunterhalt und Facil», 3 Abschnitte, y 0 → Offerte: offerte / gewählt technik → zurück: leistung «Technischer Gebäudeunt», Lage +0 px
+  ok   Leistung sanitaer: «Sanitärarbeiten und Unterhalt in Bad u», 3 Abschnitte, y 0 → Offerte: offerte / gewählt sanitaer → zurück: leistung «Sanitärarbeiten und Un», Lage +0 px
+  ok   Leistung renovation: «Kleinreparaturen und Renovationen.», 3 Abschnitte, y 0 → Offerte: offerte / gewählt renovation → zurück: leistung «Kleinreparaturen und R», Lage +0 px
+  ok   Leistung gartenunterhalt: «Gartenunterhalt – einmalig oder das ga», 4 Abschnitte, y 0 → Offerte: offerte / gewählt gartenunterhalt → zurück: leistung «Gartenunterhalt – einm», Lage +0 px
+  ok   Leistung aufbereitung: «Immobilienaufbereitung für den nächste», 3 Abschnitte, y 0 → Offerte: offerte / gewählt aufbereitung → zurück: leistung «Immobilienaufbereitung», Lage +0 px
+  ok   Leistung fotografie: «Ihre Immobilie wirkungsvoll präsentier», 3 Abschnitte, y 0 → Offerte: offerte / gewählt fotografie → zurück: leistung «Ihre Immobilie wirkung», Lage +0 px
+  ok   Leistung verkauf: «Verkauf, Vermittlung und Bewertung.», 4 Abschnitte, y 0 → Offerte: offerte / gewählt verkauf → zurück: leistung «Verkauf, Vermittlung u», Lage +0 px
+  ok   Vorher-Nachher-Regler: Wert 50 → 62 (Pfeiltasten) → 19 (Zeiger); Linie 184 → 230 → 70 px von 369
+  ok   Häufige Fragen: 6/6 öffnen (Klick und Enter)
+  ok   Kontaktlinks: 16 Links · tel:+41786309333 · mailto:info@immoready.ch · Schreibweise 078 630 93 33 Anrufen | 078 630 93 33 | Telefon078 630 93 33+41 78 630 93 33 | +41 78 630 93 33
+  ok   Kontaktleiste verdeckt am Seitenende nichts: #start frei · #leistungen frei · #sanitaer frei · #ueber frei · #kontakt frei · #offerte keine Leiste (Formularseite, so vorgesehen) · #impressum frei · #datenschutz frei
+  ok   Kontaktleiste: Anrufen / Offerte: tel:+41786309333 · Seite offerte
+  ok   Tastaturweg #start: 113 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #offerte: 43 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #kontakt: 31 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #sanitaer: 38 Ziele, alle sichtbar und frei
+  Konsole/Fehler: keine · fehlgeschlagene Anfragen: keine
+== 768×1024
+  ok   Menü öffnet: 15 Links ( · Leistungen → · Haus­wartung · Technischer Gebäude­unterhalt · Sanitär­arbeiten · Klein­reparaturen & Reno­vationen · Garten­unterhalt · Immobilien­auf­bereitung · Fotografie, Drohne & 360° · Bewertung & Ver­mittlung · Für Verwaltungen → · Über ImmoReady → · Kontakt → · Offerte anfragen)
+  ok   Menü: Tastaturfokus bleibt im Menü
+  ok   Menü: Escape schliesst, Fokus zurück auf dem Knopf
+  ok   Menü → «Leistungen»: Seite leistungen, y 0
+  ok   Übersicht: Karten aller acht Leistungen: alle acht
+  ok   Leistung hauswartung: «Hauswartung mit festem Ansprechpartner», 3 Abschnitte, y 0 → Offerte: offerte / gewählt hauswartung → zurück: leistung «Hauswartung mit festem», Lage +0 px
+  ok   Leistung technik: «Technischer Gebäudeunterhalt und Facil», 3 Abschnitte, y 0 → Offerte: offerte / gewählt technik → zurück: leistung «Technischer Gebäudeunt», Lage +0 px
+  ok   Leistung sanitaer: «Sanitärarbeiten und Unterhalt in Bad u», 3 Abschnitte, y 0 → Offerte: offerte / gewählt sanitaer → zurück: leistung «Sanitärarbeiten und Un», Lage +0 px
+  ok   Leistung renovation: «Kleinreparaturen und Renovationen.», 3 Abschnitte, y 0 → Offerte: offerte / gewählt renovation → zurück: leistung «Kleinreparaturen und R», Lage +0 px
+  ok   Leistung gartenunterhalt: «Gartenunterhalt – einmalig oder das ga», 4 Abschnitte, y 0 → Offerte: offerte / gewählt gartenunterhalt → zurück: leistung «Gartenunterhalt – einm», Lage +0 px
+  ok   Leistung aufbereitung: «Immobilienaufbereitung für den nächste», 3 Abschnitte, y 0 → Offerte: offerte / gewählt aufbereitung → zurück: leistung «Immobilienaufbereitung», Lage +0 px
+  ok   Leistung fotografie: «Ihre Immobilie wirkungsvoll präsentier», 3 Abschnitte, y 0 → Offerte: offerte / gewählt fotografie → zurück: leistung «Ihre Immobilie wirkung», Lage +0 px
+  ok   Leistung verkauf: «Verkauf, Vermittlung und Bewertung.», 4 Abschnitte, y 0 → Offerte: offerte / gewählt verkauf → zurück: leistung «Verkauf, Vermittlung u», Lage +0 px
+  ok   Vorher-Nachher-Regler: Wert 50 → 62 (Pfeiltasten) → 19 (Zeiger); Linie 353 → 438 → 134 px von 707
+  ok   Häufige Fragen: 6/6 öffnen (Klick und Enter)
+  ok   Kontaktlinks: 16 Links · tel:+41786309333 · mailto:info@immoready.ch · Schreibweise 078 630 93 33 Anrufen | 078 630 93 33 | Telefon078 630 93 33+41 78 630 93 33 | +41 78 630 93 33
+  ok   Tastaturweg #start: 113 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #offerte: 43 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #kontakt: 29 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #sanitaer: 36 Ziele, alle sichtbar und frei
+  Konsole/Fehler: keine · fehlgeschlagene Anfragen: keine
+== 1440×900
+  ok   Hauptnavigation mit Aufklappmenü «Leistungen»: Leistungen · Für Verwaltungen · Über ImmoReady · Kontakt · Aufklappmenü 9 Links, Escape schliesst (Fokus zurück auf dem Knopf), Tastatur öffnet → Seite leistungen
+  ok   Übersicht: Karten aller acht Leistungen: alle acht
+  ok   Leistung hauswartung: «Hauswartung mit festem Ansprechpartner», 3 Abschnitte, y 0 → Offerte: offerte / gewählt hauswartung → zurück: leistung «Hauswartung mit festem», Lage +0 px
+  ok   Leistung technik: «Technischer Gebäudeunterhalt und Facil», 3 Abschnitte, y 0 → Offerte: offerte / gewählt technik → zurück: leistung «Technischer Gebäudeunt», Lage +0 px
+  ok   Leistung sanitaer: «Sanitärarbeiten und Unterhalt in Bad u», 3 Abschnitte, y 0 → Offerte: offerte / gewählt sanitaer → zurück: leistung «Sanitärarbeiten und Un», Lage +0 px
+  ok   Leistung renovation: «Kleinreparaturen und Renovationen.», 3 Abschnitte, y 0 → Offerte: offerte / gewählt renovation → zurück: leistung «Kleinreparaturen und R», Lage +0 px
+  ok   Leistung gartenunterhalt: «Gartenunterhalt – einmalig oder das ga», 4 Abschnitte, y 0 → Offerte: offerte / gewählt gartenunterhalt → zurück: leistung «Gartenunterhalt – einm», Lage +0 px
+  ok   Leistung aufbereitung: «Immobilienaufbereitung für den nächste», 3 Abschnitte, y 0 → Offerte: offerte / gewählt aufbereitung → zurück: leistung «Immobilienaufbereitung», Lage +0 px
+  ok   Leistung fotografie: «Ihre Immobilie wirkungsvoll präsentier», 3 Abschnitte, y 0 → Offerte: offerte / gewählt fotografie → zurück: leistung «Ihre Immobilie wirkung», Lage +0 px
+  ok   Leistung verkauf: «Verkauf, Vermittlung und Bewertung.», 4 Abschnitte, y 0 → Offerte: offerte / gewählt verkauf → zurück: leistung «Verkauf, Vermittlung u», Lage +0 px
+  ok   Vorher-Nachher-Regler: Wert 50 → 62 (Pfeiltasten) → 19 (Zeiger); Linie 231 → 286 → 90 px von 461
+  ok   Häufige Fragen: 6/6 öffnen (Klick und Enter)
+  ok   Kontaktlinks: 16 Links · tel:+41786309333 · mailto:info@immoready.ch · Schreibweise 078 630 93 33 Anrufen | 078 630 93 33 | Telefon078 630 93 33+41 78 630 93 33 | +41 78 630 93 33
+  ok   Tastaturweg #start: 117 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #offerte: 46 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #kontakt: 32 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #sanitaer: 39 Ziele, alle sichtbar und frei
+  Konsole/Fehler: keine · fehlgeschlagene Anfragen: keine

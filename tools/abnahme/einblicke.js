@@ -31,8 +31,8 @@ const only = process.argv[3];
     await p.evaluate(() => { delete document.hidden; delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(900); A.wiederSichtbar = sum(await vid());
     // 4 Abspielknopf von Hand (auch bei reduzierter Bewegung/Datensparen möglich)
     const btn = p.locator('.vclip .vclip-play').last(); const before = await btn.getAttribute('aria-pressed'); await btn.click(); await p.waitForTimeout(900); const after = await btn.getAttribute('aria-pressed'); A.knopf = before + '→' + after + ' (' + sum(await vid()) + ')';
-    // 5 zurück in den Rundgang: alles pausiert
-    await p.evaluate(() => window.__MT.go(2, { instant: true })); await p.waitForTimeout(1200); A.zurueckImRundgang = sum(await vid());
+    // 5 zurück in den Rundgang (derselbe Weg wie «Im Rundgang ansehen»; in der ruhigen Darstellung scrollt nur show() zur Bühne): alles pausiert
+    await p.evaluate(() => window.__MT.show(2)); await p.waitForTimeout(1200); A.zurueckImRundgang = sum(await vid());
     // 6 Schleifenvideos der Leistungen (Sanitär/Technik): nur sichtbar aktiv
     const t6 = Date.now(); await p.evaluate(() => { const e = document.querySelector('#sanitaer-start'); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - 60, behavior: 'instant' }); }); await p.waitForTimeout(2200); A.sanitaerStart = { req: names(t6, /media\//), playing: sum(await vid()) };
     console.log(`== ${w}×${h} · ${mode}`);

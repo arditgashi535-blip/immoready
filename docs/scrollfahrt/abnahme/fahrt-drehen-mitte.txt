@@ -1,0 +1,11 @@
+Start     x 7.8470 wohnung scroll (im Übergang) y 7410 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 1    x 7.8465 wohnung scroll (im Übergang) y 5301 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 1    x 7.8470 wohnung scroll (im Übergang) y 7410 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 2    x 7.8465 wohnung scroll (im Übergang) y 5301 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 2    x 7.8470 wohnung scroll (im Übergang) y 7410 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 3    x 7.8465 wohnung scroll (im Übergang) y 5301 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 3    x 7.8470 wohnung scroll (im Übergang) y 7410 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 4    x 7.8465 wohnung scroll (im Übergang) y 5301 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 4    x 7.8470 wohnung scroll (im Übergang) y 7410 Kopf 109 pinTop 83px Bühne 941 768×1024
+quer 5    x 7.8465 wohnung scroll (im Übergang) y 5301 Kopf 133 pinTop 97px Bühne 671 1024×768
+hoch 5    x 7.8470 wohnung scroll (im Übergang) y 7410 Kopf 109 pinTop 83px Bühne 941 768×1024

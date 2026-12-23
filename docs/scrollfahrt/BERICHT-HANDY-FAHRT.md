@@ -1,0 +1,282 @@
+# Fahrt durchs Gebäude auf dem Handy – Bericht
+
+Stand 23.12.2026 · Auftrag «Masterprompt» · Zweig `claude/nifty-mendel-f7195b` · nichts veröffentlicht, `release.approved` bleibt `false`
+
+## 1. Was geprüft wurde – und was nicht
+
+**Alles in diesem Bericht ist Simulation.** Geprüft wurde die gebaute Seite `dist/site` in Chromium (Playwright, ohne Fenster,
+ohne Grafikkarte). Handybreiten laufen mit Touch-Eingaben über das DevTools-Protokoll und vierfach gedrosseltem Prozessor,
+das Netz wird über das DevTools-Protokoll gedrosselt.
+
+| | Stand |
+|---|---|
+| Chromium-Simulation 360×740, 390×844 (Touch, Prozessor 4×), 768×1024 (Touch), 1440×900 (Mausrad) | geprüft |
+| Echtes iPhone (Safari), echtes Android-Gerät (Chrome) | **nicht geprüft** |
+| Safari und Firefox auf dem Desktop | **nicht geprüft** |
+| Drehen des Geräts | nur nachgestellt (Fenstergrösse getauscht) |
+| Ein- und ausfahrende Browserleiste | nur nachgestellt (Fensterhöhe −56 px) |
+| Tabwechsel | nur nachgestellt (`visibilitychange`) |
+| Bildrate auf echter Grafikkarte | **nicht gemessen** (Software-Rendering; Desktopwerte sind deshalb eine Untergrenze) |
+| Arbeitsspeicher | nur in Chromium ohne Fenster gemessen |
+| Echte Mobilfunknetze | **nicht geprüft** (gedrosselt: Fast 3G, Slow 3G, 9 Mbit/s) |
+| Versand über Wix Forms | **nicht geprüft** – die Vorschau läuft im Demo-Modus, es wurde nichts gesendet |
+
+## 2. Gefundene Ursachen
+
+1. **Übergänge als Video.** Die Filme zwischen den Stationen liefen über `<video>`: vorwärts als Wiedergabe in Tempostufen,
+   rückwärts über eine zweite Datei, im Stand über `currentTime`. Das Bild hinkte der Scrollposition hinterher – in der
+   Handy-Simulation bis 822 px bei schnellem Wischen, die Umkehr der Richtung kam nach 33–217 ms. Ein Video kann nicht
+   «sofort an jeder Stelle» stehen, es muss dorthin spulen.
+2. **Zu viele Daten am Anfang.** Alle 14 Videodateien wurden nach dem Laden der Reihe nach geholt: 11,0 MB in den ersten
+   12 Sekunden (Handy), 23,7 MB auf dem Desktop – gleichzeitig mit dem ersten Bild und der Bedienung.
+3. **Film und Standbild passten nicht aufeinander.** Das erste und das letzte Videobild zeigten einen anderen Ausschnitt und
+   eine andere Helligkeit als das Standbild der Station – beim Wechsel sprang das Bild, am Anfang blendete kurz das erste
+   Videobild zurück. Am deutlichsten an der Tür (Eingang → Treppenhaus).
+4. **Arbeit bei jedem Scroll-Bild.** Lage und Grösse der Bühne wurden bei jedem Scroll-Ereignis neu gemessen.
+5. **«Tour überspringen».** Die Seite scrollte weich durch die ganze Fahrt statt direkt zum Ziel; ein zweiter Tipp auf denselben
+   Link tat nichts (gleiche Sprungmarke, kein Ereignis); während des Ladens lag der Link hinter der Kontaktleiste (bei
+   langsamem Netz erst nach 11,6 s bedienbar).
+6. **Zwei Zählungen der Stationen.** «Was an den Stationen anfällt» zählte anders als die Fahrt (Wohnung 04, Sanitär 05, der
+   Treppenhaus-Clip unter «Station 3 · Eingang»).
+7. **Bedienzeile.** Text und Knöpfe sprangen beim ersten Scrollen (57 px) und rutschten auf kleinen Handys (360×740,
+   414×736, 320×568) unter die Kontaktleiste.
+8. **Punkte im Bild.** Die Koordinaten bezogen sich auf das Querformatbild; auf dem Tablet hochkant lagen sie bis 150 px
+   neben dem Motiv, vier waren hinter der Stationsleiste verschwunden.
+9. **Drehen.** Die Station ging verloren, auf dem Tablet verschob sich die Fahrt je Drehung um 0,05–0,1 Stationslängen; der
+   Arbeitsspeicher wuchs in Chromium je Drehung um rund 20 MB (Hoch- und Querformat wechselten im selben Bildelement).
+10. **Hängender Abruf.** Lieferte ein Abruf kein Byte mehr, blieb ein Ladeplatz dauerhaft belegt.
+11. **Videos weiter unten.** Die Einblick-Videos luden ihre Standbilder (161 kB) vor dem ersten Bild der Seite und liefen auf
+    dem Handy zu mehreren gleichzeitig.
+12. **Formular.** Abgelehnte Fotos: Die Meldung wurde sofort wieder gelöscht; dieselbe Datei liess sich doppelt anhängen; die
+    ausgeblendete Kontaktleiste blieb per Tastatur erreichbar.
+13. **Zurück im Verlauf.** Ob die Seite nach «zurück» wieder an der verlassenen Stelle stand, hing von der Höhe der
+    verlassenen Seite ab: Passte die gemerkte Lage hinein, stellte der Browser sie vor dem Seitenwechsel her und der Router
+    verwarf sie (Seitenanfang); sonst kam sie verspätet und bis rund 50 px daneben. Der Fokus lag danach nie auf dem
+    benutzten Link.
+14. **«Gebäude betreten» fuhr träge an.** Die Gleitfahrt in die Eingangshalle dauert rund 14 s; der Anlauf nahm 16 % davon
+    (2,3 s) – 0,3 s nach dem Tipp hatte sich das Bild erst 5 px bewegt.
+
+## 3. Änderungen
+
+Alle Änderungen stehen in den Quellen (`src/`, `rise.json`, `build.py`, `tools/`) und überleben den Build.
+
+**Fahrt**
+- Übergänge als **Bildfolgen auf einem Canvas** statt Video (`src/tour/tour-media.js`, `tools/fahrt-sequenzen.py`,
+  `assets/tour-media/*.bin`): Jede Scrollposition hat sofort ihr Bild, vorwärts wie rückwärts. Handy 720×648 mit 100 Bildern je
+  Übergang, Tablet/Desktop 1280×720 mit 150 Bildern; je zwei Teile (Teil 1 = jedes vierte Bild, damit ist der Übergang schon
+  fahrbar).
+- **Anschluss Film ↔ Standbild in die Folgen gerechnet**: Das erste und das letzte Bild jeder Folge ist das Standbild der
+  Station (Ausschnitt, Helligkeit und Kamerabewegung angeglichen). Die Tür gehört zum Übergang Eingang → Treppenhaus.
+- **Laden nach Bedarf**: zuerst der aktuelle Übergang, dann der vorherige, bei guter Verbindung Teil 1 des nächsten; höchstens
+  zwei Abrufe gleichzeitig; Datensparmodus und 2G laden keine Bildfolge (Standbild-Übergänge), 3G nur Teil 1; drei Versuche; ein
+  Abruf ohne Daten wird nach 15 s abgebrochen. Höchstens 24 dekodierte Bilder im Speicher.
+- Film oder Standbild wird beim Eintritt in den Übergang entschieden. Trifft die Folge später ein, blendet der Film weich ein –
+  **ein verspäteter Clip ändert nie Station, Lage oder Beschriftung**.
+- Eine Aktualisierung je Bild (`requestAnimationFrame`), Geometrie zwischengespeichert, Bewegung über `transform`/`opacity`.
+  Es wird nur gescrollt – kein Abfangen von Mausrad oder Finger, keine Scrollsperre, keine Warteschlange von Fahrten.
+  Jede Eingabe beendet eine laufende Gleitfahrt sofort.
+- «Gebäude betreten»: An- und Auslauf der Gleitfahrt höchstens 0,7 s.
+
+**Stationen und Wege**
+- Eine Zuordnung für alle acht Stationen: **01 Gebäude · 02 Garten · 03 Eingang · 04 Treppenhaus · 05 Wohnung · 06 Bad ·
+  07 Technikraum · 08 Vermittlung** (Stationsleiste, «Was an den Stationen anfällt», Sprungziele). Der Clip «Hauswartung im
+  Treppenhaus» zeigt das Treppenhaus und gehört zu 04 (`rise.json → assets.videos.slots[].scene`).
+- «Im Rundgang ansehen» springt direkt an die richtige Station, der Fokus steht auf dem Stationsknopf.
+- «Tour überspringen» führt sofort zu «Acht Leistungen. Ein Partner.», beendet eine laufende Fahrt, wirkt auch beim zweiten
+  Tipp und schon während des Ladens. Seitenwechsel beginnen sofort oben.
+- **Zurück im Verlauf**: auf der Startseite wieder dieselbe Station, auf allen anderen Seiten wieder dieselbe Stelle; der
+  Fokus steht auf dem Link, über den die Seite verlassen wurde (`src/p3b.html`, `history.state`).
+
+**Darstellung**
+- Bedienzeile bleibt im Bild (320–412 px, 701–760 px, niedrige Fenster); kein Sprung beim Losfahren. Die Kontaktleiste ist im
+  Finale ausgeblendet und dann auch per Tastatur nicht erreichbar.
+- Punkte im Bild folgen dem Bildausschnitt und weichen Text, Stationsleiste und Knöpfen aus; nur sichtbare Punkte sind
+  anklickbar. Tablet hochkant zeigt das ganze Bild oben, den Text darunter.
+- Drehen: Station und Stelle bleiben (Handy und Tablet), wer unterhalb der Fahrt liest, bleibt an seiner Stelle. Hoch- und
+  Querformat der Stationsbilder liegen als zwei Bildelemente bereit.
+
+**Videos weiter unten**
+- Standbilder der Einblicke laden erst in der Nähe des Sichtbereichs; auf dem Handy spielt ein Clip gleichzeitig; Pause, wenn
+  der Clip unsichtbar ist, der Rundgang im Bild ist oder der Tab verborgen. Datensparmodus, 2G und «Bewegung reduzieren»:
+  kein automatisches Abspielen.
+
+**Formular (Demo-Modus)**
+- Fotos: nur JPG, PNG, HEIC/HEIF, höchstens fünf, je höchstens 10 MB; die Meldung zu abgelehnten Dateien bleibt stehen; keine
+  doppelten Dateien; Eingaben bleiben bei Fehlern erhalten; Fokus am Dateifeld sichtbar.
+
+**Unverändert**: Design, Logo, Farben, Schrift, Schweizer Schreibweise, alle acht Leistungen, Ardit Gashi als allein
+vorgestellter Geschäftsführer und Inhaber, die vier Standorte Regensdorf (Ostring 6), Würenlos (Haldeweg 17), Suhr
+(Bahnhofstrasse 12) und Cham (Hinterbergstrasse 17). Es wurde **nichts neu generiert** (0 Higgsfield-Credits) – die Bildfolgen
+sind aus den vorhandenen sieben Clips gerechnet. Keine Originaldatei fehlt.
+
+## 4. Messungen vorher und nachher
+
+«Vorher» ist der Stand vor dem Auftrag (Commit `9613fd8`), gemessen mit denselben Skripten und demselben Ablauf.
+
+### Handy-Simulation 390×844, Touch, Prozessor 4× (`tools/fahrt-handy-messung.js`)
+
+«Rückstand» = Abstand zwischen der Scrollposition und der Stelle, die das Bild gerade zeigt (95 % der Messungen liegen
+darunter). «Umkehr» = Zeit, bis das Bild nach einem Richtungswechsel des Fingers in die neue Richtung läuft.
+
+| Ablauf | Rückstand des Bilds | Umkehr der Richtung | Bildabstand p95 |
+|---|---|---|---|
+| langsam vom Eingang durch die Tür | 7 px → **0 px** | – | 33,4 → 16,8 ms |
+| in der Tür stoppen, siebenmal vor und zurück | 43 px → **0 px** | 33–133 ms → **17 ms** | 33,4 → 16,8 ms |
+| schnell Garten → Bad und sofort zurück | 822 px → **0 px** | 217 ms → **17 ms** | 33,4 → 33,3 ms |
+| Wisch mit Nachlauf | 160 px → **0 px** | – | 16,8 → 16,8 ms |
+
+Lange Aufgaben im Hauptthread (über 50 ms): 0 → 0. Fehler in der Konsole: keine.
+
+**Datenmenge beim Start** (leerer Cache, 9 Mbit/s, 70 ms Laufzeit, die ersten 12 Sekunden): 11,04 MB (davon 9,25 MB Video)
+→ **2,05 MB** (davon 0,74 MB Bildfolge für den ersten Übergang). Navigation bedienbar nach 1,25 s → 1,18 s.
+
+### Ganze Fahrt vor und zurück (`tools/fahrt-messung.js`)
+
+Die ganze Fahrt mit dem Mausrad hin und zurück, ohne Drosselung.
+
+| | Desktop 1440×900 vorher → nachher | Handygrösse 390×844 vorher → nachher |
+|---|---|---|
+| übertragen beim Laden der Seite | 23 652 kB, 30 Abrufe → **2 833 kB, 10 Abrufe** | 22 938 kB, 30 Abrufe → **1 546 kB, 10 Abrufe** |
+| übertragen nach der ganzen Fahrt | 27 050 → 30 414 kB | 24 016 → **12 494 kB** |
+| Bildabstand Median / p95 / grösster | 16,7 / 49,9 / 66,6 ms → 16,7 / **33,4** / 50,1 ms | 16,7 / 16,8 / 33,3 ms → 16,7 / 16,8 / 33,4 ms |
+| Bilder über 33 ms / über 50 ms | 91 / 12 von 937 → **46 / 2** von 882 | 0 / 0 von 832 → 1 / 0 von 849 |
+| lange Aufgaben | 0 → 0 | 0 → 0 |
+
+Zwei Werte sind **nicht besser** geworden und gehören dazu:
+
+- **Desktop, Datenmenge nach der ganzen Fahrt** (27,1 → 30,4 MB): Die Bildfolgen in 1280×720 sind zusammen grösser als die
+  früheren Videos. Sie werden aber erst geladen, wenn man zum Übergang fährt – nicht mehr alle beim Start.
+- **Verschiebungswert des Browsers (CLS) während der Fahrt in der Vorschau** (Handygrösse 0,02 → 0,16 in dieser Messung mit
+  Radschritten von 94 px): Am Seitenanfang bleibt die Bedienzeile jetzt auf dem Bildschirm stehen, bis der Kopf kompakt ist
+  – früher scrollte sie mit und rutschte unter die Kontaktleiste. Der Browser zählt alles als Verschiebung, was weder
+  mitscrollt noch fixiert ist, also auch diese stehende Zeile. Je Bild nachgemessen steht sie still (Spanne 0 px bei allen
+  vier Breiten, `tools/abnahme/start-verschiebung.js`). Die Strecke ist in der Vorschau wegen des Hinweisbands lang
+  (74–104 px), in der öffentlichen Fassung ohne Band 26–36 px. Mit dem Finger gemessen: Vorschau 0,004–0,082, ohne Band
+  0,001–0,018 (als gut gilt ein Wert unter 0,1).
+
+### Aufnahme desselben Ablaufs
+
+`docs/scrollfahrt/handy-vorher-nachher.mp4` zeigt denselben Wisch-Ablauf vorher und nachher nebeneinander (langsam in die Tür,
+vor und zurück, weiter ins Treppenhaus, schnell vom Garten ins Bad und zurück; der helle Punkt ist der Finger). Die Aufnahme
+entsteht in Chromium ohne Grafikkarte und hat rund 25 Bilder je Sekunde – sie zeigt, ob Bild und Text dem Finger folgen, nicht
+die Bildrate eines echten Geräts.
+
+## 5. Abnahmefälle (Endstand, Simulation)
+
+Ausgaben je Lauf: `docs/scrollfahrt/abnahme/` (`_lauf.txt` = Dauer und Ende je Skript). Breiten 360, 390, 768, 1440.
+
+Alle 20 Läufe endeten ohne Fehler; in keiner Ausgabe steht «FEHL».
+
+**Fall A – leerer Cache, gedrosseltes Netz, während des Ladens «Tour überspringen», dann eine Leistung öffnen**
+
+| | nachher · Fast 3G (alle vier Breiten) | nachher · Slow 3G (360, 390) | vorher · 390 px (Fast 3G / Slow 3G) |
+|---|---|---|---|
+| erstes Bild des Browsers | 1,0–1,2 s | 3,4 s | 2,0 s / 5,7 s |
+| «Tour überspringen» im Bild | nach 1,3–1,5 s (63 kB geladen) | nach 3,8 s | nach 4,2 s / 11,6 s |
+| Tipp auf den Link | «Acht Leistungen. Ein Partner.» nach 282–292 ms im Bild | nach 283–288 ms | traf die Kontaktleiste und öffnete die Offerte |
+| Leistung «Hauswartung» öffnen | nach 287–359 ms | nach 245–314 ms | Link nicht erreichbar |
+| übertragen nach 12 s | 1,5–2,7 MB | 0,5 MB | – |
+
+Der Link wirkt schon, bevor das Skript der Seite geladen ist; die Seite bleibt danach an der Überschrift stehen (12 s
+beobachtet, keine Messung ausserhalb des Bilds).
+
+**Fall B – langsam vom Eingang durch die Tür, stoppen, vor und zurück; schnell Garten → Bad und zurück; Sprung über die
+Stationsleiste bei gedrosseltem Netz** (24 Schritte, alle in Ordnung)
+
+| Breite | Bildabstand p95 / grösster | Bilder über 25 ms / über 50 ms | Rückstand des Bilds (p95) | Umkehr |
+|---|---|---|---|---|
+| 360×740, Finger, Prozessor 4× | 16,8 / 50 ms | 28 / 0 von 1025 | 0 px | 17 ms |
+| 390×844, Finger, Prozessor 4× | 16,8 / 67 ms | 23 / 2 von 1165 | 0 px | 17 ms |
+| 768×1024, Finger | 16,8 / 33 ms | 2 / 0 von 1732 | 0 px | 17 ms |
+| 1440×900, Mausrad | 16,8 / 50 ms | 16 / 0 von 940 | 17 px, schnell 187 px | 50 ms |
+
+Rücksprünge des Bilds: 0. Rückblenden auf das erste Filmbild: 0. Lange Aufgaben: 0. Doppelte Stationswechsel: 0. Nach dem
+Sprung über die Stationsleiste (Bad, sofort danach Garten) bleibt das Ziel aktiv, auch wenn die Bildfolge erst 3 s später
+eintrifft (Lage unverändert). Auf dem Desktop glättet die Seite die Stufen des Mausrads kurz – daher der Rückstand; das Bild
+steht 0,2–0,35 s nach dem letzten Radschritt.
+
+**Fall C – eine Bildfolge blockieren** (Übergang Eingang → Treppenhaus; 4 Breiten × 6 Arten: nicht gefunden,
+Verbindungsabbruch, abgeschnitten, hängend, verspätet, verspätet mitten im Übergang): 164 Prüfungen in Ordnung. Statt des
+Films steht das Standbild; Text, Stationsanzeige und Punkte passen; die anderen Übergänge behalten ihren Film; «Hauswartung
+anfragen» öffnet die Offertanfrage und «zurück» steht wieder am Eingang (+0 px). Die verspätete Folge ändert weder Station
+noch Lage. Keine Skriptfehler.
+
+**Fall D – Sanitärvideo → Bad 06 → Sanitäranfrage** (4 Breiten): 40 Prüfungen in Ordnung. Der Clip steht unter «Station 06 ·
+Bad»; «Im Rundgang ansehen» öffnet Bad 06 mit Fokus auf dem Stationsknopf, der Clip hält an; die Offertanfrage übernimmt
+«Sanitärarbeiten»; «zurück» steht an derselben Stelle (+0 px) mit Fokus auf dem Knopf. Ungültige Eingabe: vier genaue
+Meldungen an den Feldern, Fokus im ersten fehlerhaften Feld, die Eingaben bleiben. Nachgestellter Demo-Fehler: Meldung im
+Bild, Auswahl und Eingaben unverändert. Ergebnis im Demo-Modus ohne Versandbestätigung; keine Anfrage ausser Seitenabrufen,
+nichts im Browserspeicher.
+
+**Fall E – Dauerlauf** (3 Runden je Breite: Tour zweimal, drehen, Menü, Detailseite und zurück): 28 Prüfungen in Ordnung.
+
+| | 360×740 | 390×844 | 768×1024 | 1440×900 |
+|---|---|---|---|---|
+| Stichproben Bild/Text/Stationsanzeige, mit Widerspruch | 490, 0 | 518, 0 | 571, 0 | 445, 0 |
+| Stationswechsel je Runde, doppelte Ereignisse | 14 / 14 / 14, 0 | 14 / 14 / 14, 0 | 14 / 14 / 14, 0 | 14 / 14 / 14, 0 |
+| Zuhörer nach Runde 1 / 2 / 3 | 172 / 172 / 172 | 172 / 172 / 172 | 164 / 164 / 164 | 166 / 166 / 166 |
+| JS-Speicher nach Runde 1 / 2 / 3 | 3,06 / 3,14 / 3,24 MB | 3,04 / 3,14 / 3,25 MB | 3,09 / 3,20 / 3,28 MB | 3,05 / 3,15 / 3,24 MB |
+| Arbeitsspeicher der Seitenprozesse | 425 / 428 / 434 MB | 426 / 427 / 428 MB | 612 / 612 / 610 MB | 629 / 635 / 628 MB |
+| übertragen je Runde | 11,0 MB / 0 / 0 | 11,0 MB / 0 / 0 | 25,7 MB / 0 / 0 | 27,6 MB / 0 / 0 |
+
+Höchstens 24 dekodierte Bilder gleichzeitig. Konsole ohne Fehler, keine fehlende Datei, nichts doppelt geholt. Der JS-Speicher
+steigt je Runde um rund 0,1 MB; woraus dieser Rest besteht, ist nicht untersucht.
+
+**Einzelprüfungen**
+
+- *Wege* (81 in Ordnung): alle acht Leistungen öffnen ihre Detailseite und die Offertanfrage mit der gewählten Leistung;
+  «zurück» steht in allen 32 Fällen an derselben Stelle (+0 px); Menü, Vorher-Nachher-Regler, 6 von 6 Fragen, 16 Kontaktlinks,
+  Leiste «Anrufen / Offerte»; mit der Tastatur ist nur erreichbar, was sichtbar ist.
+- *Formular* (40 in Ordnung): Pflichtfelder, Meldungen, Fotos (JPG, PNG, HEIC; höchstens fünf; je höchstens 10 MB),
+  «Portfolio besprechen» öffnet die Verwaltungsanfrage, Demo-Ergebnis ohne Versandbestätigung.
+- *Navigation* (4 Breiten): «Gebäude betreten» setzt das Bild sofort in Bewegung und erreicht die Eingangshalle nach 14,7 s;
+  «Tour überspringen» führt zu «Acht Leistungen. Ein Partner.», auch während einer Fahrt und beim zweiten Tipp; «Im Rundgang
+  ansehen» steht nach 18–77 ms an der richtigen Station; Sprungziele `#reise`, `#leistungswelt`, `#leistungen`.
+- *Bedienzeile*: bei 10 Fenstergrössen (320×568 bis 1440×900) über der Kontaktleiste und im Bild, auch am Seitenanfang.
+  *Erste Pixel der Fahrt*: die Knöpfe stehen je Bild still (Spanne 0 px, 8 Fälle).
+- *Punkte im Bild*: Lage und Ausweichen an allen Stationen protokolliert (`punkte.txt`).
+- *Einblick-Videos*: Handy – während des Rundgangs wird kein Einblick-Video und kein Standbild dazu geladen, bei den Einblicken
+  spielt ein Clip; Tab verborgen: nichts spielt. «Bewegung reduzieren» und Datensparmodus: kein Clip startet von selbst, von
+  Hand geht es. Desktop: mehrere Clips gleichzeitig (siehe offene Punkte).
+- *Drehen, Browserleiste, Tabwechsel* (nachgestellt): die Station bleibt (`stabil.txt`); Tablet nach fünf Drehungen bei
+  7,2487 → 7,2439 Stationslängen, mitten im Übergang 7,8470 → 7,8470. Wer unterhalb der Fahrt liest, steht nach Drehen und
+  Zurückdrehen wieder an seiner Stelle (24 Fälle, Abweichung −16 bis +40 px). 15 Bilddateien, keine doppelt geholt.
+  Arbeitsspeicher des Seitenprozesses über acht Drehungen: 253 → 260 MB (vor der Korrektur rund +20 MB je Drehung,
+  `fall-e-390-vor-drehkorrektur.json`).
+
+## 6. Tests
+
+@@TESTS@@
+
+## 7. Offene Punkte
+
+1. **Echte Geräte**: iPhone (Safari) und Android (Chrome) sind nicht geprüft – vor dem Livegang Pflicht. Dabei besonders auf
+   die Fahrt mit dem Finger, das Drehen und den Arbeitsspeicher achten.
+2. **Garten → Eingang**: Der Film beginnt in einer anderen Einstellung als das Standbild (die Anfahrt ist gerechnet). Sauber
+   lösbar nur mit einem neuen Clip – 35 Higgsfield-Credits, erst nach Freigabe.
+3. **Sichtabnahme** der sieben Übergänge und der Videos durch den Inhaber.
+4. **Bildrate auf dem Desktop**: gemessen ohne Grafikkarte (p95 33 ms); auf echter Hardware nicht gemessen.
+5. **Tablet und Desktop** spielen mehrere Einblick-Clips gleichzeitig, wenn sie zusammen im Bild sind (auf dem Handy nur einen).
+6. **Test t19** (3D-Rundgang, nicht Teil der Seite): die Prüfung «Geometrie nicht pauschal erhöht» schlägt fehl (502 386 statt
+   höchstens 451 680 Eckpunkte). Das bestand schon vor diesem Auftrag; an der 3D-Szene wurde nichts geändert.
+7. **Livegang**: nicht freigegeben. Wix, Domain und die öffentliche Website wurden nicht angefasst.
+
+## 8. Nachvollziehen
+
+```bash
+python3 build.py
+```
+
+```bash
+npm run test:fahrt
+```
+
+```bash
+npm run abnahme:fahrt
+```
+
+```bash
+node tools/fahrt-handy-messung.js dist/site nachher
+```
+
+Skripte und Beschreibung der Abnahme: `tools/abnahme/README.md`.
