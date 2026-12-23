@@ -2271,6 +2271,7 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
 .mt-pic{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 55%;backface-visibility:hidden}
 .mt-pic.on{opacity:1;visibility:visible}
 .mt-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mt-pic img[hidden]{display:none}   /* zweite Bildvariante (anderes Format nach dem Drehen): liegt bereit, ohne zu zeichnen */
 .mt-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;opacity:0;pointer-events:none;background:#1d1c1b;transform-origin:50% 55%;backface-visibility:hidden}
 
 .mt-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(20,22,28,.8) 0%,rgba(20,22,28,.42) 30%,rgba(20,22,28,0) 58%)}
@@ -6594,7 +6595,15 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   var sm = function (v, a, b) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 
   /* ---- Zeitachse: je Bild ein ruhiger Abschnitt (Halt) und ein Übergang zum nächsten; Einheit = Höhe der Bühne ---- */
-  var F = pics.map(function (p, i) { return { el: p, img: p.querySelector('img'), st: +p.getAttribute('data-st'), bridge: p.hasAttribute('data-bridge'), fx: p.getAttribute('data-fx') || 'zoom', i: i }; });
+  /* Je Bild gibt es zwei Dateien: Hochformat (bis 700 px Breite) und Querformat. Das <picture> wählt beim Laden die passende.
+     Beim Drehen des Geräts wird aber NICHT im selben Element umgeschaltet: Es kommt ein zweites <img> daneben (einmal geladen,
+     danach nur ein- und ausgeblendet), und die Wahl des <picture> wird festgehalten. Grund: Bei jedem Umschalten im selben
+     Element behielt Chromium die dekodierten Bilder des vorherigen Zustands – gemessen rund 11 MB je Drehung und sichtbarem
+     Bild, auch auf einer leeren Testseite mit einem einzigen <picture> (tools/abnahme/speicher-bild.js). So wächst nichts.
+     f.v = { m: Hochformat, d: Querformat }, je Variante { img, k, loaded, dec, ready, bad }. */
+  var F = pics.map(function (p, i) { var im = p.querySelector('img'), so = p.querySelector('source');
+    return { el: p, img0: im, v: {}, url: { m: so ? (so.getAttribute('srcset') || so.getAttribute('data-srcset')) : null, d: im.getAttribute('src') || im.getAttribute('data-src') }, dw: +im.getAttribute('width') || 1920, dh: +im.getAttribute('height') || 1080,
+      st: +p.getAttribute('data-st'), bridge: p.hasAttribute('data-bridge'), fx: p.getAttribute('data-fx') || 'zoom', i: i }; });
   var L = 0, first = [];           /* first[s] = Index des Hauptbilds der Station s */
   F.forEach(function (f, i) {
     if (!f.bridge) first[f.st] = i;
@@ -6610,16 +6619,32 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, held = 0, goal = -1, goalT = 0, lastY = 0, snap = true, lastT = 0, gl = 0, glT = 0, idleT = 0, touchT = 0, wheelT = 0, qCur = -2;
   function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
+  /* Variante des Bilds für die aktuelle Breite; beim ersten Mal das <img> des <picture>, für das andere Format ein zweites <img> */
+  function vr(f) { var k = f.url.m && MOB.matches ? 'm' : 'd', v = f.v[k]; if (v) return v;
+    var im = f.img0; if (f.v.m || f.v.d) { im = document.createElement('img'); im.alt = f.img0.alt; im.decoding = 'async'; im.hidden = true; f.el.appendChild(im); }
+    v = f.v[k] = { img: im, k: k, loaded: false, dec: false, ready: false, bad: false };
+    im.addEventListener('load', schedule); im.addEventListener('error', function () { v.bad = true; pick(f); schedule(); });
+    return v; }
+  function rdy(f) { return (f.v.m && f.v.m.ready) || (f.v.d && f.v.d.ready) || false; }
+  /* sichtbar ist die Variante der aktuellen Breite, sobald sie bereit ist – bis dahin bleibt die andere stehen (nie eine leere Bühne) */
+  function pick(f) { var w = f.v[f.url.m && MOB.matches ? 'm' : 'd'], o = w === f.v.m ? f.v.d : f.v.m, use = w && w.ready ? w : (o && o.ready ? o : w);
+    if (f.v.m) f.v.m.img.hidden = f.v.m !== use; if (f.v.d) f.v.d.img.hidden = f.v.d !== use;
+    f.el.classList.toggle('mt-bad', !!(w && w.bad) && !rdy(f)); }
   function ensure(i) {             /* Bilder in der Nähe laden (vorheriges, aktuelles, zwei nächste) */
-    for (var k = i - 1; k <= i + 2; k++) { var f = F[k]; if (!f || f.loaded) continue; f.loaded = true;
-      var s = f.el.querySelector('source[data-srcset]'); if (s) { s.srcset = s.getAttribute('data-srcset'); s.removeAttribute('data-srcset'); }
-      if (f.img.hasAttribute('data-src')) { f.img.src = f.img.getAttribute('data-src'); f.img.removeAttribute('data-src'); } }
+    for (var k = i - 1; k <= i + 2; k++) { var f = F[k]; if (!f) continue; var v = vr(f); if (v.loaded) continue; v.loaded = true;
+      if (v.img === f.img0) {      /* Wahl des <picture> festhalten: dieselbe Datei als src, die Quelle mit der Medienabfrage entfällt (kein Neuladen – die Datei bleibt dieselbe) */
+        var s = f.el.querySelector('source'), u = f.url[v.k]; if (v.img.getAttribute('src') !== u) v.img.src = u; v.img.removeAttribute('data-src'); if (s) s.parentNode.removeChild(s); }
+      else v.img.src = f.url[v.k];
+      pick(f); }
   }
-  /* bereit = geladen UND dekodiert (decode() vor dem ersten Einblenden vermeidet einen Ruckler mitten im Übergang) */
-  function ok(f) { if (f.ready) return true; if (f.bad) return false; if (f.img.complete && f.img.naturalWidth > 0 && !f.dec) { f.dec = true; var fin = function () { f.ready = true; schedule(); }; if (f.img.decode) f.img.decode().then(fin, fin); else fin(); } return false; }
+  /* bereit = geladen UND dekodiert (decode() vor dem ersten Einblenden vermeidet einen Ruckler mitten im Übergang). Nach einem
+     Wechsel der Breite gilt ein Bild als zeigbar, solange die Variante der alten Breite bereit ist – die neue löst sie ab, sobald sie da ist. */
+  function ok(f) { var v = vr(f); if (v.ready) return true;
+    if (!v.bad && v.loaded && v.img.complete && v.img.naturalWidth > 0 && !v.dec) { v.dec = true; var fin = function () { v.ready = true; pick(f); schedule(); }; if (v.img.decode) v.img.decode().then(fin, fin); else fin(); }
+    return rdy(f); }
   /* Ersatz, wenn das Bild der Position (noch) nicht bereit ist oder ausgefallen ist: zuletzt gezeigtes, sonst nächstgelegenes
      bereites Bild – die Bühne ist nie leer, die Beschriftung passt trotzdem zur Position */
-  function fallback(i) { if (F[held] && F[held].ready) return held; for (var d = 1; d < F.length; d++) { if (F[i - d] && F[i - d].ready) return i - d; if (F[i + d] && F[i + d].ready) return i + d; } return 0; }
+  function fallback(i) { if (F[held] && rdy(F[held])) return held; for (var d = 1; d < F.length; d++) { if (F[i - d] && rdy(F[i - d])) return i - d; if (F[i + d] && rdy(F[i + d])) return i + d; } return 0; }
   function alone(i) { pair(i, -1); put(F[i], 1, 'scale(1)'); }
   function put(f, o, tr, cp) { var s = f.el.style; s.opacity = o; s.transform = tr || 'none'; s.clipPath = cp || 'none'; s.webkitClipPath = cp || 'none'; }
   function pair(a, b) {            /* nur beim Wechsel des Bildpaars: Sichtbarkeit, Reihenfolge, Drehpunkt */
@@ -6648,7 +6673,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
      Geschrieben wird nur beim Stationswechsel und bei Grössenänderungen, nie während der Fahrt. */
   function placeHots(stg) {
     if (MOB.matches) { hots.forEach(function (h) { if (h.style.left) { h.style.left = ''; h.style.top = ''; } }); return; }
-    var im = F[first[Math.max(cur, 0)]].img, iw = +im.getAttribute('width') || 1920, ih = +im.getAttribute('height') || 1080, sc = Math.max(stg.width / iw, stg.height / ih), ox = (stg.width - iw * sc) / 2, oy = (stg.height - ih * sc) / 2;
+    var fr = F[first[Math.max(cur, 0)]], iw = fr.dw, ih = fr.dh, sc = Math.max(stg.width / iw, stg.height / ih), ox = (stg.width - iw * sc) / 2, oy = (stg.height - ih * sc) / 2;
     hots.forEach(function (h) { if (!h.classList.contains('on')) return; var x = parseFloat(h.style.getPropertyValue('--x')), y = parseFloat(h.style.getPropertyValue('--y')); if (isNaN(x) || isNaN(y)) return;
       /* Motiv knapp im Beschnitt (bis 60 px): Der Punkt bleibt am Rand stehen statt zu verschwinden (z. B. «Technikraum» ganz links) */
       var px = ox + x / 100 * iw * sc, py = oy + y / 100 * ih * sc, m = 26;
@@ -6734,9 +6759,12 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   function load(c, p) {
     var s = seq(c); if (!s || s.ps[p] !== 0) return; s.ps[p] = 1; active++;
     var chunks = [], base = 0, have = 0, tab = null, ni = 0, pos = 0, t0 = Date.now(), ctl = window.AbortController ? new AbortController() : null; s.ctl[p] = ctl; s.stop[p] = 0;
+    /* Hängender Abruf (Verbindung offen, aber 15 s lang kein Byte): abbrechen. Sonst blieb einer der zwei Ladeplätze für immer
+       belegt – zwei hängende Dateien, und keine weitere Bildfolge wurde mehr geholt. Danach gilt er als gescheitert (neuer Versuch später). */
+    var tl = Date.now(), wd = ctl ? setInterval(function () { if (Date.now() - tl > 15000) { clearInterval(wd); wd = 0; try { ctl.abort(); } catch (e) { } } }, 2500) : 0;
     var cut = function (a, z, flat) { var o = flat ? new Uint8Array(z - a) : [], off = base, w = 0; for (var i = 0; i < chunks.length && off < z; i++) { var ch = chunks[i], e = off + ch.length; if (e > a) { var pc = ch.subarray(Math.max(0, a - off), Math.min(ch.length, z - off)); if (flat) { o.set(pc, w); w += pc.length; } else o.push(pc); } off = e; } return o; };
     var feed = function (u8) {       /* Daten laufend zerlegen: jedes vollständig angekommene Bild ist sofort verwendbar */
-      if (c.s !== s) return; chunks.push(u8); have += u8.length;
+      if (c.s !== s) return; chunks.push(u8); have += u8.length; tl = Date.now();
       if (!tab) { if (have < 14) return; var h = cut(0, 14, true); if (h[0] !== 73 || h[1] !== 82 || h[2] !== 83 || h[3] !== 81 || h[4] !== 1) throw new Error('irsq');
         var n = h[6] | (h[7] << 8); if (have < 14 + 6 * n) return;
         var t = cut(14, 14 + 6 * n, true), dv = new DataView(t.buffer); tab = []; for (var i = 0; i < n; i++) tab.push([dv.getUint16(i * 6, true), dv.getUint32(i * 6 + 2, true)]); pos = 14 + 6 * n; }
@@ -6748,7 +6776,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
       var el = Date.now() - t0; if (el > 2500) slowNet = have / el < 75;                     /* Bytes je ms: unter 75 kB/s gilt die Verbindung als langsam */
       schedule();
     };
-    var end = function (err) { active--;
+    var end = function (err) { active--; if (wd) { clearInterval(wd); wd = 0; }
       if (c.s === s) { chunks = [];
         if (s.stop[p]) { s.stop[p] = 0; s.ps[p] = 0; }                      /* von der Warteschlange zurückgestellt: später neu holen */
         else if (tab && ni >= tab.length) s.ps[p] = 2;
@@ -6853,7 +6881,9 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
        (der Browser hat die Bühne schon in neuer Höhe umbrochen); weiter unten auf der Seite wird nur die eigene Änderung ausgeglichen */
     if (!vsame && past && seenNt > -vh && seenNt < 2 * vh) nt = Math.min(seenNt, vh * 0.5);
     if (past) de.style.overflowAnchor = 'none';
-    var hold = function () { if (!past || !nx) return; var d = nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
+    var ua = !vsame && past && anc && document.documentElement.contains(anc.el) && anc.el.getClientRects().length ? anc : null;   /* gemerkte Lesestelle (nur nach einer Grössenänderung, nur wenn die Seite seither ruhte) */
+    var hold = function () { if (!past || !nx) return; var d = ua ? ua.el.getBoundingClientRect().top - (hb() + ua.dy) : nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
+    F.forEach(pick);   /* andere Breite (Gerät gedreht): je Bild die passende, schon geladene Variante zeigen */
     st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
@@ -6950,7 +6980,26 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   /* zurück im Tab oder aus dem Seitenspeicher: Stelle der Fahrt bleibt, Bild wird frisch gezeichnet */
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { snap = true; schedule(); } });
   window.addEventListener('pageshow', function (e) { if (e.persisted) layout(); });
-  window.addEventListener('scroll', function () { see(); schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); } }, { passive: true });
+  /* ---- Lesestelle unterhalb der Fahrt beim Drehen des Geräts ----
+     Wer weiter unten auf der Seite liest und das Gerät dreht, behält seine Stelle. Der Abschnitt des Rundgangs ändert dabei
+     zweimal seine Höhe (der Browser bricht ihn in der neuen Breite um, danach setzt layout() die Länge der Fahrt), und die Texte
+     dazwischen umbrechen neu. Mit dem Ausgleich am Folgeabschnitt allein wanderte die Stelle je Drehung um rund 450 px
+     (gemessen in der Chromium-Simulation). Deshalb merkt sich die Seite, sobald sie ruht, das Element unter dem Kopf und seinen
+     Abstand zur Kopfkante; layout() stellt nach einer Grössenänderung genau dieses Element wieder dorthin. Hält ein Browser die
+     Stelle beim Drehen schon selbst, ist der Ausgleich null. Scrollt jemand, wird der Merker verworfen – während einer Scrollbewegung
+     (auch wenn dabei die Browserleiste ein- oder ausfährt) wird nie zurückgestellt. */
+  var anc = null, ancT = 0, hdrEl = document.querySelector('header');
+  function hb() { var r = hdrEl ? hdrEl.getBoundingClientRect() : null; return r && r.bottom > 0 && r.bottom < window.innerHeight * 0.6 ? r.bottom : 0; }   /* Unterkante des feststehenden Kopfs */
+  function ancRec() { ancT = 0; if (anc) return; if (!seenPast || !root.offsetParent) return;
+    var top = hb(), e = document.elementFromPoint(window.innerWidth / 2, top + 28), o; if (!e || root.contains(e) || e === document.body || e === document.documentElement) return;
+    while (e.parentElement && getComputedStyle(e).display.indexOf('inline') === 0) e = e.parentElement;      /* Textstück → sein Absatz */
+    for (o = e; o && o !== document.body; o = o.parentElement) { var ps = getComputedStyle(o).position; if (ps === 'fixed' || ps === 'sticky') return; }   /* Kopf, Menü, Kontaktleiste: stehen fest, taugen nicht als Merker */
+    anc = { el: e, dy: e.getBoundingClientRect().top - top }; }
+  window.addEventListener('scroll', function () { see(); schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); }
+    /* wirklich gescrollt (das gemerkte Element steht nicht mehr an seinem Platz): Merker verwerfen und neu setzen, sobald die Seite
+       ruht. Die eigenen Ausgleichsschritte nach dem Drehen lassen ihn stehen – so führt Hin- und Zurückdrehen an dieselbe Stelle. */
+    if (anc && Math.abs(anc.el.getBoundingClientRect().top - (hb() + anc.dy)) > 40) anc = null;
+    if (!anc) { clearTimeout(ancT); ancT = setTimeout(ancRec, 160); } }, { passive: true });
   window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); 
   /* Seitenwechsel und Sprungziele (Router in p3b):
      – jede laufende Gleitfahrt endet;
@@ -6983,7 +7032,6 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   var regeo = function () { if (!root.offsetParent) return; measure(); schedule(); };
   if (window.ResizeObserver && above.length) { var ro2 = new ResizeObserver(regeo); above.forEach(function (e) { ro2.observe(e); }); }
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(regeo);
-  F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; f.bad = true; f.el.classList.add('mt-bad'); schedule(); }); });
   root.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); glide(+g.getAttribute('data-go'), g.closest('.mt-nav') ? 2600 : 0); return; }
     var s = e.target.closest('[data-step]'); if (s) { glide((goal >= 0 ? goal : cur) + (+s.getAttribute('data-step'))); return; }
@@ -6993,11 +7041,11 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
     var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (!d) return;
     var n = clamp((goal >= 0 ? goal : cur) + d, 0, N - 1); glide(n, 2600); e.preventDefault(); try { navb[n].focus({ preventScroll: true }); } catch (x) { }   /* Fokus wandert mit */
   });
-  F[0].loaded = true; F[0].ready = true; layout(); if (cur < 0) station(0);
+  vr(F[0]).ready = true; layout(); if (cur < 0) station(0);   /* das erste Bild steht schon im Dokument (vom Browser geladen) */
   if (clips.length) { var pf = function () { setTimeout(function () { loaded = true; queue(); schedule(); }, 400); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }   /* Bildfolgen erst nach dem Laden der Seite */
   root.__mt = true;
   window.__MT = { go: go, glide: glide, show: show, stop: stopGlide, layout: layout, target: target,
-    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: !!seqC && root.classList.contains('mt-clip') && +film.style.opacity > 0, playing: false, draws: draws, film: shown ? [shown.c, shown.f] : null, ferr: seqC ? ferr : -1, still: !!stillC, spans: clips.map(function (c) { return [+c.x0.toFixed(3), +c.x1.toFixed(3)]; }), started: started, cache: bmN, seqs: clips.map(function (c) { return c.s ? [c.k, c.s.ps[0], c.s.ps[1], c.s.got, c.s.n, c.s.l0 ? 1 : 0] : [c.k, 0, 0, 0, c.q[form()] ? c.q[form()][2] : 0, 0]; }), seqOff: SEQOFF, net: net(), fx: null, frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
+    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: !!seqC && root.classList.contains('mt-clip') && +film.style.opacity > 0, playing: false, draws: draws, film: shown ? [shown.c, shown.f] : null, ferr: seqC ? ferr : -1, still: !!stillC, spans: clips.map(function (c) { return [+c.x0.toFixed(3), +c.x1.toFixed(3)]; }), started: started, cache: bmN, seqs: clips.map(function (c) { return c.s ? [c.k, c.s.ps[0], c.s.ps[1], c.s.got, c.s.n, c.s.l0 ? 1 : 0] : [c.k, 0, 0, 0, c.q[form()] ? c.q[form()][2] : 0, 0]; }), seqOff: SEQOFF, net: net(), fx: null, frames: F.length, loaded: F.filter(rdy).length, imgs: root.querySelectorAll('.mt-pic img').length }; } };
   window.__jrGo = function (i) { go(i); };
 })();
 

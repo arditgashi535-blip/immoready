@@ -2271,6 +2271,7 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
 .mt-pic{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 55%;backface-visibility:hidden}
 .mt-pic.on{opacity:1;visibility:visible}
 .mt-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mt-pic img[hidden]{display:none}   /* zweite Bildvariante (anderes Format nach dem Drehen): liegt bereit, ohne zu zeichnen */
 .mt-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;opacity:0;pointer-events:none;background:#1d1c1b;transform-origin:50% 55%;backface-visibility:hidden}
 
 .mt-stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(0deg,rgba(20,22,28,.8) 0%,rgba(20,22,28,.42) 30%,rgba(20,22,28,0) 58%)}
