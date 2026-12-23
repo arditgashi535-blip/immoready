@@ -2297,7 +2297,7 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
 .mt-sc{grid-area:1/1;align-self:end;max-width:660px;display:grid;gap:10px;opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility 0s .28s}
 .mt-sc.on{opacity:1;visibility:visible;transition:opacity .28s var(--ease)}
 .mt-skip svg,.mt .btn svg{width:18px;height:18px;flex:none}
-.mt-ui>.mt-nav,.mt-ui>.mt-steps{pointer-events:auto}
+.mt-ui>.mt-nav,.mt-steps>*{pointer-events:auto}   /* in der Bedienzeile nur die Knöpfe selbst: Der leere Teil der Zeile fing sonst Klicks auf Punkte im Bild ab */
 .mt-k{color:#E7D6C0;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .mt-t{font-weight:300;font-stretch:112%;font-size:clamp(2rem,3.4vw,3.6rem);line-height:1.02;letter-spacing:-.02em;color:#F3EDE6;margin:0;text-shadow:0 2px 22px rgba(0,0,0,.45)}
 .mt-t b{font-weight:720;display:block;color:#fff}
@@ -2357,7 +2357,56 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
   .mt-skip .a{display:none}
 }
 @media (max-width:700px) and (max-height:700px){.mt-d{display:none}.mt-stage{flex-basis:33%}}
-@media (min-width:701px) and (max-width:760px){.mt-ui{padding-bottom:76px}}
+/* 701–760 px Breite: Die Kontaktleiste (56 px) liegt über dem unteren Rand – die Bedienzeile bleibt darüber. (Die Regel war nach
+   der Einführung von --mt-lift wirkungslos: «Tour überspringen» lag bei 744 × 1133 bis 34 px unter der Leiste.) */
+@media (min-width:701px) and (max-width:760px){.mt-ui{padding-bottom:76px}.mt:not(.mt-static) .mt-ui{padding-bottom:calc(76px + var(--mt-lift,var(--mt-gap,26px)))}}
+@media (min-width:701px) and (max-width:760px) and (orientation:landscape){.mt-hint{display:none}}   /* niedriges Querformat: die Bedienzeile bleibt einzeilig über der Kontaktleiste */
+/* Niedrige Fenster (430–580 px hoch, ab 701 px breit – kleine Tablets quer, verkleinerte Fenster): Die Stationsleiste steht als
+   Zeile oben statt als 360 px hohe Tafel, der Fliesstext entfällt – Text, Knöpfe und Bedienzeile passen in die sichtbare Fläche.
+   Vorher lag die Bedienzeile mit «Tour überspringen» bis 62 px unter dem Rand (1024 × 500, 900 × 480). */
+@media (min-width:701px) and (min-height:430px) and (max-height:580px){
+  .mt-pin{min-height:0}
+  .mt-ui{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:8px 24px;padding-block:10px 10px}
+  .mt:not(.mt-static) .mt-ui{padding-bottom:calc(10px + var(--mt-lift,var(--mt-gap,26px)))}
+  .mt-nav{grid-column:1;grid-row:1;align-self:start;justify-self:start;min-width:0;max-width:100%}
+  .mt-nav ol{display:flex;gap:6px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mt-nav ol::-webkit-scrollbar{display:none}
+  .mt-nav li{flex:none}
+  .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap;background:rgba(38,36,34,.84);min-height:44px}
+  .mt-nav button.on{background:#34312e;border-color:var(--lime)}
+  .mt-texts{grid-row:2}
+  .mt-steps{grid-row:3}
+  .mt-t{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+  .mt-d,.mt-hint{display:none}
+  .mt-acts{margin-top:6px}
+}
+@media (min-width:701px) and (max-width:760px) and (min-height:430px) and (max-height:580px){.mt:not(.mt-static) .mt-ui{padding-bottom:calc(66px + var(--mt-lift,var(--mt-gap,26px)))}}
+/* Hochformat ab 701 px Breite (Tablet): Das Querformatbild steht ganz sichtbar oben (16:9), die Beschriftung darunter – wie auf
+   dem Handy, aber mit dem ganzen Bild und den Punkten des Querformats. Bildschirmfüllend war das Bild hier auf 46 % seiner Breite
+   beschnitten; Punkte lagen neben ihren Motiven oder hinter der Stationsleiste (768 × 1024: vier Punkte ausgeblendet).
+   Braucht der Text mehr Platz, gibt das Bild Höhe ab. */
+@media (min-width:701px) and (orientation:portrait) and (min-height:820px){
+  .mt-pin{display:flex;flex-direction:column}
+  .mt-stage{position:relative;inset:auto;flex:0 1 56.25vw;height:auto;min-height:220px}
+  .mt-stage::after{background:linear-gradient(0deg,rgba(20,22,28,.5),rgba(20,22,28,0) 30%)}
+  .mt-ui{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:16px;padding-block:18px 18px;background:#1d1c1b}
+  .mt:not(.mt-static) .mt-ui{padding-bottom:calc(18px + var(--mt-lift,var(--mt-gap,26px)))}
+  .mt-nav{order:-1;min-width:0;max-width:100%;align-self:stretch}
+  .mt-nav ol{display:flex;gap:8px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mt-nav ol::-webkit-scrollbar{display:none}
+  .mt-nav li{flex:none;scroll-snap-align:center}
+  .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap;background:#262422}
+  .mt-nav button.on{background:#34312e;border-color:var(--lime)}
+  .mt-texts,.mt-sc{align-self:start}
+  .mt-k,.mt-t,.mt-d{text-shadow:none}
+  .mt .btn.ghost{background:transparent}
+  .mt-steps{order:3;margin-top:auto}
+}
+@media (min-width:701px) and (max-width:760px) and (orientation:portrait) and (min-height:820px){
+  .mt-pin{height:calc(100vh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px))}
+  .mt:not(.mt-static) .mt-ui{padding-bottom:calc(14px + var(--mt-lift,var(--mt-gap,26px)))}
+  .mt.mt-static .mt-pin{height:calc(100vh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
+}
 /* schmale Handys: Die Bedienzeile (Zurück · Weiter · Tour überspringen) muss ganz in die Breite passen – bei 360 px ragte
    «Tour überspringen» 6 px über den rechten Rand */
 @media (max-width:389px){.mt-steps{gap:6px}.mt-stepb{padding-inline:9px;font-size:.86rem}.mt-skip{font-size:.86rem;padding:0 2px}}

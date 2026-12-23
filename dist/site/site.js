@@ -3632,9 +3632,34 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   }
   /* Beschriftete Punkte einpassen: stösst ein Etikett an Navigation, Text, Schildchen oder den Bildrand, wandert es auf die
      linke Seite des Punkts; reicht das nicht, bleibt nur der Punkt (Name bleibt für Hilfstechnik erhalten) */
+  /* Punkte folgen dem Bildausschnitt. Ihre Koordinaten (x, y) sind Prozent des Querformatbilds (16:9). Das Bild füllt die
+     Bühne beschnitten (object-fit:cover, mittig): Ist die Bühne nicht 16:9 – Tablet, fast quadratisches Fenster, sehr breiter
+     Bildschirm –, lägen Prozent der Bühne neben dem Motiv (bei 768 × 1024 bis zu 150 px). Darum werden sie hier in Bühnenpixel
+     umgerechnet; was im Beschnitt liegt, blendet fitHots() aus. Handy: xm/ym gelten für die Bühne des Hochformatbilds (CSS).
+     Geschrieben wird nur beim Stationswechsel und bei Grössenänderungen, nie während der Fahrt. */
+  function placeHots(stg) {
+    if (MOB.matches) { hots.forEach(function (h) { if (h.style.left) { h.style.left = ''; h.style.top = ''; } }); return; }
+    var im = F[first[Math.max(cur, 0)]].img, iw = +im.getAttribute('width') || 1920, ih = +im.getAttribute('height') || 1080, sc = Math.max(stg.width / iw, stg.height / ih), ox = (stg.width - iw * sc) / 2, oy = (stg.height - ih * sc) / 2;
+    hots.forEach(function (h) { if (!h.classList.contains('on')) return; var x = parseFloat(h.style.getPropertyValue('--x')), y = parseFloat(h.style.getPropertyValue('--y')); if (isNaN(x) || isNaN(y)) return;
+      /* Motiv knapp im Beschnitt (bis 60 px): Der Punkt bleibt am Rand stehen statt zu verschwinden (z. B. «Technikraum» ganz links) */
+      var px = ox + x / 100 * iw * sc, py = oy + y / 100 * ih * sc, m = 26;
+      if (px < m && px > -60) px = m; else if (px > stg.width - m && px < stg.width + 60) px = stg.width - m;
+      if (py < m && py > -60) py = m; else if (py > stg.height - m && py < stg.height + 60) py = stg.height - m;
+      h.style.left = px.toFixed(1) + 'px'; h.style.top = py.toFixed(1) + 'px'; });
+  }
   function fitHots() {
-    var stg = root.querySelector('.mt-stage').getBoundingClientRect(); if (!stg.width) return;
-    var obs = [root.querySelector('.mt-nav ol'), root.querySelector('.mt-steps')].concat([].slice.call((texts[cur] || root).children)).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+    var stg = root.querySelector('.mt-stage').getBoundingClientRect(); if (!stg.width) return; placeHots(stg);
+    /* Hindernisse: Stationsleiste, Bedienzeile und die Beschriftung – von ihr die wirklich beschriebene Fläche (Textzeilen, einzelne
+       Knöpfe), nicht die Blockbreite: Ein Absatz von 300 px in einer 660 px breiten Spalte verdeckte sonst Punkte neben dem Text
+       (1280 × 720 und 1366 × 768: «Garten» an der ersten Station ausgeblendet, obwohl dort nichts stand). */
+    var obs = [root.querySelector('.mt-nav ol').getBoundingClientRect()];
+    [].forEach.call(root.querySelector('.mt-steps').children, function (c) { obs.push(c.getBoundingClientRect()); });   /* die einzelnen Knöpfe, nicht die ganze Zeile */
+    [].forEach.call((texts[cur] || root).children, function (e) {
+      if (e.classList.contains('mt-acts')) { [].forEach.call(e.children, function (c) { obs.push(c.getBoundingClientRect()); }); return; }
+      var n0 = obs.length; try { var rg = document.createRange(), tw = document.createTreeWalker(e, 4, null, false), tn;   /* 4 = Textknoten: ihre Zeilen, nicht die Kästen von Blockelementen (<b> im Titel ist ein Block über die ganze Spalte) */
+        while ((tn = tw.nextNode())) { if (!/\S/.test(tn.nodeValue)) continue; rg.selectNodeContents(tn); [].forEach.call(rg.getClientRects(), function (r) { obs.push(r); }); } } catch (x) { }
+      if (obs.length === n0) obs.push(e.getBoundingClientRect()); });
+    obs = obs.filter(function (r) { return r.width > 0 && r.height > 0; });
     var act = hots.filter(function (h) { return h.classList.contains('on'); }), done = [];
     var hit = function (a, r) { return a.left < r.right - 1 && a.right > r.left + 1 && a.top < r.bottom - 1 && a.bottom > r.top + 1; };
     var bad = function (h) { var r = h.getBoundingClientRect(); return r.left < stg.left || r.right > stg.right || r.top < stg.top || r.bottom > stg.bottom || obs.some(function (o) { return hit(r, o); }) || done.some(function (o) { return hit(r, o); }); };
@@ -3795,8 +3820,11 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
      den Rand; mit jedem gescrollten Pixel wird es einer weniger, bis sie unter dem Kopf haftet. Die Bedienzeile ist um genau
      diesen Rest angehoben (--mt-lift) und bleibt so auf dem Bildschirm stehen – kein Sprung, wenn der Kopf kompakt wird.
      Geschrieben wird nur, wenn sich der Wert ändert: also während der ersten GAP Pixel, danach nie mehr. */
-  var GAP = 0, LIFT = -1;
-  function lift() { var v = mode === 'scroll' ? Math.max(0, GAP - Math.round(window.pageYOffset || document.documentElement.scrollTop || 0)) : 0; if (v !== LIFT) { LIFT = v; root.style.setProperty('--mt-lift', v + 'px'); } }
+  var GAP = 0, LIFT = -1, liftT = 0;
+  function lift() { var v = mode === 'scroll' ? Math.max(0, GAP - Math.round(window.pageYOffset || document.documentElement.scrollTop || 0)) : 0; if (v !== LIFT) { LIFT = v; root.style.setProperty('--mt-lift', v + 'px');
+    /* Die Bedienzeile steht jetzt anders zum Bild: Punkte neu einpassen – an den Endlagen sofort, dazwischen erst, wenn die Seite ruht */
+    clearTimeout(liftT); if (v === 0 || v === GAP) refit(); else liftT = setTimeout(refit, 140); } }
+  function refit() { clearTimeout(liftT); if (cur >= 0 && root.offsetParent) fitHots(); }
   function layout() {
     var st = staticMode(), same = !st && mode === 'scroll' && root.classList.contains('mt-scroll') && root.offsetParent && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) < 1.5;
     /* nur die Browserleiste hat sich bewegt (Handy) oder ein Ereignis ohne Grössenwechsel: Masse gelten weiter, eine laufende Fahrt läuft weiter */
