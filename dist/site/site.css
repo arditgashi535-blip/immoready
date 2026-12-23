@@ -2300,8 +2300,10 @@ body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var
 .mt-nav{grid-column:2;align-self:center;grid-row:1}
 .mt-nav ol{list-style:none;margin:0;padding:8px;display:grid;gap:2px;border-radius:18px;background:rgba(37,35,33,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .mt-nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:12px;background:transparent;color:#DCD6CE;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;text-align:left}
-.mt-nav button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;flex:none}
-.mt-nav button.on{color:#fff}.mt-nav button.on::before{background:var(--lime);border-color:var(--lime)}
+.mt-nav ol{counter-reset:mtn}.mt-nav li{counter-increment:mtn}
+.mt-nav button::before{content:counter(mtn,decimal-leading-zero);flex:none;min-width:1.5em;font-size:.74rem;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#B9B1A7}   /* Stationsnummer 01–08: dieselbe Zählung wie bei den Einblicken («Station 05 · Wohnung») */
+.mt-nav button.on{color:#fff}.mt-nav button.on::before{color:var(--lime)}
+section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none}   /* Sprungziel («Tour überspringen»): Fokus liegt dort, ohne Rahmen um den ganzen Abschnitt */
 .mt-nav button:hover{background:rgba(252,248,245,.08)}
 .mt-steps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .mt-stepb{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(252,248,245,.35);background:rgba(37,35,33,.5);color:var(--ivory);font:inherit;font-weight:600;cursor:pointer}
@@ -2315,14 +2317,16 @@ body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var
   .mt-pin{display:flex;flex-direction:column;height:calc(100vh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));min-height:0}
   body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(10px + var(--mt-gap,26px))}
   .mt-static .mt-pin{height:calc(100vh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
-  /* feste Bildhöhe: die Beschriftung beginnt immer an derselben Stelle – nachladende Schrift verschiebt nichts (CLS) */
-  .mt-stage{position:relative;inset:auto;flex:none;height:40%}
+  /* Bildhöhe 40 % – die Beschriftung beginnt immer an derselben Stelle. Reicht der Platz darunter nicht für Text, Knöpfe und
+     Bedienzeile (kleine oder niedrige Handys, grosse Schrift), gibt das Bild Höhe ab: Die Bedienzeile mit «Tour überspringen»
+     rutscht nie unter die Kontaktleiste. Alle Stationstexte liegen in einer Rasterzelle – die Höhe ist für alle Stationen gleich. */
+  .mt-stage{position:relative;inset:auto;flex:0 1 40%;height:auto;min-height:96px}
   .mt-stage::after{background:linear-gradient(0deg,rgba(20,22,28,.5),rgba(20,22,28,0) 30%)}
   .mt-hot{left:var(--xm);top:var(--ym);padding-right:10px;gap:4px;font-size:.76rem;background:rgba(37,35,33,.66)}
   .mt-hot-l{white-space:nowrap}
   .mt-hot.flip{padding-left:10px}
   .mt-tag{right:auto;left:10px;top:auto;bottom:12px;font-size:.6rem}
-  .mt-ui{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;padding-block:10px 10px;background:#1d1c1b}
+  .mt-ui{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;padding-block:10px 10px;background:#1d1c1b}
   .mt-nav{order:-1;min-width:0;max-width:100%;align-self:stretch}
   .mt-nav ol{display:flex;gap:6px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   .mt-nav ol::-webkit-scrollbar{display:none}
@@ -2344,9 +2348,14 @@ body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var
   .mt-skip{margin-left:auto;font-size:.9rem;white-space:nowrap}
   .mt-skip .a{display:none}
 }
-@media (max-width:700px) and (max-height:700px){.mt-d{display:none}.mt-stage{height:33%}}
+@media (max-width:700px) and (max-height:700px){.mt-d{display:none}.mt-stage{flex-basis:33%}}
 @media (min-width:701px) and (max-width:760px){.mt-ui{padding-bottom:76px}}
-@media (max-width:359px){.mt-acts{grid-template-columns:minmax(0,1fr)}.mt-stepb{padding-inline:9px}}
+/* schmale Handys: Die Bedienzeile (Zurück · Weiter · Tour überspringen) muss ganz in die Breite passen – bei 360 px ragte
+   «Tour überspringen» 6 px über den rechten Rand */
+@media (max-width:389px){.mt-steps{gap:6px}.mt-stepb{padding-inline:9px;font-size:.86rem}.mt-skip{font-size:.86rem;padding:0 2px}}
+@media (max-width:359px){.mt-acts{grid-template-columns:minmax(0,1fr)}.mt-stepb{padding-inline:8px;font-size:.84rem}.mt-skip{font-size:.84rem;white-space:normal;text-align:right;line-height:1.15;min-width:0}}
+/* sehr kleine Handys (320 × 568): Überzeile weglassen – der Ort steht in der Stationsleiste –, damit Bild und Bedienzeile Platz behalten */
+@media (max-width:359px) and (max-height:620px){.mt-k{display:none}.mt-stage{min-height:84px}}
 /* ruhige Darstellung: kein Scroll-Antrieb, Wechsel per Knopf ohne Bewegung */
 .mt.mt-static{min-height:0}
 .mt-static .mt-pin{position:relative;top:auto;height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}

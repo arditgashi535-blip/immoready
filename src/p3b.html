@@ -112,6 +112,11 @@ var current=null;
 function show(page){
   document.querySelectorAll('[data-page]').forEach(function(p){p.hidden=p.getAttribute('data-page')!==page;});
 }
+/* Seitenwechsel und Sprungziele: sofort ans Ziel. html scrollt weich (scroll-behavior) – ohne 'instant' führe ein Seitenwechsel
+   sichtbar durch die ganze vorherige Scrollstrecke (bis über eine Sekunde, auf dem Handy mitten durch den Rundgang). */
+function toTop(){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}}
+function jumpTo(el,inst){try{el.scrollIntoView(inst?{behavior:'instant',block:'start'}:{block:'start'});}catch(e){el.scrollIntoView();}}
+var pageWas=null;
 function route(){
   var h=(location.hash||'').replace('#','')||'start', page, target=null;
   if(ALIAS[h]){try{history.replaceState(null,'','#'+ALIAS[h]);}catch(e){}h=ALIAS[h];}
@@ -133,11 +138,16 @@ function route(){
   if(page==='umsetzung')renderUmsetzung();
   document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var t=a.getAttribute('href').slice(1);if(t===key||(page==='leistung'&&t==='leistungen'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   closeMenus();
-  if(target){target.scrollIntoView();}
-  else if(current!==h){window.scrollTo(0,0);/* V17.1: beim ersten Laden Fokus nicht verschieben – der Skip-Link bleibt erster Tabstopp */if(current!==null){var mn=document.getElementById('main');mn.focus({preventScroll:true});}}
-  current=h; lazyIllus(); observeReveal(); collectPlx(); onFrame();
+  if(target){jumpTo(target,pageWas!==page);}   /* anderer Bereich der Website oder erster Aufruf: sofort; innerhalb derselben Seite weich */
+  else if(current!==h){toTop();/* V17.1: beim ersten Laden Fokus nicht verschieben – der Skip-Link bleibt erster Tabstopp */if(current!==null){var mn=document.getElementById('main');mn.focus({preventScroll:true});}}
+  current=h; pageWas=page; lazyIllus(); observeReveal(); collectPlx(); onFrame();
 }
 window.addEventListener('hashchange',route);
+/* Klick auf ein Sprungziel, das schon in der Adresse steht (z. B. zum zweiten Mal «Tour überspringen»): Es gibt kein hashchange –
+   trotzdem sofort hinführen und den Tastaturfokus dorthin legen (der nächste Tab geht im Zielabschnitt weiter). */
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  var h=a.getAttribute('href');if(h.length<2||h!==location.hash)return;var el=document.getElementById(h.slice(1));if(!el||!el.offsetParent)return;
+  e.preventDefault();jumpTo(el,true);if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');try{el.focus({preventScroll:true});}catch(x){}});
 /* V17.1: Skip-Link springt zum Inhalt der aktuellen Seite, ohne den Hash zu ändern (vorher führte #main über den Router zur Startseite) */
 (function(){var sk=document.querySelector('.skip');if(sk)sk.addEventListener('click',function(e){e.preventDefault();var mn=document.getElementById('main');mn.focus({preventScroll:true});mn.scrollIntoView({block:'start'});});})();
 

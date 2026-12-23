@@ -37,7 +37,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
   /* Video über die Scrollposition fahren: aussen → garten */
   const y1 = await p.evaluate(() => window.__MT.target(1)), U = await p.evaluate(() => document.querySelector('.mt-pin').offsetHeight);
   const x0 = 0.42 * U, x1 = 1.37 * U;                       /* Bereich des Übergangs (Ende Halt aussen … Beginn Halt garten) */
-  const rest = async () => { for (let i = 0; i < 150; i++) { const s = await p.evaluate(() => { const s = window.__MT.state(); return s.lag <= 0.004 && (!s.clip || s.ferr === 0); }); if (s) return; await p.waitForTimeout(100); } };
+  /* Ruhe heisst: Das Bild steht genau an der Scrollposition (Rückstand 0). Eine Schwelle von 0,004 Bühnenhöhen reichte nicht:
+     knapp neben einer Bildgrenze (hier Bild 14,40) zeigte der Rückweg im letzten Zwanzigstel der Annäherung noch Bild 15. */
+  const rest = async () => { for (let i = 0; i < 150; i++) { const s = await p.evaluate(() => { const s = window.__MT.state(); return s.lag <= 0.0002 && (!s.clip || s.ferr === 0); }); if (s) return; await p.waitForTimeout(100); } };
   const vis = p => p.evaluate(() => { const s = window.__MT.state(), v = document.querySelector('.mt-film'), c = v.getContext('2d'); let sum = 0; try { const d = c.getImageData(0, 0, v.width, v.height).data; for (let i = 0; i < d.length; i += 4003) sum += d[i]; } catch (e) { sum = -1; } return { clip: s.clip, x: s.x, o: +getComputedStyle(v).opacity, f: s.film ? s.film[1] : -1, n: s.seqs[0][4], want: Math.round((s.x - s.spans[0][0]) / (s.spans[0][1] - s.spans[0][0]) * (s.seqs[0][4] - 1)), ferr: s.ferr, sum, playing: s.playing }; });
   await to(p, x0 + (x1 - x0) * 0.25); await p.waitForFunction(() => window.__MT.state().clip, null, { timeout: 15000 }).catch(() => {}); await rest();
   const a = await vis(p); await to(p, x0 + (x1 - x0) * 0.75); await rest();
