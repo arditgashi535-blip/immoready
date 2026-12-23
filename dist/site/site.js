@@ -3888,11 +3888,20 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
     var h = pin.offsetHeight; if (!h) { hold(); return; }
     /* Stelle der Fahrt merken: mitten in der Fahrt der genaue Fortschritt; kommt die Seite aus der ruhigen Darstellung zurück
        (Handy wieder hochkant), die Station, die dort zu sehen war – in ihrer Ruhelage, nicht am Ende des Übergangs davor */
-    var was = past || wasStatic ? -1 : U > 1 && X > 0.02 ? Math.min(X, L) : -1, backTo = !past && wasStatic && cur > 0 ? cur : -1;
+    /* Eine Grössenänderung kommt selten allein: Nach dem Drehen fährt der Kopf über mehrere Bilder auf seine neue Höhe, mit ihm
+       ändert sich die Bühnenhöhe, und layout() läuft mehrmals hintereinander. Nahm jeder Durchgang den gerade gerechneten
+       Fortschritt als Ausgangswert, summierten sich die Reste (gemessen auf dem Tablet: 0,05–0,1 Stationslängen je Drehung, nach
+       fünf Drehungen stand die Fahrt nicht mehr an der Station). Darum gilt für alle Durchgänge einer Änderung der Fortschritt
+       von VOR dem ersten – aber nur, wenn die Seite dabei ruhte (gedreht wird im Stand). Scrollt jemand, während z. B. die
+       Browserleiste ein- oder ausfährt, bleibt es beim laufenden Wert: Eine Eingabe wird nie zurückgestellt. */
+    var tn = (window.performance && performance.now) ? performance.now() : Date.now(), kept = keepX >= 0 && tn - keepT < 800;
+    var was = past || wasStatic ? -1 : kept ? keepX : U > 1 && X > 0.02 ? Math.min(X, L) : -1, backTo = !past && wasStatic && cur > 0 ? cur : -1;
+    if (was >= 0 && (kept || tn - scT > 200)) { keepX = was; keepT = tn; } else keepX = -1;
     U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2; hold(); measure();
     if (backTo >= 0) { geoT = 0; try { window.scrollTo({ top: target(backTo), behavior: 'instant' }); } catch (e) { } }
-    else if (was >= 0 && Math.abs(progress() - was) > 0.03) { geoT = 0; try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
-    snap = true; update(); fitHots(); if (gg >= 0) go(gg, { instant: true }); queue();
+    else if (was >= 0 && Math.abs(progress() - was) > (keepX >= 0 ? 0.002 : 0.03)) { geoT = 0; try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
+    snap = true; update(); fitHots(); if (gg >= 0) { go(gg, { instant: true }); keepX = progress(); keepT = tn; }   /* Gleitfahrt lief: ihr Ziel gilt, auch für die folgenden Durchgänge */
+    queue();
   }
   /* Lage des Abschnitts auf der Seite: nicht in jedem Bild gemessen (das erzwingt Layoutberechnungen), sondern beim Aufbau,
      bei Grössenänderungen und während der Bewegung höchstens viermal je Sekunde; je Bild wird nur die Scrollposition gelesen */
@@ -3931,7 +3940,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   function go(i, opt) {
     i = clamp(i, 0, N - 1);
     if (mode === 'static') { lastA = lastB = -2; render(F[first[i]].h0); return; }
-    stopGlide(); goal = i; clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 1400);
+    stopGlide(); keepX = -1; goal = i; clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 1400);
     var y = target(i), inst = (opt && opt.instant) || (RMQ && RMQ.matches);
     try { window.scrollTo({ top: y, behavior: inst ? 'instant' : 'smooth' }); } catch (e) { window.scrollTo(0, y); }   /* 'instant': html hat scroll-behavior:smooth */
     if (inst) { snap = true; update(); jumpY = y; jumpN = 4; requestAnimationFrame(settle); }
@@ -3940,18 +3949,18 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
      Seite im Bild nach dem Sprung einmal um 12–13 px, ohne dass ein Skript scrollte (gemessen: 9 von 10 Sprüngen aus «Im
      Rundgang ansehen»). Darum wird die Lage in den nächsten Bildern nachgeprüft und einmal richtiggestellt. Jede Eingabe der
      Leserin (Finger, Rad, Taste, Maus) und jede Grössenänderung beendet die Nachprüfung sofort – sie hat immer Vorrang. */
-  var jumpY = -1, jumpN = 0;
+  var jumpY = -1, jumpN = 0, keepX = -1, keepT = 0, scT = 0;
   function settle() { if (jumpY < 0) return; var cy = window.pageYOffset || document.documentElement.scrollTop, d = cy - jumpY;
     if (Math.abs(d) > 1 && Math.abs(d) < 120 && mode === 'scroll') { try { window.scrollTo({ top: jumpY, behavior: 'instant' }); } catch (e) { } snap = true; update(); }
     if (--jumpN > 0) requestAnimationFrame(settle); else jumpY = -1; }
   /* Gleitfahrt: ruhige, gleichmässige Fahrt an eine Station (Knöpfe «Gebäude betreten», Weiter/Zurück, Punkte im Bild) – die
      Übergangsvideos laufen dabei sichtbar ab statt in einem Sekundenbruchteil. Jede Eingabe (Mausrad, Finger, Taste, Klick)
      beendet sie sofort; es wird nur gescrollt, nichts abgefangen. */
-  function stopGlide(e) { if (e && e.type) jumpY = -1; if (gl && !(e && e.type && performance.now() - glT < 120)) { cancelAnimationFrame(gl); gl = 0; clearTimeout(goalT); if (e && e.type) goalT = setTimeout(function () { goal = -1; }, 400); else goal = -1; } }   /* Ziel kurz merken: ein Klick auf «Weiter» während der Fahrt zählt von dort weiter */   /* die Eingabe, die die Fahrt gerade ausgelöst hat, zählt nicht */
+  function stopGlide(e) { if (e && e.type) { jumpY = -1; keepX = -1; } if (gl && !(e && e.type && performance.now() - glT < 120)) { cancelAnimationFrame(gl); gl = 0; clearTimeout(goalT); if (e && e.type) goalT = setTimeout(function () { goal = -1; }, 400); else goal = -1; } }   /* Ziel kurz merken: ein Klick auf «Weiter» während der Fahrt zählt von dort weiter */   /* die Eingabe, die die Fahrt gerade ausgelöst hat, zählt nicht */
   function glide(i, cap) {
     i = clamp(i, 0, N - 1);
     if (mode === 'static' || (RMQ && RMQ.matches) || !window.performance) { go(i); return; }
-    stopGlide(); clearTimeout(goalT); goal = i; glT = performance.now(); if (!started) { started = true; queue(); }
+    stopGlide(); keepX = -1; clearTimeout(goalT); goal = i; glT = performance.now(); if (!started) { started = true; queue(); }
     var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = 0.16, vm = 1 / (1 - ra);
     if (Math.abs(y1 - y0) < 2) { goal = -1; return; }
     (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < ra ? vm * k * k / (2 * ra) : k > 1 - ra ? 1 - vm * (1 - k) * (1 - k) / (2 * ra) : vm * (k - ra / 2);   /* gleichmässiges Tempo, sanft an und aus */
@@ -3965,6 +3974,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
     else { if (!started) { started = true; } go(i, { instant: true }); queue(); }
     try { navb[i].focus({ preventScroll: true }); } catch (e) { } }
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopGlide, { passive: true }); });
+  window.addEventListener('touchmove', function () { keepX = -1; }, { passive: true });   /* Finger bewegt sich: nichts festhalten */
   ['touchstart', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, function () { touchT = Date.now(); }, { passive: true }); });
   ['wheel', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { wheelT = Date.now(); }, { passive: true }); });
   /* zurück im Tab oder aus dem Seitenspeicher: Stelle der Fahrt bleibt, Bild wird frisch gezeichnet */
@@ -3981,11 +3991,18 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   var anc = null, ancT = 0, hdrEl = document.querySelector('header');
   function hb() { var r = hdrEl ? hdrEl.getBoundingClientRect() : null; return r && r.bottom > 0 && r.bottom < window.innerHeight * 0.6 ? r.bottom : 0; }   /* Unterkante des feststehenden Kopfs */
   function ancRec() { ancT = 0; if (anc) return; if (!seenPast || !root.offsetParent) return;
-    var top = hb(), e = document.elementFromPoint(window.innerWidth / 2, top + 28), o; if (!e || root.contains(e) || e === document.body || e === document.documentElement) return;
-    while (e.parentElement && getComputedStyle(e).display.indexOf('inline') === 0) e = e.parentElement;      /* Textstück → sein Absatz */
-    for (o = e; o && o !== document.body; o = o.parentElement) { var ps = getComputedStyle(o).position; if (ps === 'fixed' || ps === 'sticky') return; }   /* Kopf, Menü, Kontaktleiste: stehen fest, taugen nicht als Merker */
-    anc = { el: e, dy: e.getBoundingClientRect().top - top }; }
+    /* Tastpunkte unter dem Kopf (Mitte, links, rechts; drei Höhen): das kleinste getroffene Element nahe der Kopfkante. Ein Treffer
+       auf einen ganzen Abschnitt (Punkt in einer Lücke) wäre ein schlechter Merker – sein Inhalt bricht nach dem Drehen anders um. */
+    var top = hb(), vw = window.innerWidth, vh = window.innerHeight, xs = [0.5, 0.25, 0.75], ys = [28, 80, 140], best = null, bh = 1e9;
+    for (var j = 0; j < ys.length; j++) { for (var i = 0; i < xs.length; i++) {
+        var e = document.elementFromPoint(vw * xs[i], top + ys[j]), o, fix = false; if (!e || root.contains(e) || e === document.body || e === document.documentElement) continue;
+        while (e.parentElement && getComputedStyle(e).display.indexOf('inline') === 0) e = e.parentElement;      /* Textstück → sein Absatz */
+        for (o = e; o && o !== document.body; o = o.parentElement) { var ps = getComputedStyle(o).position; if (ps === 'fixed' || ps === 'sticky') { fix = true; break; } }   /* Kopf, Menü, Kontaktleiste: stehen fest, taugen nicht als Merker */
+        if (fix) continue; var r = e.getBoundingClientRect(); if (r.height < 4 || r.height >= bh) continue; bh = r.height; best = { el: e, dy: r.top - top }; }
+      if (best && bh < vh * 0.9) break; }   /* nahe der Kopfkante und klein genug: nicht weiter unten suchen */
+    anc = best; }
   window.addEventListener('scroll', function () { see(); schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); }
+    if (keepX < 0) scT = (window.performance && performance.now) ? performance.now() : Date.now();   /* eigene Korrekturen während des Festhaltens zählen nicht als Bewegung */
     /* wirklich gescrollt (das gemerkte Element steht nicht mehr an seinem Platz): Merker verwerfen und neu setzen, sobald die Seite
        ruht. Die eigenen Ausgleichsschritte nach dem Drehen lassen ihn stehen – so führt Hin- und Zurückdrehen an dieselbe Stelle. */
     if (anc && Math.abs(anc.el.getBoundingClientRect().top - (hb() + anc.dy)) > 40) anc = null;
