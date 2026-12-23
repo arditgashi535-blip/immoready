@@ -5,6 +5,7 @@ dist/immoready-relaunch.html
 model/geo.json
 *.png
 !assets/*.png
+!dist/site/assets/*.png
 !tests/fixtures/*.png
 __pycache__/
 *.pyc

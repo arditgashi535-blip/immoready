@@ -460,7 +460,23 @@ function windSetup(c){var el=c.el,lay=el.querySelector('.wl-wrap');if(!lay)retur
 /* Vorher-Nachher: Regler (Tastatur, Touch); zwei deckungsgleiche KI-Symbolbilder derselben Wohnung (assets/photos/vorher|reinigung) */
 function baSetup(c){var el=c.el,r=el.querySelector('input[type=range]');
   el.querySelectorAll('.lay').forEach(function(l){l.style.cssText+=';position:absolute;inset:0';});
-  function set(){el.style.setProperty('--pos',r.value+'%');}r.addEventListener('input',set);set();}
+  function set(){el.style.setProperty('--pos',r.value+'%');}r.addEventListener('input',set);set();
+  /* Zeiger (Finger, Maus, Stift): Die Trennlinie folgt überall auf dem Bild. Der Schieberegler darunter bleibt für Tastatur und
+     Vorleseprogramme, nimmt aber keine Zeiger mehr an – Safari auf dem iPhone bewegt einen Schieberegler nur, wenn der Finger genau
+     auf dem (hier unsichtbaren, kleinen) Griff beginnt; ein Wisch daneben tat dort nichts. Mit dem Finger beginnt das Ziehen erst bei
+     einer waagrechten Bewegung (ein Tippen setzt die Linie an die Stelle); senkrecht scrollt die Seite wie überall (touch-action). */
+  if(!window.PointerEvent||el.closest('.sx-cimg'))return;el.classList.add('ba-ptr');
+  var pid=null,x0=0,y0=0,drag=false;
+  function put(e){var b=el.getBoundingClientRect();if(!(b.width>0))return;var v=Math.max(0,Math.min(100,Math.round((e.clientX-b.left)/b.width*100)));if(String(v)!==r.value){r.value=v;set();}}
+  function cap(){try{el.setPointerCapture(pid);}catch(x){}}
+  el.addEventListener('pointerdown',function(e){if(pid!==null||(e.pointerType==='mouse'&&e.button!==0)||!r.getClientRects().length)return;
+    pid=e.pointerId;x0=e.clientX;y0=e.clientY;drag=e.pointerType==='mouse';
+    if(drag){put(e);cap();e.preventDefault();try{r.focus({preventScroll:true});}catch(x){}}});
+  el.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;
+    if(!drag){var dx=Math.abs(e.clientX-x0),dy=Math.abs(e.clientY-y0);if(dx<6||dx<dy)return;drag=true;cap();}
+    put(e);});
+  function fin(e){if(e.pointerId!==pid)return;if(e.type==='pointerup'&&!drag&&Math.abs(e.clientX-x0)<10&&Math.abs(e.clientY-y0)<10)put(e);pid=null;drag=false;}
+  el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin);}
 
 var _paintIllus=paintIllus;paintIllus=function(root){_paintIllus(root);liveInit(root);};
 
@@ -482,7 +498,7 @@ var HY=(function(){var W={'Leerstandsmanagement':'Leer-stands-manage-ment','Immo
  'mehrwertsteuerpflichtig':'mehrwertsteuer-pflichtig','Grundreinigung':'Grund-reinigung','Hauswartung':'Haus-wartung','Vermarktung':'Ver-marktung','Vermittlung':'Ver-mittlung',
  'Koordinationsaufwand':'Koordinations-aufwand','Wohnungsabnahme':'Wohnungs-abnahme','Unterhaltsarbeiten':'Unterhalts-arbeiten','Gesamtansicht':'Gesamt-ansicht',
  'Unterhaltsreinigung':'Unterhalts-reinigung','Treppenhausreinigung':'Treppen-haus-reinigung','Treppenhaus':'Treppen-haus','Treppenhäuser':'Treppen-häuser','Kompletträumung':'Komplett-räumung','Mehrfamilienhäuser':'Mehrfamilien-häuser',
- 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Sanitärarbeiten':'Sanitär-arbeiten','Renovationen':'Reno-vationen','Koordination':'Koordi-nation','Immobilienkompetenz':'Immobilien-kompetenz','Immobiliendienstleistungen':'Immobilien-dienst-leistungen','Immobilienvisualisierung':'Immobilien-visualisierung','Immobilienpräsentationen':'Immobilien-präsen-tationen','Gebäudeunterhalt':'Gebäude-unterhalt','Liegenschaftsbetreuung':'Liegenschafts-betreuung','Immobilienverwaltungen':'Immobilien-verwaltungen','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage'};
+ 'Umzugsreinigung':'Umzugs-reinigung','Kontrollrundgänge':'Kontroll-rundgänge','Gemeinschaftliche':'Gemeinschaft-liche','Zusammenarbeit':'Zusammen-arbeit','Aufbereitung':'Auf-bereitung','Immobilienaufbereitung':'Immobilien-auf-bereitung','Sanitärarbeiten':'Sanitär-arbeiten','Renovationen':'Reno-vationen','Koordination':'Koordi-nation','Immobilienkompetenz':'Immobilien-kompetenz','Immobiliendienstleistungen':'Immobilien-dienst-leistungen','Immobilienvisualisierung':'Immobilien-visualisierung','Immobilienpräsentationen':'Immobilien-präsen-tationen','Gebäudeunterhalt':'Gebäude-unterhalt','Technologiepartner':'Technologie-partner','Komplettbetreuung':'Komplett-betreuung','Rahmenverträge':'Rahmen-verträge','Kleinreparaturen':'Klein-reparaturen','Familienbetrieb':'Familien-betrieb','Initiativbewerbung':'Initiativ-bewerbung','Leistungsübersicht':'Leistungs-übersicht','Kontaktdaten':'Kontakt-daten','Offertanfrage':'Offert-anfrage','Management':'Manage-ment','funktionieren':'funktio-nieren'};
  var re=new RegExp(Object.keys(W).sort(function(a,b){return b.length-a.length;}).join('|'),'g'),SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|CODE|PRE)$/;
  function txt(n){var t=n.data;if(t.length<11)return;var u=t.replace(re,function(w){return W[w].replace(/-/g,'­');});if(u!==t)n.data=u;}
  function run(root){if(!root)return;if(root.nodeType===3){if(!SK.test(root.parentNode&&root.parentNode.nodeName||''))txt(root);return;}if(root.nodeType!==1||SK.test(root.nodeName))return;

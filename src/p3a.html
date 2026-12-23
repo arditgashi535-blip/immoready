@@ -460,7 +460,23 @@ function windSetup(c){var el=c.el,lay=el.querySelector('.wl-wrap');if(!lay)retur
 /* Vorher-Nachher: Regler (Tastatur, Touch); zwei deckungsgleiche KI-Symbolbilder derselben Wohnung (assets/photos/vorher|reinigung) */
 function baSetup(c){var el=c.el,r=el.querySelector('input[type=range]');
   el.querySelectorAll('.lay').forEach(function(l){l.style.cssText+=';position:absolute;inset:0';});
-  function set(){el.style.setProperty('--pos',r.value+'%');}r.addEventListener('input',set);set();}
+  function set(){el.style.setProperty('--pos',r.value+'%');}r.addEventListener('input',set);set();
+  /* Zeiger (Finger, Maus, Stift): Die Trennlinie folgt überall auf dem Bild. Der Schieberegler darunter bleibt für Tastatur und
+     Vorleseprogramme, nimmt aber keine Zeiger mehr an – Safari auf dem iPhone bewegt einen Schieberegler nur, wenn der Finger genau
+     auf dem (hier unsichtbaren, kleinen) Griff beginnt; ein Wisch daneben tat dort nichts. Mit dem Finger beginnt das Ziehen erst bei
+     einer waagrechten Bewegung (ein Tippen setzt die Linie an die Stelle); senkrecht scrollt die Seite wie überall (touch-action). */
+  if(!window.PointerEvent||el.closest('.sx-cimg'))return;el.classList.add('ba-ptr');
+  var pid=null,x0=0,y0=0,drag=false;
+  function put(e){var b=el.getBoundingClientRect();if(!(b.width>0))return;var v=Math.max(0,Math.min(100,Math.round((e.clientX-b.left)/b.width*100)));if(String(v)!==r.value){r.value=v;set();}}
+  function cap(){try{el.setPointerCapture(pid);}catch(x){}}
+  el.addEventListener('pointerdown',function(e){if(pid!==null||(e.pointerType==='mouse'&&e.button!==0)||!r.getClientRects().length)return;
+    pid=e.pointerId;x0=e.clientX;y0=e.clientY;drag=e.pointerType==='mouse';
+    if(drag){put(e);cap();e.preventDefault();try{r.focus({preventScroll:true});}catch(x){}}});
+  el.addEventListener('pointermove',function(e){if(e.pointerId!==pid)return;
+    if(!drag){var dx=Math.abs(e.clientX-x0),dy=Math.abs(e.clientY-y0);if(dx<6||dx<dy)return;drag=true;cap();}
+    put(e);});
+  function fin(e){if(e.pointerId!==pid)return;if(e.type==='pointerup'&&!drag&&Math.abs(e.clientX-x0)<10&&Math.abs(e.clientY-y0)<10)put(e);pid=null;drag=false;}
+  el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin);}
 
 var _paintIllus=paintIllus;paintIllus=function(root){_paintIllus(root);liveInit(root);};
 

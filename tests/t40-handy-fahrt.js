@@ -2,7 +2,8 @@
 // Stationsnummern 01–08 (auch bei «Im Alltag»), «Im Rundgang ansehen», Videos weiter unten laden nicht mit dem Rundgang,
 // hängender Abruf einer Bildfolge, Drehen (Bildformate ohne Umschalten, Stelle der Fahrt, Lesestelle unterhalb der Fahrt),
 // «Tour überspringen» während einer laufenden Fahrt, niedrige Fenster, Fotoprüfung im Formular, Datensparmodus und 3G,
-// Zurück im Verlauf ausserhalb der Startseite (Lage und Fokus).
+// Zurück im Verlauf ausserhalb der Startseite (Lage und Fokus), Stationsleiste nach dem Drehen, Überschriften ohne automatische Trennung,
+// Vorher-Nachher-Regler mit Finger und Maus.
 // Chromium-Simulation über HTTP (dist/site): «Drehen» = Fenstergrösse tauschen. Aufruf: node tests/t40-handy-fahrt.js
 const path = require('path'), fs = require('fs');
 const L = require('../tools/abnahme/lib.js');
@@ -231,6 +232,48 @@ let URL = '';
     await hit('#reise a.mt-skip'); await p.waitForTimeout(700);
     const sk = await p.evaluate(() => { const h2 = document.querySelector('#leistungswelt h2'), r = h2.getBoundingClientRect(), hd = document.querySelector('header').getBoundingClientRect(); return { hash: location.hash, t: h2.textContent.replace(/\s+/g, ' ').trim(), top: Math.round(r.top), hd: Math.round(hd.bottom), vh: innerHeight }; });
     ok(sk.hash === '#leistungswelt' && sk.top >= sk.hd - 2 && sk.top < sk.vh * 0.6, w + ' px, «Bewegung reduzieren»: «Tour überspringen» führt direkt zu «' + sk.t + '» (Überschrift bei ' + sk.top + ' px, Kopf bis ' + sk.hd + ' px)');
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 12 · Stationsleiste nach dem Drehen; Überschriften ohne automatische Silbentrennung ============ */
+  // Befunde des zweiten Durchgangs (WebKit und Firefox): Nach einer Breitenänderung blieb die Leiste stehen, wo sie für die alte
+  // Breite stand (WebKit rastete sie per scroll-snap sogar auf eine fremde Station ein) – die aktive Station war angeschnitten oder
+  // nicht mehr zu sehen. Und: Überschriften trugen «hyphens:auto»; Browser mit Trennwörterbuch trennten «Un-sere Verantwortung.».
+  for (const [w, h] of [[440, 900], [390, 844], [768, 1024]]) { const c = await L.ctx(b, w, h, true), p = await c.newPage(); const errs = [];
+    p.on('pageerror', e => errs.push(e.message)); await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.waitForTimeout(600);
+    const bar = () => p.evaluate(() => { const o = document.querySelector('#reise .mt-nav ol'), on = o.querySelector('button[aria-current="step"]'), r = o.getBoundingClientRect(), c = on.getBoundingClientRect(), s = window.__MT.state();
+      return { key: s.key, mode: s.mode, name: on.textContent.replace(/\u00AD/g, '').trim(), in: c.left >= r.left - 2 && c.right <= r.right + 2 && c.width > 0, l: Math.round(c.left - r.left), r: Math.round(c.right - r.left), w: Math.round(r.width), snap: getComputedStyle(o).scrollSnapType }; });
+    const res = [], bad = [];
+    for (const i of [5, 7, 0]) { await p.evaluate(i => window.__MT.show(i), i); await p.waitForTimeout(700);
+      for (const [n, vw, vh] of [['hoch', w, h], ['quer', h, w], ['wieder hoch', w, h], ['quer', h, w], ['wieder hoch', w, h]]) { await p.setViewportSize({ width: vw, height: vh }); await p.waitForTimeout(650); const q = await bar();
+        const good = q.key === KEYS[i] && q.in && /^none/.test(q.snap); res.push(good); if (!good) bad.push(`Station ${pad(i + 1)} ${n} ${vw}×${vh}: aktiv «${q.name}» (${q.key}) bei ${q.l}..${q.r} von ${q.w} px, Einrasten ${q.snap}`); } }
+    ok(bad.length === 0, `${w}×${h} px: aktive Station bleibt nach jedem Drehen ganz in der Stationsleiste (${res.length} Zustände: Stationen 06, 08, 01 je hoch – quer – hoch – quer – hoch)` + (bad.length ? ' – ' + bad.slice(0, 4).join(' · ') : ''));
+    if (w === 390) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(500);
+      const hy = await p.evaluate(async () => { const out = []; const scan = pg => [...document.querySelectorAll('[data-page="' + pg + '"] h1, [data-page="' + pg + '"] h2, [data-page="' + pg + '"] h3, [data-page="' + pg + '"] h4')].forEach(e => { const cs = getComputedStyle(e), v = cs.hyphens || cs.webkitHyphens; if (v !== 'manual') out.push(pg + ' ' + e.tagName + ' «' + e.textContent.trim().slice(0, 30) + '»: ' + v); });
+        let n = 0; for (const pg of ['start', 'leistungen', 'ueber', 'verwaltungen', 'offerte', 'impressum']) { location.hash = '#' + pg; await new Promise(r => setTimeout(r, 250)); n += document.querySelectorAll('[data-page="' + pg + '"] h1, [data-page="' + pg + '"] h2, [data-page="' + pg + '"] h3, [data-page="' + pg + '"] h4').length; scan(pg); }
+        location.hash = '#technik'; await new Promise(r => setTimeout(r, 300)); const h1 = document.querySelector('[data-page="leistung"] h1'); return { out, n, soft: /Manage\u00ADment/.test(h1 ? h1.textContent : ''), t: h1 ? h1.textContent.replace(/\u00AD/g, '·').trim() : '' }; });
+      ok(hy.out.length === 0 && hy.n >= 40 && hy.soft, `Überschriften trennen nur an festgelegten Stellen: ${hy.n} Überschriften auf sechs Seiten mit «hyphens: manual»${hy.out.length ? ' – abweichend: ' + hy.out.slice(0, 3).join(' · ') : ''}; weiche Trennstelle im Titel «${hy.t}»`); }
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 13 · Vorher-Nachher-Regler: Linie folgt dem Zeiger überall auf dem Bild, senkrechtes Wischen scrollt die Seite ============ */
+  // (vorher ein unsichtbarer Schieberegler über dem Bild: Safari auf dem iPhone bewegt ihn nur am kleinen Griff)
+  for (const [w, h, touch] of [[390, 844, true], [1440, 900, false]]) { const c = await L.ctx(b, w, h, touch), p = await c.newPage(); const errs = [];
+    p.on('pageerror', e => errs.push(e.message)); await p.goto(URL + '#aufbereitung', { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.waitForTimeout(500);
+    const sel = '[data-page="leistung"] .live-ba'; await p.evaluate(sel => document.querySelector(sel).scrollIntoView({ behavior: 'instant', block: 'center' }), sel); await p.waitForTimeout(400);
+    const rd = () => p.evaluate(sel => { const el = document.querySelector(sel), r = el.querySelector('input[type=range]'), ln = el.querySelector('.ba-line').getBoundingClientRect(), bx = el.getBoundingClientRect();
+      return { v: +r.value, line: Math.round(ln.left + ln.width / 2 - bx.left), x: bx.left, y: bx.top, w: bx.width, h: bx.height, sy: Math.round(scrollY), ta: getComputedStyle(el).touchAction }; }, sel);
+    const s0 = await rd();
+    if (touch) { const cdp = await c.newCDPSession(p); const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+      const y = s0.y + s0.h * 0.22, xa = s0.x + s0.w * 0.12, xb = s0.x + s0.w * 0.78; await T('touchStart', [{ x: xa, y }]); await p.waitForTimeout(40);
+      for (let i = 1; i <= 12; i++) { await T('touchMove', [{ x: xa + (xb - xa) * i / 12, y: y + (i % 2) }]); await p.waitForTimeout(30); } const mid = await rd(); await T('touchEnd', []); await p.waitForTimeout(120); const s1 = await rd();
+      const xs = s1.x + s1.w * 0.3, ys = s1.y + s1.h * 0.7; await T('touchStart', [{ x: xs, y: ys }]); await p.waitForTimeout(40);
+      for (let i = 1; i <= 10; i++) { await T('touchMove', [{ x: xs + (i % 2), y: ys - 16 * i }]); await p.waitForTimeout(24); } await T('touchEnd', []); await p.waitForTimeout(700); const s2 = await rd();
+      ok(/pan-y/.test(s0.ta) && s0.v === 50 && s1.v >= 76 && s1.v <= 80 && Math.abs(mid.line - mid.w * 0.78) <= 4 && s1.sy === s0.sy && s2.v === s1.v && s2.sy - s1.sy > 100,
+        `${w} px, Vorher-Nachher-Regler mit dem Finger: waagrecht gezogen ab 12 % der Breite ${s0.v} → ${s1.v} (Linie bei ${mid.line} von ${Math.round(mid.w)} px, Seite steht); senkrecht gewischt: Seite scrollt ${s2.sy - s1.sy} px, Regler bleibt bei ${s2.v}`);
+    } else { const y = s0.y + s0.h * 0.3; await p.mouse.move(s0.x + s0.w * 0.2, y); await p.mouse.down(); await p.waitForTimeout(60); const a = await rd();
+      await p.mouse.move(s0.x + s0.w * 0.7, y + 40, { steps: 8 }); await p.waitForTimeout(60); const m = await rd(); await p.mouse.up(); await p.waitForTimeout(60);
+      await p.locator(sel + ' input[type=range]').focus(); for (let i = 0; i < 5; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); const k = await rd();
+      ok(a.v === 20 && m.v === 70 && Math.abs(m.line - m.w * 0.7) <= 2 && k.v === 65 && k.line < m.line,
+        `${w} px, Vorher-Nachher-Regler: Maus drückt bei 20 % → ${a.v}, zieht bis 70 % → ${m.v} (Linie bei ${m.line} von ${Math.round(m.w)} px); Pfeiltasten → ${k.v}`); }
     ERR.push(...errs); await c.close(); }
 
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));

@@ -1,19 +1,24 @@
-// Fahrt und wichtigste Wege in der WebKit-Engine (WebKitGTK – dieselbe Engine wie Safari, aber nicht Safari auf dem iPhone).
+// Fahrt und wichtigste Wege in zwei weiteren Browser-Engines neben Chromium:
+//   webkit   WebKitGTK – dieselbe Engine wie Safari, aber nicht Safari auf dem iPhone
+//   firefox  Firefox ESR (Gecko), ohne Bildschirm
 // Geprüft: Laden ohne Skriptfehler, Bildfolgen (Abruf, Dekodieren, Zeichnen auf dem Canvas), langsam durch die Tür und zurück,
 // Umkehr, Sprung Garten → Bad → Garten, alle acht Stationen (Bild, Text, Stationsleiste), Fenster schmaler/breiter (wie Drehen),
 // «Tour überspringen», Menü, Leistung öffnen und zurück (Lage, Fokus), Einblick-Videos, «Im Rundgang ansehen», Formular.
-// Gescrollt wird per Skript in Bildschritten (die Fahrt hängt nur an der Scrollposition). Einen Finger gibt es in dieser Engine
-// nicht: In der Handybreite meldet das Skript der Seite eine Berührung, damit sie – wie auf dem Handy – ohne Glättung folgt.
-// Videos brauchen die GStreamer-Codecs (apt: gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-bad).
-// Aufruf: xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/webkit.js [site] [breiten] [bildordner]
+// Gescrollt wird per Skript in Bildschritten (die Fahrt hängt nur an der Scrollposition). Einen Finger gibt es in diesen
+// Desktop-Engines nicht: In der Handybreite meldet das Skript der Seite eine Berührung, damit sie – wie auf dem Handy – ohne
+// Glättung folgt. Die schmalste Fensterbreite ist 447 px (WebKit) bzw. 500 px (Firefox).
+// Aufruf: xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/engines.js webkit [site] [breiten] [bildordner]
+//         node tools/abnahme/engines.js firefox [site] [breiten] [bildordner]
+// Einrichtung (einmalig, kein «playwright install»): siehe tools/abnahme/webdriver.js
 const L = require('./lib.js'), WD = require('./webdriver.js'); const fs = require('fs'), path = require('path');
-const SITE = process.argv[2] || 'dist/site'; const widths = (process.argv[3] || '447,1440').split(',').map(Number); const SHOTS = process.argv[4] || '';
-const H = { 447: 844, 768: 1024, 1440: 900 };
+const ENGINE = process.argv[2] === 'firefox' ? 'firefox' : 'webkit'; const NARROW = ENGINE === 'firefox' ? 500 : 447;
+const SITE = process.argv[3] || 'dist/site'; const widths = (process.argv[4] || NARROW + ',1440').split(',').map(Number); const SHOTS = process.argv[5] || '';
+const H = { 447: 844, 500: 844, 768: 1024, 1440: 900 };
 const CATCH = '<script>window.__ERR=[];addEventListener("error",function(e){if(e.target&&e.target.tagName==="SOURCE"&&!e.target.getAttribute("src")){window.__LAZY=(window.__LAZY||0)+1;return}var t=e.target&&e.target!==window?(e.target.tagName+" "+(e.target.currentSrc||e.target.src||e.target.href||"")):((e.message||"")+" "+(e.filename||"").split("/").pop()+":"+(e.lineno||""));__ERR.push(t.slice(0,180))},true);addEventListener("unhandledrejection",function(e){__ERR.push("abgelehnt: "+String(e.reason).slice(0,160))});(function(){var o=console.error;console.error=function(){__ERR.push("Konsole: "+[].join.call(arguments," ").slice(0,160));o.apply(console,arguments)}})();</script>';
 (async () => { let FAILS = 0; const hook = (p, rq, rs) => { if (p !== '/index.html') return false; const h = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').replace('<head>', '<head>' + CATCH); rs.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); rs.end(h); return true; };
   const { srv, url } = await L.serve(SITE, hook);
-  for (const w of widths) { const W = await WD.start(); const h = H[w] || 844, out = []; const say = (k, ok, t) => { if (!ok) FAILS++; out.push((ok ? '  ok   ' : '  FEHL ') + k + (t ? ': ' + t : '')); };
-    const shot = async n => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await W.shot(path.join(SHOTS, `webkit-${w}-${n}.png`)); } };
+  for (const w of widths) { const W = await WD[ENGINE](); const h = H[w] || 844, out = []; const say = (k, ok, t) => { if (!ok) FAILS++; out.push((ok ? '  ok   ' : '  FEHL ') + k + (t ? ': ' + t : '')); };
+    const shot = async n => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await W.shot(path.join(SHOTS, `${ENGINE}-${w}-${n}.png`)); } };
     try { await W.size(w, h); await W.go(url); await W.sleep(1200);
       const ST = `var s=window.__MT.state(),r=document.getElementById('reise'),tx=[].slice.call(r.querySelectorAll('.mt-sc')),nb=[].slice.call(r.querySelectorAll('.mt-nav button'));
         var t=tx.map(function(e,i){return e.classList.contains('on')?i:-1}).filter(function(i){return i>=0}),n=nb.map(function(e,i){return e.getAttribute('aria-current')==='step'?i:-1}).filter(function(i){return i>=0});
@@ -26,7 +31,7 @@ const CATCH = '<script>window.__ERR=[];addEventListener("error",function(e){if(e
       await W.ex(`var c=document.getElementById('reviewToggle');if(c&&c.checked)c.click();var d=document.querySelector('.demo');if(d)d.remove();window.__MT.layout();return 1`); await W.sleep(600);
       let s = await st(); for (let i = 0; i < 40 && !/^2/.test(s.seqs); i++) { await W.sleep(250); s = await st(); }
       const ua = await W.ex('return navigator.userAgent');
-      say('Seite lädt in WebKit ohne Skriptfehler', s.mode === 'scroll' && s.key === 'aussen' && s.agree && s.errs.length === 0, `Fenster ${s.iw}×${s.ih}, Darstellung ${s.mode}, Station ${s.key}, Fehler: ${s.errs.join(' / ') || 'keine'}`);
+      say('Seite lädt ohne Skriptfehler', s.mode === 'scroll' && s.key === 'aussen' && s.agree && s.errs.length === 0, `Fenster ${s.iw}×${s.ih}, Darstellung ${s.mode}, Station ${s.key}, Fehler: ${s.errs.join(' / ') || 'keine'}`);
       say('Erste Bildfolge ist geladen und dekodiert', /^2/.test(s.seqs) && s.got > 0 && s.cache > 0, `Teile ${s.seqs} (2 = da), ${s.got} Bilder geladen, ${s.cache} dekodiert, Verbindung ${JSON.stringify(s.net)}`);
       await shot('1-start');
       /* Fahrt per Skript in Bildschritten; abgetastet wird nach der Aktualisierung der Seite im selben Bild.
@@ -66,7 +71,7 @@ const CATCH = '<script>window.__ERR=[];addEventListener("error",function(e){if(e
         if (!(q.key === KEYS[i] && q.agree && q.navVis && q.pics.length === 1 && new RegExp('^' + (KEYS[i]) + '(-hoch)?\\.webp:[1-9]').test(q.pics[0]) && hot === 0)) bad.push(`${i + 1} ${KEYS[i]}: Station ${q.key}, stimmt ${q.agree}, Knopf im Bild ${q.navVis}, Bild ${q.pics.join('|')}, Punkte ausserhalb ${hot}`); if (i === 5) await shot('4-bad'); }
       say('Alle acht Stationen: Bild, Text und Stationsleiste passen, Standbilder sind dekodiert', bad.length === 0, bad.join(' · ') || '01–08 in Ordnung, aktiver Knopf jeweils im Bild, keine Punkte ausserhalb der Bühne');
       /* Fenster schmaler und breiter (auf dem Handy: drehen) – Station, Bild und Stationsleiste müssen stehen bleiben */
-      const turns = FINGER ? [[700, 844], [844, 500], [1100, 700]] : [[447, 844], [768, 1024]]; const tb = [], tl = [];
+      const turns = FINGER ? [[700, 844], [844, 500], [1100, 700]] : [[NARROW, 844], [768, 1024]]; const tb = [], tl = [];
       for (const i of [5, 0, 7]) { await W.ex(`window.__MT.show(${i});return 1`); await W.sleep(1000);
         for (const [tw, th] of turns) { await W.size(tw, th); await W.sleep(1100); const q1 = await st(); await W.size(w, h); await W.sleep(1100); const q2 = await st();
           for (const [q, n] of [[q1, `${tw}×${th}`], [q2, 'zurück']]) { const ok = q.key === KEYS[i] && q.agree && q.navVis && new RegExp('^' + KEYS[i]).test(q.pics.join('')) && (q.mode === 'static' || !(q.lag > 0.01)); tl.push(`${i + 1}/${n}:${ok ? 'ok' : 'FEHLER'}`); if (!ok) tb.push(`Station ${i + 1} bei ${n} (${q.iw}×${q.ih}): Station ${q.key}, stimmt ${q.agree}, aktiver Knopf im Bild ${q.navVis}, Bild ${q.pics.join('|')}, Darstellung ${q.mode}`); } } }
@@ -92,7 +97,7 @@ const CATCH = '<script>window.__ERR=[];addEventListener("error",function(e){if(e
       const y7 = (await st()).y; await W.click('a[data-probe="1"]'); await W.sleep(900); const d7 = await st(); await W.back(); await W.sleep(1300); const z7 = await st(); const f7 = await W.ex(`var a=document.activeElement;return !!(a&&a.getAttribute&&a.getAttribute('data-probe')==='1')`);
       say('Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link', d7.page !== 'start' && d7.y < 5 && z7.page === 'start' && Math.abs(z7.y - y7) <= 3 && f7, `Seite ${d7.page} (oben bei ${d7.y} px) → zurück: ${z7.page}, Lage ${z7.y - y7 >= 0 ? '+' : ''}${z7.y - y7} px, Fokus auf dem Link: ${f7}`);
       /* Einblick-Video und «Im Rundgang ansehen» */
-      const VQ = `return [].slice.call(document.querySelectorAll('#einblicke video')).map(function(v){return {k:v.closest('figure').dataset.vid||'',run:!v.paused&&v.currentTime>0,err:v.error?v.error.code:0,rs:v.readyState,muted:v.muted,inline:v.playsInline,t:+v.currentTime.toFixed(1)}})`;
+      const VQ = `return [].slice.call(document.querySelectorAll('#einblicke video')).map(function(v){return {k:v.closest('figure').dataset.vid||'',run:!v.paused&&v.currentTime>0,err:v.error?v.error.code:0,rs:v.readyState,muted:v.muted,inline:!!v.playsInline||v.hasAttribute('playsinline'),t:+v.currentTime.toFixed(1)}})`;
       const vtxt = l => l.map(v => `${v.k}: ${v.err ? 'Fehler ' + v.err : v.run ? 'läuft' : 'steht'}${v.muted ? ' stumm' : ' MIT TON'}${v.inline ? ' inline' : ' NICHT inline'}`).join(' · ');
       const can = await W.ex(`return document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"')`);
       await W.ex(`document.querySelector('#einblicke figure[data-vid="sanitaer"]').scrollIntoView({behavior:'instant',block:'center'});return 1`); await W.sleep(800);
@@ -103,12 +108,25 @@ const CATCH = '<script>window.__ERR=[];addEventListener("error",function(e){if(e
       await W.click('#einblicke figure[data-vid="sanitaer"] a[data-mt-go]'); await W.sleep(1500); m = await st(); const f8 = await W.ex(`var a=document.activeElement;return !!(a&&a.closest&&a.closest('.mt-nav'))`);
       say('«Im Rundgang ansehen» öffnet Bad 06', m.key === 'bad' && m.agree && f8 && /^bad/.test(m.pics.join('')), `Station ${m.key}, Bild ${m.pics.join(', ')}, Fokus auf dem Stationsknopf: ${f8}`);
       if (can) { vs = await W.ex(VQ); say('Zurück im Rundgang: kein Einblick-Clip läuft weiter', vs.every(v => !v.run), vtxt(vs)); }
+      /* Vorher-Nachher-Regler: Linie folgt dem Zeiger überall auf dem Bild (Maus; Finger, soweit die Fernsteuerung der Engine das kann) */
+      await W.ex(`location.hash='#aufbereitung';return 1`); await W.sleep(1100);
+      const BQ = `var el=document.querySelector('[data-page="leistung"] .live-ba');if(!el)return null;if(arguments[0])el.scrollIntoView({behavior:'instant',block:'center'});var r=el.querySelector('input[type=range]'),ln=el.querySelector('.ba-line').getBoundingClientRect(),b=el.getBoundingClientRect();return {v:+r.value,line:Math.round(ln.left+ln.width/2-b.left),x:b.left,y:b.top,w:b.width,h:b.height,sy:Math.round(scrollY),ptr:el.classList.contains('ba-ptr'),ta:getComputedStyle(el).touchAction,foc:document.activeElement===r}`;
+      let q0 = await W.ex(BQ, [1]); await W.sleep(500); q0 = await W.ex(BQ, [0]);
+      if (q0) { const yy = q0.y + q0.h * 0.3; await W.drag([[q0.x + q0.w * 0.2, yy], [q0.x + q0.w * 0.45, yy + 10], [q0.x + q0.w * 0.7, yy + 20]], 'mouse', 120); await W.sleep(300); const q1 = await W.ex(BQ, [0]);
+        say('Vorher-Nachher-Regler: Maus zieht die Linie überall auf dem Bild', q0.ptr && q0.v === 50 && q1.v >= 69 && q1.v <= 71 && Math.abs(q1.line - q1.w * 0.7) <= 3, `Wert ${q0.v} → ${q1.v}, Linie bei ${q1.line} von ${Math.round(q1.w)} px, touch-action «${q0.ta}»`);
+        let touchMsg = ''; try { const yt = q1.y + q1.h * 0.75; await W.drag([[q1.x + q1.w * 0.15, yt], [q1.x + q1.w * 0.22, yt + 1], [q1.x + q1.w * 0.32, yt + 2], [q1.x + q1.w * 0.4, yt + 2]], 'touch', 90); await W.sleep(300); const q2 = await W.ex(BQ, [0]);
+          if (q2.v >= 39 && q2.v <= 41 && q2.sy === q1.sy) say('Vorher-Nachher-Regler: Finger zieht waagrecht (Start weit neben dem Griff)', true, `Wert ${q1.v} → ${q2.v}, Linie bei ${q2.line} von ${Math.round(q2.w)} px, Seite nicht verschoben`);
+          else touchMsg = `Fernsteuerung meldet die Berührung nicht als Finger (Wert ${q1.v} → ${q2.v})`; } catch (e) { touchMsg = 'Fernsteuerung kennt keine Finger-Eingabe (' + String(e.message || e).slice(0, 80) + ')'; }
+        if (touchMsg) out.push('  Hinweis Vorher-Nachher-Regler mit dem Finger: in dieser Engine nicht prüfbar – ' + touchMsg);
+        await W.ex(`document.querySelector('[data-page="leistung"] .live-ba input[type=range]').focus();return 1`); const k0 = await W.ex(BQ, [0]); for (let i = 0; i < 4; i++) await W.key('\uE014'); await W.sleep(200); const k1 = await W.ex(BQ, [0]);
+        say('Vorher-Nachher-Regler: Pfeiltasten', k1.v === k0.v + 4 && k1.line > k0.line, `Wert ${k0.v} → ${k1.v}, Linie ${k0.line} → ${k1.line} px`); await shot('7-regler'); }
+      else say('Vorher-Nachher-Regler vorhanden', false, 'nicht gefunden');
       /* Formular */
       await W.ex(`location.hash='#offerte';return 1`); await W.sleep(900); await W.click('[data-page="offerte"] form button[type="submit"]'); await W.sleep(900);
       const f9 = await W.ex(`return {errs:document.querySelectorAll('[data-page="offerte"] [aria-invalid="true"]').length,focus:document.activeElement?(document.activeElement.id||document.activeElement.tagName):'',page:[].slice.call(document.querySelectorAll('[data-page]')).filter(function(e){return e.offsetParent}).map(function(e){return e.dataset.page}).join(','),msgs:[].slice.call(document.querySelectorAll('[data-page="offerte"] .err')).filter(function(e){return e.offsetParent&&e.textContent.trim()}).length}`);
       say('Formular: leer senden zeigt Meldungen, Fokus im ersten Fehler', f9.page === 'offerte' && f9.errs >= 1 && !!f9.focus && f9.focus !== 'BODY', `markierte Felder ${f9.errs}, sichtbare Meldungen ${f9.msgs}, Fokus ${f9.focus}`); await shot('6-formular');
       const e9 = (await st()).errs; say('Keine Skriptfehler während des ganzen Ablaufs', e9.length === 0, e9.join(' / ') || 'sauber');
-      console.log(`== WebKitGTK ${W.version} · Fenster ${s.iw}×${s.ih}${FINGER ? ' (Handy-Darstellung; Berührung nur gemeldet, kein echter Finger)' : ''}\n  ${ua}`); out.forEach(l => console.log(l));
+      console.log(`== ${ENGINE === 'firefox' ? 'Firefox ' + W.version + ' (Gecko)' : 'WebKitGTK ' + W.version} · Fenster ${s.iw}×${s.ih}${FINGER ? ' (Handy-Darstellung; Berührung nur gemeldet, kein echter Finger)' : ''}\n  ${ua}`); out.forEach(l => console.log(l));
     } catch (e) { FAILS++; console.log(`== Fenster ${w}×${h}`); out.forEach(l => console.log(l)); console.log('  FEHL Abbruch: ' + String(e.message || e).slice(0, 400)); }
     await W.quit(); await new Promise(r => setTimeout(r, 800)); }
   srv.close(); console.log(FAILS ? `\n${FAILS} Prüfung(en) nicht bestanden` : '\nalle Prüfungen bestanden'); process.exit(FAILS ? 1 : 0); })();

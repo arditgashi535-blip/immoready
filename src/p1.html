@@ -38,7 +38,11 @@ body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--f-body)
 img,svg{max-width:100%;display:block}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
-h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* Überschriften trennen nur an festgelegten Stellen (weiche Trennstellen aus dem Wörterbuch HY in p3b). Mit «hyphens:auto» trennten
+   Browser mit deutschem Trennwörterbuch (Firefox, Safari, Chrome auf echten Geräten) auch kurze Wörter in grosser Schrift –
+   «Un-sere Verantwortung.», «Jeder Trop-fen zählt.», «in gu-ten Händen». Chromium in der Prüfumgebung hat kein Wörterbuch und
+   zeigte das nie. overflow-wrap bleibt als letzte Sicherung gegen Überbreite. */
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
 p{margin:0}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 .mono{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;font-stretch:115%}
@@ -519,7 +523,7 @@ body.hdr-compact .hdr .wrap{min-height:60px}
 [data-parallax]{will-change:transform}
 
 /* Vorher-nachher */
-.ba{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--ink-2);user-select:none;--pos:50%}
+.ba{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--ink-2);-webkit-user-select:none;user-select:none;--pos:50%}
 .ba .lay{position:absolute;inset:0}
 .ba .lay.after{clip-path:inset(0 0 0 var(--pos))}
 .ba .lab{position:absolute;top:14px;padding:5px 10px;background:rgba(43,43,42,.75);color:#F4F2EE;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;border-radius:999px}
@@ -1042,7 +1046,7 @@ body.hdr-compact .logo img{height:68px}
 
 /* ================= V6: Fotografie und Lichtakzente ================= */
 .illu{position:relative}
-.ph{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
+.ph{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none}
 .ph-tag{position:absolute;right:10px;top:10px;z-index:2;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(252,248,245,.82);color:#4a4846;padding:3px 7px;border-radius:2px;pointer-events:none}
 .hx-media .ph-tag{top:auto;bottom:14px;right:14px}
 .fig .illu,.hx-img .illu,.sx-layer .illu,.mask-in .illu,.sani2-media .illu{overflow:hidden}
@@ -1846,7 +1850,7 @@ body.hdr-compact .hdr .wrap>.logo{transform:translateY(18px) scale(.75)}
 .jr-static .jr-ui{grid-template-columns:minmax(0,1fr)}
 .jr-ui>*,.wrap>*,.ftr .wrap *,.formwrap>*,.sx *,.grid12>*{min-width:0}
 h1,h2,h3,h4,p,li,dd,dt,legend,label,.btn{overflow-wrap:break-word}
-@media (max-width:760px){h1,h2,h3,.display,.hx-title,.jr-big,.jr-t{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:760px){h1,h2,h3,.display,.hx-title,.jr-big,.jr-t{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}
   main,footer,.mnav,.sec{overflow-wrap:anywhere}
   .hw-list li{grid-template-columns:3rem minmax(0,1fr)}
   .aud li{min-width:0;max-width:100%}
@@ -2225,6 +2229,11 @@ body.review .team-c.review-only{display:block}
 .live-ba .ba-line::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#FCF8F5;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
 .live-ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:2}
 .live-ba input[type=range]:focus-visible~.ba-line::after{outline:3px solid var(--sand-d);outline-offset:3px}
+/* Zeigerbedienung (baSetup setzt .ba-ptr): Linie folgt dem Finger überall auf dem Bild; senkrecht scrollt die Seite, Zoomen mit zwei
+   Fingern bleibt. Bilder nehmen keine Zeiger an (kein Bild-Ziehen am Desktop, kein «Bild sichern»-Menü beim langen Druck auf dem iPhone). */
+.live-ba.ba-ptr{touch-action:pan-y pinch-zoom;cursor:ew-resize;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.live-ba.ba-ptr input[type=range]{pointer-events:none}
+.live-ba.ba-ptr img{pointer-events:none;-webkit-user-drag:none}
 .live-ba .lab{position:absolute;top:48px;z-index:3;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(37,35,33,.72);color:#F3EDE6;pointer-events:none}
 .live-ba .lab.l{left:12px}.live-ba .lab.r{right:12px}
 .live-ba .before.worn{filter:sepia(.32) saturate(.72) brightness(.84) contrast(.94)}
@@ -2422,7 +2431,7 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 @media (max-width:359px) and (max-height:620px){.mt-k{display:none}.mt-stage{min-height:84px}}
 /* ruhige Darstellung: kein Scroll-Antrieb, Wechsel per Knopf ohne Bewegung */
 .mt.mt-static{min-height:0}
-.mt-static .mt-pin{position:relative;top:auto;height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
+.mt-static .mt-pin{position:relative;top:auto;height:calc(100vh - var(--mt-off,var(--hdrh,96px)));height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
 @media (max-height:429px){.mt-pin{position:relative;top:auto;height:auto;min-height:0;display:block}.mt-stage{position:relative;inset:auto;aspect-ratio:16/7}.mt-ui{background:#1d1c1b}.mt-d{display:none}}
 @media (prefers-reduced-motion:reduce){.mt-hot,.mt-sc{transition:none}}
 /* «Im Alltag» mit vier Videos (22.12.2026): helle Schrift auf dunklem Grund, vier Spalten auf dem Desktop */
