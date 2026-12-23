@@ -32,7 +32,9 @@
     "abnahme": "node tools/abnahme-final.js dist/immoready-vorschau.html shots/v171-abnahme alle && python3 tools/abnahme-final-collage.py",
     "test:release": "python3 build.py --release && node tests/t31-formular-wix.js && node tests/t32-readyos.js && node tests/t33-seo-seiten.js",
     "seo:seiten": "python3 tools/seo-pages.py",
-    "test:alle": "sh tests/alle.sh"
+    "test:alle": "sh tests/alle.sh",
+    "test:fahrt": "node tests/t38-scrollfahrt.js && node tests/t40-handy-fahrt.js && python3 tests/test_sequenzen.py",
+    "abnahme:fahrt": "sh tools/abnahme/alle.sh"
   },
   "devDependencies": {
     "playwright": "^1.48.0"

@@ -46,7 +46,11 @@ function serve() {
     await p.goto(URL); await p.waitForTimeout(900);
     return p;
   }
+  /* Nach einem Fehler scrollt die Seite weich zum ersten Fehlerfeld. Ein erzwungener Klick in diese Bewegung hinein trifft daneben
+     («did not change its state», rund jeder dritte Lauf) – erst klicken, wenn die Seite steht. */
+  const still = async p => { let ly = -1, same = 0; for (let i = 0; i < 50 && same < 3; i++) { const y = await p.evaluate(() => Math.round(scrollY)); same = y === ly ? same + 1 : 0; ly = y; await p.waitForTimeout(60); } };
   async function fill(p, o = {}) {
+    await still(p);
     await p.check('#leistung_' + (o.leistung || 'sanitaer'), { force: true });
     await p.fill('#ort', '8105 Regensdorf');
     await p.fill('#beschreibung', 'Die Armatur in der Küche tropft seit einer Woche.');

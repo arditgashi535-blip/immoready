@@ -1,7 +1,8 @@
 // t40 – Fahrt auf dem Handy (Auftrag vom 23.12.2026): was t38/t35 nicht abdecken.
 // Stationsnummern 01–08 (auch bei «Im Alltag»), «Im Rundgang ansehen», Videos weiter unten laden nicht mit dem Rundgang,
 // hängender Abruf einer Bildfolge, Drehen (Bildformate ohne Umschalten, Stelle der Fahrt, Lesestelle unterhalb der Fahrt),
-// «Tour überspringen» während einer laufenden Fahrt, niedrige Fenster, Fotoprüfung im Formular.
+// «Tour überspringen» während einer laufenden Fahrt, niedrige Fenster, Fotoprüfung im Formular, Datensparmodus und 3G,
+// Zurück im Verlauf ausserhalb der Startseite (Lage und Fokus).
 // Chromium-Simulation über HTTP (dist/site): «Drehen» = Fenstergrösse tauschen. Aufruf: node tests/t40-handy-fahrt.js
 const path = require('path'), fs = require('fs');
 const L = require('../tools/abnahme/lib.js');
@@ -29,7 +30,8 @@ const shown = p => p.evaluate(() => [...document.querySelectorAll('#reise .mt-pi
 const agree = p => p.evaluate(() => { const s = window.__MT.state(), r = document.getElementById('reise'), tx = [...r.querySelectorAll('.mt-sc')], nb = [...r.querySelectorAll('.mt-nav button')];
   const t = tx.map((e, i) => e.classList.contains('on') ? i : -1).filter(i => i >= 0), n = nb.map((e, i) => e.getAttribute('aria-current') === 'step' ? i : -1).filter(i => i >= 0);
   return { ok: t.length === 1 && n.length === 1 && t[0] === s.index && n[0] === s.index, i: s.index, key: s.key, x: s.x, clip: s.clip, mode: s.mode }; });
-const open = async (b, w, h, touch, hash) => { const c = await L.ctx(b, w, h, touch), p = await c.newPage(); const errs = [];
+const open = async (b, w, h, touch, hash, conn) => { const c = await L.ctx(b, w, h, touch), p = await c.newPage(); const errs = [];
+  if (conn) await p.addInitScript(cn => { Object.defineProperty(navigator, 'connection', { get: () => Object.assign({ addEventListener() { }, removeEventListener() { } }, cn), configurable: true }); }, conn);
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errs.push(m.text().slice(0, 140)); });
   await p.goto(URL + (hash || ''), { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.waitForTimeout(700); return { c, p, errs }; };
 const turn = async (p, w, h, ms) => { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(ms || 1100); };
@@ -163,6 +165,54 @@ let URL = '';
     await p.setInputFiles('#fotos', [F('a.jpg', 'image/jpeg', 2), F('b.jpeg', 'image/jpeg', 2), F('c.png', 'image/png', 2), F('d.jpg', 'image/jpeg', 2)]); const f3 = await read();
     ok(f1.n === 2 && f1.names === 'bad.heic,kueche.png' && /plan\.pdf ist kein JPG-, PNG- oder HEIC-Bild/.test(f1.msg) && f1.vis && f1b.msg === f1.msg && f1b.vis && f2.n === 2 && /gross\.jpg ist grösser als 10 MB/.test(f2.msg) && f3.n === 5 && /Maximal 5 Fotos – d\.jpg/.test(f3.msg) && f3.ort === '8105 Regensdorf',
       'Fotos im Offertformular: HEIC und PNG angenommen, PDF abgelehnt («' + f1.msg + '», bleibt stehen), 10,5 MB abgelehnt, höchstens fünf (' + f3.n + '); übrige Eingaben bleiben erhalten');
+    ERR.push(...errs); await c.close(); }
+
+  /* ============ 9 · Datensparmodus und langsame Verbindung (Handy) ============ */
+  { S.hits = {}; const { c, p, errs } = await open(b, 390, 844, true, '', { saveData: true, effectiveType: '4g' });
+    await p.evaluate(() => window.__MT.show(2)); await rest(p, 'eingang');
+    await p.evaluate(() => { const a = window.__MT.target(2), z = window.__MT.target(3); window.scrollTo({ top: Math.round(a + (z - a) * 0.5), behavior: 'instant' }); }); await p.waitForTimeout(1500);
+    const m = await agree(p), s1 = await st(p), pics = await shown(p), bins = hits(/\.bin$/);
+    await p.evaluate(() => window.__MT.show(5)); const r5 = await rest(p, 'bad'), g5 = await agree(p);
+    ok(s1.net === 0 && bins.length === 0 && !s1.clip && m.ok && pics.length >= 1 && r5 && g5.ok && g5.key === 'bad',
+      'Datensparmodus: keine Bildfolge geladen (' + bins.length + ' Abrufe), der Übergang zeigt Standbilder (' + pics.map(x => x.split(':')[0]).join(' + ') + '), Stationen, Text und Sprünge funktionieren (Bad 06 erreicht)');
+    await p.evaluate(() => document.querySelector('#einblicke figure[data-vid="garten"]').scrollIntoView({ behavior: 'instant', block: 'center' })); await p.waitForTimeout(1800);
+    const auto = await p.evaluate(() => [...document.querySelectorAll('video')].filter(v => !v.paused).length), mp4a = hits(/\.mp4$/), post = await p.evaluate(() => !!document.querySelector('#einblicke figure[data-vid="garten"] video').getAttribute('poster'));
+    await p.locator('#einblicke figure[data-vid="garten"] .vclip-play').tap(); let hand = false; for (let i = 0; i < 40 && !hand; i++) { await p.waitForTimeout(150); hand = await p.evaluate(() => { const v = document.querySelector('#einblicke figure[data-vid="garten"] video'); return !v.paused && v.currentTime > 0; }); }
+    ok(auto === 0 && mp4a.length === 0 && post && hand, 'Datensparmodus: Einblicke starten nicht von selbst (kein Video geladen, Standbild und Abspielknopf stehen), von Hand lässt sich der Clip starten');
+    ERR.push(...errs); await c.close(); }
+  { S.hits = {}; const { c, p, errs } = await open(b, 390, 844, true, '', { saveData: false, effectiveType: '3g' });
+    await p.evaluate(() => window.__MT.show(2)); await rest(p, 'eingang');
+    const seq = () => p.evaluate(() => (window.__MT.state().seqs || []).filter(q => q[0] === 'eingang>treppenhaus')[0] || null);
+    let q = null; for (let i = 0; i < 60; i++) { q = await seq(); if (q && q[1] === 2) break; await p.waitForTimeout(200); }
+    await p.evaluate(() => { const a = window.__MT.target(2), z = window.__MT.target(3); window.scrollTo({ top: Math.round(a + (z - a) * 0.5), behavior: 'instant' }); });
+    let film = false; for (let i = 0; i < 30 && !film; i++) { await p.waitForTimeout(200); film = !!(await st(p)).clip; }
+    await p.waitForTimeout(1500); const s3 = await st(p), g3 = await agree(p), p2 = hits(/\.[md]2\.bin$/), p1 = hits(/\.m1\.bin$/);
+    ok(s3.net === 1 && q && q[1] === 2 && q[2] === 0 && film && g3.ok && p2.length === 0 && p1.length >= 1,
+      'langsame Verbindung (3G): nur der erste Teil der Bildfolgen wird geladen (' + p1.length + ' Dateien, kein zweiter Teil), der Film läuft damit schon; Text und Stationsanzeige passen');
+    ERR.push(...errs); await c.close(); }
+
+  // ---------- 10 Zurück im Verlauf ausserhalb der Startseite: Lage und Fokus stimmen wieder
+  // (vorher hing es von der Höhe der verlassenen Seite ab: Passte die gemerkte Lage hinein, stand die Seite nach «zurück» ganz oben)
+  for (const [w, h, touch] of [[360, 740, true], [390, 844, true], [1440, 900, false]]) { const { c, p, errs } = await open(b, w, h, touch, '#leistungen');
+    const at = () => p.evaluate(() => { const a = document.activeElement, r = a && a.tagName === 'A' ? a.getBoundingClientRect() : null; return { y: Math.round(scrollY), page: [...document.querySelectorAll('[data-page]')].filter(e => e.offsetParent).map(e => e.dataset.page).join(','), foc: a ? (a.tagName === 'A' ? a.getAttribute('href') : a.id || a.tagName) : '', seen: r ? r.bottom > 0 && r.top < innerHeight : null, sel: (document.querySelector('#qf input[name="leistung"]:checked') || {}).value || '' }; });
+    const hit = async l => { await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(600); const a = await at(); await (touch ? l.tap() : l.click()); await p.waitForTimeout(600); return a; };
+    const near = (a, b2) => Math.abs(a - b2) <= 2;
+    /* a  Übersicht: sechste Karte öffnen, zurück */
+    const a1 = await hit(p.locator('[data-page="leistungen"] a[href="#aufbereitung"]:visible').first()), m1 = await at(); await p.goBack(); await p.waitForTimeout(700); const z1 = await at();
+    ok(a1.y > 150 && m1.page === 'leistung' && m1.y === 0 && z1.page === 'leistungen' && near(z1.y, a1.y) && z1.foc === '#aufbereitung' && z1.seen,
+      w + ' px: Übersicht → Leistung → zurück: wieder an derselben Stelle (' + a1.y + ' → ' + z1.y + ' px), Fokus auf der benutzten Karte (' + z1.foc + '); die Leistungsseite begann oben (' + m1.y + ')');
+    /* b  Leistungsseite, Knopf weiter unten: Offerte, dort scrollen, zurück, vor */
+    await p.goForward(); await p.waitForTimeout(600); const a2 = await hit(p.locator('[data-page="leistung"] a[data-pre="aufbereitung"]:visible').last()), m2 = await at();
+    await p.evaluate(() => window.scrollTo({ top: 380, behavior: 'instant' })); await p.waitForTimeout(300); await p.goBack(); await p.waitForTimeout(700); const z2 = await at(); await p.goForward(); await p.waitForTimeout(700); const v2 = await at();
+    ok(a2.y > 300 && m2.page === 'offerte' && m2.y === 0 && m2.sel === 'aufbereitung' && z2.page === 'leistung' && near(z2.y, a2.y) && z2.foc === '#offerte' && z2.seen && v2.page === 'offerte' && near(v2.y, 380) && v2.sel === 'aufbereitung',
+      w + ' px: Leistungsseite unten → Offerte → zurück: dieselbe Stelle (' + a2.y + ' → ' + z2.y + ' px), Fokus auf dem benutzten Knopf; vor: Offerte wieder bei ' + v2.y + ' px, Leistung ' + v2.sel + ' gewählt');
+    /* c  der Fall aus der Abnahme: Knopf oben auf der Leistungsseite (die gemerkte Lage passt in die kürzere Offertseite) */
+    await p.evaluate(() => { location.hash = '#technik'; }); await p.waitForTimeout(600); const m3 = await at(); const a3 = await hit(p.locator('[data-page="leistung"] a[data-pre="technik"]:visible').first());
+    await p.goBack(); await p.waitForTimeout(700); const z3 = await at();
+    /* d  dieselbe Seite über einen neuen Aufruf (kein Zurück) beginnt oben */
+    await p.evaluate(() => { location.hash = '#leistungen'; }); await p.waitForTimeout(600); const n4 = await at();
+    ok(m3.page === 'leistung' && m3.y === 0 && z3.page === 'leistung' && near(z3.y, a3.y) && n4.page === 'leistungen' && n4.y === 0,
+      w + ' px: Knopf oben auf der Leistungsseite → Offerte → zurück: ' + a3.y + ' → ' + z3.y + ' px; ein neuer Aufruf der Übersicht beginnt oben (' + n4.y + ' px), nicht an der früher gemerkten Stelle');
     ERR.push(...errs); await c.close(); }
 
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));

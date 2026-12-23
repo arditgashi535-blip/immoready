@@ -3593,6 +3593,27 @@ function show(page){
 function toTop(){try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}}
 function jumpTo(el,inst){try{el.scrollIntoView(inst?{behavior:'instant',block:'start'}:{block:'start'});}catch(e){el.scrollIntoView();}}
 var pageWas=null;
+/* Zurück/Vor im Verlauf (Browser-Zurück, Wischgeste am Handy): wieder an die Stelle, an der die Seite verlassen wurde, und der
+   Fokus auf den Link, über den sie verlassen wurde. Ohne das hing es von der Höhe der verlassenen Seite ab: Passte die gemerkte
+   Lage in die verlassene Seite, stellte der Browser sie VOR dem Seitenwechsel her und toTop() verwarf sie (Seitenanfang); passte
+   sie nicht, kam sie verspätet und bis rund 50 px daneben. Jeder Verlaufseintrag bekommt eine Nummer (history.state.irH); dazu
+   merkt sich die Seite die letzte Scrolllage und den zuletzt benutzten Link. Die Startseite mit dem Rundgang stellt ihre Lage
+   selbst her (tour-media.js) und bleibt hier aussen vor. Nichts wird abgefangen – es wird nur gescrollt und fokussiert. */
+var HIS={},hN=0,hCur=0,hHash=null,hIn=0;
+function hSeen(){try{var st=history.state;if(st&&st.irH!==undefined){hN=Math.max(hN,st.irH);hCur=st.irH;return true;}
+  var o={},k;if(st&&typeof st==='object')for(k in st)o[k]=st[k];o.irH=hCur=++hN;history.replaceState(o,'');}catch(e){hCur=0;}return false;}
+function hRec(){return HIS[hCur]||(HIS[hCur]={});}
+window.addEventListener('scroll',function(){if(hCur&&pageWas!=='start'&&(location.hash||'')===hHash)hRec().y=window.pageYOffset||document.documentElement.scrollTop||0;},{passive:true});   /* nur solange die Adresse noch zum Eintrag gehört: Scroll-Ereignisse des Seitenwechsels selbst zählen nicht */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||!hCur)return;
+  var pg=a.closest('[data-page]'),hr=a.getAttribute('href'),n=0;if(pg){var all=pg.querySelectorAll('a[href="'+hr+'"]');for(var i=0;i<all.length;i++)if(all[i]===a)n=i;}
+  hRec().a=pg?[hr,n]:a;},true);
+['wheel','touchstart','keydown','pointerdown'].forEach(function(t){window.addEventListener(t,function(){hIn=Date.now();},{passive:true,capture:true});});
+function hLink(rec,page){var a=rec&&rec.a,pg;if(!a)return null;
+  if(a.length&&!a.nodeType){pg=document.querySelector('[data-page="'+page+'"]');a=pg?pg.querySelectorAll('a[href="'+a[0]+'"]')[a[1]]:null;}   /* Leistungsseiten werden neu aufgebaut: derselbe Link an derselben Stelle */
+  return a&&document.contains(a)&&a.offsetParent&&!(a.closest&&a.closest('[inert],[hidden]'))&&a.tabIndex>=0?a:null;}
+function hPut(y){var id=hCur,t0=Date.now(),n=0;
+  var put=function(){var cy=window.pageYOffset||document.documentElement.scrollTop||0;if(Math.abs(cy-y)>1){try{window.scrollTo({top:y,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,y);}}};
+  put();(function again(){if(hCur!==id||hIn>t0||++n>24)return;put();requestAnimationFrame(again);})();}   /* der Browser stellt seine eigene, oft falsche Lage teils erst nach dem nächsten Layout her – bis dahin nachstellen, ausser es kommt eine Eingabe */
 function route(){
   var h=(location.hash||'').replace('#','')||'start', page, target=null;
   if(ALIAS[h]){try{history.replaceState(null,'','#'+ALIAS[h]);}catch(e){}h=ALIAS[h];}
@@ -3614,14 +3635,16 @@ function route(){
   if(page==='umsetzung')renderUmsetzung();
   document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var t=a.getAttribute('href').slice(1);if(t===key||(page==='leistung'&&t==='leistungen'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   closeMenus();
-  if(target){
+  var trav=hSeen(),rec=(trav&&page!=='start'&&HIS[hCur])||null,fa=rec&&current!==null?hLink(rec,page):null;   /* trav: dieser Eintrag wurde schon besucht (Zurück/Vor) */
+  if(rec&&rec.y>4&&current!==h){hPut(rec.y);if(current!==null){try{(fa||document.getElementById('main')).focus({preventScroll:true});}catch(e){}}}
+  else if(target){
     /* erster Aufruf mit Sprungziel (z. B. «Tour überspringen» noch während des Ladens getippt): Der Browser ist der Sprungmarke
        schon gefolgt. Steht das Ziel bereits oben im Bild, bleibt die Seite stehen – sonst ruckte der Inhalt beim Start des
        Skripts um die Differenz zur gemessenen Kopfhöhe (in der Vorschau mit Hinweisband über 100 px). */
     var tr=pageWas===null?target.getBoundingClientRect():null;
     if(!(tr&&tr.top>-8&&tr.top<window.innerHeight*.4&&(window.pageYOffset||document.documentElement.scrollTop)>2))jumpTo(target,pageWas!==page);}   /* anderer Bereich der Website oder erster Aufruf: sofort; innerhalb derselben Seite weich */
-  else if(current!==h){toTop();/* V17.1: beim ersten Laden Fokus nicht verschieben – der Skip-Link bleibt erster Tabstopp */if(current!==null){var mn=document.getElementById('main');mn.focus({preventScroll:true});}}
-  current=h; pageWas=page; lazyIllus(); observeReveal(); collectPlx(); onFrame();
+  else if(current!==h){toTop();/* V17.1: beim ersten Laden Fokus nicht verschieben – der Skip-Link bleibt erster Tabstopp */if(current!==null){var mn=fa||document.getElementById('main');mn.focus({preventScroll:true});}}
+  current=h; pageWas=page; hHash=location.hash||''; lazyIllus(); observeReveal(); collectPlx(); onFrame();
 }
 window.addEventListener('hashchange',route);
 /* Klick auf ein Sprungziel, das schon in der Adresse steht (z. B. zum zweiten Mal «Tour überspringen»): Es gibt kein hashchange –
@@ -6971,7 +6994,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
     i = clamp(i, 0, N - 1);
     if (mode === 'static' || (RMQ && RMQ.matches) || !window.performance) { go(i); return; }
     stopGlide(); keepX = -1; clearTimeout(goalT); goal = i; glT = performance.now(); if (!started) { started = true; queue(); }
-    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = 0.16, vm = 1 / (1 - ra);
+    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = Math.min(0.16, 700 / ms), vm = 1 / (1 - ra);   /* An- und Auslauf höchstens 0,7 s: Bei der langen Fahrt «Gebäude betreten» (rund 14 s) dauerte der Anlauf 2,3 s – nach 0,3 s hatte sich das Bild erst 4 px bewegt, der Knopf wirkte träge */
     if (Math.abs(y1 - y0) < 2) { goal = -1; return; }
     (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < ra ? vm * k * k / (2 * ra) : k > 1 - ra ? 1 - vm * (1 - k) * (1 - k) / (2 * ra) : vm * (k - ra / 2);   /* gleichmässiges Tempo, sanft an und aus */
       try { window.scrollTo({ top: Math.round(y0 + (y1 - y0) * e), behavior: 'instant' }); } catch (x) { window.scrollTo(0, y0 + (y1 - y0) * e); }

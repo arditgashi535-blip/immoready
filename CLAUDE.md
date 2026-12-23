@@ -223,7 +223,10 @@ Treppenhaus» gehört zu 04). «Im Rundgang ansehen» (`[data-mt-go]` → `__MT.
 sofort hin und beenden eine laufende Gleitfahrt (`hashchange` in `tour-media.js`; gleicher Hash ein zweites Mal: Klick-Handler in `p3b`);
 das geht schon während des Ladens (kleines Skript im Abschnitt setzt `--mt-off`/`--mt-gap`). Seitenwechsel beginnen sofort oben (`toTop()`).
 Zurück im Verlauf wird über `history.state.irN` erkannt (nicht `popstate`) – die Fahrt steht dann wieder an ihrer Stelle, der Fokus auf
-dem auslösenden Knopf. **Bedienzeile immer im Bild:** `--mt-gap`/`--mt-lift` (`lift()`, `refit()`) heben
+dem auslösenden Knopf. Auf allen anderen Seiten stellt der Router Lage und Fokus her (`p3b`: `hSeen()`, `HIS`, `hLink()`, `hPut()`,
+Marke `history.state.irH`; Scrolllage und zuletzt benutzter Link je Verlaufseintrag) – ohne das hing es von der Höhe der verlassenen
+Seite ab, ob «zurück» an der Stelle oder am Seitenanfang landete; ein neuer Aufruf derselben Seite beginnt weiterhin oben. Gleitfahrt
+(`glide`): An- und Auslauf höchstens 0,7 s (bei «Gebäude betreten» waren es 2,3 s – der Knopf wirkte träge). **Bedienzeile immer im Bild:** `--mt-gap`/`--mt-lift` (`lift()`, `refit()`) heben
 Text und Knöpfe, solange der Kopf noch nicht kompakt ist; die Kontaktleiste (`.mbar`) ist im Finale `visibility:hidden` (nicht nur
 weggeschoben), 701–760 px und niedrige Fenster (430–580 px hoch) haben eigene Regeln, Tablet hochkant (≥ 701 px, ≥ 820 px hoch) zeigt das
 ganze 16:9-Bild oben und den Text darunter. **Punkte im Bild** folgen dem Bildausschnitt (`placeHots()`), weichen Text, Stationsleiste und
@@ -483,7 +486,7 @@ Ausgaben in `dist/`:
 python3 tools/rise.py             # rise.json prüfen
 python3 build.py                  # baut dist/ (prüft rise.json zuerst)
 npm install && npx playwright install chromium
-npm test                          # Build, RISE, Velo (t15), t7 Seite, t9 Interaktionen, t11 Rundgang, t14 V13/V14, t16 V14, t17 V15, t18 V16, t19 V17, t20 V17.1, t21 Fertigstellung, t22 Handy, t23 GmbH/Startsperre, t24 Inhalte, t25 Premium, t26 Videos, t27 Reise, t28 Realismus, t29 Bühne
+npm test                          # Build, RISE, Velo (t15), t7 Seite, t9 Interaktionen, t11 Rundgang, t14 V13/V14, t16 V14, t17 V15, t18 V16, t19 V17, t20 V17.1, t21 Fertigstellung, t22 Handy, t23 GmbH/Startsperre, t24 Inhalte, t25 Premium, t26 Videos, t27 Reise, t28 Realismus, t29 Bühne, t31–t33 Release, t35–t40 Bild-Rundgang, Scrollfahrt und Handy-Fahrt, Bildfolgen
 npm run abnahme                   # 32 Abnahmebilder + Übersicht/Vergleich → docs/v171/
 npm run bake                      # Build → Licht vorab rechnen → Build (nach Geometrieänderungen Pflicht)
 npm run perf                      # Ladeleistung gedrosselt (Server: python3 -m http.server 8702)
@@ -496,6 +499,11 @@ npm run vergleich                 # feste Vergleichskameras → shots/v17-nachhe
 node tools/abnahme-mobil.js dist/immoready-vorschau.html shots/v17-mobil   # Smartphone-Abnahmebilder
 python3 tools/abnahme-collage.py  # docs/v17: 22 Abnahmebilder, V16/V17-Vergleich
 node tests/bench-frames.js <html> …  # Bildzeiten (Testumgebung)
+npm run test:fahrt                # Scrollfahrt: t38, t40 (Handy-Fahrt) und die Bildfolgen-Dateien (test_sequenzen.py)
+python3 tools/fahrt-sequenzen.py  # Bildfolgen der Fahrt neu erzeugen (aus docs/cinematic/higgsfield/clips/, braucht ffmpeg)
+npm run abnahme:fahrt             # Abnahmefälle A–E und Einzelprüfungen der Fahrt (rund 1 h) → docs/scrollfahrt/abnahme/
+node tools/site-audit.js dist/site   # alle Seiten × 5 Breiten: Konsole, Bilder, Überlauf, Links, axe – muss 0 Befunde melden
+python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als Claude-Artefakt (übrige Dateien aus dist/site/)
 ```
 
 - Tests mit WebGL starten Chromium mit SwiftShader (Software-GPU, V15 ≈0,5–1,8 s je Bild); zeitkritische Prüfungen

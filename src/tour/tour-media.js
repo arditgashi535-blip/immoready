@@ -400,7 +400,7 @@
     i = clamp(i, 0, N - 1);
     if (mode === 'static' || (RMQ && RMQ.matches) || !window.performance) { go(i); return; }
     stopGlide(); keepX = -1; clearTimeout(goalT); goal = i; glT = performance.now(); if (!started) { started = true; queue(); }
-    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = 0.16, vm = 1 / (1 - ra);
+    var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = Math.min(0.16, 700 / ms), vm = 1 / (1 - ra);   /* An- und Auslauf höchstens 0,7 s: Bei der langen Fahrt «Gebäude betreten» (rund 14 s) dauerte der Anlauf 2,3 s – nach 0,3 s hatte sich das Bild erst 4 px bewegt, der Knopf wirkte träge */
     if (Math.abs(y1 - y0) < 2) { goal = -1; return; }
     (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < ra ? vm * k * k / (2 * ra) : k > 1 - ra ? 1 - vm * (1 - k) * (1 - k) / (2 * ra) : vm * (k - ra / 2);   /* gleichmässiges Tempo, sanft an und aus */
       try { window.scrollTo({ top: Math.round(y0 + (y1 - y0) * e), behavior: 'instant' }); } catch (x) { window.scrollTo(0, y0 + (y1 - y0) * e); }
