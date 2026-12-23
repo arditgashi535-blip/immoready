@@ -337,11 +337,12 @@
       ]
     },
     "videos": {
-      "_note": "Kurze Clips zum Rundgang (Abschnitt «Im Alltag», direkt vor #reise). status: fehlt | ki-symbolvideo (mit Higgsfield erzeugt, source + sourceId = Auftrags-ID, ohne Schildchen, Hinweis im Impressum) | stock (Fremdvideo mit dokumentierter Nutzungsgrundlage: file, source, sourceId, license, credit) | eigen. Datei assets/videos/<id>.mp4 (H.264) oder .webm (VP9), stumm, ≤ 12 s, ≤ 4 MB, Standbild optional assets/videos/<id>.jpg. Öffentlich erscheint ein Clip erst mit Datei; Kennzeichnung «Symbolvideo» bei Stock. Keine Personen als eigene Mitarbeitende, keine Objekte als Referenz.",
+      "_note": "Kurze Clips zum Rundgang (Abschnitt «Im Alltag», direkt nach #reise). scene = Szene der Scrollfahrt (tour.media.scenes[].key): daraus Nummer, Name und Sprungziel «Im Rundgang ansehen» (garten 02, treppenhaus 04 – der Clip zeigt die Halle mit Lift und Briefkästen, also das Treppenhaus –, wohnung 05, bad 06); station = Station des 3D-Rundgangs (nur dist-3d/Komponente). status: fehlt | ki-symbolvideo (mit Higgsfield erzeugt, source + sourceId = Auftrags-ID, ohne Schildchen, Hinweis im Impressum) | stock (Fremdvideo mit dokumentierter Nutzungsgrundlage: file, source, sourceId, license, credit) | eigen. Datei assets/videos/<id>.mp4 (H.264) oder .webm (VP9), stumm, ≤ 12 s, ≤ 4 MB, Standbild optional assets/videos/<id>.jpg. Öffentlich erscheint ein Clip erst mit Datei; Kennzeichnung «Symbolvideo» bei Stock. Keine Personen als eigene Mitarbeitende, keine Objekte als Referenz.",
       "slots": [
         {
           "id": "garten",
           "station": 1,
+          "scene": "garten",
           "service": "gartenunterhalt",
           "motive": "Gartenpflege an einer Wohnliegenschaft: Hecke schneiden oder Rasen mähen, ohne erkennbare Gesichter",
           "title": "Gartenunterhalt",
@@ -358,6 +359,7 @@
         {
           "id": "treppenhaus",
           "station": 2,
+          "scene": "treppenhaus",
           "service": "hauswartung",
           "motive": "Gepflegtes Treppenhaus mit Tageslicht, Kontrollrundgang der Hauswartung",
           "title": "Hauswartung im Treppenhaus",
@@ -374,6 +376,7 @@
         {
           "id": "wohnung",
           "station": 3,
+          "scene": "wohnung",
           "service": "aufbereitung",
           "motive": "Helle, gepflegte Wohnung nach der Aufbereitung, ruhige Kamerafahrt",
           "title": "Gepflegte Wohnung",
@@ -390,6 +393,7 @@
         {
           "id": "sanitaer",
           "station": 4,
+          "scene": "bad",
           "service": "sanitaer",
           "motive": "Nahaufnahme: Hände mit Werkzeug an Waschtischarmatur oder Siphon",
           "title": "Sanitärarbeiten",

@@ -649,12 +649,19 @@ if(window.visualViewport)window.visualViewport.addEventListener('resize',kbSync)
 /* Scroll-Einblendung: nur Elemente unterhalb des ersten Bildschirms */
 var RMQ=window.matchMedia('(prefers-reduced-motion: reduce)'),RM=RMQ.matches;
 /* Live-Reaktion, wenn «Bewegung reduzieren» während der Nutzung umgestellt wird */
-function onRM(){RM=RMQ.matches;if(RM){pending.forEach(function(el){el.classList.add('in');el.classList.remove('pre');el.style.transitionDelay='';});pending=[];plx.forEach(function(el){el.style.transform='';});}}
+function onRM(){RM=RMQ.matches;if(RM){pending.forEach(function(el){el.classList.add('in');el.classList.remove('pre');el.style.transitionDelay='';});pending=[];if(revIO)revIO.disconnect();plx.forEach(function(el){el.style.transform='';});}}
 if(RMQ.addEventListener)RMQ.addEventListener('change',onRM);else if(RMQ.addListener)RMQ.addListener(onRM);
-var pending=[];
+var pending=[],revIO=null,revT=0;
 function revealEl(t,i){t.style.transitionDelay=Math.min(i,4)*60+'ms';t.classList.remove('pre');t.classList.add('in');setTimeout(function(){t.style.transitionDelay='';},1000);}
-function checkReveal(){if(!pending.length)return;var vh=innerHeight,n=0;pending=pending.filter(function(el){var r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){revealEl(el,n++);return false;}if(r.bottom<=0){revealEl(el,0);return false;}return true;});}
-function observeReveal(){pending=[];document.querySelectorAll('[data-page]:not([hidden]) .reveal:not(.in), [data-page]:not([hidden]) .mask:not(.in), [data-page]:not([hidden]) .finale-title:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(RM||r.top<innerHeight*.95){el.classList.add('in');el.classList.remove('pre');}else{el.classList.add('pre');pending.push(el);}});}
+/* Was ins Bild kommt, meldet ein IntersectionObserver – beim Scrollen wird nichts mehr je Bild ausgemessen (die Fahrt durchs
+   Gebäude lief sonst mit rund 30 Layoutmessungen je Bild). Was bei einem Sprung übersprungen wurde, findet ein Durchlauf, der
+   höchstens alle 300 ms läuft. Ohne IntersectionObserver wie bisher je Bild. */
+function scanReveal(){revT=0;if(!pending.length)return;var vh=innerHeight,n=0;pending=pending.filter(function(el){var r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){if(revIO)revIO.unobserve(el);revealEl(el,n++);return false;}if(r.bottom<=0){if(revIO)revIO.unobserve(el);revealEl(el,0);return false;}return true;});}
+function checkReveal(){if(!pending.length)return;if(!revIO){scanReveal();return;}if(!revT)revT=setTimeout(scanReveal,300);}
+function observeReveal(){if(revIO)revIO.disconnect();pending=[];document.querySelectorAll('[data-page]:not([hidden]) .reveal:not(.in), [data-page]:not([hidden]) .mask:not(.in), [data-page]:not([hidden]) .finale-title:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(RM||r.top<innerHeight*.95){el.classList.add('in');el.classList.remove('pre');}else{el.classList.add('pre');pending.push(el);}});
+  if(!pending.length||!('IntersectionObserver' in window))return;
+  revIO=revIO||new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;var k=pending.indexOf(e.target);if(k<0)return;pending.splice(k,1);revIO.unobserve(e.target);revealEl(e.target,n++);});},{rootMargin:'0px 0px -8% 0px'});
+  pending.forEach(function(el){revIO.observe(el);});}
 /* Header kompakt, Parallax */
 var plx=[];function collectPlx(){plx=Array.prototype.slice.call(document.querySelectorAll('[data-page]:not([hidden]) [data-parallax]'));}
 var ticking=false;
@@ -692,9 +699,12 @@ document.querySelectorAll('.faq details').forEach(function(d){var sm=d.querySele
   if(d.open)d.classList.add('is-open');
 });})();
 
-/* V8: Mobile Kontaktleiste blendet sich im Abschluss mit Formular aus (keine Doppelung) */
-(function(){var fin=null;function chk(){fin=fin||document.querySelector('.finale');if(!fin)return;var r=fin.getBoundingClientRect();document.body.classList.toggle('in-finale',r.top<innerHeight*.6&&r.bottom>0);}
-window.addEventListener('scroll',chk,{passive:true});window.addEventListener('hashchange',function(){fin=null;setTimeout(chk,50);});})();
+/* V8: Mobile Kontaktleiste blendet sich im Abschluss mit Formular aus (keine Doppelung) – über IntersectionObserver statt
+   einer Layoutmessung bei jedem Scroll-Ereignis */
+(function(){var fin=document.querySelector('.finale');if(!fin)return;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){document.body.classList.toggle('in-finale',es[es.length-1].isIntersecting);},{rootMargin:'0px 0px -40% 0px'}).observe(fin);return;}
+  function chk(){var r=fin.getBoundingClientRect();document.body.classList.toggle('in-finale',r.top<innerHeight*.6&&r.bottom>0);}
+  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('hashchange',function(){setTimeout(chk,50);});})();
 
 /* V8: Leistungs-Chips im Abschluss wählen die Leistung im Formular vor */
 document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[data-toform]');if(!c||!document.querySelector('#formSlotHome #qf'))return;e.preventDefault();preset=null;
@@ -704,15 +714,26 @@ document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[da
   var form=document.getElementById('qf');if(form){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;form.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});setTimeout(function(){var o=document.getElementById('ort');if(o)o.focus({preventScroll:true});},rm?0:450);}
 });
 
-/* Premium: Videos «Im Alltag» (rise.json → assets.videos) – laden und spielen erst im Sichtbereich, stumm, mit Pause-Taste;
-   bei «Bewegung reduzieren» kein automatisches Abspielen. «Im Rundgang ansehen» springt zur Station. */
-(function(){var cl=document.querySelectorAll('.vclip');if(!cl.length)return;var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function set(f,on){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){set(f,false);});}else v.pause();
+/* Premium: Videos «Im Alltag» (rise.json → assets.videos) – laden und spielen erst im Sichtbereich, stumm, mit Pause-Taste.
+   Kein automatisches Abspielen (und damit kein Laden) bei «Bewegung reduzieren», im Datensparmodus, bei 2G und solange die
+   Bühne des Rundgangs noch gross im Bild steht – Rundgang und Einblicke laufen nie gleichzeitig. Lehnt der Browser das
+   automatische Abspielen ab, bleibt das Standbild mit der Abspieltaste. «Im Rundgang ansehen» springt zur Station. */
+(function(){var cl=[].slice.call(document.querySelectorAll('.vclip'));if(!cl.length)return;var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cn=navigator.connection||{},SAVE=!!cn.saveData||/2g/.test(cn.effectiveType||''),tourOn=false;
+  function set(f,on,user){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');
+    if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(!user)f.__denied=true;set(f,false);});}else v.pause();
     b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Video anhalten':'Video abspielen');f.classList.toggle('playing',on);}
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target;if(e.isIntersecting){if(!RM.matches&&!f.dataset.user)set(f,true);}else if(f.classList.contains('playing'))set(f,false);});},{threshold:.35}):null;
-  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';set(f,on);});if(io)io.observe(f);});
-  document.addEventListener('visibilitychange',function(){if(document.hidden)cl.forEach(function(f){if(f.classList.contains('playing'))set(f,false);});});
+  function sync(){cl.forEach(function(f){var on=f.classList.contains('playing');
+    if(!f.__vis||tourOn||document.hidden){if(on)set(f,false);}                                   /* unsichtbar oder Rundgang im Bild: Pause */
+    else if(!on&&!RM.matches&&!SAVE&&!f.dataset.user&&!f.__denied)set(f,true);});}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;});sync();},{threshold:.35}):null;
+  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;set(f,on,true);});if(io)io.observe(f);else f.__vis=false;});
+  var pin=document.querySelector('#reise .mt-pin');
+  if(pin&&io)new IntersectionObserver(function(es){var r=es[es.length-1];tourOn=r.isIntersecting&&r.intersectionRatio>=.5;sync();},{threshold:[0,.25,.5,.75,1]}).observe(pin);
+  document.addEventListener('visibilitychange',sync);
 })();
+/* «Im Rundgang ansehen»: Scrollfahrt (data-mt-go = Szene) direkt an die Station; 3D-Rundgang (data-jr-go = Station) wie bisher */
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-mt-go]');if(!a||!window.__MT)return;e.preventDefault();window.__MT.show(+a.dataset.mtGo);});
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-jr-go]');if(!a)return;e.preventDefault();var i=+a.dataset.jrGo,r=document.getElementById('reise');if(!r)return;
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;r.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
   var t0=Date.now();(function go(){/* erst wenn der Rundgang bereit ist (3D oder Bildmodus), sonst setzt der Scrollstand den Fortschritt wieder auf den Anfang */if(window.__JR&&(window.__jr===true||r.classList.contains('jr-static'))){window.__JR.goStation(i);return;}if(Date.now()-t0<60000)setTimeout(go,200);})();});
@@ -973,9 +994,13 @@ function renderSX(){var root=document.getElementById('svcx');if(!root)return;
 
 /* ---------------- V5: Bilder bei Bedarf zeichnen ---------------- */
 function paintOne(el){if(el.firstChild)return;var f=ILLU[el.getAttribute('data-illu')];if(f){el.innerHTML=f();liveInit(el);}}
-var lazyQ=[];
-function lazyIllus(){lazyQ=[];document.querySelectorAll('[data-page]:not([hidden]) [data-illu]').forEach(function(el){if(el.firstChild)return;var r=el.getBoundingClientRect();if(el.hasAttribute('data-eager')||r.top<innerHeight*1.6)paintOne(el);else lazyQ.push(el);});}
-function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*1.6){paintOne(el);return false;}return true;});}
+/* Bilder kurz vor dem Sichtbereich zeichnen: IntersectionObserver (keine Layoutmessung je Bild beim Scrollen); ohne ihn wie bisher */
+var lazyQ=[],lazyIO=null;
+function lazyIllus(){if(lazyIO)lazyIO.disconnect();lazyQ=[];document.querySelectorAll('[data-page]:not([hidden]) [data-illu]').forEach(function(el){if(el.firstChild)return;var r=el.getBoundingClientRect();if(el.hasAttribute('data-eager')||r.top<innerHeight*1.6)paintOne(el);else lazyQ.push(el);});
+  if(!lazyQ.length||!('IntersectionObserver' in window))return;
+  lazyIO=lazyIO||new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var k=lazyQ.indexOf(e.target);if(k>-1)lazyQ.splice(k,1);lazyIO.unobserve(e.target);paintOne(e.target);});},{rootMargin:'60% 0px 60% 0px'});
+  lazyQ.forEach(function(el){lazyIO.observe(el);});}
+function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*1.6){paintOne(el);return false;}return true;});}
 
 /* ===================== V9 · Räumliche Bildkarten, Fokusführung (Magnet-Label in V13 entfernt) ===================== */
 (function(){
@@ -3502,18 +3527,19 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
    keinen zweiten Zustand. Nichts fängt das Mausrad oder Touch ab.
    Bilder: Standbilder je Station plus optionale Zwischenbilder (rise.json → tour.media.scenes[].bridge). Übergänge werden aus x
    gerechnet (zoom: auf den Blickpunkt zu, door: Tür öffnet sich, pan: Seitenschritt, down: Abstieg, out: hinaus). Liegt für ein
-   Stationspaar ein Übergangsvideo vor, wird es stattdessen direkt über currentTime gefahren (seekbar); bis es bereit ist und bei
-   Fehlern bleiben die Bilder sichtbar. Bilder ausser dem ersten laden erst in der Nähe ihrer Verwendung.
+   Stationspaar ein Übergangsfilm vor, wird er als Bildfolge gezeichnet: Jede Scrollposition hat ihr Bild, vorwärts wie rückwärts
+   ohne Verzögerung (kein <video>, kein Suchen, kein Abspielen). Bis die Bildfolge bereit ist und bei Fehlern bleiben die
+   Standbilder sichtbar. Bilder und Bildfolgen laden erst in der Nähe ihrer Verwendung.
    Ruhige Darstellung (kein Scroll-Antrieb): «Bewegung reduzieren» und sehr niedrige Bildschirme – Stationen wechseln dort per
    Knopf ohne Bewegung. Markup: tools/rise.py → media_markup. Ereignisse wie beim 3D-Rundgang: station-change, request-quote. */
 (function () {
   var root = document.querySelector('section.mt#reise'); if (!root || root.__mt) return;
   var q = function (s) { return [].slice.call(root.querySelectorAll(s)); };
   var pin = root.querySelector('.mt-pin'), pics = q('.mt-pic'), texts = q('.mt-sc'), navb = q('.mt-nav button'),
-    hots = q('.mt-hot'), steps = q('.mt-stepb'), video = root.querySelector('.mt-video'), bar = root.querySelector('.mt-prog i');
-  var keys = texts.map(function (t) { return t.getAttribute('data-k'); }), N = keys.length, VIDS = {};
-  try { VIDS = JSON.parse(root.getAttribute('data-v') || '{}'); } catch (e) { }
-  var RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null, SAVE = !!(navigator.connection && navigator.connection.saveData);
+    hots = q('.mt-hot'), steps = q('.mt-stepb'), film = root.querySelector('.mt-film'), bar = root.querySelector('.mt-prog i');
+  var keys = texts.map(function (t) { return t.getAttribute('data-k'); }), N = keys.length, SEQS = {};
+  try { SEQS = JSON.parse(root.getAttribute('data-q') || '{}'); } catch (e) { }
+  var RMQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
   var MOB = window.matchMedia ? matchMedia('(max-width:700px)') : { matches: false };
   function emit(name, detail) { try { root.dispatchEvent(new CustomEvent(name, { detail: detail, bubbles: true })); } catch (e) { } }
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -3528,11 +3554,12 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     f.h0 = L; L += f.bridge ? 0.14 : (i === 0 ? 0.42 : 0.62); f.h1 = L;
     if (i < F.length - 1) { var nx = F[i + 1]; f.t0 = L; L += nx.fx === 'door' ? 1.15 : (nx.bridge || f.bridge ? 0.85 : 0.95); f.t1 = L; }
   });
-  /* Übergangsvideos je Stationspaar: Bereich auf der Zeitachse vom Ende des Halts A bis zum Beginn des Halts B */
+  /* Übergangsfilme je Stationspaar: Bereich auf der Zeitachse vom Ende des Halts A bis zum Beginn des Halts B */
   var clips = [];
-  Object.keys(VIDS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, src: VIDS[k], rsrc: VIDS[ab[1] + '>' + ab[0]] || null, a: a, b: b, x0: F[first[a]].h1, x1: F[first[b]].h0 }); });
+  Object.keys(SEQS).forEach(function (k) { var ab = k.split('>'), a = keys.indexOf(ab[0]), b = keys.indexOf(ab[1]); if (a < 0 || b !== a + 1) return; clips.push({ k: k, q: SEQS[k], a: a, b: b, x0: F[first[a]].h1, x1: F[first[b]].h0, s: null }); });
+  clips.sort(function (p, r) { return p.a - r.a; }); clips.forEach(function (c, i) { c.i = i; });
 
-  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, clipFail = {}, held = 0, goal = -1, goalT = 0, lastY = 0, pop = false, snap = true, lastT = 0, gl = 0, glT = 0, idleT = 0, act = null, vis = null, fast = false, rate = 1, stillT = 0, noPlay = 0;
+  var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, held = 0, goal = -1, goalT = 0, lastY = 0, snap = true, lastT = 0, gl = 0, glT = 0, idleT = 0, touchT = 0, wheelT = 0, qCur = -2;
   function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
   function ensure(i) {             /* Bilder in der Nähe laden (vorheriges, aktuelles, zwei nächste) */
@@ -3576,7 +3603,13 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   }
   /* ---- ein Bild aus dem Fortschritt x ---- */
   function render(x) {
-    X = x; if (vis && vis.c && vis.el) { renderClip(vis.c, vis.el, x); return; } hideVids();
+    X = x; var fc = clipIn(x);
+    if (!fc) seqC = stillC = null;
+    else if (seqC !== fc && stillC !== fc) {       /* Film oder Standbilder? Entscheid beim Eintritt, er gilt bis zum Verlassen des Übergangs – nichts springt mittendrin um */
+      var fs = fc.s, fu = (x - fc.x0) / (fc.x1 - fc.x0);
+      if (fs && fs.l0 && !SEQOFF && near(fc, Math.round(fu * (fs.n - 1)), 2)) { seqC = fc; stillC = null; }
+      else { seqC = null; if (fu > 0.06 && fu < 0.94) stillC = fc; } }
+    if (fc && seqC === fc) { renderClip(fc, x); return; } hideFilm();
     var i = 0; while (i < F.length - 1 && x >= F[i].t1) i++;
     var a = F[i]; ensure(i);
     if (i === F.length - 1 || x <= a.h1) {                                   /* Halt: leichtes Näherkommen, sonst ruhig */
@@ -3598,73 +3631,139 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     root.classList.toggle('mt-moving', u > 0.06 && u < 0.94);
     station(u < th ? a.cap : b.cap);   /* Beschriftung wechselt, wenn das neue Bild überwiegt */ if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
   }
-  /* ---- Übergangsvideo direkt über die Scrollposition fahren (nur wenn vorhanden und bereit) ----
-     Die Clips werden nach dem Laden der Seite der Reihe nach vorab geholt (als Blob: vollständig im Speicher, Sprünge an jede
-     Stelle ohne Nachladen). Jeder Clip beginnt auf dem Bild der Station A und endet auf dem Bild der Station B; darunter liegt
-     immer das passende Standbild, an den Rändern wird kurz überblendet. */
-  var canV = function (m) { try { return !!document.createElement('video').canPlayType(m); } catch (e) { return false; } };
-  function fetchOne(src, done) {
-    var s = null; if (src) for (var k = 0; k < src.length; k++) if (canV(src[k][1])) { s = src[k]; break; }
-    if (!s) { done(null, 0); return Promise.resolve(); }
-    if (SAVE || !window.fetch || !window.URL || /^data:|^blob:/.test(s[0])) { done(null, 1); return Promise.resolve(); }   /* eingebettete Clips: direkt */
-    return fetch(s[0]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { done([[URL.createObjectURL(b), s[1]]], 0); schedule(); }, function () { done(null, 1); schedule(); });   /* kein Abruf möglich (z. B. Datei lokal geöffnet): Adresse direkt */
+  /* ---- Übergangsfilm als Bildfolge (nur wenn vorhanden und bereit) ----
+     Je Übergang zwei Dateien mit Einzelbildern (tools/fahrt-sequenzen.py; Handy: 720×648 im Ausschnitt der Hochformatbilder,
+     sonst 1280×720): Teil 1 enthält jedes 4. Bild (zuerst jedes 8.) – damit ist der Film schon lückenlos fahrbar –, Teil 2 die
+     Bilder dazwischen. Geladen wird nur, was als Nächstes gebraucht wird: der Übergang aus der aktuellen Station und der zurück
+     in die vorherige ganz, vom übernächsten bei guter Verbindung Teil 1. Vor dem Start der Fahrt nur Teil 1 des ersten
+     Übergangs. Bei langsamer Verbindung bleibt es bei Teil 1; im Datensparmodus, mit 2G und bei lokal geöffneter Datei wird
+     nichts geladen – dann fährt die Tour mit den Standbildern. Dekodiert wird ein kleines Fenster um die aktuelle Stelle in
+     Fahrtrichtung; gezeichnet wird das nächstliegende fertige Bild. Verspätet eintreffende Daten ändern nie Position oder Station. */
+  var fctx = null, SEQOFF = !film || !film.getContext || !window.fetch || !window.Blob || !window.URL || !window.Uint8Array || !/^https?:$/.test(location.protocol);
+  var BM = {}, bmN = 0, pend = {}, pendN = 0, wantSet = {}, tick = 0, shown = null, draws = 0, decFail = 0, seqC = null, stillC = null, started = false, loaded = false, active = 0, ferr = -1, NOW = 0, fadeT = 0, moveT = 0;
+  function form() { return MOB.matches ? 'm' : 'd'; }
+  /* 0 = nichts laden (Datensparmodus, 2G), 1 = nur Teil 1 (3G oder gemessen langsam: unter rund 0,6 Mbit/s), 2 = alles */
+  var slowNet = false;
+  function net() { var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection; if (c && c.saveData) return 0; var t = c && c.effectiveType; return t === 'slow-2g' || t === '2g' ? 0 : (t === '3g' || slowNet) ? 1 : 2; }
+  function lvl(i, n) { return (i % 8 === 0 || i === n - 1) ? 0 : i % 8 === 4 ? 1 : i % 4 === 2 ? 2 : 3; }
+  /* dekodierte Bilder freigeben: gesammelt und in kleinen Portionen ausserhalb der Bildberechnung (das Freigeben kostet Zeit) */
+  var trash = [], trashT = 0;
+  function flush() { trashT = 0; for (var i = 0; i < 6 && trash.length; i++) { var bm = trash.shift(); try { if (bm.close) bm.close(); if (bm.__u) URL.revokeObjectURL(bm.__u); } catch (e) { } } if (trash.length) trashT = setTimeout(flush, 40); }
+  function close(bm) { if (!bm) return; trash.push(bm); if (!trashT) trashT = setTimeout(flush, 90); }
+  function drop(c) { var s = c.s; if (!s) return; c.s = null; s.ctl.forEach(function (x, p) { if (x && s.ps[p] === 1) { try { x.abort(); } catch (e) { } } }); if (seqC === c) seqC = null;
+    Object.keys(BM).forEach(function (k) { if (BM[k].c === c.i) { if (shown === BM[k]) shown = null; close(BM[k].bm); delete BM[k]; bmN--; } }); }
+  function seq(c) {                /* Bildfolge in der passenden Grösse (Handy/Desktop); nach einem Wechsel (Drehen) wird die andere geholt */
+    var q = c.q[form()]; if (!q) { drop(c); return null; }
+    if (!c.s || c.s.u[0] !== q[0]) { drop(c); var n = q[2], n0 = 0; for (var i = 0; i < n; i++) if (lvl(i, n) === 0) n0++;
+      c.s = { u: [q[0], q[1]], n: n, w: q[3], h: q[4], ps: [0, 0], ctl: [null, null], stop: [0, 0], fail: [0, 0], blob: [], got: 0, g0: 0, n0: n0, l0: false }; }   /* ps je Teil: 0 offen, 1 lädt, 2 da, -1 gescheitert */
+    return c.s;
   }
-  function fetchClip(c) { return c.req || (c.req = fetchOne(c.src, function (b, d) { c.blob = b; c.direct = d; })); }
-  function fetchRev(c) { return c.rreq || (c.rreq = fetchOne(c.rsrc, function (b, d) { c.rblob = b; c.rdirect = d; })); }
-  function prefetch() { var k = 0, n = clips.length; (function next() { if (k >= 2 * n || mode !== 'scroll') return; var c = clips[k % n], p = k < n ? fetchClip(c) : fetchRev(c); k++; p.then(next, next); })(); }   /* erst alle vorwärts, dann rückwärts */
-  /* Zwei Videoelemente: E[0] hält den Clip, der vorwärts als nächster kommt (oder in dem die Fahrt steht), E[1] die rückwärts
-     laufende Fassung des Clips dahinter. Beide stehen bereit, bevor sie gebraucht werden. */
-  var E = [{ el: video, rev: false, c: null, ready: false, u: null }, { el: root.querySelector('.mt-video-r'), rev: true, c: null, ready: false, u: null }];
-  function srcOf(c, rev) { if (!c || clipFail[c.k]) return null; return rev ? (c.rblob || (c.rdirect ? c.rsrc : null)) : (c.blob || (c.direct ? c.src : null)); }
-  function assign(e, c) {
-    if (!e.el) return; var srcs = srcOf(c, e.rev); if (!srcs) { if (c) (e.rev ? fetchRev : fetchClip)(c); c = null; }
-    if (e.c === c && e.u === srcs) return;
-    if (act === e) act = null; if (vis === e) vis = null;
-    var v = e.el; v.style.opacity = 0; v.onerror = v.onloadeddata = null; try { v.pause(); } catch (x) { }
-    while (v.firstChild) v.removeChild(v.firstChild); v.removeAttribute('src'); e.c = c; e.u = srcs; e.ready = false;
-    if (c) { var left = srcs.length;
-      srcs.forEach(function (s) { var el = document.createElement('source'); el.src = s[0]; el.type = s[1]; el.onerror = function () { if (--left <= 0 && !e.rev) clipFail[c.k] = 1; }; v.appendChild(el); });
-      v.onloadeddata = function () { e.ready = true; schedule(); }; v.onerror = function () { if (!e.rev) clipFail[c.k] = 1; }; v.preload = 'auto'; try { v.load(); } catch (x) { if (!e.rev) clipFail[c.k] = 1; } }
-    else { try { v.load(); } catch (x) { } }
+  function load(c, p) {
+    var s = seq(c); if (!s || s.ps[p] !== 0) return; s.ps[p] = 1; active++;
+    var chunks = [], base = 0, have = 0, tab = null, ni = 0, pos = 0, t0 = Date.now(), ctl = window.AbortController ? new AbortController() : null; s.ctl[p] = ctl; s.stop[p] = 0;
+    var cut = function (a, z, flat) { var o = flat ? new Uint8Array(z - a) : [], off = base, w = 0; for (var i = 0; i < chunks.length && off < z; i++) { var ch = chunks[i], e = off + ch.length; if (e > a) { var pc = ch.subarray(Math.max(0, a - off), Math.min(ch.length, z - off)); if (flat) { o.set(pc, w); w += pc.length; } else o.push(pc); } off = e; } return o; };
+    var feed = function (u8) {       /* Daten laufend zerlegen: jedes vollständig angekommene Bild ist sofort verwendbar */
+      if (c.s !== s) return; chunks.push(u8); have += u8.length;
+      if (!tab) { if (have < 14) return; var h = cut(0, 14, true); if (h[0] !== 73 || h[1] !== 82 || h[2] !== 83 || h[3] !== 81 || h[4] !== 1) throw new Error('irsq');
+        var n = h[6] | (h[7] << 8); if (have < 14 + 6 * n) return;
+        var t = cut(14, 14 + 6 * n, true), dv = new DataView(t.buffer); tab = []; for (var i = 0; i < n; i++) tab.push([dv.getUint16(i * 6, true), dv.getUint32(i * 6 + 2, true)]); pos = 14 + 6 * n; }
+      while (ni < tab.length && have >= pos + tab[ni][1]) { var e = tab[ni], f = e[0];
+        if (f < s.n && !s.blob[f]) { s.blob[f] = cut(pos, pos + e[1]); s.got++; if (lvl(f, s.n) === 0) s.g0++; }   /* Ausschnitte der geladenen Daten (keine Kopie) */
+        pos += e[1]; ni++; }
+      while (chunks.length && base + chunks[0].length <= pos) { base += chunks[0].length; chunks.shift(); }
+      if (!s.l0 && s.g0 >= s.n0) s.l0 = true;
+      var el = Date.now() - t0; if (el > 2500) slowNet = have / el < 75;                     /* Bytes je ms: unter 75 kB/s gilt die Verbindung als langsam */
+      schedule();
+    };
+    var end = function (err) { active--;
+      if (c.s === s) { chunks = [];
+        if (s.stop[p]) { s.stop[p] = 0; s.ps[p] = 0; }                      /* von der Warteschlange zurückgestellt: später neu holen */
+        else if (tab && ni >= tab.length) s.ps[p] = 2;
+        else { s.ps[p] = -1;                                              /* Abruf gescheitert: zweimal später erneut versuchen, bis dahin Standbilder */
+          if (++s.fail[p] < 3) setTimeout(function () { if (c.s === s && s.ps[p] === -1) { s.ps[p] = 0; queue(); } }, 6000 * s.fail[p]); } }
+      schedule(); queue(); };
+    try { fetch(s.u[p], ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw new Error('http');
+      if (r.body && r.body.getReader) { var rd = r.body.getReader(); return (function next() { return rd.read().then(function (x) { if (x.done) return; feed(x.value); return next(); }); })(); }
+      return r.arrayBuffer().then(function (b) { feed(new Uint8Array(b)); }); }).then(function () { end(); }, end); } catch (e) { end(e); }
   }
-  function manage(x) {
-    var a = null, b = null, k;
-    if (mode === 'scroll' && !SAVE) { for (k = 0; k < clips.length; k++) if (x < clips[k].x1 - 1e-6 && x > clips[k].x0 - 0.9) { a = clips[k]; break; }
-      for (k = clips.length - 1; k >= 0; k--) if (x > clips[k].x0 + 1e-6 && x < clips[k].x1 + 0.9) { b = clips[k]; break; } }
-    assign(E[0], a); assign(E[1], b);
+  function clipK(x) { var k = 0; while (k < clips.length - 1 && clips[k].x1 <= x + 1e-6) k++; return k; }   /* Übergang, in dem die Fahrt steht oder der als nächster kommt */
+  /* Was wird als Nächstes gebraucht? [Übergang, Anzahl Teile] in der Reihenfolge der Dringlichkeit. Höchstens zwei Abrufe
+     gleichzeitig; muss ein gebrauchter warten, wird ein nicht mehr gebrauchter zurückgestellt. */
+  function wants() { var n = net(), k = clipK(X); if (!n) return [];
+    return (started ? [[clips[k], n], [clips[k - 1], n], n === 2 ? [clips[k + 1], 1] : null] : n === 2 ? [[clips[0], 1]] : []).filter(function (w) { return w && w[0]; }); }
+  function queue() {
+    if (SEQOFF || mode !== 'scroll' || !loaded || !clips.length || !root.offsetParent) return;
+    var w = wants(), need = function (o, p) { return w.some(function (x) { return x[0] === o && p < x[1]; }); };
+    for (var i = 0; i < w.length; i++) { var c = w[i][0], s = seq(c); if (!s) continue;
+      var p = s.ps[0] === 0 ? 0 : (s.ps[0] === 2 && w[i][1] > 1 && s.ps[1] === 0) ? 1 : -1; if (p < 0) continue;      /* Teil 2 erst, wenn Teil 1 da ist */
+      if (active < 2) { load(c, p); continue; }
+      var old = null; clips.forEach(function (o) { if (o.s) o.s.ps.forEach(function (st, pp) { if (!old && st === 1 && !o.s.stop[pp] && o.s.ctl[pp] && !need(o, pp)) old = [o, pp]; }); });
+      if (old) { old[0].s.stop[old[1]] = 1; try { old[0].s.ctl[old[1]].abort(); } catch (e) { } } break; }
   }
-  function usable(e, c) { return !!(e && e.el && c && e.c === c && e.ready && e.el.duration > 0); }
-  function clipAt(x, d) { for (var k = 0; k < clips.length; k++) { var c = clips[k]; if ((x > c.x0 + 1e-6 && x < c.x1 - 1e-6) || (d > 0 && x >= c.x0 - 1e-6 && x < c.x1 - 1e-6) || (d < 0 && x <= c.x1 + 1e-6 && x > c.x0 + 1e-6)) return c; } return null; }
-  function want(e, c, x) { var u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), d = e.el.duration - 0.02; return clamp((e.rev ? 1 - u : u) * d, 0, d); }
-  function xOf(e, c) { var u = clamp(e.el.currentTime / (e.el.duration - 0.02), 0, 1); return c.x0 + (e.rev ? 1 - u : u) * (c.x1 - c.x0); }
-  function stopVid() { E.forEach(function (e) { if (e.el && !e.el.paused) { try { e.el.pause(); } catch (x) { } } }); }
-  function hideVids() { E.forEach(function (e) { if (e.el && e.el.style.opacity !== '0') e.el.style.opacity = 0; }); root.classList.remove('mt-clip'); }
-  /* Lage des Videos auf schmalen Bildschirmen: die Hochformatbilder sind ein Ausschnitt (10:9) des Querformats – das Video
-     (16:9, object-fit: cover) zeigt denselben Ausschnitt, damit an den Rändern des Clips nichts springt */
-  function vpos(f) { if (!MOB.matches) return 50; var hx = parseFloat(f.el.getAttribute('data-hx')); if (isNaN(hx)) hx = 0.5;
-    var st = pin.getBoundingClientRect(), w = Math.min(1, (st.width / Math.max(1, st.height)) / (16 / 9)), cx = hx * 0.375 + 0.3125; return w >= 0.999 ? 50 : clamp((cx - w / 2) / (1 - w), 0, 1) * 100; }
-  function renderClip(c, v, x) {
-    var u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), ia = first[c.a], ib = first[c.b], A = F[ia], B = F[ib]; ensure(ia); ensure(ib);
+  function decode(c, f) {
+    var s = c.s, k = c.i * 1000 + f; if (BM[k]) { BM[k].t = ++tick; return; } if (pend[k] || !s.blob[f] || pendN >= (MOB.matches ? 3 : 4)) return;
+    pend[k] = 1; pendN++;
+    var fin = function (bm) { delete pend[k]; pendN--;
+      if (!bm) { if (++decFail >= 4) { SEQOFF = true; seqC = null; } schedule(); return; }      /* Bildformat nicht lesbar: Standbilder */
+      if (c.s !== s) { close(bm); return; }
+      BM[k] = { bm: bm, t: ++tick, c: c.i, f: f }; bmN++; evict(); schedule(); };
+    var blob = new Blob(s.blob[f], { type: 'image/webp' });
+    var img = function () { var im = new Image(), u = URL.createObjectURL(blob), ok2 = function () { im.__u = u; fin(im); }; im.onload = function () { if (im.decode) im.decode().then(ok2, ok2); else ok2(); }; im.onerror = function () { URL.revokeObjectURL(u); fin(null); }; im.src = u; };
+    if (window.createImageBitmap) { try { createImageBitmap(blob).then(fin, img); } catch (e) { img(); } } else img();
+  }
+  var CAP = (navigator.deviceMemory && navigator.deviceMemory <= 2) ? 16 : 24;   /* dekodierte Bilder im Speicher: Handy rund 1,3 MB, sonst 3,7 MB je Bild */
+  function evict() { var cap = CAP; if (bmN <= cap) return;
+    var ks = Object.keys(BM).filter(function (k) { return !wantSet[k] && BM[k] !== shown; }).sort(function (a, b) { return BM[a].t - BM[b].t; });
+    for (var i = 0; i < ks.length && bmN > cap; i++) { close(BM[ks[i]].bm); delete BM[ks[i]]; bmN--; } }
+  /* Welche Bilder werden als Nächstes gebraucht? Im Übergang: das aktuelle, dann in Fahrtrichtung voraus, dazu zwei dahinter.
+     Bei schneller Fahrt nur jedes 2., 4. oder 8. Bild – immer auf demselben Raster, damit schon dekodierte Bilder wieder
+     verwendet werden (das Raster 8 ist zugleich das, was von jeder Datei zuerst ankommt). Im Halt davor/danach: die ersten bzw.
+     letzten Bilder – der Einstieg ist sofort da. */
+  function plan(x, dx) {
+    wantSet = {}; if (SEQOFF || mode !== 'scroll' || !clips.length) return; var list = [], dir = dx < 0 ? -1 : 1;
+    var add = function (c, f) { var s = c.s; f = clamp(f, 0, s.n - 1); if (!s.blob[f]) { for (var d = 1; d <= 4; d++) { if (s.blob[f + d]) { f += d; break; } if (s.blob[f - d]) { f -= d; break; } } if (!s.blob[f]) return; }
+      var k = c.i * 1000 + f; if (!wantSet[k]) { wantSet[k] = 1; list.push([c, f]); } };
+    for (var m = 0; m < clips.length; m++) { var c = clips[dir > 0 ? clips.length - 1 - m : m], s = c.s, j; if (!s || !s.l0 || x < c.x0 - 0.5 || x > c.x1 + 0.5) continue;
+      if (x <= c.x0) { for (j = 0; j < 6; j++) add(c, j); add(c, 8); add(c, 16); }
+      else if (x >= c.x1) { for (j = 0; j < 6; j++) add(c, s.n - 1 - j); add(c, s.n - 9); add(c, s.n - 17); }
+      else { var per = Math.abs(dx) / (c.x1 - c.x0) * (s.n - 1), st = per > 5 ? 8 : per > 2.5 ? 4 : per > 1.3 ? 2 : 1, f = Math.round((x - c.x0) / (c.x1 - c.x0) * (s.n - 1) / st) * st, ah = CAP > 16 ? 10 : 6;
+        add(c, f); for (j = 1; j <= ah; j++) add(c, f + dir * j * st); add(c, f - dir * st); add(c, f - 2 * dir * st); } }
+    for (var i = 0; i < list.length; i++) decode(list[i][0], list[i][1]);
+  }
+  function clipIn(x) { for (var k = 0; k < clips.length; k++) if (x > clips[k].x0 + 1e-6 && x < clips[k].x1 - 1e-6) return clips[k]; return null; }
+  function near(c, f, r) { for (var d = 0; d <= r; d++) { var e = BM[c.i * 1000 + f + d] || (f - d >= 0 ? BM[c.i * 1000 + f - d] : null); if (e) return e; } return null; }
+  function hideFilm() { if (film && film.style.opacity !== '0') film.style.opacity = 0; root.classList.remove('mt-clip'); }
+  function renderClip(c, x) {
+    var s = c.s, u = clamp((x - c.x0) / (c.x1 - c.x0), 0, 1), ia = first[c.a], ib = first[c.b], A = F[ia], B = F[ib]; ensure(ia); ensure(ib);
     /* darunter: bis zur Mitte das Bild der Station A (Stand am Ende ihres Halts), danach das Bild der Station B */
     var rb = ok(B), sb = u >= 0.5 && rb;   /* Beschriftung wechselt erst, wenn auch das Standbild der Station B bereit ist */
-    if (!sb) { if (ok(A)) { held = ia; pair(ia, -1); put(A, 1, 'scale(1.04)'); } else alone(fallback(ia)); }
+    if (NOW < fadeT) { }                   /* Film blendet gerade nachträglich ein: die Standbilder darunter bleiben so lange stehen */
+    else if (!sb) { if (ok(A)) { held = ia; pair(ia, -1); put(A, 1, 'scale(1.04)'); } else alone(fallback(ia)); }
     else { held = ib; pair(ib, -1); put(B, 1, 'scale(1)'); }
-    var pa = vpos(A), pb = vpos(B); v.style.objectPosition = (pa + (pb - pa) * u).toFixed(2) + '% 50%';
-    v.style.transformOrigin = origin(A); v.style.transform = 'scale(' + (1 + 0.04 * (1 - sm(u, 0, 0.3))).toFixed(4) + ')';
-    v.style.opacity = clamp(Math.min(u / 0.045, (1 - u) / 0.045), 0, 1).toFixed(3);
-    E.forEach(function (e) { if (e.el && e.el !== v && e.el.style.opacity !== '0') e.el.style.opacity = 0; });
+    /* nächstliegendes fertiges Bild zeichnen; fehlt es kurz (sehr schnelle Fahrt), bleibt das zuletzt gezeichnete stehen */
+    var fi = Math.round(u * (s.n - 1)), e = near(c, fi, 12) || (shown && shown.c === c.i && Math.abs(shown.f - fi) <= 40 ? shown : null);   /* nie ein weit entferntes, früher gezeichnetes Bild */
+    if (e && e !== shown) { try { if (film.width !== s.w || film.height !== s.h) { film.width = s.w; film.height = s.h; fctx = null; } if (!fctx) fctx = film.getContext('2d');
+      fctx.drawImage(e.bm, 0, 0, s.w, s.h); shown = e; draws++; } catch (x2) { e = null; } }
+    if (e) e.t = ++tick; ferr = e ? Math.abs(e.f - fi) : -1;
+    film.style.transformOrigin = origin(A); film.style.transform = 'scale(' + (1 + 0.04 * (1 - sm(u, 0, 0.3))).toFixed(4) + ')';
+    film.style.opacity = e ? clamp(Math.min(u, 1 - u) / 0.01, 0, 1).toFixed(3) : 0;   /* erstes/letztes Bild der Folge = Standbild: sofort deckend, keine lange Überblendung (sonst Doppelbild bei Filmen, die sofort losfahren) */
     root.classList.add('mt-clip'); root.classList.toggle('mt-moving', u > 0.06 && u < 0.94); station(sb ? c.b : c.a);
     if (bar) bar.style.transform = 'scaleX(' + (x / L).toFixed(4) + ')';
   }
   /* ---- Scrollposition ↔ Fortschritt ---- */
   function pinTop() { return parseFloat(getComputedStyle(pin).top) || 0; }
   function layout() {
+    var st = staticMode(), same = !st && mode === 'scroll' && root.classList.contains('mt-scroll') && root.offsetParent && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) < 1.5;
+    /* nur die Browserleiste hat sich bewegt (Handy) oder ein Ereignis ohne Grössenwechsel: Masse gelten weiter, eine laufende Fahrt läuft weiter */
+    if (same && !clips.some(function (c) { var q = c.q[form()]; return c.s && (!q || c.s.u[0] !== q[0]); })) { var o2 = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop));
+      if (o2 > 0 && o2 < window.innerHeight * 0.5) root.style.setProperty('--mt-off', o2 + 'px'); root.style.setProperty('--mt-gap', Math.max(0, Math.round(o2 - pinTop())) + 'px'); measure(); fitHots(); snap = true; schedule(); return; }
     var gg = gl ? goal : -1; if (gl) { cancelAnimationFrame(gl); gl = 0; goal = -1; }   /* laufende Gleitfahrt: ihre Pixelziele gelten nach dem Grössenwechsel nicht mehr – direkt ans Ziel */
-    var st = staticMode(), wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
+    st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
     if (st) { var keepTop = !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots();
       if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
       return; }
+    clips.forEach(function (c) { var q = c.q[form()]; if (c.s && (!q || c.s.u[0] !== q[0])) drop(c); });   /* andere Bildgrösse (Handy gedreht, Fenster verändert): Bildfolgen der neuen Grösse holen */
     if (!root.offsetParent) return;                     /* Seite gerade nicht sichtbar */
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
     var off = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop)); if (off > 0 && off < window.innerHeight * 0.5) root.style.setProperty('--mt-off', off + 'px');
@@ -3672,51 +3771,33 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     root.style.setProperty('--mt-gap', Math.max(0, Math.round(off - pinTop())) + 'px');
     var h = pin.offsetHeight; if (!h) return;
     var was = mode === 'scroll' && U > 1 && X > 0.02 && X < L ? X : (wasStatic && cur > 0 ? F[first[cur]].h0 + 0.25 : -1);   /* Stelle der Fahrt merken */
-    U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2;
-    if (was >= 0 && Math.abs(progress() - was) > 0.03) { try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
-    snap = true; update(); fitHots(); if (gg >= 0) go(gg, { instant: true });
+    U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2; measure();
+    if (was >= 0 && Math.abs(progress() - was) > 0.03) { geoT = 0; try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
+    snap = true; update(); fitHots(); if (gg >= 0) go(gg, { instant: true }); queue();
   }
-  function progress() { var r = root.getBoundingClientRect(); return clamp((pinTop() - r.top) / U, 0, L); }
+  /* Lage des Abschnitts auf der Seite: nicht in jedem Bild gemessen (das erzwingt Layoutberechnungen), sondern beim Aufbau,
+     bei Grössenänderungen und während der Bewegung höchstens viermal je Sekunde; je Bild wird nur die Scrollposition gelesen */
+  var gTop = 0, gPin = 0, geoT = 0;
+  function measure() { gPin = pinTop(); gTop = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); geoT = (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function progress() { return clamp(((window.pageYOffset || document.documentElement.scrollTop) + gPin - gTop) / U, 0, L); }
   function update() { raf = 0; if (!root.offsetParent) return; if (mode !== 'scroll') { lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }   /* ruhige Darstellung: nachgeladenes Bild einsetzen */
-    /* Das Bild folgt der Scrollposition; die Seite selbst scrollt unverändert. Zwischen zwei Stationen läuft das Übergangsvideo
-       als ganz normale Wiedergabe (vorwärts die eine Datei, rückwärts die gespiegelte) in festen Tempostufen – nichts wird Bild
-       für Bild gespult. Erst bei sehr schnellem Scrollen übernimmt der Bildübergang ohne Video. */
-    var T = progress(), now = (window.performance && performance.now) ? performance.now() : Date.now(), dt = Math.min(120, Math.max(8, now - lastT)), d = T - X; lastT = now;
-    manage(X);
-    if (snap || Math.abs(d) > 1.8) { snap = false; act = vis = null; fast = false; stopVid(); render(T); manage(T); lastY = window.pageYOffset || document.documentElement.scrollTop; return; }
-    var c = clipAt(X, d), dir = d > 0 ? 1 : -1, e = c ? E[dir > 0 ? 0 : 1] : null;
-    if (c && X > c.x0 + 1e-6 && X < c.x1 - 1e-6 && Math.abs(d) < 0.006) {            /* steht im Clip: Bild anhalten, danach genau auf die Stelle setzen */
-      fast = false; stopVid(); if (!stillT) stillT = now;
-      var h = act && usable(act, c) ? act : (usable(E[0], c) ? E[0] : null);
-      if (h) { var w = want(h, c, T), off = Math.abs(h.el.currentTime - w);
-        if (off > 0.004 && now - stillT > 200 && !h.el.seeking) { try { h.el.currentTime = w; } catch (x) { } }
-        if (vis === h || (off <= 0.03 && !h.el.seeking)) { act = vis = h; }
-        if (off <= 0.004 && !h.el.seeking && vis === h) { render(T); var o = E[h.rev ? 0 : 1]; if (usable(o, c) && !o.el.seeking && Math.abs(o.el.currentTime - want(o, c, T)) > 0.03) { try { o.el.currentTime = want(o, c, T); } catch (x) { } } }
-        else { render(X); schedule(); } }
-      else { vis = null; render(T); }
-      lastY = window.pageYOffset || document.documentElement.scrollTop; return; }
-    stillT = 0;
-    if (c && usable(e, c) && !fast && !noPlay) {
-      var dur = e.el.duration, lagS = Math.abs(d) / (c.x1 - c.x0) * dur;
-      if (lagS > 4.6) fast = true;
-      else {
-        if (act !== e) {                                                                /* Einstieg oder Richtungswechsel: erst an die Stelle, dann umschalten */
-          if (Math.abs(e.el.currentTime - want(e, c, X)) > 0.03 || e.el.seeking) { if (!e.el.seeking) { try { e.el.currentTime = want(e, c, X); } catch (x) { } } stopVid(); render(X); schedule(); return; }
-          stopVid(); act = e; }
-        var r = lagS > (rate >= 4 ? 1.6 : 2.3) ? 4 : lagS > (rate >= 2 ? 0.45 : 0.85) ? 2 : lagS > (rate >= 1 ? 0.1 : 0.2) ? 1 : 0.5;
-        if (r !== rate || e.el.playbackRate !== r) { rate = r; try { e.el.playbackRate = r; } catch (x) { } }
-        if (e.el.paused && !e.el.ended) { try { var pr = e.el.play(); if (pr && pr.catch) pr.catch(function (er) { if (er && er.name === 'NotAllowedError') noPlay = 1; }); } catch (x) { noPlay = 1; } }
-        var nx = e.el.ended ? (dir > 0 ? c.x1 : c.x0) : xOf(e, c); nx = dir > 0 ? Math.max(X, nx) : Math.min(X, nx);
-        if (dir * (T - nx) <= 0) { try { e.el.pause(); } catch (x) { } }
-        vis = e; idleT = now + 600; render(nx); schedule(); lastY = window.pageYOffset || document.documentElement.scrollTop; return; }
-    }
-    if (fast && !c) fast = false;
-    if (act || vis) { act = vis = null; stopVid(); }
-    if (Math.abs(d) < 0.002) { render(T); if (now < idleT) schedule(); }   /* kurz weiterprüfen: der Kopf ändert seine Höhe ohne Scroll-Ereignis */
-    else { var st = d * (1 - Math.exp(-dt / 70)), nxt = X + st;
-      if (!fast && !noPlay && Math.abs(d) < 0.9) for (var k = 0; k < clips.length; k++) { var q = clips[k], bd = dir > 0 ? q.x0 : q.x1;   /* an der Grenze eines bereiten Clips anhalten: er beginnt mit seinem ersten Bild */
-        if (usable(E[dir > 0 ? 0 : 1], q) && dir * (bd - X) >= 0 && dir * (nxt - bd) > 0) { nxt = bd; break; } }
-      idleT = now + 600; render(nxt); schedule(); }
+    /* Das Bild folgt der Scrollposition; die Seite selbst scrollt unverändert (kein Abfangen von Rad oder Finger). Mit dem
+       Finger und während einer Gleitfahrt gilt die Position unmittelbar – das Scrollen des Browsers ist dort schon gleichmässig;
+       beim Mausrad (Stufen) wird kurz geglättet. Ein grosser Sprung zeigt direkt das Ziel. */
+    var now = (window.performance && performance.now) ? performance.now() : Date.now(); if (now - geoT > 250) measure();
+    var T = progress(), dt = Math.min(120, Math.max(8, now - lastT)), d = T - X, ox = X; lastT = now;
+    NOW = now;
+    if (snap || Math.abs(d) > 1.8) { snap = false; if (Math.abs(d) > 0.3) seqC = stillC = null; moveT = now; render(T); ox = X; }   /* grosser Sprung: direkt das Ziel */
+    else if (Math.abs(d) < 0.0015) {
+      /* Die Fahrt steht in einem Übergang, der mit Standbildern begonnen hat (Film war noch nicht da), und das passende
+         Filmbild ist inzwischen bereit: weich einblenden. Position und Station ändern sich dadurch nicht. */
+      if (stillC && !SEQOFF && now - moveT > 300) { var us = stillC.s, uu = (T - stillC.x0) / (stillC.x1 - stillC.x0);
+        if (us && us.l0 && near(stillC, Math.round(uu * (us.n - 1)), 1)) { seqC = stillC; stillC = null; fadeT = now + 300; film.style.transition = 'opacity .28s linear';
+          setTimeout(function () { film.style.transition = ''; fadeT = 0; schedule(); }, 320); } }
+      render(T); if (now < idleT) schedule(); }   /* kurz weiterprüfen: der Kopf ändert seine Höhe ohne Scroll-Ereignis; fertig dekodierte Bilder melden sich selbst (schedule) */
+    else { moveT = now; render(X + d * ((gl || touchT > wheelT) ? 1 : 1 - Math.exp(-dt / 70))); idleT = now + 600; schedule(); }
+    if (!started && X > 0.02) started = true;
+    plan(X, X - ox); var kq = clipK(X) + (started ? 100 : 0); if (qCur !== kq) { qCur = kq; queue(); }
     lastY = window.pageYOffset || document.documentElement.scrollTop; }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
   function target(i) { var f = F[first[i]], r = root.getBoundingClientRect(); return Math.round(r.top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + (i === 0 ? 0 : (f.h0 + (f.h1 - f.h0) * 0.45) * U)); }
@@ -3735,20 +3816,52 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
   function glide(i, cap) {
     i = clamp(i, 0, N - 1);
     if (mode === 'static' || (RMQ && RMQ.matches) || !window.performance) { go(i); return; }
-    stopGlide(); clearTimeout(goalT); goal = i; glT = performance.now();
+    stopGlide(); clearTimeout(goalT); goal = i; glT = performance.now(); if (!started) { started = true; queue(); }
     var y0 = window.pageYOffset || document.documentElement.scrollTop, y1 = target(i), ms = clamp(Math.abs(y1 - y0) / U * 2500, 700, cap || 15000), t0 = performance.now(), ra = 0.16, vm = 1 / (1 - ra);
     if (Math.abs(y1 - y0) < 2) { goal = -1; return; }
     (function step() { var k = clamp((performance.now() - t0) / ms, 0, 1), e = k < ra ? vm * k * k / (2 * ra) : k > 1 - ra ? 1 - vm * (1 - k) * (1 - k) / (2 * ra) : vm * (k - ra / 2);   /* gleichmässiges Tempo, sanft an und aus */
       try { window.scrollTo({ top: Math.round(y0 + (y1 - y0) * e), behavior: 'instant' }); } catch (x) { window.scrollTo(0, y0 + (y1 - y0) * e); }
       if (k < 1) gl = requestAnimationFrame(step); else { gl = 0; goalT = setTimeout(function () { goal = -1; }, 260); } })();
   }
+  /* direkt an eine Station (Links ausserhalb der Fahrt, z. B. «Im Rundgang ansehen»): ohne Fahrt durch die Stationen davor,
+     Fokus auf die Station in der Leiste */
+  function show(i) { i = clamp(i, 0, N - 1); stopGlide();
+    if (mode === 'static') { go(i); try { root.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) { root.scrollIntoView(); } }
+    else { if (!started) { started = true; } go(i, { instant: true }); queue(); }
+    try { navb[i].focus({ preventScroll: true }); } catch (e) { } }
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stopGlide, { passive: true }); });
+  ['touchstart', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, function () { touchT = Date.now(); }, { passive: true }); });
+  ['wheel', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { wheelT = Date.now(); }, { passive: true }); });
+  /* zurück im Tab oder aus dem Seitenspeicher: Stelle der Fahrt bleibt, Bild wird frisch gezeichnet */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { snap = true; schedule(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) layout(); });
   window.addEventListener('scroll', function () { schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); } }, { passive: true });
-  window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); window.addEventListener('popstate', function () { pop = true; });
-  /* zurück von einer Leistungsseite oder vom Formular (Browser-Zurück): an dieselbe Stelle der Fahrt, nicht an den Seitenanfang */
-  window.addEventListener('hashchange', function () { var back = pop, y = lastY; pop = false; setTimeout(function () { layout(); if (back && mode === 'scroll' && root.offsetParent && y > 4) { var put2 = function () { if (!root.offsetParent) return; try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { } update(); }; put2(); setTimeout(put2, 220); } }, 80); });   /* zweimal: der Browser stellt seine eigene (oft falsche) Position teils verspätet her */
+  window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); 
+  /* Seitenwechsel und Sprungziele (Router in p3b):
+     – jede laufende Gleitfahrt endet;
+     – ein Sprungziel ausserhalb der Fahrt («Tour überspringen» → Leistungen, Menü → Kontakt …) wird direkt angesprungen, die
+       Fahrt läuft nicht im Zeitraffer durch;
+     – zurück von einer Leistungsseite oder vom Formular (Browser-Zurück): an dieselbe Stelle der Startseite, nicht an den
+       Seitenanfang, und der Fokus steht wieder auf dem Link, über den die Seite verlassen wurde. */
+  var page = root.closest ? root.closest('[data-page]') : null, lastLink = null, away = !root.offsetParent, hn = 0;
+  /* Zurück/Vor oder neuer Seitenaufruf? Ein Klick auf einen Link legt einen neuen Verlaufseintrag ohne Zustand an; jeder
+     besuchte Eintrag bekommt hier eine Marke. Trägt der Eintrag beim Wechsel schon eine, ist es eine Bewegung im Verlauf.
+     (popstate taugt dafür nicht: es kommt auch bei Klicks auf Sprungziele.) */
+  function seen() { try { var st = history.state; if (st && st.irN !== undefined) { hn = Math.max(hn, st.irN); return true; }
+    var o = {}; if (st && typeof st === 'object') for (var k in st) o[k] = st[k]; o.irN = ++hn; history.replaceState(o, ''); } catch (e) { } return false; }
+  seen();
+  document.addEventListener('click', function (e) { var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null; if (a && page && page.contains(a)) lastLink = a; }, true);
+  window.addEventListener('hashchange', function () {
+    var back = seen() && away, y = lastY, id = (location.hash || '').slice(1), el = id ? document.getElementById(id) : null; stopGlide(); goal = -1;   /* back: im Verlauf zurück auf die Startseite, von einer anderen Seite aus */
+    if (!back && el && el !== root && !root.contains(el) && root.offsetParent && el.offsetParent) { try { el.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) { } snap = true; }
+    setTimeout(function () { layout(); away = !root.offsetParent; if (!back || away) return;
+      var put2 = function () { if (!root.offsetParent) return; if (mode === 'scroll' && y > 4) { try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { } snap = true; update(); }
+        var a = lastLink; if (a && document.contains(a) && a.offsetParent && !(a.closest && a.closest('[inert]')) && a.tabIndex >= 0) { try { a.focus({ preventScroll: true }); } catch (e) { } }
+        else if (cur >= 0 && X > 0.02 && X < L - 0.02) { try { navb[cur].focus({ preventScroll: true }); } catch (e) { } } };
+      put2(); setTimeout(put2, 220); }, 80);   /* zweimal: der Browser stellt seine eigene (oft falsche) Position teils verspätet her */
+  });
   if (RMQ) { if (RMQ.addEventListener) RMQ.addEventListener('change', layout); else if (RMQ.addListener) RMQ.addListener(layout); }
-  if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); }).observe(pin);
+  if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); else { geoT = 0; schedule(); } }).observe(pin);
   F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; f.bad = true; f.el.classList.add('mt-bad'); schedule(); }); });
   root.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); glide(+g.getAttribute('data-go'), g.closest('.mt-nav') ? 2600 : 0); return; }
@@ -3760,10 +3873,10 @@ function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(
     var n = clamp((goal >= 0 ? goal : cur) + d, 0, N - 1); glide(n, 2600); e.preventDefault(); try { navb[n].focus({ preventScroll: true }); } catch (x) { }   /* Fokus wandert mit */
   });
   F[0].loaded = true; F[0].ready = true; layout(); if (cur < 0) station(0);
-  if (clips.length) { var pf = function () { setTimeout(prefetch, 500); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }
+  if (clips.length) { var pf = function () { setTimeout(function () { loaded = true; queue(); schedule(); }, 400); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }   /* Bildfolgen erst nach dem Laden der Seite */
   root.__mt = true;
-  window.__MT = { go: go, glide: glide, skip: function () { }, layout: layout, target: target,
-    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: root.classList.contains('mt-clip'), playing: !!(act && act.el && !act.el.paused), rate: rate, fast: fast, rev: !!(vis && vis.rev), fx: null, videos: Object.keys(VIDS), frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
+  window.__MT = { go: go, glide: glide, show: show, stop: stopGlide, layout: layout, target: target,
+    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: !!seqC && root.classList.contains('mt-clip') && +film.style.opacity > 0, playing: false, draws: draws, film: shown ? [shown.c, shown.f] : null, ferr: seqC ? ferr : -1, still: !!stillC, spans: clips.map(function (c) { return [+c.x0.toFixed(3), +c.x1.toFixed(3)]; }), started: started, cache: bmN, seqs: clips.map(function (c) { return c.s ? [c.k, c.s.ps[0], c.s.ps[1], c.s.got, c.s.n, c.s.l0 ? 1 : 0] : [c.k, 0, 0, 0, c.q[form()] ? c.q[form()][2] : 0, 0]; }), seqOff: SEQOFF, net: net(), fx: null, frames: F.length, loaded: F.filter(function (f) { return f.ready; }).length }; } };
   window.__jrGo = function (i) { go(i); };
 })();
 

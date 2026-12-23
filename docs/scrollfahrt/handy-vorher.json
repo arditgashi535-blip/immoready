@@ -1,0 +1,128 @@
+{
+ "name": "vorher",
+ "geraet": "Simulation: Chromium, 390×844, Touch, Prozessor 4× gedrosselt",
+ "ablaeufe": {
+  "langsam-durch-die-tuer": {
+   "dauerS": 13.6,
+   "bewegtS": 5.43,
+   "rueckstandU": {
+    "mittel": 0.007,
+    "p95": 0.012,
+    "max": 0.02
+   },
+   "rueckstandPx": 7,
+   "umkehrMs": [],
+   "bilderGezeigt": 183,
+   "bilderJeS": 33.7,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 33.4,
+    "max": 66.7
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "endeStation": "treppenhaus"
+  },
+  "vor-und-zurueck-in-der-tuer": {
+   "dauerS": 8.4,
+   "bewegtS": 2.39,
+   "rueckstandU": {
+    "mittel": 0.054,
+    "p95": 0.076,
+    "max": 0.079
+   },
+   "rueckstandPx": 43,
+   "umkehrMs": [
+    33,
+    100,
+    33,
+    67,
+    67,
+    50,
+    133
+   ],
+   "bilderGezeigt": 224,
+   "bilderJeS": 93.8,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 33.4,
+    "max": 50.1
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "endeStation": "eingang"
+  },
+  "schnell-garten-bad-und-zurueck": {
+   "dauerS": 6.9,
+   "bewegtS": 1.27,
+   "rueckstandU": {
+    "mittel": 0.762,
+    "p95": 1.449,
+    "max": 1.541
+   },
+   "rueckstandPx": 822,
+   "umkehrMs": [
+    217
+   ],
+   "bilderGezeigt": 207,
+   "bilderJeS": 163.1,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 33.4,
+    "max": 66.6
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "endeStation": "garten"
+  },
+  "wisch-mit-nachlauf": {
+   "dauerS": 3.35,
+   "bewegtS": 0.27,
+   "rueckstandU": {
+    "mittel": 0.13,
+    "p95": 0.282,
+    "max": 0.282
+   },
+   "rueckstandPx": 160,
+   "umkehrMs": [],
+   "bilderGezeigt": 39,
+   "bilderJeS": 146,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 16.8,
+    "max": 66.6
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "endeStation": "treppenhaus"
+  }
+ },
+ "kaltstart": {
+  "netz": "9 Mbit/s, 70 ms",
+  "navBereitMs": 1245,
+  "bytes12s": 11036000,
+  "nachArt": {
+   "rest": 741946,
+   "bild": 1045427,
+   "video": 9248627
+  }
+ },
+ "fehler": [],
+ "state": {
+  "key": "treppenhaus",
+  "videos": 14,
+  "seq": null
+ }
+}

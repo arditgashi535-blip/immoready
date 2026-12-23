@@ -239,6 +239,8 @@ def _photo_career_rules(d):
             miss = [k for k in ('file', 'source', 'sourceId', 'license', 'credit') if UNSPEC(v.get(k, '[UNSPECIFIED]'))]
             if miss:
                 e.append('Fremdvideo %s: Nachweis fehlt (%s)' % (v['id'], ', '.join(miss)))
+        if 'scene' in v and v['scene'] not in [x['key'] for x in d['tour'].get('media', {}).get('scenes', [])]:
+            e.append('Video %s: scene «%s» ist keine Szene der Scrollfahrt (tour.media.scenes)' % (v['id'], v['scene']))
         if st in ('stock', 'eigen', 'ki-symbolvideo') and UNSPEC(v.get('file', '[UNSPECIFIED]')):
             e.append('Video %s: Datei fehlt' % v['id'])
         if v.get('service') and v['service'] not in [x['key'] for x in d['services']]:
@@ -384,6 +386,15 @@ def videos_markup(d):
     real = video_slots(d)
     st = d['tour']['stations']
     lab = {x['key']: x['label'] for x in d['services']}
+    # Nummer, Name und Sprungziel je Clip: mit Scrollfahrt die Szene (tour.media.scenes – dieselbe Zählung wie Stationsleiste,
+    # Beschriftung und Fortschritt: 01 Gebäude … 08 Vermittlung), sonst die Station des 3D-Rundgangs
+    sk = [x['key'] for x in d['tour'].get('media', {}).get('scenes', [])] if media_files(d) else []
+
+    def where(v):
+        if v.get('scene') in sk:
+            i = sk.index(v['scene'])
+            return 'Station %02d · %s' % (i + 1, _e(d['tour']['media']['scenes'][i]['nav'])), 'data-mt-go="%d"' % i
+        return 'Station %d · %s' % (v['station'] + 1, _e(st[v['station']]['nav'])), 'data-jr-go="%d"' % v['station']
     if not real:
         rows = ''.join('<li><b>%s</b> (Station %d · %s): %s</li>' % (_e(v['id']), v['station'] + 1, _e(st[v['station']]['nav']), _e(v['motive'])) for v in slots)
         return ('<section class="sec review-only vclips-open" aria-label="Offene Videoflächen"><div class="wrap"><div class="placeholder-box">'
@@ -401,11 +412,11 @@ def videos_markup(d):
             '<div class="vclip-media"><video muted loop playsinline preload="none"%s data-src="{{VSRC:%s}}" aria-label="%s"></video>'
             '%s'
             '<button type="button" class="vclip-play" aria-pressed="false" aria-label="Video abspielen"><span aria-hidden="true"></span></button></div>'
-            '<figcaption><p class="mono">Station %d · %s</p><h3>%s</h3>%s'
-            '<div class="vclip-acts"><a class="btn sm ghost" href="#reise" data-jr-go="%d">Im Rundgang ansehen</a>'
+            '<figcaption><p class="mono">%s</p><h3>%s</h3>%s'
+            '<div class="vclip-acts"><a class="btn sm ghost" href="#reise" %s>Im Rundgang ansehen</a>'
             '<a class="btn sm" href="#offerte" data-pre="%s">%s anfragen</a></div></figcaption></figure>' % (
-                _e(v['id']), poster, _e(v['id']), _e(v['alt']), tag, v['station'] + 1, _e(st[v['station']]['nav']), _e(v['title']), cred,
-                v['station'], _e(v['service']), _e(lab.get(v['service'], v['title']).split(' (')[0])))
+                _e(v['id']), poster, _e(v['id']), _e(v['alt']), tag, where(v)[0], _e(v['title']), cred,
+                where(v)[1], _e(v['service']), _e(lab.get(v['service'], v['title']).split(' (')[0])))
     return ('<section class="sec dark vclips" id="einblicke" aria-labelledby="h-vclips"><div class="wrap">'
             '<p class="mono reveal vclips-k">Im Alltag · Kurze Einblicke zu den Stationen des Rundgangs</p>'
             '<h2 class="display reveal" id="h-vclips">Was an den Stationen <b>anfällt.</b></h2>'
@@ -706,26 +717,46 @@ def media_files(d, root=None):
             ba, bb = ext(br['file']), ext(br['file'] + '-hoch')
             if ba and bb:
                 imgs[br['file']] = (ba, bb)
-    vids, keys = {}, [sc['key'] for sc in m['scenes']]
-    for x in keys:
-        for y in keys:
-            fs = [os.path.join(base, '%s-%s%s' % (x, y, e)) for e in ('.webm', '.mp4')]
-            fs = [f for f in fs if os.path.exists(f)]
-            if fs and x != y:
-                vids['%s>%s' % (x, y)] = fs
-    return {'images': imgs, 'videos': vids}
+    # Übergangsfilme als Bildfolgen (tools/fahrt-sequenzen.py): <von>-<nach>.m1.bin + .m2.bin (Handy) und .d1.bin + .d2.bin
+    # (Desktop), nur für aufeinanderfolgende Szenen; je Fassung (Pfad Teil 1, Pfad Teil 2, Anzahl Bilder, Breite, Höhe)
+    seqs, keys = {}, [sc['key'] for sc in m['scenes']]
+    for x, y in zip(keys, keys[1:]):
+        fs = {}
+        for form in ('m', 'd'):
+            p1, p2 = (os.path.join(base, '%s-%s.%s%d.bin' % (x, y, form, part)) for part in (1, 2))
+            h1, h2 = seq_head(p1), seq_head(p2)
+            if h1 and h2 and h1[1:] == h2[1:] and (h1[0], h2[0]) == (1, 2):
+                fs[form] = (p1, p2) + h1[1:]
+        if fs:
+            seqs['%s>%s' % (x, y)] = fs
+    return {'images': imgs, 'seqs': seqs}
 
 
-def media_markup(d, img_src, vid_src, have=None):
+def seq_head(p):
+    """Kopf eines Teils einer Bildfolge lesen: (Teil, Anzahl Bilder des Films, Breite, Höhe) – oder None, wenn die Datei fehlt
+    oder kein gültiger Kopf ist."""
+    import struct
+    try:
+        with open(p, 'rb') as f:
+            b = f.read(14)
+    except OSError:
+        return None
+    if len(b) < 14 or b[:4] != b'IRSQ' or b[4] != 1:
+        return None
+    cnt, w, h, n = struct.unpack('<HHHH', b[6:14])
+    return (b[5], n, w, h) if cnt > 0 and n > 1 and w and h else None
+
+
+def media_markup(d, img_src, seq_src, have=None):
     """Scrollfahrt <section class="mt" id="reise">: stehende Bühne (.mt-pin) mit Bildern je Szene (+ Zwischenbilder), Hotspots,
-    Beschriftung, Stationsleiste. img_src(key, hoch) -> Adresse; vid_src -> {'von>nach': [[adresse, mime], …]}; have = Menge der
+    Beschriftung, Stationsleiste. img_src(key, hoch) -> Adresse; seq_src -> {'von>nach': {'m'|'d': [adresse Teil 1, adresse Teil 2, bilder, breite, höhe]}}; have = Menge der
     vorhandenen Bildschlüssel (für freiwillige Zwischenbilder). Erste Szene trägt die h1 der Startseite. Nur das erste Bild hat
     eine src – alle weiteren lädt tour-media.js in der Nähe ihrer Verwendung (data-src)."""
     import json as _j
     m = d['tour']['media']
     sc = m['scenes']
     a = '<i class="a" aria-hidden="true"></i>'
-    out = ['<section class="mt" id="reise" aria-labelledby="h-hero" data-i="0" data-v="%s">' % _e(_j.dumps(vid_src, separators=(',', ':'))),
+    out = ['<section class="mt" id="reise" aria-labelledby="h-hero" data-i="0" data-q="%s">' % _e(_j.dumps(seq_src, separators=(',', ':'))),
            '<div class="mt-pin"><div class="mt-stage">']
 
     def pic(key, st, fx, alt, focus, focusm, bridge, eager):
@@ -742,8 +773,7 @@ def media_markup(d, img_src, vid_src, have=None):
         if br and (have is None or br['file'] in have):
             out.append(pic(br['file'], i, 'zoom', br.get('alt', ''), br.get('focus'), br.get('focusM'), True, False))
         out.append(pic(x['key'], i, x.get('fx', 'zoom'), x['alt'], x.get('focus'), x.get('focusM'), False, i == 0))
-    out.append('<video class="mt-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>')
-    out.append('<video class="mt-video mt-video-r" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>')
+    out.append('<canvas class="mt-film" aria-hidden="true"></canvas>')   # Übergangsfilm: Bildfolge, gezeichnet von tour-media.js
     for i, x in enumerate(sc):
         for h in x.get('hotspots', []):
             st = '--x:%g%%;--y:%g%%;--xm:%g%%;--ym:%g%%' % (h['x'], h['y'], h.get('xm', h['x']), h.get('ym', h['y']))

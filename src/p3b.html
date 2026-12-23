@@ -190,12 +190,19 @@ if(window.visualViewport)window.visualViewport.addEventListener('resize',kbSync)
 /* Scroll-Einblendung: nur Elemente unterhalb des ersten Bildschirms */
 var RMQ=window.matchMedia('(prefers-reduced-motion: reduce)'),RM=RMQ.matches;
 /* Live-Reaktion, wenn «Bewegung reduzieren» während der Nutzung umgestellt wird */
-function onRM(){RM=RMQ.matches;if(RM){pending.forEach(function(el){el.classList.add('in');el.classList.remove('pre');el.style.transitionDelay='';});pending=[];plx.forEach(function(el){el.style.transform='';});}}
+function onRM(){RM=RMQ.matches;if(RM){pending.forEach(function(el){el.classList.add('in');el.classList.remove('pre');el.style.transitionDelay='';});pending=[];if(revIO)revIO.disconnect();plx.forEach(function(el){el.style.transform='';});}}
 if(RMQ.addEventListener)RMQ.addEventListener('change',onRM);else if(RMQ.addListener)RMQ.addListener(onRM);
-var pending=[];
+var pending=[],revIO=null,revT=0;
 function revealEl(t,i){t.style.transitionDelay=Math.min(i,4)*60+'ms';t.classList.remove('pre');t.classList.add('in');setTimeout(function(){t.style.transitionDelay='';},1000);}
-function checkReveal(){if(!pending.length)return;var vh=innerHeight,n=0;pending=pending.filter(function(el){var r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){revealEl(el,n++);return false;}if(r.bottom<=0){revealEl(el,0);return false;}return true;});}
-function observeReveal(){pending=[];document.querySelectorAll('[data-page]:not([hidden]) .reveal:not(.in), [data-page]:not([hidden]) .mask:not(.in), [data-page]:not([hidden]) .finale-title:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(RM||r.top<innerHeight*.95){el.classList.add('in');el.classList.remove('pre');}else{el.classList.add('pre');pending.push(el);}});}
+/* Was ins Bild kommt, meldet ein IntersectionObserver – beim Scrollen wird nichts mehr je Bild ausgemessen (die Fahrt durchs
+   Gebäude lief sonst mit rund 30 Layoutmessungen je Bild). Was bei einem Sprung übersprungen wurde, findet ein Durchlauf, der
+   höchstens alle 300 ms läuft. Ohne IntersectionObserver wie bisher je Bild. */
+function scanReveal(){revT=0;if(!pending.length)return;var vh=innerHeight,n=0;pending=pending.filter(function(el){var r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){if(revIO)revIO.unobserve(el);revealEl(el,n++);return false;}if(r.bottom<=0){if(revIO)revIO.unobserve(el);revealEl(el,0);return false;}return true;});}
+function checkReveal(){if(!pending.length)return;if(!revIO){scanReveal();return;}if(!revT)revT=setTimeout(scanReveal,300);}
+function observeReveal(){if(revIO)revIO.disconnect();pending=[];document.querySelectorAll('[data-page]:not([hidden]) .reveal:not(.in), [data-page]:not([hidden]) .mask:not(.in), [data-page]:not([hidden]) .finale-title:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(RM||r.top<innerHeight*.95){el.classList.add('in');el.classList.remove('pre');}else{el.classList.add('pre');pending.push(el);}});
+  if(!pending.length||!('IntersectionObserver' in window))return;
+  revIO=revIO||new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;var k=pending.indexOf(e.target);if(k<0)return;pending.splice(k,1);revIO.unobserve(e.target);revealEl(e.target,n++);});},{rootMargin:'0px 0px -8% 0px'});
+  pending.forEach(function(el){revIO.observe(el);});}
 /* Header kompakt, Parallax */
 var plx=[];function collectPlx(){plx=Array.prototype.slice.call(document.querySelectorAll('[data-page]:not([hidden]) [data-parallax]'));}
 var ticking=false;
@@ -233,9 +240,12 @@ document.querySelectorAll('.faq details').forEach(function(d){var sm=d.querySele
   if(d.open)d.classList.add('is-open');
 });})();
 
-/* V8: Mobile Kontaktleiste blendet sich im Abschluss mit Formular aus (keine Doppelung) */
-(function(){var fin=null;function chk(){fin=fin||document.querySelector('.finale');if(!fin)return;var r=fin.getBoundingClientRect();document.body.classList.toggle('in-finale',r.top<innerHeight*.6&&r.bottom>0);}
-window.addEventListener('scroll',chk,{passive:true});window.addEventListener('hashchange',function(){fin=null;setTimeout(chk,50);});})();
+/* V8: Mobile Kontaktleiste blendet sich im Abschluss mit Formular aus (keine Doppelung) – über IntersectionObserver statt
+   einer Layoutmessung bei jedem Scroll-Ereignis */
+(function(){var fin=document.querySelector('.finale');if(!fin)return;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){document.body.classList.toggle('in-finale',es[es.length-1].isIntersecting);},{rootMargin:'0px 0px -40% 0px'}).observe(fin);return;}
+  function chk(){var r=fin.getBoundingClientRect();document.body.classList.toggle('in-finale',r.top<innerHeight*.6&&r.bottom>0);}
+  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('hashchange',function(){setTimeout(chk,50);});})();
 
 /* V8: Leistungs-Chips im Abschluss wählen die Leistung im Formular vor */
 document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[data-toform]');if(!c||!document.querySelector('#formSlotHome #qf'))return;e.preventDefault();preset=null;
@@ -245,15 +255,26 @@ document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[da
   var form=document.getElementById('qf');if(form){var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;form.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});setTimeout(function(){var o=document.getElementById('ort');if(o)o.focus({preventScroll:true});},rm?0:450);}
 });
 
-/* Premium: Videos «Im Alltag» (rise.json → assets.videos) – laden und spielen erst im Sichtbereich, stumm, mit Pause-Taste;
-   bei «Bewegung reduzieren» kein automatisches Abspielen. «Im Rundgang ansehen» springt zur Station. */
-(function(){var cl=document.querySelectorAll('.vclip');if(!cl.length)return;var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function set(f,on){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){set(f,false);});}else v.pause();
+/* Premium: Videos «Im Alltag» (rise.json → assets.videos) – laden und spielen erst im Sichtbereich, stumm, mit Pause-Taste.
+   Kein automatisches Abspielen (und damit kein Laden) bei «Bewegung reduzieren», im Datensparmodus, bei 2G und solange die
+   Bühne des Rundgangs noch gross im Bild steht – Rundgang und Einblicke laufen nie gleichzeitig. Lehnt der Browser das
+   automatische Abspielen ab, bleibt das Standbild mit der Abspieltaste. «Im Rundgang ansehen» springt zur Station. */
+(function(){var cl=[].slice.call(document.querySelectorAll('.vclip'));if(!cl.length)return;var RM=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cn=navigator.connection||{},SAVE=!!cn.saveData||/2g/.test(cn.effectiveType||''),tourOn=false;
+  function set(f,on,user){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');
+    if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(!user)f.__denied=true;set(f,false);});}else v.pause();
     b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Video anhalten':'Video abspielen');f.classList.toggle('playing',on);}
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target;if(e.isIntersecting){if(!RM.matches&&!f.dataset.user)set(f,true);}else if(f.classList.contains('playing'))set(f,false);});},{threshold:.35}):null;
-  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';set(f,on);});if(io)io.observe(f);});
-  document.addEventListener('visibilitychange',function(){if(document.hidden)cl.forEach(function(f){if(f.classList.contains('playing'))set(f,false);});});
+  function sync(){cl.forEach(function(f){var on=f.classList.contains('playing');
+    if(!f.__vis||tourOn||document.hidden){if(on)set(f,false);}                                   /* unsichtbar oder Rundgang im Bild: Pause */
+    else if(!on&&!RM.matches&&!SAVE&&!f.dataset.user&&!f.__denied)set(f,true);});}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;});sync();},{threshold:.35}):null;
+  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;set(f,on,true);});if(io)io.observe(f);else f.__vis=false;});
+  var pin=document.querySelector('#reise .mt-pin');
+  if(pin&&io)new IntersectionObserver(function(es){var r=es[es.length-1];tourOn=r.isIntersecting&&r.intersectionRatio>=.5;sync();},{threshold:[0,.25,.5,.75,1]}).observe(pin);
+  document.addEventListener('visibilitychange',sync);
 })();
+/* «Im Rundgang ansehen»: Scrollfahrt (data-mt-go = Szene) direkt an die Station; 3D-Rundgang (data-jr-go = Station) wie bisher */
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-mt-go]');if(!a||!window.__MT)return;e.preventDefault();window.__MT.show(+a.dataset.mtGo);});
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-jr-go]');if(!a)return;e.preventDefault();var i=+a.dataset.jrGo,r=document.getElementById('reise');if(!r)return;
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;r.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
   var t0=Date.now();(function go(){/* erst wenn der Rundgang bereit ist (3D oder Bildmodus), sonst setzt der Scrollstand den Fortschritt wieder auf den Anfang */if(window.__JR&&(window.__jr===true||r.classList.contains('jr-static'))){window.__JR.goStation(i);return;}if(Date.now()-t0<60000)setTimeout(go,200);})();});

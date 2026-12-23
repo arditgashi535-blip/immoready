@@ -109,12 +109,12 @@ _mime = lambda f: _MIME[os.path.splitext(f)[1].lower()]
 TOUR_PH = '<!--{{RISE_TOUR}} (erzeugt aus rise.json durch build.py)-->'
 MEDIA_JS = read('src/tour/tour-media.js')
 if MEDIA:
-    print('Medienrundgang aktiv: %d Szenen, %d Übergangsvideos' % (len(MEDIA['images']), len(MEDIA['videos'])))
-    # Einzeldatei-Vorschau: Bilder eingebettet; Videos bis 1,5 MB eingebettet, grössere als Verweis auf die Produktionsform
-    # daneben (dist/site/assets/tour-media/) – fehlt sie, bleibt es bei der Überblendung der Bilder
-    _v = {k: [[b64(f, _mime(f)) if os.path.getsize(f) <= 300000 else 'site/assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}
+    print('Medienrundgang aktiv: %d Szenen, %d Übergangsfilme (Bildfolgen)' % (len(MEDIA['images']), len(MEDIA['seqs'])))
+    # Einzeldatei-Vorschau: Bilder eingebettet; die Bildfolgen der Übergänge als Verweis auf die Produktionsform daneben
+    # (dist/site/assets/tour-media/) – fehlt sie, bleibt es bei der Überblendung der Bilder
+    _seq = lambda pre: {k: {form: [pre + os.path.basename(v[0]), pre + os.path.basename(v[1]), v[2], v[3], v[4]] for form, v in fs.items()} for k, fs in MEDIA['seqs'].items()}
     html = html.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: b64(MEDIA['images'][k][1 if hoch else 0], _mime(MEDIA['images'][k][1 if hoch else 0])),
-                                              {k: v for k, v in _v.items() if v}, set(MEDIA['images'])))
+                                              _seq('site/assets/tour-media/'), set(MEDIA['images'])))
 else:
     html = html.replace(TOUR_PH, tour_markup(RISE, lambda i, s, portrait: PORTRAIT_DATA[i] if portrait else STILL_DATA[i],
                         vorher_src=lambda n, pt: b64(VORHER[(n, pt)], 'image/webp') if (n, pt) in VORHER else None))
@@ -374,11 +374,11 @@ def build_site():
         os.makedirs(out + 'assets/tour-media', exist_ok=True)
         for a_, b_ in MEDIA['images'].values():
             shutil.copy(a_, out + 'assets/tour-media/'); shutil.copy(b_, out + 'assets/tour-media/')
-        for fs_ in MEDIA['videos'].values():
-            for f_ in fs_:
-                shutil.copy(f_, out + 'assets/tour-media/')
+        for fs_ in MEDIA['seqs'].values():
+            for v_ in fs_.values():
+                shutil.copy(v_[0], out + 'assets/tour-media/'); shutil.copy(v_[1], out + 'assets/tour-media/')
         h = h.replace(TOUR_PH, media_markup(RISE, lambda k, hoch: 'assets/tour-media/' + os.path.basename(MEDIA['images'][k][1 if hoch else 0]),
-                                            {k: [['assets/tour-media/' + os.path.basename(f), _mime(f)] for f in fs] for k, fs in MEDIA['videos'].items()}, set(MEDIA['images'])))
+                                            _seq('assets/tour-media/'), set(MEDIA['images'])))
     else:
         h = h.replace(TOUR_PH,
                       tour_markup(RISE, lambda i, s, portrait: 'assets/tour/' + os.path.basename(PORTRAIT_FILES[i] if portrait else STILL_FILES[i]),

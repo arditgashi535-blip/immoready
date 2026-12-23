@@ -47,6 +47,10 @@ function renderSX(){var root=document.getElementById('svcx');if(!root)return;
 
 /* ---------------- V5: Bilder bei Bedarf zeichnen ---------------- */
 function paintOne(el){if(el.firstChild)return;var f=ILLU[el.getAttribute('data-illu')];if(f){el.innerHTML=f();liveInit(el);}}
-var lazyQ=[];
-function lazyIllus(){lazyQ=[];document.querySelectorAll('[data-page]:not([hidden]) [data-illu]').forEach(function(el){if(el.firstChild)return;var r=el.getBoundingClientRect();if(el.hasAttribute('data-eager')||r.top<innerHeight*1.6)paintOne(el);else lazyQ.push(el);});}
-function checkLazy(){if(!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*1.6){paintOne(el);return false;}return true;});}
+/* Bilder kurz vor dem Sichtbereich zeichnen: IntersectionObserver (keine Layoutmessung je Bild beim Scrollen); ohne ihn wie bisher */
+var lazyQ=[],lazyIO=null;
+function lazyIllus(){if(lazyIO)lazyIO.disconnect();lazyQ=[];document.querySelectorAll('[data-page]:not([hidden]) [data-illu]').forEach(function(el){if(el.firstChild)return;var r=el.getBoundingClientRect();if(el.hasAttribute('data-eager')||r.top<innerHeight*1.6)paintOne(el);else lazyQ.push(el);});
+  if(!lazyQ.length||!('IntersectionObserver' in window))return;
+  lazyIO=lazyIO||new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var k=lazyQ.indexOf(e.target);if(k>-1)lazyQ.splice(k,1);lazyIO.unobserve(e.target);paintOne(e.target);});},{rootMargin:'60% 0px 60% 0px'});
+  lazyQ.forEach(function(el){lazyIO.observe(el);});}
+function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function(el){if(el.getBoundingClientRect().top<innerHeight*1.6){paintOne(el);return false;}return true;});}

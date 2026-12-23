@@ -1,0 +1,148 @@
+{
+ "name": "nachher",
+ "geraet": "Simulation: Chromium, 390×844, Touch, Prozessor 4× gedrosselt",
+ "ablaeufe": {
+  "langsam-durch-die-tuer": {
+   "dauerS": 13.17,
+   "bewegtS": 5.53,
+   "rueckstandU": {
+    "mittel": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "rueckstandPx": 0,
+   "umkehrMs": [],
+   "bilderGezeigt": 66,
+   "bilderJeS": 11.9,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 16.8,
+    "max": 50
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "filmAbweichungBilder": {
+    "p95": 0,
+    "max": 0
+   },
+   "filmAnteil": 1,
+   "endeStation": "treppenhaus"
+  },
+  "vor-und-zurueck-in-der-tuer": {
+   "dauerS": 8.2,
+   "bewegtS": 2.4,
+   "rueckstandU": {
+    "mittel": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "rueckstandPx": 0,
+   "umkehrMs": [
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17
+   ],
+   "bilderGezeigt": 88,
+   "bilderJeS": 36.6,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 16.8,
+    "max": 50.1
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "filmAbweichungBilder": {
+    "p95": 0,
+    "max": 0
+   },
+   "filmAnteil": 1,
+   "endeStation": "eingang"
+  },
+  "schnell-garten-bad-und-zurueck": {
+   "dauerS": 7.15,
+   "bewegtS": 1.27,
+   "rueckstandU": {
+    "mittel": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "rueckstandPx": 0,
+   "umkehrMs": [
+    17
+   ],
+   "bilderGezeigt": 62,
+   "bilderJeS": 48.8,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 33.4,
+    "max": 50
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "filmAbweichungBilder": {
+    "p95": 4,
+    "max": 4
+   },
+   "filmAnteil": 1,
+   "endeStation": "garten"
+  },
+  "wisch-mit-nachlauf": {
+   "dauerS": 3.42,
+   "bewegtS": 0.27,
+   "rueckstandU": {
+    "mittel": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "rueckstandPx": 0,
+   "umkehrMs": [],
+   "bilderGezeigt": 10,
+   "bilderJeS": 37.4,
+   "rafMs": {
+    "median": 16.7,
+    "p95": 33.3,
+    "max": 50
+   },
+   "langeAufgaben": {
+    "n": 0,
+    "summeMs": 0,
+    "maxMs": 0
+   },
+   "filmAbweichungBilder": {
+    "p95": 1,
+    "max": 2
+   },
+   "filmAnteil": 1,
+   "endeStation": "treppenhaus"
+  }
+ },
+ "kaltstart": {
+  "netz": "9 Mbit/s, 70 ms",
+  "navBereitMs": 1249,
+  "bytes12s": 2446817,
+  "nachArt": {
+   "rest": 754144,
+   "bild": 1045427,
+   "sequenz": 647246
+  }
+ },
+ "fehler": [],
+ "state": {
+  "key": "treppenhaus",
+  "videos": 0,
+  "seq": null
+ }
+}

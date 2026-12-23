@@ -29,8 +29,8 @@ const settle = async p => { for (let i = 0; i < 60; i++) { const y = await p.eva
     return { first: document.querySelector('[data-page="start"]').firstElementChild === r, img: im.complete && im.naturalWidth, h1: h1.length, h1t: h1[0].textContent.replace(/­/g, '').replace(/\s+/g, ' ').trim(), enter: vis(r.querySelector('.mt-sc.on a[data-go]')), skip: vis(r.querySelector('.mt-skip')), skipT: r.querySelector('.mt-skip').textContent.trim(), skipH: r.querySelector('.mt-skip').getAttribute('href'), lazy: r.querySelectorAll('img[data-src]').length }; });
   ok(first.first && first.img === 1920 && s0.key === 'aussen' && s0.mode === 'scroll' && v0.length === 1 && v0[0].k === 'aussen', 'Start: Aussenansicht des Hauses sofort sichtbar, Scroll-Antrieb aktiv');
   ok(first.h1 === 1 && first.h1t === 'Ihre Liegenschaft. Unsere Verantwortung.' && first.enter && first.skip && /^Tour überspringen/.test(first.skipT) && first.skipH === '#leistungswelt', 'Hauptüberschrift, «Gebäude betreten» und «Tour überspringen» ohne Scrollen nutzbar');
-  const rImg = reqs.filter(x => !/\.(mp4|webm)$/.test(x));
-  ok(rImg.length <= 3 && reqs[0] === 'aussen.webp' && first.lazy >= s0.frames - 3, 'Laden: zuerst das Startbild, nur die zwei nächsten Bilder angefordert (' + rImg.join(', ') + '), übrige erst bei Bedarf; Übergangsvideos werden erst nach dem Laden der Seite der Reihe nach geholt');
+  const rImg = reqs.filter(x => !/\.(mp4|webm|bin)$/.test(x)), rBin = reqs.filter(x => /\.bin$/.test(x));
+  ok(rImg.length <= 3 && reqs[0] === 'aussen.webp' && first.lazy >= s0.frames - 3 && rBin.every(x => x === 'aussen-garten.d1.bin') && !reqs.some(x => /\.(mp4|webm)$/.test(x)), 'Laden: zuerst das Startbild, nur die zwei nächsten Bilder angefordert (' + rImg.join(', ') + '), übrige erst bei Bedarf; von den Bildfolgen vor dem Start höchstens Teil 1 des ersten Übergangs (' + rBin.join(', ') + '), kein Video');
   await prep(p); await p.mouse.move(700, 500); const foc0 = await p.evaluate(() => document.activeElement.tagName);
   /* 470 px scrollen: Bild bewegt sich */
   await wheel(p, 47, 10, 25); await settle(p);
@@ -53,17 +53,21 @@ const settle = async p => { for (let i = 0; i < 60; i++) { const y = await p.eva
   ok(await p.evaluate(() => document.activeElement.tagName) === foc0, 'Scrollen verschiebt den Tastaturfokus nicht');
   /* gleiche Position = gleiches Bild (vorwärts wie rückwärts) */
   const yT = Math.round(end * 0.33);
-  await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yT); await p.waitForTimeout(250); const d1 = JSON.stringify(await view(p)), k1 = (await st(p)).key;
-  await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), end); await p.waitForTimeout(250); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yT); await p.waitForTimeout(250);
-  ok(d1 === JSON.stringify(await view(p)) && k1 === (await st(p)).key, 'gleiche Scrollposition ergibt exakt dasselbe Bild, egal aus welcher Richtung');
+  /* zur Ruhe gekommen: Bild hat die Position eingeholt, ein Film ist – wo vorhanden – mit dem Bild der Stelle eingeblendet */
+  const calm = async () => { await settle(p); await p.waitForFunction(() => { const s = window.__MT.state(); return !s.still && (!s.clip || s.ferr === 0); }, null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(450); };
+  const shot = async () => { const s = await st(p); return JSON.stringify([await view(p), s.key, s.clip, s.film && s.clip ? s.film : null]); };
+  await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yT); await calm(); const d1 = await shot();
+  await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), end); await p.waitForTimeout(250); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yT); await calm(); const d2 = await shot();
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(250); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yT); await calm(); const d3 = await shot();
+  ok(d1 === d2 && d1 === d3, 'gleiche Scrollposition ergibt exakt dasselbe Bild (Standbilder, Station, Filmbild), egal ob von vorn oder von hinten angefahren – ' + d1.slice(-60));
   /* durch die Tür: Eingang → Zwischenbild «offene Tür» → Halle */
   const tx = await p.evaluate(() => { const F = [...document.querySelectorAll('.mt-pic')].map(e => e.dataset.k); return { F, i: F.indexOf('eingang-tuer') }; });
   ok(tx.i === tx.F.indexOf('eingang') + 1 && tx.F[tx.i + 1] === 'treppenhaus', 'Zwischenbild «offene Tür» liegt zwischen Eingang und Halle');
   const yE = await p.evaluate(() => window.__MT.target(2)), yH = await p.evaluate(() => window.__MT.target(3)); const door = [];
-  for (let k = 0; k <= 16; k++) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), Math.round(yE + (yH - yE) * k / 16)); await p.waitForTimeout(90); const v = await view(p), s = await st(p); door.push({ c: s.clip, vt: await p.evaluate(() => document.querySelector('.mt-video').currentTime), k: v.map(x => x.k).join('+'), s: s.key, sc: Math.max(...v.map(x => parseFloat((x.t.match(/scale\(([\d.]+)/) || [0, 1])[1]))), solid: solid(v) }); }
+  for (let k = 0; k <= 16; k++) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), Math.round(yE + (yH - yE) * k / 16)); await p.waitForTimeout(90); const v = await view(p), s = await st(p); door.push({ c: s.clip, vt: s.film ? s.film[1] : -1, k: v.map(x => x.k).join('+'), s: s.key, sc: Math.max(...v.map(x => parseFloat((x.t.match(/scale\(([\d.]+)/) || [0, 1])[1]))), solid: solid(v) }); }
   const dk = door.map(x => x.k), flips = door.map(x => x.s).filter((x, i, a) => i === 0 || a[i - 1] !== x);
-  const dc = door.filter(x => x.c);   /* mit Übergangsvideo: der Clip fährt durch die Tür; ohne: Bildbewegung mit Zwischenbild */
-  if (dc.length) ok(dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && dc.length >= 6 && dc[dc.length - 1].vt > dc[0].vt + 2, 'Türmoment: Übergangsvideo fährt über die Scrollposition durch die Tür in die Halle (' + dc.length + ' Stichproben im Clip, Videozeit ' + dc[0].vt.toFixed(1) + ' → ' + dc[dc.length - 1].vt.toFixed(1) + ' s), darunter immer ein deckendes Standbild');
+  const dc = door.filter(x => x.c);   /* mit Übergangsfilm: die Bildfolge fährt durch die Tür; ohne: Bildbewegung mit Zwischenbild */
+  if (dc.length) ok(dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && dc.length >= 6 && dc[dc.length - 1].vt > dc[0].vt + 60 && dc.every((x, i) => !i || x.vt >= dc[i - 1].vt), 'Türmoment: Der Übergangsfilm fährt als Bildfolge über die Scrollposition durch die Tür in die Halle (' + dc.length + ' Stichproben im Film, Bild ' + dc[0].vt + ' → ' + dc[dc.length - 1].vt + ', nie rückwärts), darunter immer ein deckendes Standbild');
   else ok(dk.includes('eingang+eingang-tuer') && dk.includes('eingang-tuer+treppenhaus') && dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && Math.max(...door.map(x => x.sc)) > 1.6, 'Türmoment: Kamera fährt sichtbar auf die Tür zu (Massstab bis ' + Math.max(...door.map(x => x.sc)).toFixed(2) + '), durch die offene Tür in die Halle');
   ok(flips.join('>') === 'eingang>treppenhaus', 'Beschriftung wechselt in der Tür genau einmal von «Eingang» zur Halle');
   /* Pause mitten in der Tür und sofortiger Richtungswechsel */
