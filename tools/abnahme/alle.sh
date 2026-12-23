@@ -1,7 +1,7 @@
 #!/bin/sh
 # Alle Abnahmefälle (A–E) und Einzelprüfungen nacheinander; Ausgaben nach docs/scrollfahrt/abnahme/.
 # Aufruf vom Projektordner aus, nach python3 build.py:   sh tools/abnahme/alle.sh [site] [ausgabeordner] [nur: namen …]
-# Dauert rund eineinviertel Stunden. Nie gleichzeitig mit einem anderen Browser-Lauf starten (die Bildzeiten werden sonst verfälscht).
+# Dauert rund eineinhalb Stunden. Nie gleichzeitig mit einem anderen Browser-Lauf starten (die Bildzeiten werden sonst verfälscht).
 cd "$(dirname "$0")/../.." || exit 1
 S=${1:-dist/site}; O=${2:-docs/scrollfahrt/abnahme}
 if [ $# -ge 2 ]; then shift 2; else shift $#; fi
@@ -23,6 +23,7 @@ run einblicke          tools/abnahme/einblicke.js "$S"
 run punkte             tools/abnahme/punkte.js "$S"
 run bedienzeile        tools/abnahme/bedienzeile.js "$S"
 run schriftgroesse     tools/abnahme/schriftgroesse.js "$S"
+run ruhig-quer         tools/abnahme/ruhig-quer.js "$S"
 run start-verschiebung tools/abnahme/start-verschiebung.js "$S"
 run stabil             tools/abnahme/stabil.js "$S"
 run fahrt-drehen       tools/abnahme/fahrt-drehen.js "$S" 768 1024 4

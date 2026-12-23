@@ -21,7 +21,7 @@ node tools/abnahme/<skript>.js dist/site [weitere Angaben]
 
 Nie zwei Skripte gleichzeitig laufen lassen (die Bildzeiten werden sonst verfälscht).
 
-Alles nacheinander (rund eineinviertel Stunden; Ausgaben und `_lauf.txt` mit Dauer und Ende je Skript nach `docs/scrollfahrt/abnahme/`;
+Alles nacheinander (rund eineinhalb Stunden; Ausgaben und `_lauf.txt` mit Dauer und Ende je Skript nach `docs/scrollfahrt/abnahme/`;
 die Läufe in WebKit und Firefox werden übersprungen, wenn die Engines nicht installiert sind):
 
 ```bash
@@ -56,7 +56,8 @@ Breiten: `360,390,768,1440` (Höhen 740, 844, 1024, 900). Ergebnisse des letzten
 | `einblicke.js` | Videos «Im Alltag» und Schleifenvideos: laden und spielen sie erst, wenn sie im Bild sind – nicht zusammen mit dem Rundgang? |
 | `punkte.js` | Punkte im Bild je Station: Lage, Darstellung, frei anklickbar (`[BxH,…]`) |
 | `bedienzeile.js` | Bedienelemente der Fahrt gegen Bildrand und Kontaktleiste (`[BxH,…]`) |
-| `schriftgroesse.js` | Fahrt bei vergrösserter Schrift (100–200 %, über die Schriftgrösse der Seite nachgestellt): Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen» und Stationsleiste am Seitenanfang (Kopf noch hoch) und an jeder Station im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite; dazu die Stufe je Ansicht (Fahrt · knapp · frei). Mit `band` bleibt das Hinweisband der Vorschau stehen; was nur dadurch am Seitenanfang verdeckt ist, wird als Hinweis genannt, nicht als Befund (`[BxH,…] [stufen] [band]`) |
+| `schriftgroesse.js` | Fahrt bei vergrösserter Schrift (100–200 %, über die Schriftgrösse der Seite nachgestellt): Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen» und Stationsleiste am Seitenanfang (Kopf noch hoch) und an jeder Station im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite; dazu die Stufe je Ansicht (Fahrt · knapp · frei). Mit `band` bleibt das Hinweisband der Vorschau stehen: Wo das Bild über der Beschriftung steht (Handy, Tablet hochkant), gibt es den Platz des Bands ab, die Bedienung muss auch dort frei bleiben; nur wo das Band höher ist, als das Bild abgeben kann, oder das Bild hinter der Beschriftung steht (Desktop), wird ein Hinweis genannt statt eines Befunds (`[BxH,…] [stufen] [band]`) |
+| `ruhig-quer.js` | Ruhige Darstellung der Fahrt: «Bewegung reduzieren» (13 Fenstergrössen – Bedienzeile am Seitenanfang frei über der Kontaktleiste, alle acht Stationen mit «Weiter», «Tour überspringen»), Handy quer bzw. Fenster unter 430 px Höhe (Bühne so hoch wie ihr Inhalt, nichts abgeschnitten, Stationsleiste), Drehen hochkant → quer → hochkant (Station bleibt), Vorschau mit Hinweisband (Bedienzeile am Seitenanfang kleiner Handy-Fenster frei). Geladen wird wie öffentlich: das Band ist schon im Dokument ausgeblendet |
 | `start-verschiebung.js` | Erste Pixel der Fahrt: Bedienzeile steht je Bild still (mit und ohne Hinweisband der Vorschau), dazu die Layout-Shift-Einträge des Browsers (`[breiten]`) |
 | `stabil.js` | Aktive Station beim Drehen des Handys, bei ein- und ausfahrender Browserleiste, nach Tabwechsel |
 | `fahrt-drehen.js` | Tablet: Stelle der Fahrt nach fünfmal Drehen (`[breite] [höhe] [station] [mitte]`) |

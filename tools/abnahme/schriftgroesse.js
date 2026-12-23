@@ -10,7 +10,7 @@
 //   «band»: das Hinweisband der Vorschau bleibt stehen (sonst wird wie in der öffentlichen Fassung ohne Band gemessen)
 // Simulation in Chromium. Die Textgrösse des Betriebssystems auf einem echten Gerät ist damit nicht geprüft.
 const L = require('./lib.js');
-const VS = (process.argv[3] || '320x568,320x800,360x640,360x740,360x800,390x844,412x915,430x932').split(',').map(s => s.split('x').map(Number));
+const VS = (process.argv[3] || '320x568,320x800,360x640,360x740,360x800,390x844,412x915,430x932,768x1024,1280x720').split(',').map(s => s.split('x').map(Number));
 const FS = (process.argv[4] || '100,115,130,150,200').split(',').map(Number), BAND = process.argv[5] === 'band';
 (async () => { const { srv, url } = await L.serve(process.argv[2] || 'dist/site'); const b = await L.chromium.launch(); let bad = 0, n = 0; const tab = {}, notes = [];
   for (const [w, h] of VS) for (const fs of FS) { const c = await L.ctx(b, w, h, w < 1000), p = await c.newPage();
@@ -23,9 +23,12 @@ const FS = (process.argv[4] || '100,115,130,150,200').split(',').map(Number), BA
     await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(350);
     const t0 = await p.evaluate(() => { const q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), s = window.__MT.state(), mb = q('.mbar'), bot = mb && getComputedStyle(mb).display !== 'none' && getComputedStyle(mb).visibility !== 'hidden' && R(mb).height ? R(mb).top : innerHeight;
       const ctl = [...document.querySelectorAll('.mt-stepb'), q('.mt-skip'), ...document.querySelectorAll('.mt-sc.on .mt-acts a')].filter(e => e.getClientRects().length);
-      return { flow: !!s.flow, under: Math.round(Math.max(...ctl.map(e => R(e).bottom)) - bot), stage: Math.round(R(q('.mt-stage')).height) }; });
-    const top0 = !t0.flow && t0.under > 1 ? 'am Seitenanfang liegt die Bedienung ' + t0.under + ' px hinter der Kontaktleiste bzw. unter dem Rand (Bild ' + t0.stage + ' px)' : '';
-    if (top0) { if (BAND) notes.push(w + '×' + h + ' / ' + fs + ' %: ' + top0); else { n++; bad++; rows.push('    Seitenanfang: ' + top0); } } else if (!BAND) n++;
+      /* Mit Band (Vorschau): Wo das Bild über der Beschriftung steht (Handy, Tablet hochkant), gibt es den Platz des Bands ab –
+         solange das Band nicht höher ist als die Mindesthöhe des Bilds, muss die Bedienung auch dort frei bleiben. */
+      const d = q('.demo'), col = getComputedStyle(q('.mt-pin')).display === 'flex';
+      return { flow: !!s.flow, under: Math.round(Math.max(...ctl.map(e => R(e).bottom)) - bot), stage: Math.round(R(q('.mt-stage')).height), band: d ? Math.round(R(d).height) : 0, give: col }; });
+    const top0 = !t0.flow && t0.under > 1 ? 'am Seitenanfang liegt die Bedienung ' + t0.under + ' px hinter der Kontaktleiste bzw. unter dem Rand (Bild ' + t0.stage + ' px' + (BAND ? ', Band ' + t0.band + ' px' : '') + ')' : '';
+    n++; if (top0) { if (BAND && !(t0.give && t0.stage > 1)) notes.push(w + '×' + h + ' / ' + fs + ' %: ' + top0); else { bad++; rows.push('    Seitenanfang: ' + top0); } }   /* Hinweis statt Befund: das Bild hat schon alles abgegeben (Band höher als seine Mindesthöhe) oder steht hinter der Beschriftung */
     for (let i = 0; i < N; i++) { await p.evaluate(i => window.__MT.show(i), i);
       await p.waitForFunction(() => { const s = window.__MT.state(); return !s.moving && Math.abs(s.lag || 0) < .01; }, null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(450);
       const r = await p.evaluate(() => { const W = innerWidth, H = innerHeight, q = s => document.querySelector(s), R = e => e ? e.getBoundingClientRect() : null;
@@ -47,7 +50,7 @@ const FS = (process.argv[4] || '100,115,130,150,200').split(',').map(Number), BA
         const rt = chk('Titel', sc && sc.querySelector('.mt-t'), true), rd = chk('Text', sc && sc.querySelector('.mt-d'), false); const acts = sc ? [...sc.querySelectorAll('.mt-acts a')] : []; const ra = acts.map((a, k) => chk('Knopf ' + (k + 1), a, true));
         const nav = chk('Stationsleiste', q('.mt-nav'), true); const ctlTop = flow ? 1e9 : Math.min(...[rp, rn, rs].filter(Boolean).map(r => r.top));
         if (!flow) ra.concat([rt, rd]).filter(Boolean).forEach((r, k) => { if (r.bottom > ctlTop + 1) out.push((k < ra.length ? 'Knopf ' + (k + 1) : k === ra.length ? 'Titel' : 'Text') + ' überlappt die Bedienzeile (' + Math.round(r.bottom) + ' > ' + Math.round(ctlTop) + ')'); });
-        if (nav && rt && rt.top < nav.bottom - 1 && rt.bottom > nav.top + 1) out.push('Titel überlappt die Stationsleiste');
+        if (nav && rt && rt.top < nav.bottom - 1 && rt.bottom > nav.top + 1 && rt.left < nav.right - 1 && rt.right > nav.left + 1) out.push('Titel überlappt die Stationsleiste');   /* auf dem Desktop steht die Leiste als Tafel neben dem Text: nur wirkliche Überdeckung zählt */
         // Wörter in Knöpfen und Links: mitten im Wort auf zwei Zeilen, ohne dass dort eine Trennstelle steht
         const rg = document.createRange(); [...acts, ...steps, q('.mt-skip')].filter(Boolean).forEach(e => { const tw = document.createTreeWalker(e, 4); let nd;
           while ((nd = tw.nextNode())) { const t = nd.data, re = /[^\s]+/g; let m; while ((m = re.exec(t))) { let last = null;
@@ -60,5 +63,5 @@ const FS = (process.argv[4] || '100,115,130,150,200').split(',').map(Number), BA
     const mm = [...new Set(modes)].join('/'); (tab[w + '×' + h] = tab[w + '×' + h] || []).push(fs + ' % ' + mm);
     console.log(w + '×' + h + ' / ' + fs + ' %' + (BAND ? ' mit Band' : '') + ' [' + mm + ', Bild ' + Math.min(...stg) + '–' + Math.max(...stg) + ' px]: ' + (rows.length ? 'FEHL ' + rows.length + ' Ansichten mit Befund\n' + rows.join('\n') : 'ok')); await c.close(); }
   console.log('\nStufe je Ansicht:'); Object.keys(tab).forEach(k => console.log('  ' + k + ': ' + tab[k].join(' · ')));
-  if (notes.length) console.log('\nNur in der Vorschau (das Hinweisband nimmt am Seitenanfang Platz, die öffentliche Fassung hat keines) – kein Befund:\n  ' + notes.join('\n  '));
-  console.log('\nSumme: ' + bad + ' von ' + n + ' Ansichten mit Befund (je Fenstergrösse und Schriftstufe: ' + (BAND ? '' : 'Seitenanfang und ') + 'alle Stationen)'); await b.close(); srv.close(); process.exit(bad ? 1 : 0); })();
+  if (notes.length) console.log('\nNur in der Vorschau (das Hinweisband nimmt am Seitenanfang mehr Platz, als das Bild abgeben kann, bzw. das Bild steht hinter der Beschriftung; die öffentliche Fassung hat kein Band) – kein Befund:\n  ' + notes.join('\n  '));
+  console.log('\nSumme: ' + bad + ' von ' + n + ' Ansichten mit Befund (je Fenstergrösse und Schriftstufe: Seitenanfang und alle Stationen)'); await b.close(); srv.close(); process.exit(bad ? 1 : 0); })();

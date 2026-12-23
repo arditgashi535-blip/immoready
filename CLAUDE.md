@@ -275,19 +275,42 @@ nicht um feste 60 px. Prüfung: t40 (Block 14), t20.
 läge hinter der Kontaktleiste. `fitCheck()` in `tour-media.js` misst deshalb bei jedem `layout()` (und über `ResizeObserver`
 der Texte und der Bedienzeile sowie nach dem Laden der Schrift: `refitMode`), ob die Bedienfläche hineinpasst – im engsten
 Zustand, dem Seitenanfang mit noch hohem Kopf (`--mt-lift` = `headGap()`; das Hinweisband der Vorschau zählt nicht mit).
+Als «passt» gilt auch, wenn nur der untere Abstand der Bedienzeile schrumpft (`over()`: bis 8 px, mindestens 2 px bleiben).
 Zwei Stufen: «knapp» (`.mt-tight`: Beschreibung und Überzeile weichen, die Fahrt bleibt scrollgesteuert) und «frei»
 (`.mt-flow` zusammen mit `.mt-static`: Bild oben, alles andere vollständig darunter, die Seite scrollt normal, Stationen über
 Knöpfe und Stationsleiste); `state().tight` und `state().flow`. Die Bedienzeile (`.mt-steps`) bricht um, «Tour überspringen»
 darf zweizeilig werden; die Knöpfe einer Station (`.mt-acts`) sind Flex-Kinder mit `min-width:auto` und `overflow:clip`
 (nicht `hidden`: sonst ist die Mindestbreite 0 und die Wörter zerfallen) – nebeneinander, solange jedes Wort in seinen Knopf
-passt, sonst untereinander. Bei normaler Schrift gilt in allen geprüften Fenstergrössen unverändert die Fahrt. Prüfung:
-t40 (Block 15), `node tools/abnahme/schriftgroesse.js dist/site` (Stufe je Fenstergrösse und Schrift, alle Stationen).
+passt, sonst untereinander. Bei normaler Schrift gilt ab rund 560–580 px Fensterhöhe unverändert die Fahrt (auch iPhone SE mit
+Browserleisten, 375 × 553); in noch niedrigeren Handy-Fenstern lag die Bedienzeile früher dauerhaft hinter der Kontaktleiste –
+dort gilt jetzt «knapp» (um 540 px) bzw. «frei» (darunter). Prüfung: t40 (Block 15),
+`node tools/abnahme/schriftgroesse.js dist/site` (Stufe je Fenstergrösse und Schrift, Seitenanfang und alle Stationen).
+**Hinweisband der Vorschau (`--mt-band`):** Das Band «Prüfhinweis · nicht öffentlich» steht über dem Kopf und nimmt am
+Seitenanfang Platz, den die öffentliche Seite hat (`fitCheck()` rechnet bewusst ohne Band). Damit die Bedienzeile in der
+Vorschau trotzdem frei bleibt, gibt das Bild den Platz ab: `lift()` setzt `--mt-band` (Anteil des Bands am Abstand; `band()`,
+`HG` = `headGap()`), die Mindesthöhe von `.mt-stage` auf Handy und Tablet hochkant ist `calc(96px − var(--mt-band,0px))`
+(ein negatives Ergebnis gilt bei `min-height` als 0). Mit jedem gescrollten Pixel wächst das Bild zurück. In der ruhigen Darstellung gilt
+die ganze Bandhöhe (`SB` aus `offStatic()`, das dort auch `--mt-off` nachführt). Öffentlich ist der Wert immer 0. Auf dem Desktop
+(Bild hinter der Beschriftung) gibt es keinen Ausgleich: In niedrigen Fenstern (z. B. 1024 × 600) liegt die Bedienzeile in der
+Vorschau am Seitenanfang wenige Dutzend Pixel unter dem Rand, bis das Band weggescrollt ist.
+**Ruhige Darstellung und Handy quer – Gewichtung der Regeln:** `.mt-static .mt-pin` (allgemeine Regel, steht nach den
+Handy-Blöcken) setzt die Bühnenhöhe ohne den Platz der Kontaktleiste. Alles, was dagegen gewinnen muss, heisst deshalb
+`.mt.mt-static .mt-pin`: die Handy-Regel mit «− 56px» (sonst lag die Bedienzeile bei «Bewegung reduzieren» 46 px hinter der
+Kontaktleiste) und die Regel für Fenster unter 430 px Höhe (`@media (max-height:429px)`: Bühne `height:auto`, so hoch wie ihr
+Inhalt – sonst waren im Querformat Stationsleiste, Titel, Knöpfe und Bedienzeile abgeschnitten). Bei 701–760 px Breite und
+430–580 px Höhe trägt `.mt-ui` auch in der ruhigen Darstellung 66 px unteren Abstand (Kontaktleiste). Die Stationsleiste steht
+ab 701 px Breite bis 580 px Höhe als Zeile (auch unter 430 px). Neue Regeln für `.mt-pin` immer in beiden Darstellungen
+nachmessen. Prüfung: t40 (Block 16), `node tools/abnahme/ruhig-quer.js dist/site`.
 **Vorher-Nachher-Regler:**
 `baSetup()` in `p3a` bedient die Linie über Zeigerereignisse überall auf dem Bild (Klasse `.ba-ptr`, `touch-action: pan-y pinch-zoom`,
 mit dem Finger erst ab einer waagrechten Bewegung, Tippen setzt); der Schieberegler darunter bleibt für Tastatur und
 Vorleseprogramme, nimmt aber keine Zeiger an (Safari auf dem iPhone bewegt Schieberegler nur am Griff). Nicht in `.sx-cimg`
 (Kartenbild). `KBSEL` in `p3b` ohne `type=range` (sonst verschwand die Kontaktleiste, solange der Regler den Fokus hatte).
-Safari braucht `-webkit-user-select`; `svh` immer mit `vh`-Zeile davor. Das Skript der Seite bleibt auf Sprachstufe ES5 lesbar,
+Safari braucht `-webkit-user-select`. **Fensterhöhe:** Höhen der Fahrt rechnen über `--vh100` (`:root`: 100vh, per
+`@supports (height:100svh)` 100svh) – nie als Zeilenpaar «100vh …; 100svh …», sobald in der Angabe ein `var()` steht: Mit
+`var()` gilt die zweite Angabe beim Einlesen als gültig, die erste ist verworfen, und in Browsern ohne `svh` (Safari vor 15.4,
+Chrome vor 108, Firefox vor 101) bleibt gar keine Höhe (die Bühne war dort nur so hoch wie ihr Inhalt; t40 Block 17 prüft das
+Stylesheet und stellt den Fall nach). Ohne `var()` wirkt die `vh`-Zeile davor. Das Skript der Seite bleibt auf Sprachstufe ES5 lesbar,
 neuere Schnittstellen nur mit Rückfall. Prüfung: t40 (Blöcke 12 und 13), `tools/abnahme/regler.js`. **Für Prüfungen:** Unter der Maus
 vergrössert sich ein Bild um 3,5 % (`.fig:hover .illu`) – erst hinfahren, warten, dann messen. Erzwungene Klicks (`force:true`) erst,
 wenn die Seite ruht (`still()` in t31): nach einem Formularfehler gleitet sie rund 0,3 s zum ersten fehlerhaften Feld.
@@ -551,11 +574,12 @@ python3 tools/abnahme-collage.py  # docs/v17: 22 Abnahmebilder, V16/V17-Vergleic
 node tests/bench-frames.js <html> …  # Bildzeiten (Testumgebung)
 npm run test:fahrt                # Scrollfahrt: t38, t40 (Handy-Fahrt) und die Bildfolgen-Dateien (test_sequenzen.py)
 python3 tools/fahrt-sequenzen.py  # Bildfolgen der Fahrt neu erzeugen (aus docs/cinematic/higgsfield/clips/, braucht ffmpeg)
-npm run abnahme:fahrt             # Abnahmefälle A–E und Einzelprüfungen der Fahrt (rund 1 ¼ h) → docs/scrollfahrt/abnahme/
+npm run abnahme:fahrt             # Abnahmefälle A–E, Einzelprüfungen der Fahrt und die anderen Engines (rund 1 ½ h) → docs/scrollfahrt/abnahme/
 xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/engines.js webkit dist/site   # Fahrt und Wege in WebKitGTK (Einrichtung: tools/abnahme/README.md)
 node tools/abnahme/engines.js firefox dist/site   # dasselbe in Firefox ESR
 node tools/abnahme/trennung.js dist/site          # Firefox mit Trennwörterbuch: Umbrüche mitten im Wort, Überbreite
 node tools/abnahme/schriftgroesse.js dist/site    # Fahrt bei vergrösserter Schrift (100–200 %): Bedienung je Station im Bild, Stufe Fahrt/knapp/frei
+node tools/abnahme/ruhig-quer.js dist/site        # «Bewegung reduzieren», Handy quer, Drehen, Vorschau mit Hinweisband: Bedienzeile frei, nichts abgeschnitten
 node tools/site-audit.js dist/site   # alle Seiten × 5 Breiten: Konsole, Bilder, Überlauf, Links, axe – muss 0 Befunde melden
 python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als Claude-Artefakt (übrige Dateien aus dist/site/)
 ```

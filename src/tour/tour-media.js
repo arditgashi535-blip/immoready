@@ -58,7 +58,7 @@
      Gemessen wird im Zustand der Fahrt am Seitenanfang, wo am wenigsten Platz ist: Der Kopf ist dort noch nicht kompakt, die
      Bedienfläche um diese Differenz angehoben (--mt-lift = HG, 26 bzw. 36 px). Das Hinweisband der Vorschau zählt nicht mit
      (es scrollt als Erstes weg und fehlt in der öffentlichen Fassung). Verglichen wird die Unterkante der Bedienfläche mit der
-     Unterkante der Bühne. Alle Stationstexte liegen in derselben Rasterzelle – das Ergebnis gilt für jede Station. Steht die
+     Unterkante der Bühne (mit kleiner Toleranz, siehe over()). Alle Stationstexte liegen in derselben Rasterzelle – das Ergebnis gilt für jede Station. Steht die
      Fahrt gerade so am Seitenanfang, ist das eine einzige Messung. Sonst werden Abstand und Klassen kurz umgestellt und wieder
      zurückgesetzt (dazwischen wird nichts gezeichnet); die Höhe des Abschnitts ist so lange festgehalten und die
      Scroll-Verankerung aus, damit die Seite dabei nicht rückt.
@@ -69,15 +69,22 @@
     if (!uiEl || !root.offsetParent) return;                               /* Seite gerade nicht sichtbar: letzter Stand gilt */
     if (window.innerHeight < 430) { FLOW = TIGHT = false; return; }        /* niedriges Fenster: eigene Darstellung im CSS, ohne feste Höhe */
     var cl = root.classList, s = cl.contains('mt-static'), f = cl.contains('mt-flow'), sc = cl.contains('mt-scroll'), t = cl.contains('mt-tight'), norm = sc && !s && !f && !t;
-    var over = function () { return uiEl.getBoundingClientRect().bottom - pin.getBoundingClientRect().bottom > 1.5; };
+    /* Die Bedienfläche endet mit einem festen unteren Abstand (10–22 px) plus der Anhebung. Ragt sie um weniger als diesen Abstand
+       über die Bühne, steht die Bedienzeile immer noch frei über der Kontaktleiste bzw. dem Fensterrand – nur der Abstand ist
+       kleiner. Bis 8 px davon (mindestens 2 px bleiben) gilt deshalb noch als passend: Sonst verlor z. B. ein iPhone SE mit
+       eingeblendeten Browserleisten (375 × 553) bei normaler Schrift die Überzeile wegen 0,2 px, und sehr niedrige Fenster
+       (390 × 540) verloren die Fahrt wegen 16 px, die nur am Seitenanfang fehlen. */
+    var over = function () { var pb = parseFloat(getComputedStyle(uiEl).paddingBottom) || 0, lf = parseFloat(root.style.getPropertyValue('--mt-lift')) || 0;
+      return uiEl.getBoundingClientRect().bottom - pin.getBoundingClientRect().bottom > 1.5 + Math.max(0, Math.min(pb - lf - 2, 8)); };
     if (norm && LIFT >= headGap() - 1 && !over()) { FLOW = TIGHT = false; return; }   /* passt schon bei gleich viel oder mehr Abstand */
-    var de = document.documentElement, oa = de.style.overflowAnchor, lv = root.style.getPropertyValue('--mt-lift'), mh = root.style.minHeight;
+    var de = document.documentElement, oa = de.style.overflowAnchor, lv = root.style.getPropertyValue('--mt-lift'), bv = root.style.getPropertyValue('--mt-band'), mh = root.style.minHeight;
     root.style.minHeight = root.offsetHeight + 'px'; de.style.overflowAnchor = 'none';
-    cl.remove('mt-static'); cl.remove('mt-flow'); cl.remove('mt-tight'); cl.add('mt-scroll'); root.style.setProperty('--mt-lift', headGap() + 'px');
+    cl.remove('mt-static'); cl.remove('mt-flow'); cl.remove('mt-tight'); cl.add('mt-scroll'); root.style.setProperty('--mt-lift', headGap() + 'px'); root.style.removeProperty('--mt-band');
     if (!over()) FLOW = TIGHT = false;
     else { cl.add('mt-tight'); FLOW = over(); TIGHT = !FLOW; }
     cl.toggle('mt-static', s); cl.toggle('mt-flow', f); cl.toggle('mt-scroll', sc); cl.toggle('mt-tight', t);
     if (lv) root.style.setProperty('--mt-lift', lv); else root.style.removeProperty('--mt-lift');
+    if (bv) root.style.setProperty('--mt-band', bv);
     root.style.minHeight = mh; de.style.overflowAnchor = oa;
   }
   /* Textgrösse ohne Grössenänderung des Fensters verändert (Einstellung des Browsers, nachgeladene Schrift): neu entscheiden */
@@ -329,11 +336,22 @@
      den Rand; mit jedem gescrollten Pixel wird es einer weniger, bis sie unter dem Kopf haftet. Die Bedienzeile ist um genau
      diesen Rest angehoben (--mt-lift) und bleibt so auf dem Bildschirm stehen – kein Sprung, wenn der Kopf kompakt wird.
      Geschrieben wird nur, wenn sich der Wert ändert: also während der ersten GAP Pixel, danach nie mehr. */
-  var GAP = 0, LIFT = -1, liftT = 0;
-  function lift() { var v = mode === 'scroll' ? Math.max(0, GAP - Math.round(window.pageYOffset || document.documentElement.scrollTop || 0)) : 0; if (v !== LIFT) { LIFT = v; root.style.setProperty('--mt-lift', v + 'px');
+  var GAP = 0, LIFT = -1, liftT = 0, HG = 0, BAND = 0, SB = 0;
+  /* Was vom Abstand über den noch hohen Kopf (HG) hinausgeht, gehört dem Hinweisband der Vorschau, das über dem Kopf steht und als
+     Erstes wegscrollt (--mt-band; öffentlich gibt es kein Band, der Wert ist dort immer 0). Um diesen Anteil darf das Bild auf
+     Handy und Tablet hochkant unter seine Mindesthöhe schrumpfen (CSS): Die Platzprüfung (fitCheck) rechnet ohne Band, damit
+     sich die Vorschau wie die öffentliche Seite verhält – ohne diesen Ausgleich lag die Bedienzeile in der Vorschau auf kleinen
+     Handy-Fenstern am Seitenanfang hinter der Kontaktleiste, bis das Band weggescrollt war (375 × 553: 70 px).
+     In der ruhigen Darstellung steht die Bühne nicht; dort gilt die ganze Höhe des Bands (SB, aus offStatic()). */
+  function band(b) { b = Math.max(0, b); if (b !== BAND) { BAND = b; if (b) root.style.setProperty('--mt-band', b + 'px'); else root.style.removeProperty('--mt-band'); } }
+  function lift() { var sc = mode === 'scroll', v = sc ? Math.max(0, GAP - Math.round(window.pageYOffset || document.documentElement.scrollTop || 0)) : 0; band(sc ? v - HG : SB); if (v !== LIFT) { LIFT = v; root.style.setProperty('--mt-lift', v + 'px');
     /* Die Bedienzeile steht jetzt anders zum Bild: Punkte neu einpassen – an den Endlagen sofort, dazwischen erst, wenn die Seite ruht */
     clearTimeout(liftT); if (v === 0 || v === GAP) refit(); else liftT = setTimeout(refit, 140); } }
   function refit() { clearTimeout(liftT); if (cur >= 0 && root.offsetParent) fitHots(); }
+  /* ruhige Darstellung: Höhe von allem, was über dem Rundgang steht (--mt-off), und der Anteil des Hinweisbands daran (SB) */
+  function offStatic() { if (!root.offsetParent) return; var so = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop)), ok = so > 0 && so < window.innerHeight * 0.5;
+    if (ok) root.style.setProperty('--mt-off', so + 'px');
+    SB = ok && !FLOW && hdEl && window.innerHeight >= 430 ? Math.max(0, so - Math.ceil(hdEl.getBoundingClientRect().height)) : 0; }
   function layout() {
     fitCheck(); root.classList.toggle('mt-tight', TIGHT);
     var st = staticMode(), same = !st && mode === 'scroll' && root.classList.contains('mt-scroll') && root.offsetParent && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) < 1.5;
@@ -359,7 +377,12 @@
     F.forEach(pick);   /* andere Breite (Gerät gedreht): je Bild die passende, schon geladene Variante zeigen */
     st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st); root.classList.toggle('mt-flow', st && FLOW);
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
-      root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
+      /* Auch hier gilt die sichtbare Höhe unter allem, was über dem Rundgang steht: nachführen (offStatic, auch aus measure():
+         das Hinweisband der Vorschau bricht nach dem Drehen oder mit geladener Schrift anders um; vorher blieb der Wert vom
+         Laden stehen). Der Anteil des Bands geht auf Handy und Tablet hochkant vom Bild ab – nicht in der freien Darstellung
+         und nicht in niedrigen Fenstern, wo die Bühne ohnehin so hoch ist wie ihr Inhalt. */
+      root.style.height = ''; offStatic(); lift();
+      lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
       if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
       measure(); navPut(); return; }
     clips.forEach(function (c) { var q = c.q[form()]; if (c.s && (!q || c.s.u[0] !== q[0])) drop(c); });   /* andere Bildgrösse (Handy gedreht, Fenster verändert): Bildfolgen der neuen Grösse holen */
@@ -367,7 +390,7 @@
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
     var off = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop)); if (off > 0 && off < window.innerHeight * 0.5) root.style.setProperty('--mt-off', off + 'px');
     /* solange der Kopf noch nicht kompakt ist, ragt die Bühne um diese Differenz unter den Bildschirmrand: Bedienzeile entsprechend anheben */
-    GAP = Math.max(0, Math.round(off - pinTop())); root.style.setProperty('--mt-gap', GAP + 'px'); lift();   /* vor der Messung der Bühnenhöhe: der Abstand bestimmt auf dem Handy die Bildhöhe */
+    GAP = Math.max(0, Math.round(off - pinTop())); HG = headGap(); root.style.setProperty('--mt-gap', GAP + 'px'); lift();   /* vor der Messung der Bühnenhöhe: der Abstand bestimmt auf dem Handy die Bildhöhe */
     var h = pin.offsetHeight; if (!h) { hold(); return; }
     /* Stelle der Fahrt merken: mitten in der Fahrt der genaue Fortschritt; kommt die Seite aus der ruhigen Darstellung zurück
        (Handy wieder hochkant), die Station, die dort zu sehen war – in ihrer Ruhelage, nicht am Ende des Übergangs davor */
@@ -392,7 +415,7 @@
   function measure() { gPin = pinTop(); gTop = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); gH = root.offsetParent ? root.offsetHeight : 0; gW = window.innerWidth; gVH = window.innerHeight;
     geoT = (window.performance && performance.now) ? performance.now() : Date.now(); see();
     /* Was über dem Rundgang steht, kann seine Höhe ändern (Schrift geladen, Hinweisband der Vorschau bricht anders um): GAP nachführen */
-    if (root.offsetParent) { var g = Math.max(0, Math.round(gTop - gPin)); if (g !== GAP) { GAP = g; root.style.setProperty('--mt-gap', g + 'px'); } lift(); } }
+    if (root.offsetParent) { if (mode === 'static') offStatic(); else { var g = Math.max(0, Math.round(gTop - gPin)); if (g !== GAP) { GAP = g; HG = headGap(); root.style.setProperty('--mt-gap', g + 'px'); } } lift(); } }
   /* Liest die Leserin schon unterhalb der Fahrt? Aus den gemerkten Massen gerechnet (keine Layoutmessung), bei jedem Scroll-Ereignis;
      gilt nur, solange das Fenster so gross ist wie bei der letzten Messung. layout() braucht den Stand von VOR einer Drehung. */
   function see() { if (!gH || gW !== window.innerWidth || gVH !== window.innerHeight) return; var y = window.pageYOffset || document.documentElement.scrollTop, n = gTop + gH - y;

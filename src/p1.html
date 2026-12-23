@@ -30,7 +30,14 @@
   --max:1320px;
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:light;
+  --vh100:100vh;
 }
+/* Sichtbare Fensterhöhe als Variable: 100svh, wo der Browser die Einheit kennt (auf dem Handy die Höhe mit eingeblendeten
+   Browserleisten), sonst 100vh. Eine «vh»-Zeile vor der «svh»-Zeile wirkt nur als Rückfall, solange in der Angabe kein var()
+   steht: Mit var() gilt die Angabe beim Einlesen immer als gültig, die Zeile davor ist dann schon verworfen – kennt der Browser
+   «svh» nicht (Safari vor 15.4, Chrome vor 108, Firefox vor 101), bleibt gar keine Höhe, und die Bühne der Fahrt war dort nur
+   so hoch wie ihr Inhalt. Höhen mit var() deshalb immer über --vh100 rechnen. */
+@supports (height:100svh){:root{--vh100:100svh}}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -2074,7 +2081,7 @@ body.hdr-compact .hdr{background:var(--ivory)}
    Zeichenfläche hat genau die sichtbare Grösse; unten bleibt Platz für die Bedienleiste (Text überdeckt sie nie). */
 .jr-live{--hdrv:calc(env(safe-area-inset-top,0px) + var(--hdrh,133px) - 36px)}
 @media (max-width:980px){.jr-live{--hdrv:calc(env(safe-area-inset-top,0px) + var(--hdrh,104px) - 26px)}}
-.jr-live .jr-sticky{top:var(--hdrv);height:calc(100vh - var(--hdrv));height:calc(100svh - var(--hdrv))}
+.jr-live .jr-sticky{top:var(--hdrv);height:calc(var(--vh100) - var(--hdrv))}
 /* Innenabstand: Desktop – oben knapp (die Bühne liegt schon unter dem Kopf), unten Platz für die Bedienleiste;
    ≤ 980 px – Text an derselben Stelle wie vor der Kopfregel (110 px ab Fensteroberkante), unten die Werte der Tablet-Regeln */
 @media (min-width:981px){.jr-live .jr-ui{padding-top:22px;padding-bottom:96px}}
@@ -2283,8 +2290,8 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
 .mt{position:relative;background:#1d1c1b;color:var(--ivory);--hdrv:calc(env(safe-area-inset-top,0px) + var(--hdrh,133px) - 36px)}
 @media (max-width:980px){.mt{--hdrv:calc(env(safe-area-inset-top,0px) + var(--hdrh,104px) - 26px)}}
 /* schon vor dem Skript so hoch wie der Bildschirm: der nächste Abschnitt schaut nicht kurz hervor und springt dann weg (CLS) */
-.mt{min-height:calc(100vh - var(--hdrv));min-height:calc(100svh - var(--hdrv))}
-.mt-pin{position:sticky;top:var(--hdrv);height:calc(100vh - var(--hdrv));height:calc(100svh - var(--hdrv));min-height:420px;display:grid;overflow:hidden;overflow:clip}
+.mt{min-height:calc(var(--vh100) - var(--hdrv))}
+.mt-pin{position:sticky;top:var(--hdrv);height:calc(var(--vh100) - var(--hdrv));min-height:420px;display:grid;overflow:hidden;overflow:clip}
 .mt-pic.mt-bad img{visibility:hidden}
 .mt-stage{position:absolute;inset:0;overflow:hidden;background:#1d1c1b}
 .mt-pic{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transform-origin:50% 55%;backface-visibility:hidden}
@@ -2348,13 +2355,16 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 @media (max-height:760px) and (min-width:701px){.mt-t{font-size:clamp(1.7rem,2.9vw,2.6rem)}.mt-d{font-size:1rem}.mt-ui{padding-block:14px 12px;gap:10px 32px}.mt-nav button{min-height:44px;padding-block:4px}.mt-nav ol{gap:0;padding:4px 8px}}
 @media (max-width:700px){
   /* Handy: Bild oben, Beschriftung darunter – beides in der stehenden Bühne; Platz für die Kontaktleiste unten */
-  .mt-pin{display:flex;flex-direction:column;height:calc(100vh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));min-height:0}
+  .mt-pin{display:flex;flex-direction:column;height:calc(var(--vh100) - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));min-height:0}
   .mt:not(.mt-static) .mt-ui{padding-bottom:calc(10px + var(--mt-lift,var(--mt-gap,26px)))}
-  .mt-static .mt-pin{height:calc(100vh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
+  /* ruhige Darstellung («Bewegung reduzieren»): dieselbe Höhe über der Kontaktleiste. Mit «.mt.mt-static» – die allgemeine Regel
+     der ruhigen Darstellung weiter unten ist gleich gewichtet und gewann sonst: Die Bühne war 56 px zu hoch, die Bedienzeile lag
+     am Seitenanfang 46 px hinter der Kontaktleiste (alle Handy-Grössen). */
+  .mt.mt-static .mt-pin{height:calc(var(--vh100) - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
   /* Bildhöhe 40 % – die Beschriftung beginnt immer an derselben Stelle. Reicht der Platz darunter nicht für Text, Knöpfe und
      Bedienzeile (kleine oder niedrige Handys, grosse Schrift), gibt das Bild Höhe ab: Die Bedienzeile mit «Tour überspringen»
      rutscht nie unter die Kontaktleiste. Alle Stationstexte liegen in einer Rasterzelle – die Höhe ist für alle Stationen gleich. */
-  .mt-stage{position:relative;inset:auto;flex:0 1 40%;height:auto;min-height:96px}
+  .mt-stage{position:relative;inset:auto;flex:0 1 40%;height:auto;min-height:calc(96px - var(--mt-band,0px))}   /* --mt-band: Anteil des Hinweisbands der Vorschau am Seitenanfang (tour-media.js), öffentlich immer 0; ein negatives Ergebnis gilt bei min-height als 0 */
   .mt-stage::after{background:linear-gradient(0deg,rgba(20,22,28,.5),rgba(20,22,28,0) 30%)}
   .mt-hot{left:var(--xm);top:var(--ym);padding-right:10px;gap:4px;font-size:.76rem;background:rgba(37,35,33,.66)}
   .mt-hot-l{white-space:nowrap}
@@ -2394,10 +2404,11 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
    der Einführung von --mt-lift wirkungslos: «Tour überspringen» lag bei 744 × 1133 bis 34 px unter der Leiste.) */
 @media (min-width:701px) and (max-width:760px){.mt-ui{padding-bottom:76px}.mt:not(.mt-static) .mt-ui{padding-bottom:calc(76px + var(--mt-lift,var(--mt-gap,26px)))}}
 @media (min-width:701px) and (max-width:760px) and (orientation:landscape){.mt-hint{display:none}}   /* niedriges Querformat: die Bedienzeile bleibt einzeilig über der Kontaktleiste */
-/* Niedrige Fenster (430–580 px hoch, ab 701 px breit – kleine Tablets quer, verkleinerte Fenster): Die Stationsleiste steht als
-   Zeile oben statt als 360 px hohe Tafel, der Fliesstext entfällt – Text, Knöpfe und Bedienzeile passen in die sichtbare Fläche.
-   Vorher lag die Bedienzeile mit «Tour überspringen» bis 62 px unter dem Rand (1024 × 500, 900 × 480). */
-@media (min-width:701px) and (min-height:430px) and (max-height:580px){
+/* Niedrige Fenster (bis 580 px hoch, ab 701 px breit – kleine Tablets quer, verkleinerte Fenster, Handy quer): Die Stationsleiste
+   steht als Zeile oben statt als 360 px hohe Tafel, der Fliesstext entfällt – Text, Knöpfe und Bedienzeile passen in die sichtbare
+   Fläche. Vorher lag die Bedienzeile mit «Tour überspringen» bis 62 px unter dem Rand (1024 × 500, 900 × 480). Gilt auch unter
+   430 px Höhe (Bild oben, Beschriftung darunter): Mit der Tafel stand der Text dort neben einer leeren dunklen Fläche. */
+@media (min-width:701px) and (max-height:580px){
   .mt-pin{min-height:0}
   .mt-ui{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:8px 24px;padding-block:10px 10px}
   .mt:not(.mt-static) .mt-ui{padding-bottom:calc(10px + var(--mt-lift,var(--mt-gap,26px)))}
@@ -2413,14 +2424,15 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
   .mt-d,.mt-hint{display:none}
   .mt-acts{margin-top:6px}
 }
-@media (min-width:701px) and (max-width:760px) and (min-height:430px) and (max-height:580px){.mt:not(.mt-static) .mt-ui{padding-bottom:calc(66px + var(--mt-lift,var(--mt-gap,26px)))}}
+/* 701–760 px breit: über der Kontaktleiste – auch in der ruhigen Darstellung («Bewegung reduzieren»; dort lag die Bedienzeile 46 px dahinter) */
+@media (min-width:701px) and (max-width:760px) and (min-height:430px) and (max-height:580px){.mt-ui{padding-bottom:66px}.mt:not(.mt-static) .mt-ui{padding-bottom:calc(66px + var(--mt-lift,var(--mt-gap,26px)))}}
 /* Hochformat ab 701 px Breite (Tablet): Das Querformatbild steht ganz sichtbar oben (16:9), die Beschriftung darunter – wie auf
    dem Handy, aber mit dem ganzen Bild und den Punkten des Querformats. Bildschirmfüllend war das Bild hier auf 46 % seiner Breite
    beschnitten; Punkte lagen neben ihren Motiven oder hinter der Stationsleiste (768 × 1024: vier Punkte ausgeblendet).
    Braucht der Text mehr Platz, gibt das Bild Höhe ab. */
 @media (min-width:701px) and (orientation:portrait) and (min-height:820px){
   .mt-pin{display:flex;flex-direction:column}
-  .mt-stage{position:relative;inset:auto;flex:0 1 56.25vw;height:auto;min-height:220px}
+  .mt-stage{position:relative;inset:auto;flex:0 1 56.25vw;height:auto;min-height:calc(220px - var(--mt-band,0px))}
   .mt-stage::after{background:linear-gradient(0deg,rgba(20,22,28,.5),rgba(20,22,28,0) 30%)}
   .mt-ui{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:16px;padding-block:18px 18px;background:#1d1c1b}
   .mt:not(.mt-static) .mt-ui{padding-bottom:calc(18px + var(--mt-lift,var(--mt-gap,26px)))}
@@ -2436,27 +2448,30 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
   .mt-steps{order:3;margin-top:auto}
 }
 @media (min-width:701px) and (max-width:760px) and (orientation:portrait) and (min-height:820px){
-  .mt-pin{height:calc(100vh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px))}
+  .mt-pin{height:calc(var(--vh100) - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px))}
   .mt:not(.mt-static) .mt-ui{padding-bottom:calc(14px + var(--mt-lift,var(--mt-gap,26px)))}
-  .mt.mt-static .mt-pin{height:calc(100vh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
+  .mt.mt-static .mt-pin{height:calc(var(--vh100) - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
 }
 /* schmale Handys: Die Bedienzeile (Zurück · Weiter · Tour überspringen) muss ganz in die Breite passen – bei 360 px ragte
    «Tour überspringen» 6 px über den rechten Rand */
 @media (max-width:389px){.mt-steps{gap:6px}.mt-stepb{padding-inline:9px;font-size:.86rem}.mt-skip{font-size:.86rem;padding:0 2px}}
 @media (max-width:359px){.mt-acts .btn{flex-basis:100%}.mt-stepb{padding-inline:8px;font-size:.84rem}.mt-skip{font-size:.84rem}}
 /* sehr kleine Handys (320 × 568): Überzeile weglassen – der Ort steht in der Stationsleiste –, damit Bild und Bedienzeile Platz behalten */
-@media (max-width:359px) and (max-height:620px){.mt-k{display:none}.mt-stage{min-height:84px}}
+@media (max-width:359px) and (max-height:620px){.mt-k{display:none}.mt-stage{min-height:calc(84px - var(--mt-band,0px))}}
 /* ruhige Darstellung: kein Scroll-Antrieb, Wechsel per Knopf ohne Bewegung */
 .mt.mt-static{min-height:0}
-.mt-static .mt-pin{position:relative;top:auto;height:calc(100vh - var(--mt-off,var(--hdrh,96px)));height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
-@media (max-height:429px){.mt-pin{position:relative;top:auto;height:auto;min-height:0;display:block}.mt-stage{position:relative;inset:auto;aspect-ratio:16/7}.mt-ui{background:#1d1c1b}.mt-d{display:none}}
+.mt-static .mt-pin{position:relative;top:auto;height:calc(var(--vh100) - var(--mt-off,var(--hdrh,96px)))}
+/* Niedrige Fenster (Handy quer): Bild oben, Beschriftung darunter, die Bühne so hoch wie ihr Inhalt. Die Höhe muss gegen die
+   Regeln der ruhigen Darstellung gewinnen («.mt.mt-static»): Sonst war die Bühne nur so hoch wie die sichtbare Fläche, und
+   Stationsleiste, Titel, Knöpfe und Bedienzeile lagen abgeschnitten darunter (667 × 375: nur das Bild war zu sehen). */
+@media (max-height:429px){.mt-pin,.mt.mt-static .mt-pin{position:relative;top:auto;height:auto;min-height:0;display:block}.mt-stage{position:relative;inset:auto;aspect-ratio:16/7}.mt-ui{background:#1d1c1b}.mt-d{display:none}}
 /* Vom Skript gesetzt (fitCheck in tour-media.js), wenn Stationsleiste, Text, Knöpfe und Bedienzeile nicht in die stehende Bühne
    passen (vergrösserte Schrift, sehr kleines Fenster):
    – knapp (.mt-tight): Beschreibung und Überzeile weichen, die Fahrt bleibt scrollgesteuert;
    – frei (.mt-flow, immer zusammen mit .mt-static): Die Bühne ist so hoch wie ihr Inhalt, die Seite scrollt normal, und nichts
      liegt abgeschnitten hinter der Kontaktleiste. */
 .mt.mt-tight .mt-d,.mt.mt-tight .mt-k{display:none}
-.mt.mt-flow .mt-pin{height:auto;min-height:calc(100vh - var(--mt-off,var(--hdrh,96px)));min-height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
+.mt.mt-flow .mt-pin{height:auto;min-height:calc(var(--vh100) - var(--mt-off,var(--hdrh,96px)))}
 @media (max-width:700px){.mt.mt-flow .mt-pin{min-height:0}.mt.mt-flow .mt-stage{flex:none;height:56vw;height:min(62.5vw,46vh);min-height:120px}}
 @media (min-width:701px) and (orientation:portrait) and (min-height:820px){.mt.mt-flow .mt-pin{min-height:0}.mt.mt-flow .mt-stage{flex:none;height:56.25vw}}
 @media (prefers-reduced-motion:reduce){.mt-hot,.mt-sc{transition:none}}

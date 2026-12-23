@@ -17,7 +17,8 @@ und der eingebettete Rahmen des Vorschau-Links dazu – ebenfalls ohne echtes Ge
 | Firefox ESR 153.9 (Gecko) | geprüft im zweiten Durchgang (Abschnitt 9) |
 | Safari auf dem Mac | **nicht geprüft** |
 | Eingebetteter Rahmen wie im privaten Vorschau-Link | in Chromium nachgestellt (Abschnitt 9); der echte Rahmen ist nicht geprüft |
-| Ältere iPhones (iOS 14 und älter) | **nicht geprüft**, nur das Skript und das Stylesheet durchgesehen (Abschnitt 9) |
+| Ältere iPhones (iOS 14 und älter) | **nicht geprüft**, nur das Skript und das Stylesheet durchgesehen; die dort fehlende Einheit für die Fensterhöhe ist in Chromium nachgestellt (Abschnitt 9, Punkt 14) |
+| «Bewegung reduzieren», Handy im Querformat, vergrösserte Schrift | nur nachgestellt (Chromium: Einstellung des Browsers, Fenstergrösse, Schriftgrösse der Seite) – Abschnitt 9 |
 | Drehen des Geräts | nur nachgestellt (Fenstergrösse getauscht) |
 | Ein- und ausfahrende Browserleiste | nur nachgestellt (Fensterhöhe −56 px) |
 | Tabwechsel | nur nachgestellt (`visibilitychange`) |
@@ -308,6 +309,15 @@ rund 35 Minuten, ohne Wiederholung): **912 Prüfungen bestanden, 1 fehlgeschlage
 10. **Knöpfe und Links bei stark vergrösserter Schrift** (ab 150 % auf dem Handy): Sie brechen im Notfall weiterhin ohne
     Trennstrich («Anruf|en» in der Kontaktleiste). Das bestand schon vorher; nichts wird abgeschnitten und keine Seite ist
     breiter als das Fenster.
+11. **Vorschau mit Hinweisband** (nur die private Vorschau, öffentlich gibt es das Band nicht): Auf sehr kleinen
+    Handy-Fenstern ist das Bild am Seitenanfang nur ein schmaler Streifen (9–26 px bei 320 × 568, 375 × 553, 360 × 560),
+    bis das Band weggescrollt ist. Auf dem Desktop in niedrigen Fenstern (1024 × 600) liegt die Bedienzeile am Seitenanfang
+    rund 29 px unter dem Rand, bis das Band weggescrollt ist (Abschnitt 9, Punkt 13).
+12. **Handy im Querformat**: Der erste Bildschirm zeigt Kopf und Bild; Titel, Knöpfe und Bedienzeile folgen beim Scrollen
+    (vorher waren sie gar nicht erreichbar – Abschnitt 9, Punkt 12). Eine eigene Queransicht mit Text neben dem Bild wäre
+    eine Gestaltungsfrage und ist nicht gebaut.
+13. **Ältere Browser** (Safari vor 15.4, Chrome vor 108): Die Höhe der Bühne ist berichtigt (Abschnitt 9, Punkt 14); ob dort
+    alles andere stimmt (Seitenverhältnis-Angaben, `overflow:clip`), ist ohne ein solches Gerät nicht geprüft.
 
 ## 8. Nachvollziehen
 
@@ -354,6 +364,9 @@ Der zweite Durchgang hat deshalb dort gesucht: in zwei weiteren Browser-Engines,
 im Skript selbst (was ältere iPhones nicht kennen) – und bei vergrösserter Schrift, wie sie viele Menschen am Handy
 eingestellt haben. Dabei kamen drei Fehler zum Vorschein, die Chromium in der Prüfumgebung nicht zeigt, und einer, der mit
 normaler Schrift nicht auffällt: Ab 115 % Textgrösse passte die Bedienung der Fahrt auf dem Handy nicht mehr ins Bild.
+Zuletzt habe ich die Darstellungen geprüft, die der erste Durchgang nur gestreift hatte – «Bewegung reduzieren», das Handy im
+Querformat und die Vorschau mit ihrem Hinweisband auf kleinen Fenstern. Dort lagen drei weitere Fehler (Punkte 11–13), zwei
+davon seit dem Bau der Scrollfahrt: Die Bedienzeile lag hinter der Kontaktleiste bzw. war im Querformat gar nicht erreichbar.
 
 ### Was zusätzlich geprüft wurde
 
@@ -366,6 +379,7 @@ normaler Schrift nicht auffällt: Ab 115 % Textgrösse passte die Bedienung der 
 | Vorher-Nachher-Regler, Chromium, 360/390/768 (Finger) und 1440 (Maus) | waagrecht ziehen, senkrecht wischen, tippen, Maus, Pfeiltasten (`regler.js`) | ⟦REGLER⟧ |
 | Vergrösserte Schrift (Textgrösse 100, 115, 130, 150, 200 %), Chromium: Fahrt bei 8 Handy-Grössen von 320 × 568 bis 430 × 932 – Seitenanfang und alle acht Stationen | Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen», Stationsleiste im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite (`schriftgroesse.js`) | ⟦SCHRIFT⟧ |
 | Vergrösserte Schrift, Chromium: alle 16 Seiten bei 320, 360, 390, 768, 1024, 1280, 1440 px | Seite breiter als das Fenster? Umbrüche mitten im Wort? | ⟦SEITEN⟧ |
+| «Bewegung reduzieren» (13 Fenstergrössen von 320 × 568 bis 1440 × 900), Handy quer (5 Grössen von 568 × 320 bis 932 × 420), Drehen hochkant → quer → hochkant, Vorschau mit Hinweisband (6 kleine Handy-Fenster) – Chromium | Bedienzeile am Seitenanfang frei? Etwas abgeschnitten? Alle acht Stationen mit «Weiter» und Stationsleiste erreichbar? «Tour überspringen»? (`ruhig-quer.js`) | ⟦RUHIG⟧ |
 
 Die Textgrösse ist über die Schriftgrösse der Seite nachgestellt – so wirkt die Einstellung «Schriftgrösse» in Firefox und
 Chrome. Die Textgrösse des Betriebssystems bzw. von Safari auf einem echten Gerät ist damit nicht geprüft.
@@ -401,7 +415,7 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
    Vorleseprogramme (`baSetup` in `src/p3a.html`).
 4. **Kleineres**: Die Kontaktleiste «Anrufen / Offerte» verschwand, solange der Regler den Fokus hatte (er galt als Texteingabe);
    `-webkit-user-select` für Safari ergänzt; eine Höhenangabe der ruhigen Darstellung hatte keinen Rückfall für Safari vor
-   15.4; zwei doppelte Einträge im Trennwörterbuch entfernt; Logo und Symbol fehlten im eingecheckten `dist/site` (sie
+   15.4 *(Berichtigung: Die dort ergänzte Zeile wirkte nicht – siehe Punkt 14)*; zwei doppelte Einträge im Trennwörterbuch entfernt; Logo und Symbol fehlten im eingecheckten `dist/site` (sie
    entstanden erst beim Bauen – die Vorschau war davon nicht betroffen).
 
 5. **Stark vergrösserte Schrift auf dem Handy (Textgrösse 150–200 %)** – Nach Punkt 2 lief die Startseite bei 320 px und doppelter
@@ -419,13 +433,19 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
    Trennstrich um (16 Seiten bei 320, 360 und 390 px; z. B. «Ansprec|hpartner.»). Jetzt beobachtet `hyFit`, was der Browser
    tatsächlich gesetzt hat: Steht in einer Überschrift ein Wort ohne Trennstrich auf zwei Zeilen, nimmt es dort die eigenen
    Trennstellen heraus und überlässt die Trennung dem Wörterbuch des Browsers – im normalen statt im ausgeglichenen Umbruch
-   (der ausgeglichene setzte «Imp-ressum»). Nachher: ⟦TP2⟧
+   (der ausgeglichene setzte «Imp-ressum»). Nachher (16 Seiten bei 320, 360 und 390 px, je 100, 130, 150 und
+   200 % Schrift): kein Trennstrich an einer falschen Stelle, keine Seite breiter als das Fenster; bei normaler Schrift trägt
+   keine Überschrift die Notfall-Trennung. Ohne Trennstrich brechen noch zwei Überschriften um, beide bei 320 px und 200 %
+   («Ansprech|partner.», «Schritt|.» – der Punkt rutscht in die nächste Zeile).
    Die Nummer der Formulargruppen wurde bei 200 % zerteilt («0|3») – sie bricht nicht mehr um. Drei weitere Begriffe stehen
    im Trennwörterbuch («Regel-mässig» für die Segmentwahl «Einmalig / Regelmässig», die bei 130 % mitten im Wort umbrach,
    «Gewerbe-liegen-schaften», «Angebots-konzepte»). Vierzehn weitere Kandidaten habe ich wieder herausgenommen: Jede weiche
    Trennstelle wird auch bei normaler Schrift genutzt und verschlechterte dort einzelne Stellen (Knopf «Individuelles
    Unterhalts-/konzept anfragen» bei 320 px, Stationstext «Störungs-/meldungen» bei 390 px). Vergleich aller Seiten bei
-   normaler Schrift mit dem Stand davor: ⟦LDIFF⟧
+   normaler Schrift mit dem Stand davor (16 Seiten × 18 Breiten von 320 bis 1920 px, 288 Ansichten): kein sichtbarer
+   Unterschied – Zeilenumbrüche, Breiten, Höhen und Seitenhöhen sind gleich. Das Messverfahren selbst ist ruhig: derselbe
+   Stand zweimal verglichen ergibt 0 Unterschiede. (In 6 Ansichten weicht einzig die Breite der Beschriftung des unsichtbaren
+   Spam-Schutzfelds der Formulare ab, das ausserhalb des Bildes liegt.)
 6. **Sprunglink «Zum Inhalt springen»** – ragte bei doppelter Schriftgrösse mit der unteren Hälfte in die Seite: Er war um feste
    60 px nach oben geschoben, ist bei grosser Schrift aber zweizeilig und 129 px hoch. Jetzt wird er um seine eigene Höhe
    verschoben.
@@ -457,10 +477,19 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
      Text, Knöpfe und Bedienzeile vollständig darunter; die Seite scrollt normal, die Stationen wechseln über «Weiter»,
      «Zurück» und die Stationsleiste. Die aktive Station bleibt beim Wechsel der Stufe erhalten.
    - Entschieden wird für den engsten Zustand: ganz am Seitenanfang, wo der Kopf noch hoch ist. (Ohne das lag die
-     Bedienzeile dort bei 360 × 640 und 375 × 667 mit 130 % noch 9–10 px hinter der Kontaktleiste.)
+     Bedienzeile dort bei 360 × 640 und 375 × 667 mit 130 % noch 9–10 px hinter der Kontaktleiste.) Als «passt» gilt auch,
+     wenn nur der untere Abstand der Bedienzeile kleiner wird (mindestens 2 px bleiben): Sonst hätte ein iPhone SE mit
+     eingeblendeten Browserleisten (375 × 553) bei normaler Schrift wegen 0,2 px die Überzeile verloren.
 
-   Nachher: ⟦SCHRIFT2⟧ Bei normaler Schrift gilt in allen 31 geprüften Fenstergrössen (320 × 568 bis 1920 × 1080, auch
-   niedrige Fenster) unverändert die Fahrt. Welche Stufe gilt (ohne Hinweisband):
+   **Dieselbe Ursache bei normaler Schrift in sehr niedrigen Fenstern** (Handy-Breite, unter rund 540 px Höhe – z. B.
+   geteilter Bildschirm oder ein eingebetteter Browser mit viel eigener Bedienfläche): Am Stand davor lag die Bedienzeile
+   bei 390 × 500 am Seitenanfang 56 px und auch nach dem Losscrollen 30 px hinter der Kontaktleiste, bei 430 × 440 waren es
+   132 und 106 px – «Zurück», «Weiter» und «Tour überspringen» waren dort gar nicht zu erreichen. Jetzt: ab 560 px
+   Fensterhöhe (bei 412 und 430 px Breite ab 580 px) die Fahrt wie bisher, knapp darunter die knappe, unter rund 520 px
+   die freie Darstellung (36 Fenstergrössen von 320 × 440 bis 430 × 560 gemessen, vorher und nachher).
+
+   Nachher: ⟦SCHRIFT2⟧ Bei normaler Schrift gilt in allen 36 geprüften Fenstergrössen (320 × 568 bis 1920 × 1080, auch
+   niedrige Fenster wie 375 × 553, 360 × 560 und 800 × 450) unverändert die Fahrt. Welche Stufe gilt (ohne Hinweisband):
 
    | Fenster | 100 % | 115 % | 130 % | 150 % | 200 % |
    |---|---|---|---|---|---|
@@ -468,19 +497,20 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
    | 320 × 800 | Fahrt | Fahrt | knapp | knapp | frei |
    | 360 × 640 | Fahrt | Fahrt | frei | frei | frei |
    | 360 × 740 | Fahrt | Fahrt | knapp | knapp | frei |
-   | 360 × 800 | Fahrt | Fahrt | knapp | knapp | frei |
+   | 360 × 800 | Fahrt | Fahrt | Fahrt | knapp | frei |
    | 375 × 667 | Fahrt | Fahrt | knapp | frei | frei |
    | 390 × 844 | Fahrt | Fahrt | Fahrt | knapp | frei |
    | 412 × 915 | Fahrt | Fahrt | Fahrt | Fahrt | knapp |
    | 430 × 932 | Fahrt | Fahrt | Fahrt | Fahrt | knapp |
    | 768 × 1024 | Fahrt | Fahrt | Fahrt | Fahrt | frei |
+   | 1024 × 768 | Fahrt | Fahrt | Fahrt | Fahrt | frei |
    | 1280 × 720 | Fahrt | Fahrt | Fahrt | Fahrt | frei |
    | 1440 × 900 | Fahrt | Fahrt | Fahrt | Fahrt | knapp |
+   | 800 × 450 | Fahrt | Fahrt | knapp | frei | frei |
+   | 740 × 500 | Fahrt | Fahrt | knapp | frei | frei |
 
-   **Nur in der Vorschau:** Über dem Kopf steht dort das Hinweisband «Prüfhinweis · nicht öffentlich». Es nimmt am
-   Seitenanfang zusätzlich Platz; solange es im Bild ist, kann die Bedienzeile hinter der Kontaktleiste liegen:
-   ⟦BAND⟧ Nach wenigen gescrollten Pixeln ist das Band weg und alles im Bild. Die öffentliche Fassung hat kein Band; die
-   Messungen oben sind ohne Band (an den Stationen ist es auch mit Band in allen 192 geprüften Ansichten in Ordnung).
+   Die Messungen oben sind ohne das Hinweisband der Vorschau (so verhält sich die öffentliche Seite). Was das Band am
+   Seitenanfang zusätzlich bewirkte, steht in Punkt 13.
 9. **Zwei alte Überbreiten bei 200 % Schrift auf Tablet und Desktop** – Startseite bei 1024 px (Abschnitt «So läuft eine
    Zusammenarbeit», 17 px zu breit) und drei Leistungsseiten bei 768 px (Verweise auf verwandte Leistungen, 37 px): Ein
    inneres Raster ohne Spaltenangabe richtete seine Spalte nach dem längsten Wort («Pauschalofferte», «Kleinreparaturen»).
@@ -490,6 +520,61 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
     Hinscrollen noch glitt (im Gesamtlauf einmal 1,03° statt mehr als 1,5°). Die Prüfung wartet jetzt, bis die Seite steht
     (4 Läufe, je 18 von 18).
 
+11. **«Bewegung reduzieren» auf dem Handy: Bedienzeile hinter der Kontaktleiste** – Wer am Gerät «Bewegung reduzieren»
+    eingeschaltet hat, bekommt die ruhige Darstellung (ein Bild je Station, Wechsel über Knöpfe). Dort lagen «Zurück», «Weiter»
+    und «Tour überspringen» am Seitenanfang **46 px hinter der Kontaktleiste «Anrufen / Offerte»** – auf allen sieben gemessenen
+    Handy-Grössen (320 × 568 bis 412 × 915) und ebenso bei 740 × 500 und 760 × 580. Erreichbar waren sie erst nach dem
+    Losscrollen. Der Fehler bestand seit dem Bau der Scrollfahrt (03.12.2026) und hätte auch die öffentliche Fassung betroffen;
+    der erste Durchgang hat «Bewegung reduzieren» nur auf den Ablauf geprüft, nicht auf die Lage der Bedienzeile. Ursache: Die
+    Handy-Regel für die Bühnenhöhe zieht den Platz der Kontaktleiste ab (56 px); eine später stehende, gleich gewichtete Regel
+    der ruhigen Darstellung setzte die Höhe ohne diesen Abzug neu. Bei 701–760 px Breite fehlte der untere Abstand ganz.
+    Änderung: Die Handy-Regel gewinnt (`.mt.mt-static .mt-pin`), bei 701–760 px trägt die Bedienfläche den Abstand der
+    Kontaktleiste (`src/p1.html`). Nachher: Bedienzeile auf allen 13 gemessenen Grössen von 320 × 568 bis 1440 × 900 frei
+    (8–10 px über der Kontaktleiste, auf Tablet und Desktop 12–22 px über dem Fensterrand), alle acht Stationen mit «Weiter»
+    erreichbar, Titel und Stationsleiste stimmen je Station, «Tour überspringen» führt zu den Leistungen.
+12. **Handy quer: Text, Knöpfe und Bedienzeile der Fahrt abgeschnitten** – In Fenstern unter 430 px Höhe (Handy im Querformat)
+    war von der Fahrt nur das Bild zu sehen; Stationsleiste, Titel, Knöpfe («Gebäude betreten», «Offerte anfragen») und die
+    Bedienzeile lagen abgeschnitten darunter und waren **nicht zu erreichen** – weder durch Scrollen noch anders. Gemessen am
+    Stand davor: 300 px abgeschnitten bei 667 × 375, 327 px bei 568 × 320, 506 px bei 740 × 360, 517 px bei 844 × 390, 526 px
+    bei 932 × 420; direkt nach dem Bild folgte der Abschnitt «Leistungen». Auch dieser Fehler bestand seit dem 03.12.2026 und
+    hätte die öffentliche Fassung betroffen. Ursache: wieder die Gewichtung – die Regel «Bühne so hoch wie ihr Inhalt» für
+    niedrige Fenster verlor gegen die feste Höhe der ruhigen Darstellung. Änderung: Die Regel gewinnt; die Stationsleiste steht
+    in niedrigen Fenstern ab 701 px Breite als Zeile über dem Text statt als Spalte daneben (`src/p1.html`). Nachher: Bild
+    oben, darunter Stationsleiste, Titel, Knöpfe und Bedienzeile vollständig (Bühne 544–681 px hoch, die Seite scrollt normal);
+    alle acht Stationen mit «Weiter» und über die Stationsleiste erreichbar. Drehen hochkant → quer → hochkant: Die Station
+    bleibt, hochkant ist die Fahrt wieder scrollgesteuert an derselben Station (drei Grössen, drei Stationen).
+    Im Querformat zeigt der erste Bildschirm damit Kopf und Bild; der Text folgt beim Scrollen.
+13. **Vorschau: Das Hinweisband verdeckte die Bedienzeile auf kleinen Handy-Fenstern** – Über dem Kopf der Vorschau steht das
+    Band «Prüfhinweis · nicht öffentlich» (auf dem Handy 63–78 px hoch). Die Platzprüfung der Fahrt rechnet bewusst ohne Band,
+    damit sich die Vorschau wie die öffentliche Seite verhält. Der Platz des Bands fehlte dann aber am Seitenanfang: Die
+    Bedienzeile lag hinter der Kontaktleiste, bis das Band weggescrollt war – 70 px bei 375 × 553, 60 px bei 360 × 560, 56 px
+    bei 320 × 568, 19 px bei 390 × 600. Das betrifft **nur die Vorschau** (öffentlich gibt es kein Band) – aber genau die sehen
+    Sie auf dem Handy, dort in einem Rahmen, der kleiner ist als der Bildschirm. Änderung: Solange das Band im Bild ist, gibt
+    das Bild der Station seinen Platz ab (`--mt-band` in `src/tour/tour-media.js`, Mindesthöhe des Bilds in `src/p1.html`); mit
+    jedem gescrollten Pixel wächst es zurück. Nachher: Bedienzeile am Seitenanfang mit Band auf allen 14 gemessenen Handy-
+    und Tablet-Grössen (320 × 568 bis 768 × 1024) bei 100, 115 und 130 % Schrift frei (8–18 px über der Kontaktleiste), in
+    denselben Stufen wie ohne Band (42 Kombinationen verglichen), auch bei «Bewegung reduzieren». Der Preis: Am Seitenanfang
+    ist das Bild in der Vorschau kleiner (375 × 553: 18 statt 96 px, 390 × 664: 131 statt 175 px, 390 × 844: 241 statt
+    284 px); nach dem Band hat es seine volle Höhe.
+    Auf dem Desktop steht das Bild hinter der Beschriftung und kann keinen Platz abgeben: In niedrigen Fenstern (1024 × 600)
+    liegt die Bedienzeile in der Vorschau am Seitenanfang weiterhin rund 29 px unter dem Rand, bis das Band weggescrollt ist.
+
+14. **Ältere Browser: Die Bühne der Fahrt war nur so hoch wie ihr Inhalt** – Die Höhe der Bühne war als Zeilenpaar
+    geschrieben: zuerst mit der alten Einheit für die Fensterhöhe («vh»), danach mit der neuen («svh», die Höhe mit
+    eingeblendeten Browserleisten). Gedacht war die erste Zeile als Rückfall für Browser, die «svh» nicht kennen (Safari vor
+    15.4, Chrome vor 108, Firefox vor 101 – ältere iPhones und Android-Geräte, die keine Updates mehr bekommen). **Das wirkt
+    nicht**, sobald in der Angabe eine Variable steht, und das war bei allen neun Höhen der Fahrt so: Der Browser hält die
+    zweite Zeile beim Einlesen für gültig, verwirft die erste – und rechnet später ohne «svh» gar keine Höhe. *In der
+    statischen Durchsicht weiter oben hatte ich diese Paare für einen wirksamen Rückfall gehalten und sogar eines ergänzt;
+    das war falsch.* Grundsatzprobe in allen drei Engines (Chromium, Firefox, WebKit): Mit Variable wirkt die Rückfallzeile
+    nicht, ohne Variable schon. Nachgestellt in Chromium, indem die Einheit im Stylesheet durch eine unbekannte ersetzt wird
+    (so liest ein älterer Browser sie): Bühne bei 390 × 844 nur 501 statt 709 px hoch, das Bild 96 statt 284 px; bei
+    375 × 667 428 statt 540 px; bei 1440 × 900 527 statt 803 px. Die Fahrt lief, aber mit einem schmalen Bildstreifen.
+    Änderung: Alle Höhen rechnen über eine Variable für die Fensterhöhe, die nur dort auf «svh» steht, wo der Browser die
+    Einheit kennt (`--vh100`, `@supports` in `src/p1.html`). Nachher, gleich nachgestellt: dieselben Masse wie mit «svh»
+    (709, 540, 941, 803 px; auch in der ruhigen Darstellung). **Ein altes Gerät habe ich nicht** – geprüft ist das Verhalten
+    des Stylesheets, nicht ein Safari 14 als Ganzes.
+
 **Eingebetteter Rahmen**: kein Fehler gefunden. Die Seite läuft auch mit gesperrtem Speicher und, wenn die Bildfolgen nicht
 abrufbar sind, mit Standbild-Übergängen.
 
@@ -497,14 +582,18 @@ abrufbar sind, mit Standbild-Übergängen.
 ES5 lesbar; alle neueren Schnittstellen haben einen Rückfall (Bilder dekodieren, Abbruch von Abrufen, Verbindungsart,
 Gerätespeicher, Beobachter für Sichtbarkeit und Grösse). Eingabefelder haben mindestens 16 px Schrift (Safari zoomt die Seite
 sonst beim Antippen). Für die volle Darstellung braucht es iOS 15 oder neuer (Seitenverhältnis-Angaben, WebP ab iOS 14); ältere
-Geräte sind nicht geprüft.
+Geräte sind nicht geprüft. Die Höhe der Bühne hatte entgegen dieser Durchsicht keinen wirksamen Rückfall – berichtigt in
+Punkt 14.
 
 ### Tests (Endstand zweiter Durchgang)
 
 - `t40-handy-fahrt`: **38 von 38** (neu: Stationsleiste nach dem Drehen bei 440×900, 390×844 und 768×1024 – je 15 Zustände;
   Überschriften ohne automatische Trennung; Regler mit Finger und Maus). Gegenprobe: gegen den Stand vor diesem Durchgang
   scheitern die neuen Prüfungen wie erwartet (32 von 36).
-- Gesamtlauf `npm test`: ⟦NPMTEST⟧
+- Gesamtlauf `npm test` mit dem Endstand (32 Prüfdateien, rund 40 Minuten, ohne Wiederholung): **931 Prüfungen bestanden,
+  1 fehlgeschlagen** – weiterhin nur «Geometrie nicht pauschal erhöht» in t19 (3D-Szene, bestand schon vor dem Auftrag,
+  Prüfung nicht angepasst). t38 51 von 51, t40 51 von 51, t35 22, t36 13, t37 16, t39 13, t31 17, t9 18, t20 42, t22 20
+  – alle bestanden. Im ersten Durchgang waren es 912 Prüfungen; dazugekommen sind 19 in t40.
 - `node tools/site-audit.js dist/site`: ⟦AUDIT⟧
 - Abnahme `tools/abnahme/alle.sh`: ⟦ABNAHME⟧
 

@@ -3,7 +3,9 @@
 // hängender Abruf einer Bildfolge, Drehen (Bildformate ohne Umschalten, Stelle der Fahrt, Lesestelle unterhalb der Fahrt),
 // «Tour überspringen» während einer laufenden Fahrt, niedrige Fenster, Fotoprüfung im Formular, Datensparmodus und 3G,
 // Zurück im Verlauf ausserhalb der Startseite (Lage und Fokus), Stationsleiste nach dem Drehen, Überschriften ohne automatische Trennung,
-// Vorher-Nachher-Regler mit Finger und Maus, Fahrt bei vergrösserter Schrift (knappe Darstellung, freie Höhe).
+// Vorher-Nachher-Regler mit Finger und Maus, Fahrt bei vergrösserter Schrift (knappe Darstellung, freie Höhe),
+// «Bewegung reduzieren», Handy quer und Vorschau mit Hinweisband (Bedienzeile frei, nichts abgeschnitten),
+// Browser ohne die Einheit «svh» (Bühnenhöhe über --vh100).
 // Chromium-Simulation über HTTP (dist/site): «Drehen» = Fenstergrösse tauschen. Aufruf: node tests/t40-handy-fahrt.js
 const path = require('path'), fs = require('fs');
 const L = require('../tools/abnahme/lib.js');
@@ -339,7 +341,8 @@ let URL = '';
     const reach = await p.evaluate(() => { const e = document.querySelector('.mt-skip'); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(), mb = document.querySelector('.mbar').getBoundingClientRect(),
       hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { top: Math.round(r.top), bot: Math.round(r.bottom), bar: Math.round(mb.top), hit: !!hit && (hit === e || e.contains(hit)) }; });
     await p.evaluate(() => { const e = document.querySelectorAll('.mt-stepb')[1]; e.scrollIntoView({ block: 'center', behavior: 'instant' }); }); await p.waitForTimeout(150);
-    await p.locator('.mt-stepb').nth(1).tap(); await p.waitForTimeout(350); const C1 = await seen();
+    await p.locator('.mt-stepb').nth(1).tap({ timeout: 6000 }).catch(() => { });   /* nicht antippbar (verdeckt, ausserhalb des Bilds): als Fehlschlag melden, nicht abbrechen */
+    await p.waitForTimeout(350); const C1 = await seen();
     ok(reach.hit && reach.bot <= reach.bar && C1.i === 3 && C1.mode === 'static',
       `360 × 740, Textgrösse 200 %: «Tour überspringen» frei über der Kontaktleiste erreichbar (${reach.top}–${reach.bot} px, Leiste ab ${reach.bar}), «Weiter» wechselt auf Station ${pad(C1.i + 1)}`);
     await p.evaluate(() => window.__MT.show(5)); await p.waitForTimeout(400); const C2 = await seen();
@@ -347,7 +350,12 @@ let URL = '';
     ok(C2.i === 5 && D.mode === 'scroll' && !D.flow && !D.tight && D.i === 5 && ag.ok && !D.bad.length,
       `360 × 740, zurück auf normale Schrift: Fahrt wieder scrollgesteuert an derselben Station (${pad(D.i + 1)} ${NAMES[D.i]}), Beschriftung und Stationsleiste stimmen überein`);
     ERR.push(...errs); await c.close(); }
-  for (const [w, h, f, want] of [[390, 844, '115%', 'scroll'], [375, 667, '130%', 'scroll'], [412, 915, '200%', 'scroll'], [320, 568, '130%', 'static'], [360, 640, '130%', 'static']]) {
+  /* dazu niedrige Fenster bei normaler Schrift: iPhone SE mit eingeblendeten Browserleisten (375 × 553) behält die volle Fahrt
+     (die Bedienfläche ragt dort am Seitenanfang 1,7 px in ihren eigenen unteren Abstand – das zählt nicht als «passt nicht»);
+     390 × 540 fährt knapp; 390 × 500 hat keinen Platz für die stehende Bühne (vorher lag die Bedienzeile dort dauerhaft
+     hinter der Kontaktleiste) */
+  for (const [w, h, f, want, tight] of [[390, 844, '115%', 'scroll'], [375, 667, '130%', 'scroll'], [412, 915, '200%', 'scroll'], [320, 568, '130%', 'static'], [360, 640, '130%', 'static'],
+    [375, 553, '100%', 'scroll', false], [390, 540, '100%', 'scroll', true], [390, 500, '100%', 'static']]) {
     const c = await L.ctx(b, w, h, true), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.addInitScript(f => { const s = () => { if (document.documentElement) document.documentElement.style.fontSize = f; }; s(); document.addEventListener('DOMContentLoaded', s); }, f);
     await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(700);
@@ -355,9 +363,71 @@ let URL = '';
       [...document.querySelectorAll('.mt-stepb'), q('.mt-skip'), ...document.querySelectorAll('.mt-sc.on .mt-acts a')].forEach(e => { const r = R(e), n = (e.textContent || '').replace(/\u00ad/g, '').trim().slice(0, 18);
         if (r.left < -1 || r.right > W + 1) bad.push(n + ' seitlich'); if (r.bottom > pin.bottom + 1) bad.push(n + ' abgeschnitten'); if (!s.flow && (r.top < top - 1 || r.bottom > bot + 1)) bad.push(n + ' verdeckt'); });
       return { mode: s.mode, flow: s.flow, tight: s.tight, bad, sw: document.documentElement.scrollWidth, y: Math.round(scrollY) }; });
-    ok(r.mode === want && r.flow === (want === 'static') && !r.bad.length && r.sw <= w + 1 && r.y === 0,
-      `${w} × ${h}, Textgrösse ${f} von Anfang an (Seitenanfang, Kopf noch hoch, y ${r.y}): ${r.mode === 'scroll' ? 'Fahrt scrollgesteuert' + (r.tight ? ' (knapp)' : '') : 'ruhige Darstellung mit freier Höhe'}, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite ${r.bad.slice(0, 3).join(' | ')}`);
+    ok(r.mode === want && r.flow === (want === 'static') && (tight === undefined || r.tight === tight) && !r.bad.length && r.sw <= w + 1 && r.y === 0,
+      `${w} × ${h}, ${f === '100%' ? 'normale Schrift' : 'Textgrösse ' + f} von Anfang an (Seitenanfang, Kopf noch hoch, y ${r.y}): ${r.mode === 'scroll' ? 'Fahrt scrollgesteuert' + (r.tight ? ' (knapp)' : '') : 'ruhige Darstellung mit freier Höhe'}, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite ${r.bad.slice(0, 3).join(' | ')}`);
     ERR.push(...errs); await c.close(); }
+
+  /* 16 Ruhige Darstellung und niedrige Fenster (drei Befunde des zweiten Durchgangs).
+        a) «Bewegung reduzieren»: Am Seitenanfang lag die Bedienzeile auf dem Handy und bei 701–760 px Breite 46 px hinter der
+           Kontaktleiste – eine spätere, gleich gewichtete Regel überschrieb die Bühnenhöhe ohne den Platz der Leiste.
+        b) Handy quer (Fenster unter 430 px Höhe): Die Bühne war nur so hoch wie die sichtbare Fläche; Stationsleiste, Titel,
+           Knöpfe und Bedienzeile waren abgeschnitten (300–526 px). Jetzt ist die Bühne so hoch wie ihr Inhalt.
+        c) Vorschau mit Hinweisband: Das Band nahm der Bedienzeile am Seitenanfang kleiner Fenster den Platz (56–70 px hinter
+           der Kontaktleiste). Jetzt gibt das Bild den Platz des Bands ab (--mt-band); öffentlich gibt es kein Band.
+        Geladen wird wie öffentlich: Das Band ist schon im Dokument ausgeblendet, nicht erst nach dem Laden entfernt. */
+  { const openR = async (w, h, o) => { o = o || {}; const c = await L.ctx(b, w, h, true, { reducedMotion: o.reduce ? 'reduce' : 'no-preference' }), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+      if (!o.band) await p.route('**/*', async r => { if (r.request().resourceType() !== 'document') return r.continue(); const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('</head>', '<style>.demo{display:none!important}</style></head>') }); });
+      await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600); return { c, p, errs }; };
+    /* Unterkante der tiefsten Schaltfläche gegen Kontaktleiste bzw. Fensterrand (under) und gegen die Bühne (cut) */
+    const lage = p => p.evaluate(() => { const q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), s = window.__MT.state(), mb = q('.mbar'), bar = mb && getComputedStyle(mb).display !== 'none' && R(mb).height ? R(mb).top : innerHeight;
+      const pin = R(q('.mt-pin')), ctl = [...document.querySelectorAll('.mt-stepb'), q('.mt-skip'), ...document.querySelectorAll('.mt-sc.on .mt-acts a')].filter(e => R(e).width > 0), lo = Math.max(...ctl.map(e => R(e).bottom)), d = q('.demo');
+      return { mode: s.mode, flow: s.flow, i: s.index, y: Math.round(scrollY), under: +(lo - bar).toFixed(1), cut: +(lo - pin.bottom).toFixed(1), stage: Math.round(R(q('.mt-stage')).height), pinH: Math.round(pin.height),
+        navOn: [...document.querySelectorAll('.mt-nav button')].findIndex(e => e.classList.contains('on')), sw: document.documentElement.scrollWidth, band: d ? Math.round(R(d).height) : 0 }; });
+    const frei = (p, sel, k) => p.evaluate(([sel, k]) => { const e = document.querySelectorAll(sel)[k || 0]; if (!e) return false; e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && (h === e || e.contains(h) || h.contains(e)) && r.width > 0; }, [sel, k]);
+    for (const [w, h] of [[375, 553], [390, 844], [740, 500]]) { const { c, p, errs } = await openR(w, h, { reduce: true }); const a = await lage(p);
+      await p.locator('.mt-stepb').nth(1).tap({ timeout: 6000 }).catch(() => { }); await p.waitForTimeout(300); const z = await lage(p);
+      ok(a.mode === 'static' && !a.flow && a.y === 0 && a.under <= 0.5 && a.cut <= 2 && a.sw <= w + 1 && z.i === 1 && z.navOn === 1 && z.under <= 0.5,
+        `${w} × ${h}, «Bewegung reduzieren»: ruhige Darstellung, Bedienzeile am Seitenanfang frei über der Kontaktleiste (${-a.under} px Abstand, vorher 46 px dahinter), Bild ${a.stage} px, «Weiter» wechselt auf Station ${pad(z.i + 1)}`);
+      ERR.push(...errs); await c.close(); }
+    for (const [w, h] of [[667, 375], [844, 390]]) { const { c, p, errs } = await openR(w, h); const a = await lage(p);
+      const vis = { Stationsleiste: await frei(p, '.mt-nav button.on'), Titel: await frei(p, '.mt-sc.on .mt-t'), Knopf: await frei(p, '.mt-sc.on .mt-acts a'), 'Tour überspringen': await frei(p, '.mt-skip'), Weiter: await frei(p, '.mt-stepb', 1) };
+      await p.locator('.mt-stepb').nth(1).tap({ timeout: 6000 }).catch(() => { }); await p.waitForTimeout(300); const z = await lage(p);
+      ok(a.mode === 'static' && !a.flow && a.cut <= 0.5 && a.pinH > h && a.sw <= w + 1 && Object.values(vis).every(Boolean) && z.i === 1 && z.navOn === 1 && z.cut <= 0.5,
+        `${w} × ${h} (Handy quer): Bühne so hoch wie ihr Inhalt (${a.pinH} px, Bild ${a.stage} px), nichts abgeschnitten, Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen, «Weiter» wechselt auf Station ${pad(z.i + 1)} ${Object.keys(vis).filter(k => !vis[k]).join(', ')}`);
+      ERR.push(...errs); await c.close(); }
+    { const { c, p, errs } = await openR(390, 844); await p.evaluate(() => window.__MT.go(4, { instant: true })); await rest(p, KEYS[4]); const a = await lage(p);
+      await turn(p, 844, 390); const q = await lage(p), sk = await frei(p, '.mt-skip'), ti = await frei(p, '.mt-sc.on .mt-t');
+      await turn(p, 390, 844); await rest(p); const z = await lage(p), ag = await agree(p);
+      ok(a.mode === 'scroll' && a.i === 4 && q.mode === 'static' && q.i === 4 && q.navOn === 4 && q.cut <= 0.5 && sk && ti && z.mode === 'scroll' && z.i === 4 && ag.ok && z.under <= 0.5,
+        `390 × 844 an Station 05 → quer → hochkant: quer bleibt Station ${pad(q.i + 1)} (Titel und «Tour überspringen» erreichbar, nichts abgeschnitten), zurück hochkant wieder scrollgesteuert an Station ${pad(z.i + 1)}`);
+      ERR.push(...errs); await c.close(); }
+    for (const [w, h, reduce] of [[375, 553, false], [320, 568, false], [375, 553, true]]) { const { c, p, errs } = await openR(w, h, { band: true, reduce }); const a = await lage(p);
+      await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), a.band + 40); await p.waitForTimeout(450); const z = await lage(p);
+      ok(a.band > 40 && a.y === 0 && a.mode === (reduce ? 'static' : 'scroll') && a.under <= 0.5 && a.sw <= w + 1 && (reduce || (z.under <= 0.5 && z.stage > a.stage)),
+        `${w} × ${h}, Vorschau mit Hinweisband (${a.band} px)${reduce ? ', «Bewegung reduzieren»' : ''}: Bedienzeile am Seitenanfang frei über der Kontaktleiste (${-a.under} px Abstand), das Bild gibt den Platz ab (${a.stage} px${reduce ? '' : ', nach dem Band ' + z.stage + ' px'})`);
+      ERR.push(...errs); await c.close(); } }
+
+  /* 17 Browser, die die Einheit «svh» nicht kennen (Safari vor 15.4, Chrome vor 108, Firefox vor 101).
+        Vorher standen Zeilenpaare «height:calc(100vh - var(…)); height:calc(100svh - var(…))». Das wirkt nicht als Rückfall:
+        Mit var() gilt die zweite Angabe beim Einlesen als gültig, die erste ist dann verworfen – und ohne «svh» bleibt gar
+        keine Höhe. Nachgestellt (Einheit im Stylesheet durch eine unbekannte ersetzt): Die Bühne war bei 390 × 844 nur 501 statt
+        709 px hoch, das Bild 96 statt 284 px; bei 1440 × 900 527 statt 803 px. Jetzt rechnen alle Höhen über --vh100
+        (100vh, per @supports 100svh). Dazu eine Prüfung des Stylesheets selbst, damit das Muster nicht wiederkommt. */
+  { const css = fs.readFileSync(path.join(SITE, 'site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), pairs = [], mixed = [];
+    css.replace(/(?<![\w-])([a-z-]+):([^;{}]+);\s*\1:([^;{}]+)/g, (m, prop, a1, b1) => { if (/var\(/.test(b1)) pairs.push(prop + ':' + b1.trim().slice(0, 50)); return m; });
+    css.replace(/(?<![\w-])([a-z-]+):([^;{}]+)/g, (m, prop, v) => { if (/\d(svh|dvh|lvh)\b/.test(v) && /var\(/.test(v)) mixed.push(prop + ':' + v.trim().slice(0, 50)); return m; });
+    ok(!pairs.length && !mixed.length && /@supports \(height:100svh\)\{:root\{--vh100:100svh\}\}/.test(css) && /--vh100:100vh/.test(css),
+      `Stylesheet: keine Rückfallzeile vor einer Angabe mit var() (dort wirkungslos), keine Höhe mit «svh» und var() in einer Angabe; --vh100 ist 100vh und nur mit @supports 100svh ${pairs.concat(mixed).slice(0, 3).join(' | ')}`);
+    const pinH = async (w, h, kill) => { const c = await L.ctx(b, w, h, w < 1000), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+      await p.route('**/*', async r => { const t = r.request().resourceType(); if (t !== 'document' && t !== 'stylesheet') return r.continue(); const res = await r.fetch(); let body = await res.text();
+        if (t === 'document') body = body.replace('</head>', '<style>.demo{display:none!important}</style></head>'); else if (kill) body = body.replace(/svh/g, 'zzh'); await r.fulfill({ response: res, body }); });
+      await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
+      const m = await p.evaluate(() => { const q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), mb = q('.mbar'), bar = mb && getComputedStyle(mb).display !== 'none' && R(mb).height ? R(mb).top : innerHeight;
+        return { mode: window.__MT.state().mode, pin: Math.round(R(q('.mt-pin')).height), stage: Math.round(R(q('.mt-stage')).height), under: +(Math.max(...[...document.querySelectorAll('.mt-stepb'), q('.mt-skip')].map(e => R(e).bottom)) - bar).toFixed(1), vh: getComputedStyle(document.documentElement).getPropertyValue('--vh100').trim() }; });
+      ERR.push(...errs); await c.close(); return m; };
+    for (const [w, h] of [[390, 844], [1440, 900]]) { const a = await pinH(w, h, false), z = await pinH(w, h, true);
+      ok(a.vh === '100svh' && z.vh === '100vh' && z.mode === 'scroll' && Math.abs(z.pin - a.pin) <= 1 && Math.abs(z.stage - a.stage) <= 1 && z.pin > h * 0.8 && z.under <= 0.5,
+        `${w} × ${h}, Einheit «svh» unbekannt (nachgestellt): Bühne ${z.pin} px wie mit «svh» (${a.pin} px), Bild ${z.stage} px, Bedienzeile frei – Höhe über --vh100 = ${z.vh}`); } }
 
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));
   await b.close(); srv.close();
