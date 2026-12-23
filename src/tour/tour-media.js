@@ -240,14 +240,20 @@
        Der Abschnitt wird gleich höher oder niedriger – der folgende Abschnitt bleibt an seinem Platz auf dem Bildschirm.
        Die Scroll-Verankerung des Browsers ist dafür kurz aus (nicht jeder Browser hat sie; so gleicht nur eine Stelle aus). */
     var de = document.documentElement, nx = root.nextElementSibling, vh = window.innerHeight, y0 = window.pageYOffset || de.scrollTop, nt = nx && root.offsetParent ? nx.getBoundingClientRect().top : 1e9;
-    var past = y0 > 2 && (nt < vh * 0.5 || (mode === 'scroll' && U > 1 && X >= L - 0.001 && nt < vh)), oa = de.style.overflowAnchor;
+    /* «unterhalb der Fahrt»: Hat sich das Fenster geändert (Handy gedreht), hat der Browser die Seite schon neu umbrochen – dann
+       gilt, was vor der Änderung zu sehen war (seenPast, beim Scrollen aus den gemerkten Massen gerechnet), nicht die neue Lage. */
+    var vsame = !gH || (gW === window.innerWidth && gVH === vh);
+    var past = vsame ? y0 > 2 && (nt < vh * 0.5 || (mode === 'scroll' && U > 1 && X >= L - 0.001 && nt < vh)) : seenPast, oa = de.style.overflowAnchor;
+    /* nach einer Drehung, kurz unterhalb der Fahrt: der folgende Abschnitt kommt wieder dorthin, wo er vor der Drehung stand
+       (der Browser hat die Bühne schon in neuer Höhe umbrochen); weiter unten auf der Seite wird nur die eigene Änderung ausgeglichen */
+    if (!vsame && past && seenNt > -vh && seenNt < 2 * vh) nt = Math.min(seenNt, vh * 0.5);
     if (past) de.style.overflowAnchor = 'none';
     var hold = function () { if (!past) return; var d = nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
     st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
       if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
-      return; }
+      measure(); return; }
     clips.forEach(function (c) { var q = c.q[form()]; if (c.s && (!q || c.s.u[0] !== q[0])) drop(c); });   /* andere Bildgrösse (Handy gedreht, Fenster verändert): Bildfolgen der neuen Grösse holen */
     if (!root.offsetParent) { hold(); return; }         /* Seite gerade nicht sichtbar */
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
@@ -255,15 +261,23 @@
     /* solange der Kopf noch nicht kompakt ist, ragt die Bühne um diese Differenz unter den Bildschirmrand: Bedienzeile entsprechend anheben */
     root.style.setProperty('--mt-gap', Math.max(0, Math.round(off - pinTop())) + 'px');
     var h = pin.offsetHeight; if (!h) { hold(); return; }
-    var was = past ? -1 : mode === 'scroll' && U > 1 && X > 0.02 ? Math.min(X, L) : (wasStatic && cur > 0 ? F[first[cur]].h0 + 0.25 : -1);   /* Stelle der Fahrt merken */
+    /* Stelle der Fahrt merken: mitten in der Fahrt der genaue Fortschritt; kommt die Seite aus der ruhigen Darstellung zurück
+       (Handy wieder hochkant), die Station, die dort zu sehen war – in ihrer Ruhelage, nicht am Ende des Übergangs davor */
+    var was = past || wasStatic ? -1 : U > 1 && X > 0.02 ? Math.min(X, L) : -1, backTo = !past && wasStatic && cur > 0 ? cur : -1;
     U = h * (MOB.matches ? 0.8 : 1); root.style.height = Math.round(h + L * U) + 'px'; lastA = lastB = -2; hold(); measure();
-    if (was >= 0 && Math.abs(progress() - was) > 0.03) { geoT = 0; try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
+    if (backTo >= 0) { geoT = 0; try { window.scrollTo({ top: target(backTo), behavior: 'instant' }); } catch (e) { } }
+    else if (was >= 0 && Math.abs(progress() - was) > 0.03) { geoT = 0; try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
     snap = true; update(); fitHots(); if (gg >= 0) go(gg, { instant: true }); queue();
   }
   /* Lage des Abschnitts auf der Seite: nicht in jedem Bild gemessen (das erzwingt Layoutberechnungen), sondern beim Aufbau,
      bei Grössenänderungen und während der Bewegung höchstens viermal je Sekunde; je Bild wird nur die Scrollposition gelesen */
-  var gTop = 0, gPin = 0, geoT = 0;
-  function measure() { gPin = pinTop(); gTop = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); geoT = (window.performance && performance.now) ? performance.now() : Date.now(); }
+  var gTop = 0, gPin = 0, geoT = 0, gH = 0, gW = 0, gVH = 0, seenPast = false, seenNt = 0;
+  function measure() { gPin = pinTop(); gTop = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); gH = root.offsetParent ? root.offsetHeight : 0; gW = window.innerWidth; gVH = window.innerHeight;
+    geoT = (window.performance && performance.now) ? performance.now() : Date.now(); see(); }
+  /* Liest die Leserin schon unterhalb der Fahrt? Aus den gemerkten Massen gerechnet (keine Layoutmessung), bei jedem Scroll-Ereignis;
+     gilt nur, solange das Fenster so gross ist wie bei der letzten Messung. layout() braucht den Stand von VOR einer Drehung. */
+  function see() { if (!gH || gW !== window.innerWidth || gVH !== window.innerHeight) return; var y = window.pageYOffset || document.documentElement.scrollTop, n = gTop + gH - y;
+    seenNt = n; seenPast = y > 2 && (n < gVH * 0.5 || (mode === 'scroll' && U > 1 && X >= L - 0.001 && n < gVH)); }
   function progress() { return clamp(((window.pageYOffset || document.documentElement.scrollTop) + gPin - gTop) / U, 0, L); }
   function update() { raf = 0; if (!root.offsetParent) return; if (mode !== 'scroll') { lastA = lastB = -2; render(F[first[Math.max(cur, 0)]].h0); return; }   /* ruhige Darstellung: nachgeladenes Bild einsetzen */
     /* Das Bild folgt der Scrollposition; die Seite selbst scrollt unverändert (kein Abfangen von Rad oder Finger). Mit dem
@@ -328,7 +342,7 @@
   /* zurück im Tab oder aus dem Seitenspeicher: Stelle der Fahrt bleibt, Bild wird frisch gezeichnet */
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { snap = true; schedule(); } });
   window.addEventListener('pageshow', function (e) { if (e.persisted) layout(); });
-  window.addEventListener('scroll', function () { schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); } }, { passive: true });
+  window.addEventListener('scroll', function () { see(); schedule(); if (goal >= 0) { clearTimeout(goalT); goalT = setTimeout(function () { goal = -1; }, 260); } }, { passive: true });
   window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); 
   /* Seitenwechsel und Sprungziele (Router in p3b):
      – jede laufende Gleitfahrt endet;

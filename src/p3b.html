@@ -138,7 +138,12 @@ function route(){
   if(page==='umsetzung')renderUmsetzung();
   document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var t=a.getAttribute('href').slice(1);if(t===key||(page==='leistung'&&t==='leistungen'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   closeMenus();
-  if(target){jumpTo(target,pageWas!==page);}   /* anderer Bereich der Website oder erster Aufruf: sofort; innerhalb derselben Seite weich */
+  if(target){
+    /* erster Aufruf mit Sprungziel (z. B. «Tour überspringen» noch während des Ladens getippt): Der Browser ist der Sprungmarke
+       schon gefolgt. Steht das Ziel bereits oben im Bild, bleibt die Seite stehen – sonst ruckte der Inhalt beim Start des
+       Skripts um die Differenz zur gemessenen Kopfhöhe (in der Vorschau mit Hinweisband über 100 px). */
+    var tr=pageWas===null?target.getBoundingClientRect():null;
+    if(!(tr&&tr.top>-8&&tr.top<window.innerHeight*.4&&(window.pageYOffset||document.documentElement.scrollTop)>2))jumpTo(target,pageWas!==page);}   /* anderer Bereich der Website oder erster Aufruf: sofort; innerhalb derselben Seite weich */
   else if(current!==h){toTop();/* V17.1: beim ersten Laden Fokus nicht verschieben – der Skip-Link bleibt erster Tabstopp */if(current!==null){var mn=document.getElementById('main');mn.focus({preventScroll:true});}}
   current=h; pageWas=page; lazyIllus(); observeReveal(); collectPlx(); onFrame();
 }
@@ -278,7 +283,11 @@ document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[da
     if(!f.__vis||tourOn||document.hidden){if(on)set(f,false);}                                   /* unsichtbar oder Rundgang im Bild: Pause */
     else if(!on&&!RM.matches&&!SAVE&&!f.dataset.user&&!f.__denied)set(f,true);});}
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;});sync();},{threshold:.35}):null;
-  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;set(f,on,true);});if(io)io.observe(f);else f.__vis=false;});
+  /* Standbilder der Clips erst holen, wenn der Abschnitt näher kommt (anderthalb Bildschirmhöhen): Beim Seitenstart gehören
+     Leitung und Rechenzeit dem ersten Bild des Rundgangs und den Stilen – vorher luden vier Standbilder (161 kB) vor dem ersten Bild mit. */
+  function poster(f){var v=f.querySelector('video');if(v&&v.dataset.poster&&!v.getAttribute('poster'))v.setAttribute('poster',v.dataset.poster);}
+  var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poster(e.target);pio.unobserve(e.target);}});},{rootMargin:'150% 0px'}):null;
+  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;poster(f);set(f,on,true);});if(io)io.observe(f);else f.__vis=false;if(pio)pio.observe(f);else poster(f);});
   var pin=document.querySelector('#reise .mt-pin');
   if(pin&&io)new IntersectionObserver(function(es){var r=es[es.length-1];tourOn=r.isIntersecting&&r.intersectionRatio>=.5;sync();},{threshold:[0,.25,.5,.75,1]}).observe(pin);
   document.addEventListener('visibilitychange',sync);

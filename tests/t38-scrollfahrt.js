@@ -71,8 +71,11 @@ const settle = async p => { for (let i = 0; i < 60; i++) { const y = await p.eva
   else ok(dk.includes('eingang+eingang-tuer') && dk.includes('eingang-tuer+treppenhaus') && dk[0] === 'eingang' && dk[16] === 'treppenhaus' && door.every(x => x.solid) && Math.max(...door.map(x => x.sc)) > 1.6, 'Türmoment: Kamera fährt sichtbar auf die Tür zu (Massstab bis ' + Math.max(...door.map(x => x.sc)).toFixed(2) + '), durch die offene Tür in die Halle');
   ok(flips.join('>') === 'eingang>treppenhaus', 'Beschriftung wechselt in der Tür genau einmal von «Eingang» zur Halle');
   /* Pause mitten in der Tür und sofortiger Richtungswechsel */
-  const yM = Math.round(yE + (yH - yE) * 0.3); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yM); await settle(p); await p.waitForTimeout(300); const m1 = JSON.stringify(await view(p)); await p.waitForTimeout(600);
-  const m2 = JSON.stringify(await view(p)); await wheel(p, 60, 5, 12); await wheel(p, -60, 5, 12); await settle(p); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yM); await settle(p); await p.waitForTimeout(250);
+  /* Ruhe = Seite steht UND der Film ist eingeblendet (calm): Nach einem Sprung mitten in den Übergang zeigt die Fahrt zuerst das
+     Standbild und blendet das passende Filmbild weich ein, sobald es dekodiert ist. Ohne diese Wartebedingung verglich die Prüfung
+     je nach Rechenlast einmal das Standbild (scale 1.336) mit dem Zustand unter dem Film (scale 1.04). */
+  const yM = Math.round(yE + (yH - yE) * 0.3); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yM); await calm(); const m1 = JSON.stringify(await view(p)); await p.waitForTimeout(600);
+  const m2 = JSON.stringify(await view(p)); await wheel(p, 60, 5, 12); await wheel(p, -60, 5, 12); await settle(p); await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), yM); await calm();
   ok(m1 === m2 && m1 === JSON.stringify(await view(p)) && (await st(p)).moving, 'Pause in der Tür: Bild bleibt stehen; nach schnellem Richtungswechsel wieder exakt derselbe Zustand');
   /* Stationsleiste, Knöpfe, Tastatur – alles über dieselbe Scrollposition */
   await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(200);

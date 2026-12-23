@@ -406,7 +406,7 @@ def videos_markup(d):
     for v in real:
         tag = {'stock': '<span class="ph-tag">Symbolvideo</span>', 'eigen': '<span class="ph-tag">Eigenes Video</span>'}.get(v['status'], '')   # KI-Video: kein Schildchen, Hinweis im Impressum
         cred = ('<span class="vclip-cred">%s · %s</span>' % (_e(v['credit']), _e(v['source']))) if v['status'] == 'stock' else ''
-        poster = ' poster="{{VPOSTER:%s}}"' % v['id'] if not UNSPEC(v.get('poster', '[UNSPECIFIED]')) else ''
+        poster = ' data-poster="{{VPOSTER:%s}}"' % v['id'] if not UNSPEC(v.get('poster', '[UNSPECIFIED]')) else ''
         cards.append(
             '<figure class="vclip reveal" data-vid="%s">'
             '<div class="vclip-media"><video muted loop playsinline preload="none"%s data-src="{{VSRC:%s}}" aria-label="%s"></video>'
@@ -809,6 +809,12 @@ def media_markup(d, img_src, seq_src, have=None):
                '<span class="mt-hint" aria-hidden="true">Scrollen Sie, um durchs Gebäude zu gehen</span>'
                '<a href="#leistungswelt" class="mt-skip">Tour überspringen %s</a></div>' % a)
     out.append('</div></div></section>')
+    # Schon vor dem ersten Bild des Browsers (das Hauptskript ist dann noch unterwegs): Lage der Bühne messen. Steht etwas über dem
+    # Kopf (Hinweisband der Vorschau), ragt die Bühne sonst unter den Bildschirmrand, und die Bedienzeile mit «Tour überspringen»
+    # läge bis zum Start des Skripts hinter der Kontaktleiste. Dieselben Werte setzt danach layout() in tour-media.js.
+    out.append('<script>(function(){try{var r=document.getElementById("reise"),p=r&&r.querySelector(".mt-pin");if(!p)return;'
+               'var o=Math.round(r.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)),t=parseFloat(getComputedStyle(p).top)||0;'
+               'if(o>0&&o<window.innerHeight*.5)r.style.setProperty("--mt-off",o+"px");r.style.setProperty("--mt-gap",Math.max(0,Math.round(o-t))+"px");}catch(e){}})();</script>')
     return ''.join(out)
 
 
