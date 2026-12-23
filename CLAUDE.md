@@ -512,6 +512,9 @@ python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als 
 
 - Tests mit WebGL starten Chromium mit SwiftShader (Software-GPU, V15 ≈0,5–1,8 s je Bild); zeitkritische Prüfungen
   warten deshalb auf Bedingungen bzw. auf gezeichnete Bilder (`state().frames`) statt auf feste Zeiten.
+- Stand Fahrt auf dem Handy (23.12.2026): Gesamtlauf 32 Prüfdateien, 912 bestanden, 1 fehlgeschlagen (t19 «Geometrie nicht pauschal
+  erhöht», bestand schon vorher), ohne Wiederholung; t38 51/51, t40 32/32, test_sequenzen 4/4; `tools/site-audit.js` 0 Befunde;
+  Abnahme 20 Läufe ohne Fehler. Bericht `docs/scrollfahrt/BERICHT-HANDY-FAHRT.md`.
 - Stand Realismus-Auftrag (18.10.2026): Gesamtlauf 612/0 ohne Wiederholung (inkl. t28 50/50), Belege `docs/realismus/`. Stand Korrektur 3D-Reise (16.10.2026): Gesamtlauf 562/0 ohne Wiederholung (inkl. t27). Stand Premium-Durchgang: 539/0 ohne Wiederholung (inkl. t25/t26), Bericht `docs/premium/BERICHT-PREMIUM.md`. Stand Fertigstellung (15.10.2026): 495/0. Früher V17.1: 356 bestehende Prüfungen + t20 43/43 = 399 (Details und ehrliche
   Einordnung eines einmaligen Zeitausreissers in t11: `docs/TESTBERICHT-V17.1.md`, Leistung: `docs/PERFORMANCE-V17.1.md`).
 - Stand V17 (Branch `v17-final-realism`, Tag `v17-stand`; Sicherung des V16-Stands: Tag `v16-stand`):

@@ -10,7 +10,7 @@
   Fahrt (static, endet aussen): Anfragen Einblicke/Leistungsvideos [], Bildfolgen 0, gleichzeitig spielende Videos max. 0
   bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg"]; spielt –; Standbilder 4
   je Clip mittig: – | – | – | –; mp4 insgesamt []
-  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: sanitaer
+  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: –
   Abschnitt Sanitär: Anfragen ["media/sanitaer.jpg"]; spielt –; Fehler keine
 == 390×844 · datensparen
   Start (3 s): Anfragen Videos/Standbilder [], Bildfolgen 0, spielt: –, Standbild gesetzt: 0/6
@@ -31,7 +31,7 @@
   Fahrt (static, endet aussen): Anfragen Einblicke/Leistungsvideos [], Bildfolgen 0, gleichzeitig spielende Videos max. 0
   bei den Einblicken: geladen ["videos/garten.jpg","videos/treppenhaus.jpg","videos/wohnung.jpg","videos/sanitaer.jpg"]; spielt –; Standbilder 7
   je Clip mittig: – | – | – | –; mp4 insgesamt []
-  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: sanitaer
+  Tab hidden: spielt –; wieder sichtbar: –; Abspielknopf false→true (sanitaer); zurück im Rundgang: –
   Abschnitt Sanitär: Anfragen []; spielt –; Fehler keine
 == 1440×900 · datensparen
   Start (3 s): Anfragen Videos/Standbilder [], Bildfolgen 0, spielt: –, Standbild gesetzt: 0/8

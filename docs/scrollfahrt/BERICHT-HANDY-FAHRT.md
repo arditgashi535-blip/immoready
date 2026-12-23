@@ -246,7 +246,30 @@ steigt je Runde um rund 0,1 MB; woraus dieser Rest besteht, ist nicht untersucht
 
 ## 6. Tests
 
-@@TESTS@@
+Gesamtlauf `npm test` mit dem Endstand (baut die Vorschau, die Release-Fassung und den 3D-Rundgang neu; 32 Prüfdateien,
+rund 35 Minuten, ohne Wiederholung): **912 Prüfungen bestanden, 1 fehlgeschlagen.**
+
+| Prüfdatei | Ergebnis |
+|---|---|
+| `t38-scrollfahrt` (Fahrt mit den echten Bildfolgen, über HTTP) | 51 von 51 |
+| `t40-handy-fahrt` (neu: Wischen, Umkehr, Sprünge, Laden, Drehen, Wege, «Bewegung reduzieren») | 32 von 32 |
+| `test_sequenzen.py` (neu: alle 28 Bildfolgen-Dateien, Kopf, Bildzahl, Ränder) | 4 von 4 |
+| `t35-medienrundgang`, `t36`, `t37`, `t39` (Bild-Rundgang, Kennzeichnung, Referenzen) | 22, 13, 16, 13 – alle bestanden |
+| `t7`, `t9`, `t21`–`t26` (Seite, Interaktionen, Handy, Inhalte, Videos) | 229 – alle bestanden |
+| `t31`–`t33` (Release-Fassung: Formular, ReadyOS, SEO-Seiten) | 17, 16, 48 – alle bestanden |
+| `t11`–`t14`, `t16`–`t18`, `t20`, `t27`–`t29` (3D-Rundgang, Komponente, Einbettung) | 321 – alle bestanden |
+| `t19-v17` (3D-Rundgang) | 81 von 82 |
+| `test_rise`, `t15-velo` | 39, 10 – alle bestanden |
+
+- Der eine Fehlschlag ist «Geometrie nicht pauschal erhöht» in t19 (502 386 Eckpunkte, Grenze 451 680). Er betrifft den
+  3D-Rundgang, nicht die Seite, und bestand schon vor diesem Auftrag: `src/tour/geometry.part.js`, `tour-core.js`, die
+  Lichtdaten und `tests/t19-v17.js` sind seit dem Ausgangsstand unverändert. Die Prüfung wurde nicht angepasst.
+- An bestehenden Prüfungen geändert: t35 und t38 prüfen jetzt Bildfolgen statt Videoelemente; t31 klickt nach einem
+  Formularfehler erst, wenn die Seite steht (vorher traf der Klick in rund jedem dritten Lauf in die weiche Bewegung zum
+  Fehlerfeld und die Prüfung brach ab – ein Fehler der Prüfung, nicht der Seite; danach 8 von 8 Läufen bestanden).
+- Gesamtprüfung `node tools/site-audit.js dist/site`: 16 Seiten × 5 Breiten = 80 Ansichten, 2999 Links, 229 Bilder,
+  32 axe-Läufe – **0 Befunde**.
+- Ausgaben je Prüfdatei: `shots/testlauf/` (nicht im Repository, entsteht bei jedem Lauf neu).
 
 ## 7. Offene Punkte
 
