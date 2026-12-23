@@ -33,7 +33,7 @@ function buildForm(){
   h+=fld('termin','Wunschtermin'+OPT,txt('termin','text','placeholder="z. B. ab März oder Ende Monat"'),'s3');
   h+=fld('beschreibung','Beschreibung','<textarea id="beschreibung" name="beschreibung" aria-describedby="beschreibung_h beschreibung_e"></textarea>','','Worum geht es? Bei Sanitär: Was ist defekt und wo? Verwaltungen können mehrere Objekte auflisten.');
   if(WIXF())h+='<div class="f"><span class="lbl">Fotos'+OPT+'</span><p class="hint" style="margin:0">Fotos können Sie nach unserer Antwort per E-Mail an info@immoready.ch senden.</p></div>';
-  else h+='<div class="f"><span class="lbl" id="fotoLbl">Fotos'+OPT+'</span><div class="upload" id="drop"><span class="muted" style="font-size:.92rem">Bis zu 5 Bilder (JPG, PNG, HEIC), je max. 10 MB.</span><label class="btn ghost sm" for="fotos" style="cursor:pointer">Fotos auswählen</label><input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" multiple class="sr" aria-labelledby="fotoLbl"><ul class="files" id="fileList"></ul></div><span class="err" id="fotos_e" aria-live="polite"></span></div>';
+  else h+='<div class="f"><span class="lbl" id="fotoLbl">Fotos'+OPT+'</span><div class="upload" id="drop"><span class="muted" style="font-size:.92rem">Bis zu 5 Bilder (JPG, PNG, HEIC), je max. 10 MB.</span><input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" multiple class="sr" aria-labelledby="fotoLbl"><label class="btn ghost sm" for="fotos" style="cursor:pointer">Fotos auswählen</label><ul class="files" id="fileList"></ul></div><span class="err" id="fotos_e" aria-live="polite"></span></div>';
   h+='</div></div>';
   h+='<div class="fgroup" style="border-bottom:0;margin-bottom:0"><h3><span>03</span>Ihre Kontaktdaten</h3><div class="fields">';
   h+=fld('name','Name',txt('name','text','autocomplete="name"'),'');
@@ -163,7 +163,7 @@ function fotoOk(f){return /^image\/(jpeg|png|heic|heif)$/i.test(f.type||'')||(!f
 function addFiles(list){var msgs=[];Array.prototype.forEach.call(list,function(f){
   if(!fotoOk(f)){msgs.push(f.name+' ist kein JPG-, PNG- oder HEIC-Bild.');return;}
   if(f.size>10*1048576){msgs.push(f.name+' ist grösser als 10 MB.');return;}
-  if(files.some(function(x){return x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified;}))return;
+  if(files.some(function(x){return x.name===f.name&&x.size===f.size;}))return;
   if(files.length>=5){msgs.push('Maximal 5 Fotos – '+f.name+' wurde nicht hinzugefügt.');return;}
   files.push(f);});$('fotos_e').textContent=msgs.join(' ');renderFiles();}
 function summary(){var l=LEIST.filter(function(x){return x[0]===val('leistung');})[0];
@@ -173,8 +173,10 @@ function summary(){var l=LEIST.filter(function(x){return x[0]===val('leistung');
   return L.join('\n');}
 function wireForm(){var f=$('qf');
   $('anlX').addEventListener('click',function(){setAnl('');});
-  f.addEventListener('change',function(e){if(e.target.name==='auftrag'){var iv=$('f_intervall');if(iv)iv.hidden=val('auftrag')!=='laufend';}if(e.target.name&&$(e.target.name+'_e'))setErr(e.target.name,'');});
-  f.addEventListener('input',function(e){var id=e.target.id;if($(id+'_e')&&$(id+'_e').textContent)setErr(id,'');});
+  /* Das Dateifeld ist ausgenommen: Seine Meldung (abgelehnte Fotos) setzt addFiles() im selben Ereignis – sie wurde hier sofort
+     wieder gelöscht, abgelehnte Dateien verschwanden ohne Erklärung. */
+  f.addEventListener('change',function(e){if(e.target.name==='auftrag'){var iv=$('f_intervall');if(iv)iv.hidden=val('auftrag')!=='laufend';}if(e.target.name&&e.target.name!=='fotos'&&$(e.target.name+'_e'))setErr(e.target.name,'');});
+  f.addEventListener('input',function(e){var id=e.target.id;if(id!=='fotos'&&$(id+'_e')&&$(id+'_e').textContent)setErr(id,'');});
   $('errsum').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var id=a.dataset.f;var el=$(id)||f.querySelector('input[name="'+id+'"]');if(el)el.focus();});
   if($('fotos')){
   $('fotos').addEventListener('change',function(e){addFiles(e.target.files);e.target.value='';});
