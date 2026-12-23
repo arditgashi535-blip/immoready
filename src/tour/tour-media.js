@@ -230,16 +230,23 @@
   }
   /* ---- Scrollposition ↔ Fortschritt ---- */
   function pinTop() { return parseFloat(getComputedStyle(pin).top) || 0; }
+  /* Am Seitenanfang steht die Bühne noch unter dem hohen Kopf (in der Vorschau auch unter dem Hinweisband) und ragt um GAP unter
+     den Rand; mit jedem gescrollten Pixel wird es einer weniger, bis sie unter dem Kopf haftet. Die Bedienzeile ist um genau
+     diesen Rest angehoben (--mt-lift) und bleibt so auf dem Bildschirm stehen – kein Sprung, wenn der Kopf kompakt wird.
+     Geschrieben wird nur, wenn sich der Wert ändert: also während der ersten GAP Pixel, danach nie mehr. */
+  var GAP = 0, LIFT = -1;
+  function lift() { var v = mode === 'scroll' ? Math.max(0, GAP - Math.round(window.pageYOffset || document.documentElement.scrollTop || 0)) : 0; if (v !== LIFT) { LIFT = v; root.style.setProperty('--mt-lift', v + 'px'); } }
   function layout() {
     var st = staticMode(), same = !st && mode === 'scroll' && root.classList.contains('mt-scroll') && root.offsetParent && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) < 1.5;
     /* nur die Browserleiste hat sich bewegt (Handy) oder ein Ereignis ohne Grössenwechsel: Masse gelten weiter, eine laufende Fahrt läuft weiter */
     if (same && !clips.some(function (c) { var q = c.q[form()]; return c.s && (!q || c.s.u[0] !== q[0]); })) { var o2 = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop));
-      if (o2 > 0 && o2 < window.innerHeight * 0.5) root.style.setProperty('--mt-off', o2 + 'px'); root.style.setProperty('--mt-gap', Math.max(0, Math.round(o2 - pinTop())) + 'px'); measure(); fitHots(); snap = true; schedule(); return; }
+      if (o2 > 0 && o2 < window.innerHeight * 0.5) root.style.setProperty('--mt-off', o2 + 'px'); measure(); fitHots(); snap = true; schedule(); return; }
     jumpY = -1; var gg = gl ? goal : -1; if (gl) { cancelAnimationFrame(gl); gl = 0; goal = -1; }   /* laufende Gleitfahrt: ihre Pixelziele gelten nach dem Grössenwechsel nicht mehr – direkt ans Ziel */
     /* Wer schon unterhalb der Fahrt liest (z. B. «Tour überspringen» noch während des Ladens, Handy gedreht), behält seine Stelle:
        Der Abschnitt wird gleich höher oder niedriger – der folgende Abschnitt bleibt an seinem Platz auf dem Bildschirm.
        Die Scroll-Verankerung des Browsers ist dafür kurz aus (nicht jeder Browser hat sie; so gleicht nur eine Stelle aus). */
-    var de = document.documentElement, nx = root.nextElementSibling, vh = window.innerHeight, y0 = window.pageYOffset || de.scrollTop, nt = nx && root.offsetParent ? nx.getBoundingClientRect().top : 1e9;
+    var nx = root.nextElementSibling; while (nx && !nx.getClientRects().length) nx = nx.nextElementSibling;   /* der nächste Abschnitt mit Fläche (kein Skript, nichts Verborgenes) */
+    var de = document.documentElement, vh = window.innerHeight, y0 = window.pageYOffset || de.scrollTop, nt = nx && root.offsetParent ? nx.getBoundingClientRect().top : 1e9;
     /* «unterhalb der Fahrt»: Hat sich das Fenster geändert (Handy gedreht), hat der Browser die Seite schon neu umbrochen – dann
        gilt, was vor der Änderung zu sehen war (seenPast, beim Scrollen aus den gemerkten Massen gerechnet), nicht die neue Lage. */
     var vsame = !gH || (gW === window.innerWidth && gVH === vh);
@@ -248,7 +255,7 @@
        (der Browser hat die Bühne schon in neuer Höhe umbrochen); weiter unten auf der Seite wird nur die eigene Änderung ausgeglichen */
     if (!vsame && past && seenNt > -vh && seenNt < 2 * vh) nt = Math.min(seenNt, vh * 0.5);
     if (past) de.style.overflowAnchor = 'none';
-    var hold = function () { if (!past) return; var d = nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
+    var hold = function () { if (!past || !nx) return; var d = nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
     st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
@@ -259,7 +266,7 @@
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
     var off = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop)); if (off > 0 && off < window.innerHeight * 0.5) root.style.setProperty('--mt-off', off + 'px');
     /* solange der Kopf noch nicht kompakt ist, ragt die Bühne um diese Differenz unter den Bildschirmrand: Bedienzeile entsprechend anheben */
-    root.style.setProperty('--mt-gap', Math.max(0, Math.round(off - pinTop())) + 'px');
+    GAP = Math.max(0, Math.round(off - pinTop())); root.style.setProperty('--mt-gap', GAP + 'px'); lift();   /* vor der Messung der Bühnenhöhe: der Abstand bestimmt auf dem Handy die Bildhöhe */
     var h = pin.offsetHeight; if (!h) { hold(); return; }
     /* Stelle der Fahrt merken: mitten in der Fahrt der genaue Fortschritt; kommt die Seite aus der ruhigen Darstellung zurück
        (Handy wieder hochkant), die Station, die dort zu sehen war – in ihrer Ruhelage, nicht am Ende des Übergangs davor */
@@ -273,7 +280,9 @@
      bei Grössenänderungen und während der Bewegung höchstens viermal je Sekunde; je Bild wird nur die Scrollposition gelesen */
   var gTop = 0, gPin = 0, geoT = 0, gH = 0, gW = 0, gVH = 0, seenPast = false, seenNt = 0;
   function measure() { gPin = pinTop(); gTop = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); gH = root.offsetParent ? root.offsetHeight : 0; gW = window.innerWidth; gVH = window.innerHeight;
-    geoT = (window.performance && performance.now) ? performance.now() : Date.now(); see(); }
+    geoT = (window.performance && performance.now) ? performance.now() : Date.now(); see();
+    /* Was über dem Rundgang steht, kann seine Höhe ändern (Schrift geladen, Hinweisband der Vorschau bricht anders um): GAP nachführen */
+    if (root.offsetParent) { var g = Math.max(0, Math.round(gTop - gPin)); if (g !== GAP) { GAP = g; root.style.setProperty('--mt-gap', g + 'px'); } lift(); } }
   /* Liest die Leserin schon unterhalb der Fahrt? Aus den gemerkten Massen gerechnet (keine Layoutmessung), bei jedem Scroll-Ereignis;
      gilt nur, solange das Fenster so gross ist wie bei der letzten Messung. layout() braucht den Stand von VOR einer Drehung. */
   function see() { if (!gH || gW !== window.innerWidth || gVH !== window.innerHeight) return; var y = window.pageYOffset || document.documentElement.scrollTop, n = gTop + gH - y;
@@ -284,6 +293,7 @@
        Finger und während einer Gleitfahrt gilt die Position unmittelbar – das Scrollen des Browsers ist dort schon gleichmässig;
        beim Mausrad (Stufen) wird kurz geglättet. Ein grosser Sprung zeigt direkt das Ziel. */
     var now = (window.performance && performance.now) ? performance.now() : Date.now(); if (now - geoT > 250) measure();
+    lift();
     var T = progress(), dt = Math.min(120, Math.max(8, now - lastT)), d = T - X, ox = X; lastT = now;
     NOW = now;
     if (snap || Math.abs(d) > 1.8) { snap = false; if (Math.abs(d) > 0.3) seqC = stillC = null; moveT = now; render(T); ox = X; }   /* grosser Sprung: direkt das Ziel */
@@ -369,6 +379,12 @@
   });
   if (RMQ) { if (RMQ.addEventListener) RMQ.addEventListener('change', layout); else if (RMQ.addListener) RMQ.addListener(layout); }
   if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); else { geoT = 0; schedule(); } }).observe(pin);
+  /* Kopf und (in der Vorschau) Hinweisband stehen über dem Rundgang: Ändert sich ihre Höhe ohne Scroll-Ereignis (Schrift nachgeladen,
+     Kopf wird kompakt), verschiebt sich der Abschnitt – Lage neu messen, sonst stimmt der Abstand der Bedienzeile am Seitenanfang nicht. */
+  var above = []; (function () { for (var e = root; e && e !== document.body; e = e.parentNode) for (var q = e.previousElementSibling; q; q = q.previousElementSibling) above.push(q); })();
+  var regeo = function () { if (!root.offsetParent) return; measure(); schedule(); };
+  if (window.ResizeObserver && above.length) { var ro2 = new ResizeObserver(regeo); above.forEach(function (e) { ro2.observe(e); }); }
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(regeo);
   F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; f.bad = true; f.el.classList.add('mt-bad'); schedule(); }); });
   root.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); glide(+g.getAttribute('data-go'), g.closest('.mt-nav') ? 2600 : 0); return; }

@@ -808,13 +808,16 @@ def media_markup(d, img_src, seq_src, have=None):
                '<button type="button" class="mt-stepb" data-step="1" aria-label="Weiter – nächster Bereich">Weiter →</button>'
                '<span class="mt-hint" aria-hidden="true">Scrollen Sie, um durchs Gebäude zu gehen</span>'
                '<a href="#leistungswelt" class="mt-skip">Tour überspringen %s</a></div>' % a)
-    out.append('</div></div></section>')
+    out.append('</div></div>')
     # Schon vor dem ersten Bild des Browsers (das Hauptskript ist dann noch unterwegs): Lage der Bühne messen. Steht etwas über dem
     # Kopf (Hinweisband der Vorschau), ragt die Bühne sonst unter den Bildschirmrand, und die Bedienzeile mit «Tour überspringen»
     # läge bis zum Start des Skripts hinter der Kontaktleiste. Dieselben Werte setzt danach layout() in tour-media.js.
+    # Das Skript steht IM Abschnitt (letztes Kind): Direkt dahinter wäre es der «folgende Abschnitt», an dem layout() die Lesestelle
+    # unterhalb der Fahrt festhält – ein Element ohne Fläche, die Stelle ginge beim Drehen des Handys verloren.
     out.append('<script>(function(){try{var r=document.getElementById("reise"),p=r&&r.querySelector(".mt-pin");if(!p)return;'
                'var o=Math.round(r.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)),t=parseFloat(getComputedStyle(p).top)||0;'
                'if(o>0&&o<window.innerHeight*.5)r.style.setProperty("--mt-off",o+"px");r.style.setProperty("--mt-gap",Math.max(0,Math.round(o-t))+"px");}catch(e){}})();</script>')
+    out.append('</section>')
     return ''.join(out)
 
 

@@ -1,0 +1,98 @@
+{
+ "desktop 1440×900": {
+  "laden": {
+   "lcp": 440,
+   "cls": 0.0048,
+   "kb": 3177,
+   "anfragen": 12,
+   "bilder": 6
+  },
+  "start": "aussen",
+  "nach470px": {
+   "y": 470,
+   "szene": "aussen"
+  },
+  "fahrt": {
+   "bilder": 1014,
+   "median": 16.7,
+   "p95": 33.3,
+   "p99": 33.4,
+   "max": 50.1,
+   "ueber33": 25,
+   "ueber50": 1,
+   "lange": 0,
+   "langeSumme": 0,
+   "stationen": [
+    "aussen",
+    "garten",
+    "eingang",
+    "treppenhaus",
+    "wohnung",
+    "bad",
+    "technik",
+    "abschluss",
+    "technik",
+    "bad",
+    "wohnung",
+    "treppenhaus",
+    "eingang",
+    "garten",
+    "aussen"
+   ],
+   "cls": 0.0048,
+   "yStart": 0,
+   "dauer_s": 19.4,
+   "tourEnde_px": 10851,
+   "yEnde": 10860,
+   "kbNachFahrt": 30407
+  }
+ },
+ "handy 390×844 (Emulation)": {
+  "laden": {
+   "lcp": 208,
+   "cls": 0,
+   "kb": 1890,
+   "anfragen": 12,
+   "bilder": 6
+  },
+  "start": "aussen",
+  "nach470px": {
+   "y": 470,
+   "szene": "aussen"
+  },
+  "fahrt": {
+   "bilder": 850,
+   "median": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 33.4,
+   "ueber33": 0,
+   "ueber50": 0,
+   "lange": 0,
+   "langeSumme": 0,
+   "stationen": [
+    "aussen",
+    "garten",
+    "eingang",
+    "treppenhaus",
+    "wohnung",
+    "bad",
+    "technik",
+    "abschluss",
+    "technik",
+    "bad",
+    "wohnung",
+    "treppenhaus",
+    "eingang",
+    "garten",
+    "aussen"
+   ],
+   "cls": 0,
+   "yStart": 0,
+   "dauer_s": 14.2,
+   "tourEnde_px": 7854,
+   "yEnde": 7860,
+   "kbNachFahrt": 12487
+  }
+ }
+}

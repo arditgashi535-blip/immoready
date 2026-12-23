@@ -279,18 +279,24 @@ document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[da
   function set(f,on,user){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');
     if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(!user)f.__denied=true;set(f,false);});}else v.pause();
     b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Video anhalten':'Video abspielen');f.classList.toggle('playing',on);}
-  function sync(){cl.forEach(function(f){var on=f.classList.contains('playing');
-    if(!f.__vis||tourOn||document.hidden){if(on)set(f,false);}                                   /* unsichtbar oder Rundgang im Bild: Pause */
+  /* Auf dem Handy stehen die Clips untereinander: Es spielt immer nur einer – der, den die Besucherin selbst gestartet hat,
+     sonst der am vollständigsten sichtbare. Vorher liefen bis zu drei Videos gleichzeitig (Rechenzeit, Daten). */
+  var ONE=window.matchMedia('(max-width:700px)'),pick=null;
+  function sync(){var one=null;if(pick&&!pick.__vis)pick=null;
+    if(ONE.matches){one=pick;if(!one)cl.forEach(function(f){if(f.__vis&&!f.dataset.user&&!f.__denied&&(!one||(f.__r||0)>(one.__r||0)+.01))one=f;});}
+    cl.forEach(function(f){var on=f.classList.contains('playing');
+    if(!f.__vis||tourOn||document.hidden||(ONE.matches&&f!==one)){if(on)set(f,false);}             /* unsichtbar, Rundgang im Bild oder (Handy) ein anderer Clip ist dran: Pause */
     else if(!on&&!RM.matches&&!SAVE&&!f.dataset.user&&!f.__denied)set(f,true);});}
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;});sync();},{threshold:.35}):null;
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;e.target.__r=e.intersectionRatio;});sync();},{threshold:[.35,.6,.85,1]}):null;
   /* Standbilder der Clips erst holen, wenn der Abschnitt näher kommt (anderthalb Bildschirmhöhen): Beim Seitenstart gehören
      Leitung und Rechenzeit dem ersten Bild des Rundgangs und den Stilen – vorher luden vier Standbilder (161 kB) vor dem ersten Bild mit. */
   function poster(f){var v=f.querySelector('video');if(v&&v.dataset.poster&&!v.getAttribute('poster'))v.setAttribute('poster',v.dataset.poster);}
   var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poster(e.target);pio.unobserve(e.target);}});},{rootMargin:'150% 0px'}):null;
-  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;poster(f);set(f,on,true);});if(io)io.observe(f);else f.__vis=false;if(pio)pio.observe(f);else poster(f);});
+  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;poster(f);pick=on?f:(pick===f?null:pick);set(f,on,true);if(ONE.matches)sync();});if(io)io.observe(f);else f.__vis=false;if(pio)pio.observe(f);else poster(f);});
   var pin=document.querySelector('#reise .mt-pin');
   if(pin&&io)new IntersectionObserver(function(es){var r=es[es.length-1];tourOn=r.isIntersecting&&r.intersectionRatio>=.5;sync();},{threshold:[0,.25,.5,.75,1]}).observe(pin);
   document.addEventListener('visibilitychange',sync);
+  if(ONE.addEventListener)ONE.addEventListener('change',sync);
 })();
 /* «Im Rundgang ansehen»: Scrollfahrt (data-mt-go = Szene) direkt an die Station; 3D-Rundgang (data-jr-go = Station) wie bisher */
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-mt-go]');if(!a||!window.__MT)return;e.preventDefault();window.__MT.show(+a.dataset.mtGo);});

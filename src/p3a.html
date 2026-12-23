@@ -362,7 +362,7 @@ var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 /* Higgsfield-Videos der Leistungen (build.py → assets/media/): sanitaer.mp4|webm + sanitaer-repariert.jpg, technik.mp4|webm + technik.jpg.
    Liegt ein Video vor, ersetzt es Foto und programmierte Animation (kein doppelter Tropfen). */
 var LIVEV=/*{{LIVEV}}*/{};
-function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
+function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' data-poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
 ILLU.drip=function(){var V=LIVEV.sanitaer;
   if(V)return liveBox('dripv',liveVideo(V,'Wassertropfen fällt von einer Armatur ins Waschbecken')+(V.fixed?'<img class="phx dv-fixed" src="'+V.fixed+'" alt="Armatur nach der Reparatur, ohne Tropfen" loading="lazy" hidden>':''),
@@ -390,10 +390,17 @@ function liveInit(root){(root||document).querySelectorAll('.live[data-live]:not(
   liveKick();}
 var liveIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){LIVE.forEach(function(c){if(c.el===e.target)c.vis=e.isIntersecting;});});liveKick();},{rootMargin:'80px'}):null;
 var liveRaf=0,liveLast=0;
+/* Datensparmodus oder sehr langsame Verbindung: Schleifenvideos werden nicht geladen, das Standbild bleibt stehen */
+var LSAVE=(function(){var cn=navigator.connection||{};return !!cn.saveData||/2g/.test(cn.effectiveType||'');})();
+/* Standbilder der Schleifenvideos erst holen, wenn die Fläche näher kommt (anderthalb Bildschirmhöhen): Beim Seitenstart luden
+   sonst zwei Bilder (359 kB) mit, die weit unterhalb des ersten Bildschirms stehen. Ohne IntersectionObserver sofort. */
+var posterIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setPoster(e.target);posterIO.unobserve(e.target);}});},{rootMargin:'150% 0px'}):null;
+function setPoster(v){var p=v.getAttribute('data-poster');if(p&&!v.getAttribute('poster'))v.setAttribute('poster',p);}
 function liveShown(c){if(!c.vis)return false;var ly=c.el.closest('.sx-layer');if(ly&&!ly.classList.contains('on'))return false;return !document.hidden&&c.el.offsetParent!==null;}
 /* Video-Schleife: lädt und spielt nur im Sichtbereich; «Nach der Reparatur» zeigt das zweite Bild und hält das Video an */
 function videoSetup(c){var el=c.el,v=el.querySelector('video'),btn=el.querySelector('.live-btn'),fx=el.querySelector('.dv-fixed'),st=el.querySelector('.live-state'),fixed=false,loaded=false;
-  function sync(){var on=liveShown(c)&&!fixed&&!RM;if(on){if(!loaded){loaded=true;[].forEach.call(v.querySelectorAll('source[data-src]'),function(s){s.src=s.getAttribute('data-src');});v.load();}var p=v.play();if(p&&p.catch)p.catch(function(){});}else{try{v.pause();}catch(e){}}}
+  if(posterIO)posterIO.observe(v);else setPoster(v);
+  function sync(){var on=liveShown(c)&&!fixed&&!RM&&!LSAVE;if(on){setPoster(v);if(!loaded){loaded=true;[].forEach.call(v.querySelectorAll('source[data-src]'),function(s){s.src=s.getAttribute('data-src');});v.load();}var p=v.play();if(p&&p.catch)p.catch(function(){});}else{try{v.pause();}catch(e){}}}
   c.frame=function(){sync();};c.idle=sync;
   if(btn)btn.addEventListener('click',function(){fixed=!fixed;fx.hidden=!fixed;btn.setAttribute('aria-pressed',String(fixed));btn.textContent=fixed?'Vor der Reparatur':'Nach der Reparatur';if(st)st.textContent=fixed?'Dicht – nach der Reparatur':'Armatur tropft';sync();});}
 function liveKick(){if(!liveRaf&&!RM)liveRaf=requestAnimationFrame(liveTick);}

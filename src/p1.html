@@ -2286,9 +2286,13 @@ body:not(.review) .jr .jr-demo,body:not(.review) .jr .jr-viewb,body:not(.review)
 .mt-hot:hover,.mt-hot:focus-visible{background:rgba(37,35,33,.86)}
 .mt-hot:focus-visible,.mt-nav button:focus-visible,.mt-stepb:focus-visible,.mt-skip:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .mt-ui{position:relative;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:end;gap:18px 32px;padding-block:24px 22px;pointer-events:none;width:100%;min-width:0}
-/* am Seitenanfang ist der Kopf noch hoch: die Bühne ragt um --mt-gap unter den Rand, die Bedienzeile rückt entsprechend hoch */
-body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var(--mt-gap,36px))}   /* Vorgabe = Kopfdifferenz aus --hdrv, damit nach dem Laden nichts springt */
-@media (max-width:980px){body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var(--mt-gap,26px))}}
+/* Am Seitenanfang ist der Kopf noch hoch: Die Bühne ragt um --mt-gap unter den Rand, die Bedienzeile rückt entsprechend hoch.
+   Der Abstand folgt stufenlos der Scrollposition (--mt-lift = --mt-gap minus gescrollte Pixel, aus tour-media.js): Auf dem
+   Bildschirm bleiben Text, Stationsleiste und Bedienzeile dabei genau stehen. Vorher hing der Abstand an der Klasse des
+   kompakten Kopfs und fiel in einem Schritt weg – beim ersten Scrollen sprang der ganze Block (Handy mit Hinweisband 57 px).
+   Vorgabe ohne Skript = Kopfdifferenz aus --hdrv, damit nach dem Laden nichts springt. */
+.mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var(--mt-lift,var(--mt-gap,36px)))}
+@media (max-width:980px){.mt:not(.mt-static) .mt-ui{padding-bottom:calc(22px + var(--mt-lift,var(--mt-gap,26px)))}}
 /* alle Beschriftungen liegen in derselben Rasterzelle: die Höhe bleibt beim Wechsel gleich, nichts springt */
 .mt-texts{grid-column:1;grid-row:1;align-self:end;display:grid;pointer-events:none}
 .mt-texts a,.mt-texts button{pointer-events:auto}
@@ -2321,7 +2325,7 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 @media (max-width:700px){
   /* Handy: Bild oben, Beschriftung darunter – beides in der stehenden Bühne; Platz für die Kontaktleiste unten */
   .mt-pin{display:flex;flex-direction:column;height:calc(100vh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--hdrv) - 56px - env(safe-area-inset-bottom,0px));min-height:0}
-  body:not(.hdr-compact) .mt:not(.mt-static) .mt-ui{padding-bottom:calc(10px + var(--mt-gap,26px))}
+  .mt:not(.mt-static) .mt-ui{padding-bottom:calc(10px + var(--mt-lift,var(--mt-gap,26px)))}
   .mt-static .mt-pin{height:calc(100vh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px));height:calc(100svh - var(--mt-off,var(--hdrh,96px)) - 56px - env(safe-area-inset-bottom,0px))}
   /* Bildhöhe 40 % – die Beschriftung beginnt immer an derselben Stelle. Reicht der Platz darunter nicht für Text, Knöpfe und
      Bedienzeile (kleine oder niedrige Handys, grosse Schrift), gibt das Bild Höhe ab: Die Bedienzeile mit «Tour überspringen»

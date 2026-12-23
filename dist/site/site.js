@@ -362,7 +362,7 @@ var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 /* Higgsfield-Videos der Leistungen (build.py → assets/media/): sanitaer.mp4|webm + sanitaer-repariert.jpg, technik.mp4|webm + technik.jpg.
    Liegt ein Video vor, ersetzt es Foto und programmierte Animation (kein doppelter Tropfen). */
 var LIVEV={"sanitaer": {"src": [["assets/media/sanitaer.mp4", "video/mp4"]], "poster": "assets/media/sanitaer.jpg", "fixed": "assets/media/sanitaer-repariert.jpg"}, "technik": {"src": [["assets/media/technik.mp4", "video/mp4"]], "poster": "assets/media/technik.jpg"}};
-function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
+function liveVideo(v,alt){return '<video muted loop playsinline preload="none"'+(v.poster?' data-poster="'+v.poster+'"':'')+' aria-label="'+alt+'">'+v.src.map(function(x){return '<source data-src="'+x[0]+'" type="'+x[1]+'">';}).join('')+'</video>';}
 function liveBox(kind,inner,extra){return '<div class="live live-'+kind+'" data-live="'+kind+'">'+inner+(extra||'')+'</div>';}
 ILLU.drip=function(){var V=LIVEV.sanitaer;
   if(V)return liveBox('dripv',liveVideo(V,'Wassertropfen fällt von einer Armatur ins Waschbecken')+(V.fixed?'<img class="phx dv-fixed" src="'+V.fixed+'" alt="Armatur nach der Reparatur, ohne Tropfen" loading="lazy" hidden>':''),
@@ -390,10 +390,17 @@ function liveInit(root){(root||document).querySelectorAll('.live[data-live]:not(
   liveKick();}
 var liveIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){LIVE.forEach(function(c){if(c.el===e.target)c.vis=e.isIntersecting;});});liveKick();},{rootMargin:'80px'}):null;
 var liveRaf=0,liveLast=0;
+/* Datensparmodus oder sehr langsame Verbindung: Schleifenvideos werden nicht geladen, das Standbild bleibt stehen */
+var LSAVE=(function(){var cn=navigator.connection||{};return !!cn.saveData||/2g/.test(cn.effectiveType||'');})();
+/* Standbilder der Schleifenvideos erst holen, wenn die Fläche näher kommt (anderthalb Bildschirmhöhen): Beim Seitenstart luden
+   sonst zwei Bilder (359 kB) mit, die weit unterhalb des ersten Bildschirms stehen. Ohne IntersectionObserver sofort. */
+var posterIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setPoster(e.target);posterIO.unobserve(e.target);}});},{rootMargin:'150% 0px'}):null;
+function setPoster(v){var p=v.getAttribute('data-poster');if(p&&!v.getAttribute('poster'))v.setAttribute('poster',p);}
 function liveShown(c){if(!c.vis)return false;var ly=c.el.closest('.sx-layer');if(ly&&!ly.classList.contains('on'))return false;return !document.hidden&&c.el.offsetParent!==null;}
 /* Video-Schleife: lädt und spielt nur im Sichtbereich; «Nach der Reparatur» zeigt das zweite Bild und hält das Video an */
 function videoSetup(c){var el=c.el,v=el.querySelector('video'),btn=el.querySelector('.live-btn'),fx=el.querySelector('.dv-fixed'),st=el.querySelector('.live-state'),fixed=false,loaded=false;
-  function sync(){var on=liveShown(c)&&!fixed&&!RM;if(on){if(!loaded){loaded=true;[].forEach.call(v.querySelectorAll('source[data-src]'),function(s){s.src=s.getAttribute('data-src');});v.load();}var p=v.play();if(p&&p.catch)p.catch(function(){});}else{try{v.pause();}catch(e){}}}
+  if(posterIO)posterIO.observe(v);else setPoster(v);
+  function sync(){var on=liveShown(c)&&!fixed&&!RM&&!LSAVE;if(on){setPoster(v);if(!loaded){loaded=true;[].forEach.call(v.querySelectorAll('source[data-src]'),function(s){s.src=s.getAttribute('data-src');});v.load();}var p=v.play();if(p&&p.catch)p.catch(function(){});}else{try{v.pause();}catch(e){}}}
   c.frame=function(){sync();};c.idle=sync;
   if(btn)btn.addEventListener('click',function(){fixed=!fixed;fx.hidden=!fixed;btn.setAttribute('aria-pressed',String(fixed));btn.textContent=fixed?'Vor der Reparatur':'Nach der Reparatur';if(st)st.textContent=fixed?'Dicht – nach der Reparatur':'Armatur tropft';sync();});}
 function liveKick(){if(!liveRaf&&!RM)liveRaf=requestAnimationFrame(liveTick);}
@@ -738,18 +745,24 @@ document.addEventListener('click',function(e){var c=e.target.closest('.fchip,[da
   function set(f,on,user){var v=f.querySelector('video'),b=f.querySelector('.vclip-play');
     if(on){if(!v.src)v.src=v.dataset.src;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){if(!user)f.__denied=true;set(f,false);});}else v.pause();
     b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Video anhalten':'Video abspielen');f.classList.toggle('playing',on);}
-  function sync(){cl.forEach(function(f){var on=f.classList.contains('playing');
-    if(!f.__vis||tourOn||document.hidden){if(on)set(f,false);}                                   /* unsichtbar oder Rundgang im Bild: Pause */
+  /* Auf dem Handy stehen die Clips untereinander: Es spielt immer nur einer – der, den die Besucherin selbst gestartet hat,
+     sonst der am vollständigsten sichtbare. Vorher liefen bis zu drei Videos gleichzeitig (Rechenzeit, Daten). */
+  var ONE=window.matchMedia('(max-width:700px)'),pick=null;
+  function sync(){var one=null;if(pick&&!pick.__vis)pick=null;
+    if(ONE.matches){one=pick;if(!one)cl.forEach(function(f){if(f.__vis&&!f.dataset.user&&!f.__denied&&(!one||(f.__r||0)>(one.__r||0)+.01))one=f;});}
+    cl.forEach(function(f){var on=f.classList.contains('playing');
+    if(!f.__vis||tourOn||document.hidden||(ONE.matches&&f!==one)){if(on)set(f,false);}             /* unsichtbar, Rundgang im Bild oder (Handy) ein anderer Clip ist dran: Pause */
     else if(!on&&!RM.matches&&!SAVE&&!f.dataset.user&&!f.__denied)set(f,true);});}
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;});sync();},{threshold:.35}):null;
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;e.target.__r=e.intersectionRatio;});sync();},{threshold:[.35,.6,.85,1]}):null;
   /* Standbilder der Clips erst holen, wenn der Abschnitt näher kommt (anderthalb Bildschirmhöhen): Beim Seitenstart gehören
      Leitung und Rechenzeit dem ersten Bild des Rundgangs und den Stilen – vorher luden vier Standbilder (161 kB) vor dem ersten Bild mit. */
   function poster(f){var v=f.querySelector('video');if(v&&v.dataset.poster&&!v.getAttribute('poster'))v.setAttribute('poster',v.dataset.poster);}
   var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){poster(e.target);pio.unobserve(e.target);}});},{rootMargin:'150% 0px'}):null;
-  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;poster(f);set(f,on,true);});if(io)io.observe(f);else f.__vis=false;if(pio)pio.observe(f);else poster(f);});
+  cl.forEach(function(f){f.querySelector('.vclip-play').addEventListener('click',function(){var v=f.querySelector('video'),on=v.paused&&!f.classList.contains('playing');f.dataset.user=on?'':'paused';f.__denied=false;poster(f);pick=on?f:(pick===f?null:pick);set(f,on,true);if(ONE.matches)sync();});if(io)io.observe(f);else f.__vis=false;if(pio)pio.observe(f);else poster(f);});
   var pin=document.querySelector('#reise .mt-pin');
   if(pin&&io)new IntersectionObserver(function(es){var r=es[es.length-1];tourOn=r.isIntersecting&&r.intersectionRatio>=.5;sync();},{threshold:[0,.25,.5,.75,1]}).observe(pin);
   document.addEventListener('visibilitychange',sync);
+  if(ONE.addEventListener)ONE.addEventListener('change',sync);
 })();
 /* «Im Rundgang ansehen»: Scrollfahrt (data-mt-go = Szene) direkt an die Station; 3D-Rundgang (data-jr-go = Station) wie bisher */
 document.addEventListener('click',function(e){var a=e.target.closest('a[data-mt-go]');if(!a||!window.__MT)return;e.preventDefault();window.__MT.show(+a.dataset.mtGo);});
@@ -791,7 +804,7 @@ function buildForm(){
   h+=fld('termin','Wunschtermin'+OPT,txt('termin','text','placeholder="z. B. ab März oder Ende Monat"'),'s3');
   h+=fld('beschreibung','Beschreibung','<textarea id="beschreibung" name="beschreibung" aria-describedby="beschreibung_h beschreibung_e"></textarea>','','Worum geht es? Bei Sanitär: Was ist defekt und wo? Verwaltungen können mehrere Objekte auflisten.');
   if(WIXF())h+='<div class="f"><span class="lbl">Fotos'+OPT+'</span><p class="hint" style="margin:0">Fotos können Sie nach unserer Antwort per E-Mail an info@immoready.ch senden.</p></div>';
-  else h+='<div class="f"><span class="lbl" id="fotoLbl">Fotos'+OPT+'</span><div class="upload" id="drop"><span class="muted" style="font-size:.92rem">Bis zu 5 Bilder (JPG, PNG, HEIC), je max. 10 MB.</span><label class="btn ghost sm" for="fotos" style="cursor:pointer">Fotos auswählen</label><input type="file" id="fotos" name="fotos" accept="image/*" multiple class="sr" aria-labelledby="fotoLbl"><ul class="files" id="fileList"></ul></div><span class="err" id="fotos_e" aria-live="polite"></span></div>';
+  else h+='<div class="f"><span class="lbl" id="fotoLbl">Fotos'+OPT+'</span><div class="upload" id="drop"><span class="muted" style="font-size:.92rem">Bis zu 5 Bilder (JPG, PNG, HEIC), je max. 10 MB.</span><label class="btn ghost sm" for="fotos" style="cursor:pointer">Fotos auswählen</label><input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/heic,image/heif,.jpg,.jpeg,.png,.heic,.heif" multiple class="sr" aria-labelledby="fotoLbl"><ul class="files" id="fileList"></ul></div><span class="err" id="fotos_e" aria-live="polite"></span></div>';
   h+='</div></div>';
   h+='<div class="fgroup" style="border-bottom:0;margin-bottom:0"><h3><span>03</span>Ihre Kontaktdaten</h3><div class="fields">';
   h+=fld('name','Name',txt('name','text','autocomplete="name"'),'');
@@ -914,9 +927,14 @@ function validate(){var errs=[];function add(x){if(x)errs.push(x);}
   if(errs.length){es.querySelector('ul').innerHTML=errs.map(function(x){return '<li><a href="#" data-f="'+x.id+'">'+esc(x.msg)+'</a></li>';}).join('');es.hidden=false;/* V17.1: Fokus auf das erste fehlerhafte Feld (Übersicht bleibt sichtbar und verlinkt alle Fehler) */var f0=errs[0],el0=$(f0.id)||document.querySelector('#qf input[name="'+f0.id+'"]');if(el0){el0.focus({preventScroll:true});var bx=el0.closest('.f')||el0.closest('fieldset')||el0;bx.scrollIntoView({block:'center'});}else es.focus();}else es.hidden=true;
   return errs.length===0;}
 function renderFiles(){if(!$('fileList'))return;$('fileList').innerHTML=files.map(function(f,i){return '<li><span>'+esc(f.name)+' · '+(f.size/1048576).toFixed(1)+' MB</span><button type="button" data-rm="'+i+'">Entfernen</button></li>';}).join('');}
+/* Fotos: höchstens 5, nur JPG, PNG oder HEIC (wie im Hinweis genannt), je höchstens 10 MB. HEIC-Dateien melden ausserhalb von
+   Apple-Geräten oft keinen Dateityp – deshalb zählt auch die Endung. Abgelehnte Dateien werden einzeln genannt; schon gewählte
+   Fotos und alle übrigen Eingaben bleiben erhalten. Dieselbe Datei wird nicht doppelt aufgenommen. */
+function fotoOk(f){return /^image\/(jpeg|png|heic|heif)$/i.test(f.type||'')||(!f.type||/^application\/octet-stream$/i.test(f.type))&&/\.(jpe?g|png|heic|heif)$/i.test(f.name||'');}
 function addFiles(list){var msgs=[];Array.prototype.forEach.call(list,function(f){
-  if(!/^image\//.test(f.type)&&!/\.heic$/i.test(f.name)){msgs.push(f.name+' ist kein Bild.');return;}
+  if(!fotoOk(f)){msgs.push(f.name+' ist kein JPG-, PNG- oder HEIC-Bild.');return;}
   if(f.size>10*1048576){msgs.push(f.name+' ist grösser als 10 MB.');return;}
+  if(files.some(function(x){return x.name===f.name&&x.size===f.size&&x.lastModified===f.lastModified;}))return;
   if(files.length>=5){msgs.push('Maximal 5 Fotos – '+f.name+' wurde nicht hinzugefügt.');return;}
   files.push(f);});$('fotos_e').textContent=msgs.join(' ');renderFiles();}
 function summary(){var l=LEIST.filter(function(x){return x[0]===val('leistung');})[0];
@@ -3771,16 +3789,23 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   }
   /* ---- Scrollposition ↔ Fortschritt ---- */
   function pinTop() { return parseFloat(getComputedStyle(pin).top) || 0; }
+  /* Am Seitenanfang steht die Bühne noch unter dem hohen Kopf (in der Vorschau auch unter dem Hinweisband) und ragt um GAP unter
+     den Rand; mit jedem gescrollten Pixel wird es einer weniger, bis sie unter dem Kopf haftet. Die Bedienzeile ist um genau
+     diesen Rest angehoben (--mt-lift) und bleibt so auf dem Bildschirm stehen – kein Sprung, wenn der Kopf kompakt wird.
+     Geschrieben wird nur, wenn sich der Wert ändert: also während der ersten GAP Pixel, danach nie mehr. */
+  var GAP = 0, LIFT = -1;
+  function lift() { var v = mode === 'scroll' ? Math.max(0, GAP - Math.round(window.pageYOffset || document.documentElement.scrollTop || 0)) : 0; if (v !== LIFT) { LIFT = v; root.style.setProperty('--mt-lift', v + 'px'); } }
   function layout() {
     var st = staticMode(), same = !st && mode === 'scroll' && root.classList.contains('mt-scroll') && root.offsetParent && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) < 1.5;
     /* nur die Browserleiste hat sich bewegt (Handy) oder ein Ereignis ohne Grössenwechsel: Masse gelten weiter, eine laufende Fahrt läuft weiter */
     if (same && !clips.some(function (c) { var q = c.q[form()]; return c.s && (!q || c.s.u[0] !== q[0]); })) { var o2 = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop));
-      if (o2 > 0 && o2 < window.innerHeight * 0.5) root.style.setProperty('--mt-off', o2 + 'px'); root.style.setProperty('--mt-gap', Math.max(0, Math.round(o2 - pinTop())) + 'px'); measure(); fitHots(); snap = true; schedule(); return; }
+      if (o2 > 0 && o2 < window.innerHeight * 0.5) root.style.setProperty('--mt-off', o2 + 'px'); measure(); fitHots(); snap = true; schedule(); return; }
     jumpY = -1; var gg = gl ? goal : -1; if (gl) { cancelAnimationFrame(gl); gl = 0; goal = -1; }   /* laufende Gleitfahrt: ihre Pixelziele gelten nach dem Grössenwechsel nicht mehr – direkt ans Ziel */
     /* Wer schon unterhalb der Fahrt liest (z. B. «Tour überspringen» noch während des Ladens, Handy gedreht), behält seine Stelle:
        Der Abschnitt wird gleich höher oder niedriger – der folgende Abschnitt bleibt an seinem Platz auf dem Bildschirm.
        Die Scroll-Verankerung des Browsers ist dafür kurz aus (nicht jeder Browser hat sie; so gleicht nur eine Stelle aus). */
-    var de = document.documentElement, nx = root.nextElementSibling, vh = window.innerHeight, y0 = window.pageYOffset || de.scrollTop, nt = nx && root.offsetParent ? nx.getBoundingClientRect().top : 1e9;
+    var nx = root.nextElementSibling; while (nx && !nx.getClientRects().length) nx = nx.nextElementSibling;   /* der nächste Abschnitt mit Fläche (kein Skript, nichts Verborgenes) */
+    var de = document.documentElement, vh = window.innerHeight, y0 = window.pageYOffset || de.scrollTop, nt = nx && root.offsetParent ? nx.getBoundingClientRect().top : 1e9;
     /* «unterhalb der Fahrt»: Hat sich das Fenster geändert (Handy gedreht), hat der Browser die Seite schon neu umbrochen – dann
        gilt, was vor der Änderung zu sehen war (seenPast, beim Scrollen aus den gemerkten Massen gerechnet), nicht die neue Lage. */
     var vsame = !gH || (gW === window.innerWidth && gVH === vh);
@@ -3789,7 +3814,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
        (der Browser hat die Bühne schon in neuer Höhe umbrochen); weiter unten auf der Seite wird nur die eigene Änderung ausgeglichen */
     if (!vsame && past && seenNt > -vh && seenNt < 2 * vh) nt = Math.min(seenNt, vh * 0.5);
     if (past) de.style.overflowAnchor = 'none';
-    var hold = function () { if (!past) return; var d = nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
+    var hold = function () { if (!past || !nx) return; var d = nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
     st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
@@ -3800,7 +3825,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
     var off = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop)); if (off > 0 && off < window.innerHeight * 0.5) root.style.setProperty('--mt-off', off + 'px');
     /* solange der Kopf noch nicht kompakt ist, ragt die Bühne um diese Differenz unter den Bildschirmrand: Bedienzeile entsprechend anheben */
-    root.style.setProperty('--mt-gap', Math.max(0, Math.round(off - pinTop())) + 'px');
+    GAP = Math.max(0, Math.round(off - pinTop())); root.style.setProperty('--mt-gap', GAP + 'px'); lift();   /* vor der Messung der Bühnenhöhe: der Abstand bestimmt auf dem Handy die Bildhöhe */
     var h = pin.offsetHeight; if (!h) { hold(); return; }
     /* Stelle der Fahrt merken: mitten in der Fahrt der genaue Fortschritt; kommt die Seite aus der ruhigen Darstellung zurück
        (Handy wieder hochkant), die Station, die dort zu sehen war – in ihrer Ruhelage, nicht am Ende des Übergangs davor */
@@ -3814,7 +3839,9 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
      bei Grössenänderungen und während der Bewegung höchstens viermal je Sekunde; je Bild wird nur die Scrollposition gelesen */
   var gTop = 0, gPin = 0, geoT = 0, gH = 0, gW = 0, gVH = 0, seenPast = false, seenNt = 0;
   function measure() { gPin = pinTop(); gTop = root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop); gH = root.offsetParent ? root.offsetHeight : 0; gW = window.innerWidth; gVH = window.innerHeight;
-    geoT = (window.performance && performance.now) ? performance.now() : Date.now(); see(); }
+    geoT = (window.performance && performance.now) ? performance.now() : Date.now(); see();
+    /* Was über dem Rundgang steht, kann seine Höhe ändern (Schrift geladen, Hinweisband der Vorschau bricht anders um): GAP nachführen */
+    if (root.offsetParent) { var g = Math.max(0, Math.round(gTop - gPin)); if (g !== GAP) { GAP = g; root.style.setProperty('--mt-gap', g + 'px'); } lift(); } }
   /* Liest die Leserin schon unterhalb der Fahrt? Aus den gemerkten Massen gerechnet (keine Layoutmessung), bei jedem Scroll-Ereignis;
      gilt nur, solange das Fenster so gross ist wie bei der letzten Messung. layout() braucht den Stand von VOR einer Drehung. */
   function see() { if (!gH || gW !== window.innerWidth || gVH !== window.innerHeight) return; var y = window.pageYOffset || document.documentElement.scrollTop, n = gTop + gH - y;
@@ -3825,6 +3852,7 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
        Finger und während einer Gleitfahrt gilt die Position unmittelbar – das Scrollen des Browsers ist dort schon gleichmässig;
        beim Mausrad (Stufen) wird kurz geglättet. Ein grosser Sprung zeigt direkt das Ziel. */
     var now = (window.performance && performance.now) ? performance.now() : Date.now(); if (now - geoT > 250) measure();
+    lift();
     var T = progress(), dt = Math.min(120, Math.max(8, now - lastT)), d = T - X, ox = X; lastT = now;
     NOW = now;
     if (snap || Math.abs(d) > 1.8) { snap = false; if (Math.abs(d) > 0.3) seqC = stillC = null; moveT = now; render(T); ox = X; }   /* grosser Sprung: direkt das Ziel */
@@ -3910,6 +3938,12 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
   });
   if (RMQ) { if (RMQ.addEventListener) RMQ.addEventListener('change', layout); else if (RMQ.addListener) RMQ.addListener(layout); }
   if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); else { geoT = 0; schedule(); } }).observe(pin);
+  /* Kopf und (in der Vorschau) Hinweisband stehen über dem Rundgang: Ändert sich ihre Höhe ohne Scroll-Ereignis (Schrift nachgeladen,
+     Kopf wird kompakt), verschiebt sich der Abschnitt – Lage neu messen, sonst stimmt der Abstand der Bedienzeile am Seitenanfang nicht. */
+  var above = []; (function () { for (var e = root; e && e !== document.body; e = e.parentNode) for (var q = e.previousElementSibling; q; q = q.previousElementSibling) above.push(q); })();
+  var regeo = function () { if (!root.offsetParent) return; measure(); schedule(); };
+  if (window.ResizeObserver && above.length) { var ro2 = new ResizeObserver(regeo); above.forEach(function (e) { ro2.observe(e); }); }
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(regeo);
   F.forEach(function (f) { f.img.addEventListener('load', schedule); f.img.addEventListener('error', function () { f.loaded = true; f.bad = true; f.el.classList.add('mt-bad'); schedule(); }); });
   root.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); glide(+g.getAttribute('data-go'), g.closest('.mt-nav') ? 2600 : 0); return; }
