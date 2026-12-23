@@ -226,10 +226,10 @@ body:not(.review) .person{grid-template-columns:minmax(0,1fr)}
 
 /* ---------- Ablauf ---------- */
 .steps{list-style:none;padding:0;margin:clamp(36px,5vw,64px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
-.steps li{padding:26px 22px 8px 0;display:grid;gap:10px;align-content:start}
+.steps li{padding:26px 22px 8px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start}
 .steps li+li{padding-left:22px;border-left:1px solid var(--line)}
 .steps .n{font-family:var(--f-display);font-size:3.2rem;font-weight:300;font-stretch:120%;line-height:1;color:var(--stone)}
-.steps b{font-size:1.12rem;font-weight:700}
+.steps b{font-size:1.12rem;font-weight:700;overflow-wrap:anywhere}
 .steps li:nth-child(4n+1){padding-left:0;border-left:0}.steps li:nth-child(n+5){border-top:1px solid var(--line)}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(odd){padding-left:0;border-left:0}.steps li:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}.steps li:nth-child(n+3){border-top:1px solid var(--line)}}
 .contract{margin-top:clamp(32px,4vw,48px);padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:var(--radius-media,14px);background:var(--paper);display:flex;gap:20px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -314,7 +314,8 @@ body:not(.review) .person{grid-template-columns:minmax(0,1fr)}
 .cta-band h2{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:780;font-stretch:112%;line-height:1.04;letter-spacing:-.02em;max-width:20ch}
 .cta-band .acts{display:flex;flex-wrap:wrap;gap:12px}
 .related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.related a{padding:22px 18px 22px 0;text-decoration:none;display:grid;gap:6px;border-bottom:1px solid var(--line)}
+.related a{padding:22px 18px 22px 0;text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;border-bottom:1px solid var(--line)}
+.related a>*{overflow-wrap:anywhere}
 .related a+a{padding-left:18px;border-left:1px solid var(--line)}
 .related a:hover b{text-decoration:underline}
 @media (max-width:760px){.related{grid-template-columns:minmax(0,1fr)}.related a+a{padding-left:0;border-left:0}}
@@ -540,7 +541,7 @@ body.hdr-compact .hdr .wrap{min-height:60px}
 .f input[type=text],.f input[type=email],.f input[type=tel],.f select,.f textarea{border-radius:4px}
 .fgroup{display:grid;gap:18px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
 .fgroup>h3{display:flex;gap:12px;align-items:baseline;font-size:1.15rem;font-weight:650;font-stretch:110%}
-.fgroup>h3 span{font-size:.74rem;letter-spacing:.18em;color:var(--stone);font-weight:500}
+.fgroup>h3 span{font-size:.74rem;letter-spacing:.18em;color:var(--stone);font-weight:500;flex:none;overflow-wrap:normal;white-space:nowrap}
 .chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:500}
 .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
 
@@ -1849,7 +1850,7 @@ body.hdr-compact .hdr .wrap>.logo{transform:translateY(18px) scale(.75)}
 .jr-static .jr-ui{grid-template-columns:minmax(0,1fr)}
 .jr-ui>*,.wrap>*,.ftr .wrap *,.formwrap>*,.sx *,.grid12>*{min-width:0}
 h1,h2,h3,h4,p,li,dd,dt,legend,label,.btn{overflow-wrap:break-word}
-@media (max-width:760px){h1,h2,h3,.display,.hx-title,.jr-big,.jr-t{overflow-wrap:break-word;overflow-wrap:anywhere;-webkit-hyphens:manual;hyphens:manual}
+@media (max-width:760px){h1,h2,h3,h4,.display,.hx-title,.jr-big,.jr-t{overflow-wrap:break-word;overflow-wrap:anywhere;-webkit-hyphens:manual;hyphens:manual}
   main,footer,.mnav,.sec{overflow-wrap:anywhere}
   /* Fliesstext auf dem Handy: ein überlanges Wort bricht, statt Raster- und Flex-Spalten breiter zu machen als das Fenster
      (die allgemeine Regel darüber setzt p, li … auf «break-word»; damit zählte ein Wort mit voller Länge zur Mindestbreite –
@@ -2365,14 +2366,21 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
   .mt-k{font-size:.66rem;text-shadow:none}
   .mt-t{font-size:clamp(1.45rem,6.6vw,2rem);text-shadow:none}.mt-t b{display:inline}
   .mt-d{font-size:.95rem;line-height:1.4;text-shadow:none}
-  .mt-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-  .mt-acts .btn{justify-content:center;padding-inline:8px;min-height:48px;font-size:.9rem;text-align:center;line-height:1.15}
-  .mt-acts .btn:only-child{grid-column:1/-1}
+  /* Knöpfe der Station: nebeneinander und gleich breit, solange jedes Wort in seinen Knopf passt (min-content = längstes Wort
+     samt Pfeil) – sonst untereinander. Vorher zwei feste Spalten: Bei vergrösserter Schrift (ab 115–130 %) zerfielen Wörter
+     mitten im Knopf («Für Verwaltunge|n», «Sanitäranfra|ge»). */
+  .mt-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  /* min-width:auto = längstes Wort, höchstens die ganze Zeile (max-width:100 %). Das gilt nur, wenn der Knopf kein
+     Scroll-Behälter ist – darum overflow:clip statt hidden (ältere Browser ohne clip behalten hidden und die zwei festen Spalten) */
+  .mt-acts .btn{flex:1 1 0%;min-width:auto;overflow:clip;overflow-wrap:break-word;justify-content:center;padding-inline:8px;min-height:48px;font-size:.9rem;text-align:center;line-height:1.15}
   .mt .btn.ghost{background:transparent}
-  .mt-steps{order:3;gap:8px;flex-wrap:nowrap;margin-top:auto}   /* am unteren Rand verankert: unabhängig von der Texthöhe */
-  .mt-stepb{padding:8px 12px;font-size:.9rem;flex:none}
+  .mt-steps{order:3;gap:8px;flex-wrap:wrap;margin-top:auto}   /* am unteren Rand verankert: unabhängig von der Texthöhe */
+  .mt-stepb{padding:8px 12px;font-size:.9rem;flex:none;white-space:nowrap}
   .mt-hint{display:none}
-  .mt-skip{margin-left:auto;font-size:.9rem;white-space:nowrap}
+  /* «Tour überspringen»: einzeilig, wenn die Zeile dafür reicht; sonst zweizeilig neben den Knöpfen (Breite = längstes Wort);
+     passt auch das nicht, rückt der Link in eine eigene Zeile. Nie über den Rand, nie mitten im Wort getrennt – bei vergrösserter
+     Schrift (ab 115 %) ragte er bis 97 px aus dem Bild bzw. zerfiel in «übersp|ringen». */
+  .mt-skip{margin-left:auto;font-size:.9rem;flex:1 1 auto;width:-webkit-min-content;width:min-content;max-width:-webkit-max-content;max-width:max-content;white-space:normal;overflow-wrap:normal;text-align:right;line-height:1.15;justify-content:flex-end}
   .mt-skip .a{display:none}
 }
 @media (max-width:700px) and (max-height:700px){.mt-d{display:none}.mt-stage{flex-basis:33%}}
@@ -2429,13 +2437,22 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 /* schmale Handys: Die Bedienzeile (Zurück · Weiter · Tour überspringen) muss ganz in die Breite passen – bei 360 px ragte
    «Tour überspringen» 6 px über den rechten Rand */
 @media (max-width:389px){.mt-steps{gap:6px}.mt-stepb{padding-inline:9px;font-size:.86rem}.mt-skip{font-size:.86rem;padding:0 2px}}
-@media (max-width:359px){.mt-acts{grid-template-columns:minmax(0,1fr)}.mt-stepb{padding-inline:8px;font-size:.84rem}.mt-skip{font-size:.84rem;white-space:normal;text-align:right;line-height:1.15;min-width:0}}
+@media (max-width:359px){.mt-acts .btn{flex-basis:100%}.mt-stepb{padding-inline:8px;font-size:.84rem}.mt-skip{font-size:.84rem}}
 /* sehr kleine Handys (320 × 568): Überzeile weglassen – der Ort steht in der Stationsleiste –, damit Bild und Bedienzeile Platz behalten */
 @media (max-width:359px) and (max-height:620px){.mt-k{display:none}.mt-stage{min-height:84px}}
 /* ruhige Darstellung: kein Scroll-Antrieb, Wechsel per Knopf ohne Bewegung */
 .mt.mt-static{min-height:0}
 .mt-static .mt-pin{position:relative;top:auto;height:calc(100vh - var(--mt-off,var(--hdrh,96px)));height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
 @media (max-height:429px){.mt-pin{position:relative;top:auto;height:auto;min-height:0;display:block}.mt-stage{position:relative;inset:auto;aspect-ratio:16/7}.mt-ui{background:#1d1c1b}.mt-d{display:none}}
+/* Vom Skript gesetzt (fitCheck in tour-media.js), wenn Stationsleiste, Text, Knöpfe und Bedienzeile nicht in die stehende Bühne
+   passen (vergrösserte Schrift, sehr kleines Fenster):
+   – knapp (.mt-tight): Beschreibung und Überzeile weichen, die Fahrt bleibt scrollgesteuert;
+   – frei (.mt-flow, immer zusammen mit .mt-static): Die Bühne ist so hoch wie ihr Inhalt, die Seite scrollt normal, und nichts
+     liegt abgeschnitten hinter der Kontaktleiste. */
+.mt.mt-tight .mt-d,.mt.mt-tight .mt-k{display:none}
+.mt.mt-flow .mt-pin{height:auto;min-height:calc(100vh - var(--mt-off,var(--hdrh,96px)));min-height:calc(100svh - var(--mt-off,var(--hdrh,96px)))}
+@media (max-width:700px){.mt.mt-flow .mt-pin{min-height:0}.mt.mt-flow .mt-stage{flex:none;height:56vw;height:min(62.5vw,46vh);min-height:120px}}
+@media (min-width:701px) and (orientation:portrait) and (min-height:820px){.mt.mt-flow .mt-pin{min-height:0}.mt.mt-flow .mt-stage{flex:none;height:56.25vw}}
 @media (prefers-reduced-motion:reduce){.mt-hot,.mt-sc{transition:none}}
 /* «Im Alltag» mit vier Videos (22.12.2026): helle Schrift auf dunklem Grund, vier Spalten auf dem Desktop */
 .vclips .display{color:var(--ivory)}.vclips .display b{color:var(--lime)}
@@ -2454,4 +2471,4 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 @media(max-width:980px){.loc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.loc-list,.loc-compact{grid-template-columns:minmax(0,1fr)}}
 /* Notfall-Trennung (hyFit in p3b): steht am Schluss und mit doppelter Klasse, damit sie jede Überschriftenregel überstimmt */
-h1.hy-a.hy-a,h2.hy-a.hy-a,h3.hy-a.hy-a,h4.hy-a.hy-a{-webkit-hyphens:auto;hyphens:auto}
+h1.hy-a.hy-a,h2.hy-a.hy-a,h3.hy-a.hy-a,h4.hy-a.hy-a{-webkit-hyphens:auto;hyphens:auto;text-wrap:wrap}

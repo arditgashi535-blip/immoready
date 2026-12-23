@@ -305,6 +305,9 @@ rund 35 Minuten, ohne Wiederholung): **912 Prüfungen bestanden, 1 fehlgeschlage
    Firefox und WebKitGTK geprüft, nicht in Safari auf dem iPhone.
 9. **Suchmaschinen-Seiten der Release-Fassung** (`tools/seo-pages.py`, nicht Teil der Vorschau): Sie haben ein eigenes kleines
    Stylesheet mit automatischer Silbentrennung, auch in Überschriften. Beim Livegang mit ansehen.
+10. **Knöpfe und Links bei stark vergrösserter Schrift** (ab 150 % auf dem Handy): Sie brechen im Notfall weiterhin ohne
+    Trennstrich («Anruf|en» in der Kontaktleiste). Das bestand schon vorher; nichts wird abgeschnitten und keine Seite ist
+    breiter als das Fenster.
 
 ## 8. Nachvollziehen
 
@@ -348,8 +351,9 @@ node tools/abnahme/im-rahmen.js dist/site
 
 Derselbe Auftrag kam ein zweites Mal. Der erste Durchgang war abgeschlossen; offen war vor allem, was er **nicht prüfen konnte**.
 Der zweite Durchgang hat deshalb dort gesucht: in zwei weiteren Browser-Engines, im eingebetteten Rahmen des Vorschau-Links und
-im Skript selbst (was ältere iPhones nicht kennen). Dabei kamen drei Fehler zum Vorschein, die Chromium in der Prüfumgebung
-nicht zeigt.
+im Skript selbst (was ältere iPhones nicht kennen) – und bei vergrösserter Schrift, wie sie viele Menschen am Handy
+eingestellt haben. Dabei kamen drei Fehler zum Vorschein, die Chromium in der Prüfumgebung nicht zeigt, und einer, der mit
+normaler Schrift nicht auffällt: Ab 115 % Textgrösse passte die Bedienung der Fahrt auf dem Handy nicht mehr ins Bild.
 
 ### Was zusätzlich geprüft wurde
 
@@ -360,6 +364,11 @@ nicht zeigt.
 | **Firefox ESR 153.9.0** (Gecko), Fenster 500×758 und 1440×814 | dasselbe (`engines.js firefox`) | ⟦FIREFOX⟧ |
 | Firefox mit deutschem Trennwörterbuch: 16 Seiten und die acht Stationen bei 320, 360, 390, 500, 768, 1024, 1440 px | Umbruch mitten im Wort ohne festgelegte Trennstelle? Seite breiter als das Fenster? (`trennung.js`) | ⟦TRENNUNG⟧ |
 | Vorher-Nachher-Regler, Chromium, 360/390/768 (Finger) und 1440 (Maus) | waagrecht ziehen, senkrecht wischen, tippen, Maus, Pfeiltasten (`regler.js`) | ⟦REGLER⟧ |
+| Vergrösserte Schrift (Textgrösse 100, 115, 130, 150, 200 %), Chromium: Fahrt bei 8 Handy-Grössen von 320 × 568 bis 430 × 932 – Seitenanfang und alle acht Stationen | Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen», Stationsleiste im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite (`schriftgroesse.js`) | ⟦SCHRIFT⟧ |
+| Vergrösserte Schrift, Chromium: alle 16 Seiten bei 320, 360, 390, 768, 1024, 1280, 1440 px | Seite breiter als das Fenster? Umbrüche mitten im Wort? | ⟦SEITEN⟧ |
+
+Die Textgrösse ist über die Schriftgrösse der Seite nachgestellt – so wirkt die Einstellung «Schriftgrösse» in Firefox und
+Chrome. Die Textgrösse des Betriebssystems bzw. von Safari auf einem echten Gerät ist damit nicht geprüft.
 
 WebKitGTK und Firefox laufen hier als Desktop-Fassungen: kein Finger (die Seite bekommt eine Berührung gemeldet, die
 Fernsteuerung schickt Zeigerereignisse vom Typ «touch»), keine ein- und ausfahrende Browserleiste, kleinste Fensterbreite 447
@@ -395,6 +404,92 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
    15.4; zwei doppelte Einträge im Trennwörterbuch entfernt; Logo und Symbol fehlten im eingecheckten `dist/site` (sie
    entstanden erst beim Bauen – die Vorschau war davon nicht betroffen).
 
+5. **Stark vergrösserte Schrift auf dem Handy (Textgrösse 150–200 %)** – Nach Punkt 2 lief die Startseite bei 320 px und doppelter
+   Schriftgrösse seitlich über (367 statt 320 px; die Prüfung t20 schlug an): «Objektbetreuung» in 40 px Schrift konnte ohne
+   automatische Trennung nicht mehr umbrechen und machte seine Spalte breiter als das Fenster. **Das war eine Folge meiner eigenen
+   Änderung aus Punkt 2.** Dahinter lag eine ältere Schwäche: Überschriften und Absätze trugen `overflow-wrap: break-word` – damit
+   zählt ein langes Wort mit voller Länge zur Mindestbreite einer Raster- oder Flex-Spalte. «Für Verwaltungen» war deshalb schon
+   im Ausgangsstand bei 320 px und 200 % um 38 px zu breit. Änderung: Überschriften und Fliesstext brechen jetzt, statt die Spalte
+   zu verbreitern (`overflow-wrap: anywhere`; die Karten «Drei Angebotskonzepte» haben eine schrumpffähige Spalte). Passt ein
+   Wortteil einer Überschrift nicht in die Zeile, darf der Browser nur diese eine Überschrift selbst trennen (`hyFit` in
+   `src/p3b.html`, Klasse `.hy-a`) – bei normaler Schrift greift das nie. Fünf Begriffe im Trennwörterbuch ergänzt.
+
+   **Nachgebessert:** Die erste Fassung dieser Notfall-Trennung rechnete aus, ob ein Wortteil in die Zeile passt, und lag bei
+   Wörtern mit eigener Trennstelle daneben: Bei 130–200 % Schrift brachen Überschriften an 72 Stellen mitten im Wort ohne
+   Trennstrich um (16 Seiten bei 320, 360 und 390 px; z. B. «Ansprec|hpartner.»). Jetzt beobachtet `hyFit`, was der Browser
+   tatsächlich gesetzt hat: Steht in einer Überschrift ein Wort ohne Trennstrich auf zwei Zeilen, nimmt es dort die eigenen
+   Trennstellen heraus und überlässt die Trennung dem Wörterbuch des Browsers – im normalen statt im ausgeglichenen Umbruch
+   (der ausgeglichene setzte «Imp-ressum»). Nachher: ⟦TP2⟧
+   Die Nummer der Formulargruppen wurde bei 200 % zerteilt («0|3») – sie bricht nicht mehr um. Drei weitere Begriffe stehen
+   im Trennwörterbuch («Regel-mässig» für die Segmentwahl «Einmalig / Regelmässig», die bei 130 % mitten im Wort umbrach,
+   «Gewerbe-liegen-schaften», «Angebots-konzepte»). Vierzehn weitere Kandidaten habe ich wieder herausgenommen: Jede weiche
+   Trennstelle wird auch bei normaler Schrift genutzt und verschlechterte dort einzelne Stellen (Knopf «Individuelles
+   Unterhalts-/konzept anfragen» bei 320 px, Stationstext «Störungs-/meldungen» bei 390 px). Vergleich aller Seiten bei
+   normaler Schrift mit dem Stand davor: ⟦LDIFF⟧
+6. **Sprunglink «Zum Inhalt springen»** – ragte bei doppelter Schriftgrösse mit der unteren Hälfte in die Seite: Er war um feste
+   60 px nach oben geschoben, ist bei grosser Schrift aber zweizeilig und 129 px hoch. Jetzt wird er um seine eigene Höhe
+   verschoben.
+7. **Zwei Prüfungen wackelten** – kein Fehler der Seite. t31 klickte mit erzwungenem Klick in die rund 0,3 s lange Gleitbewegung
+   zum ersten fehlerhaften Feld und traf in 2 von 60 Versuchen das Kästchen darunter; die Prüfung wartet jetzt, bis die Seite
+   steht (80 von 80). t40 rechnete beim Regler mit der Bildgrösse vor dem Hinfahren; unter der Maus wächst das Bild um 3,5 %.
+   Jetzt wird die Linie mit dem Zeiger verglichen (`tests/t40-handy-fahrt.js`, `tools/abnahme/regler.js`, `engines.js`).
+
+8. **Fahrt bei vergrösserter Schrift** – Die Bühne der Fahrt hat eine feste Höhe (die sichtbare Fläche zwischen Kopf und
+   Kontaktleiste); was nicht hineinpasst, wird abgeschnitten. Gemessen am Stand vor der Änderung, 8 Handy-Grössen ×
+   5 Schriftstufen × 8 Stationen: bei normaler Schrift alles in Ordnung, bei vergrösserter Schrift **240 von 256 Ansichten
+   mit Befund** (in Ordnung waren nur 412 × 915 und 430 × 932 bei 115 %):
+   - «Tour überspringen» ragte seitlich aus dem Bild (176 Ansichten; bei 390 × 844: 12 px bei 115 %, 49 px bei 130 %,
+     97 px bei 150 %).
+   - «Zurück», «Weiter» und «Tour überspringen» lagen hinter der Kontaktleiste oder unter dem Bildrand und waren nicht
+     erreichbar (112 Ansichten: bei 320 × 568 ab 130 %, bis 390 px Breite ab 150 % – 36 px bei 360 × 640, 166 px bei
+     320 × 568 –, bei 200 % auf allen acht Grössen).
+   - Knopftexte und der Link zerfielen mitten im Wort («Für Verwaltunge|n», «Sanitäranfra|ge», «überspring|en»;
+     137 Ansichten).
+
+   Ursachen: Die Bedienzeile durfte nicht umbrechen. Die zwei Knöpfe einer Station standen in festen Spalten mit
+   Mindestbreite 0 – darum zerfielen die Wörter. Und die Bühne schneidet ab, was übersteht.
+
+   Änderungen (`src/p1.html`, `src/tour/tour-media.js`):
+   - Die Bedienzeile bricht um; «Tour überspringen» rückt bei Bedarf in eine eigene Zeile.
+   - Die Knöpfe stehen nebeneinander, solange jedes Wort ganz in seinen Knopf passt, sonst untereinander.
+   - Reicht die Höhe nicht, weichen zuerst Beschreibung und Überzeile der Station (Stufe «knapp» – die Fahrt bleibt
+     scrollgesteuert). Reicht auch das nicht, gilt die ruhige Darstellung mit freier Höhe (Stufe «frei»): Bild oben, Titel,
+     Text, Knöpfe und Bedienzeile vollständig darunter; die Seite scrollt normal, die Stationen wechseln über «Weiter»,
+     «Zurück» und die Stationsleiste. Die aktive Station bleibt beim Wechsel der Stufe erhalten.
+   - Entschieden wird für den engsten Zustand: ganz am Seitenanfang, wo der Kopf noch hoch ist. (Ohne das lag die
+     Bedienzeile dort bei 360 × 640 und 375 × 667 mit 130 % noch 9–10 px hinter der Kontaktleiste.)
+
+   Nachher: ⟦SCHRIFT2⟧ Bei normaler Schrift gilt in allen 31 geprüften Fenstergrössen (320 × 568 bis 1920 × 1080, auch
+   niedrige Fenster) unverändert die Fahrt. Welche Stufe gilt (ohne Hinweisband):
+
+   | Fenster | 100 % | 115 % | 130 % | 150 % | 200 % |
+   |---|---|---|---|---|---|
+   | 320 × 568 | Fahrt | frei | frei | frei | frei |
+   | 320 × 800 | Fahrt | Fahrt | knapp | knapp | frei |
+   | 360 × 640 | Fahrt | Fahrt | frei | frei | frei |
+   | 360 × 740 | Fahrt | Fahrt | knapp | knapp | frei |
+   | 360 × 800 | Fahrt | Fahrt | knapp | knapp | frei |
+   | 375 × 667 | Fahrt | Fahrt | knapp | frei | frei |
+   | 390 × 844 | Fahrt | Fahrt | Fahrt | knapp | frei |
+   | 412 × 915 | Fahrt | Fahrt | Fahrt | Fahrt | knapp |
+   | 430 × 932 | Fahrt | Fahrt | Fahrt | Fahrt | knapp |
+   | 768 × 1024 | Fahrt | Fahrt | Fahrt | Fahrt | frei |
+   | 1280 × 720 | Fahrt | Fahrt | Fahrt | Fahrt | frei |
+   | 1440 × 900 | Fahrt | Fahrt | Fahrt | Fahrt | knapp |
+
+   **Nur in der Vorschau:** Über dem Kopf steht dort das Hinweisband «Prüfhinweis · nicht öffentlich». Es nimmt am
+   Seitenanfang zusätzlich Platz; solange es im Bild ist, kann die Bedienzeile hinter der Kontaktleiste liegen:
+   ⟦BAND⟧ Nach wenigen gescrollten Pixeln ist das Band weg und alles im Bild. Die öffentliche Fassung hat kein Band; die
+   Messungen oben sind ohne Band (an den Stationen ist es auch mit Band in allen 192 geprüften Ansichten in Ordnung).
+9. **Zwei alte Überbreiten bei 200 % Schrift auf Tablet und Desktop** – Startseite bei 1024 px (Abschnitt «So läuft eine
+   Zusammenarbeit», 17 px zu breit) und drei Leistungsseiten bei 768 px (Verweise auf verwandte Leistungen, 37 px): Ein
+   inneres Raster ohne Spaltenangabe richtete seine Spalte nach dem längsten Wort («Pauschalofferte», «Kleinreparaturen»).
+   Beide bestanden schon im Ausgangsstand. Jetzt schrumpffähig (`.steps li`, `.related a` in `src/p1.html`). Nachher:
+   16 Seiten bei 768, 1024, 1280 und 1440 px mit 150 und 200 % – keine Seite breiter als das Fenster.
+10. **Eine weitere Prüfung wackelte** – kein Fehler der Seite: t9 mass die Neigung einer Bildkarte, während die Seite nach dem
+    Hinscrollen noch glitt (im Gesamtlauf einmal 1,03° statt mehr als 1,5°). Die Prüfung wartet jetzt, bis die Seite steht
+    (4 Läufe, je 18 von 18).
+
 **Eingebetteter Rahmen**: kein Fehler gefunden. Die Seite läuft auch mit gesperrtem Speicher und, wenn die Bildfolgen nicht
 abrufbar sind, mit Standbild-Übergängen.
 
@@ -417,5 +512,5 @@ Geräte sind nicht geprüft.
 
 Echtes iPhone (Safari) und echtes Android-Gerät (Chrome): Finger und Schwung beim Loslassen, Drehen des Geräts, ein- und
 ausfahrende Browserleiste, Energiesparmodus, Arbeitsspeicher, Mobilfunk. Safari auf dem Mac. Der echte Rahmen des
-Vorschau-Links. Versand über Wix Forms (Demo-Modus, es wurde nichts gesendet). Neue Kosten sind nicht entstanden
+Vorschau-Links. Die Textgrösse des Betriebssystems auf echten Geräten – hier über die Schriftgrösse der Seite nachgestellt. Versand über Wix Forms (Demo-Modus, es wurde nichts gesendet). Neue Kosten sind nicht entstanden
 (Higgsfield: nichts erzeugt).

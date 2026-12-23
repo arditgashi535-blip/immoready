@@ -3,7 +3,7 @@
 // hängender Abruf einer Bildfolge, Drehen (Bildformate ohne Umschalten, Stelle der Fahrt, Lesestelle unterhalb der Fahrt),
 // «Tour überspringen» während einer laufenden Fahrt, niedrige Fenster, Fotoprüfung im Formular, Datensparmodus und 3G,
 // Zurück im Verlauf ausserhalb der Startseite (Lage und Fokus), Stationsleiste nach dem Drehen, Überschriften ohne automatische Trennung,
-// Vorher-Nachher-Regler mit Finger und Maus.
+// Vorher-Nachher-Regler mit Finger und Maus, Fahrt bei vergrösserter Schrift (knappe Darstellung, freie Höhe).
 // Chromium-Simulation über HTTP (dist/site): «Drehen» = Fenstergrösse tauschen. Aufruf: node tests/t40-handy-fahrt.js
 const path = require('path'), fs = require('fs');
 const L = require('../tools/abnahme/lib.js');
@@ -299,6 +299,64 @@ let URL = '';
     ok(G.every(x => x.sw <= 321 && x.cut === 0 && x.skip <= 0) && G.some(x => x.hy > 0),
       `320 px, Textgrösse 200 %: ${PG.length} Seiten ohne Überbreite (${G.map(x => x.sw).join('/')} px), kein Überschriftenwort ragt über seine Spalte, Notfall-Trennung an ${G.map(x => x.hy).join('/')} Überschriften, Sprunglink bleibt ausserhalb (Unterkante ${G.map(x => x.skip).join('/')} px)`);
     ok(sf.t >= 0 && sf.l >= 0 && sf.r <= 320 && sf.h > 40, `320 px, Textgrösse 200 %: Sprunglink mit Fokus ganz im Bild (oben ${sf.t} px, ${sf.l}–${sf.r} px, ${sf.h} px hoch)`);
+    ERR.push(...errs); await c.close(); }
+
+  /* 15 Fahrt bei vergrösserter Schrift (Textgrösse des Browsers, hier über die Schriftgrösse des Dokuments nachgestellt).
+        Vorher: ab 115 % ragte «Tour überspringen» bei 360–390 px seitlich aus dem Bild, ab 130–150 % lagen «Zurück», «Weiter» und
+        «Tour überspringen» hinter der Kontaktleiste, Knopftexte zerfielen mitten im Wort («Für Verwaltunge|n»).
+        Jetzt: Die Bedienzeile bricht um; reicht die Bühne nicht, weichen zuerst Beschreibung und Überzeile (.mt-tight, Fahrt bleibt),
+        dann gilt die ruhige Darstellung mit freier Höhe (.mt-flow: alles vollständig, die Seite scrollt normal).
+        Entschieden wird für den engsten Zustand – den Seitenanfang mit noch hohem Kopf: Dort lag die Bedienzeile sonst bei
+        360 × 640 und 375 × 667 mit 130 % Schrift 9–10 px hinter der Kontaktleiste (die Schleife unten misst direkt nach dem Laden). */
+  { const c = await L.ctx(b, 360, 740, true), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500);
+    const size = async f => { await p.evaluate(f => { document.documentElement.style.fontSize = f; }, f); await p.waitForTimeout(700); };
+    /* je Station: Bedienelemente im freien Bereich zwischen Kopf und Kontaktleiste? Wörter in Knöpfen und Links ganz? */
+    const seen = () => p.evaluate(() => { const W = innerWidth, q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), s = window.__MT.state(), sc = q('.mt-sc.on');
+      const top = R(q('header')).bottom, mb = q('.mbar'), bot = mb && getComputedStyle(mb).visibility !== 'hidden' && R(mb).height ? R(mb).top : innerHeight, pin = R(q('.mt-pin'));
+      const ctl = [...document.querySelectorAll('.mt-stepb'), q('.mt-skip')], acts = [...sc.querySelectorAll('.mt-acts a')], bad = [], rg = document.createRange();
+      ctl.concat(acts).forEach(e => { const r = R(e), n = (e.textContent || '').replace(/\u00ad/g, '').trim().slice(0, 18);
+        if (r.left < -1 || r.right > W + 1) bad.push(n + ' seitlich ' + Math.round(r.left) + '–' + Math.round(r.right));
+        if (r.bottom > pin.bottom + 1) bad.push(n + ' von der Bühne abgeschnitten');
+        if (!s.flow && (r.top < top - 1 || r.bottom > bot + 1)) bad.push(n + ' verdeckt (' + Math.round(r.top) + '–' + Math.round(r.bottom) + ', frei ' + Math.round(top) + '–' + Math.round(bot) + ')');
+        const tw = document.createTreeWalker(e, 4); let t; while ((t = tw.nextNode())) { const re = /\S+/g; let m; while ((m = re.exec(t.data))) { let last = null;
+          for (let i = 0; i < m[0].length; i++) { if (m[0][i] === '\u00ad') continue; rg.setStart(t, m.index + i); rg.setEnd(t, m.index + i + 1); const g = [...rg.getClientRects()].filter(x => x.width > 0).pop(); if (!g) continue;
+            if (last !== null && g.top - last > 6 && !/[\u00ad\-]$/.test(m[0].slice(0, i))) bad.push('«' + m[0].slice(0, i) + '|' + m[0].slice(i) + '»'); last = g.top; } } } });
+      const vis = x => { const e = sc.querySelector(x); return !!e && e.getClientRects().length > 0; };
+      return { mode: s.mode, flow: s.flow, tight: s.tight, i: s.index, bad, sw: document.documentElement.scrollWidth, k: vis('.mt-k'), d: vis('.mt-d'), stage: Math.round(R(q('.mt-stage')).height), cls: q('#reise').className }; });
+    const round = async () => { const out = []; for (const i of [0, 4, 5, 7]) { await p.evaluate(i => window.__MT.go(i, { instant: true }), i); await p.waitForTimeout(450); out.push(await seen()); } return out; };
+    const A = await round();
+    ok(A.every(x => x.mode === 'scroll' && !x.flow && !x.tight && !x.bad.length && x.sw <= 361),
+      `360 × 740, normale Schrift: Fahrt scrollgesteuert, weder knapp noch frei, Bedienzeile und Knöpfe an 4 Stationen im Bild ${A.map(x => x.bad.join(',')).filter(Boolean).slice(0, 3).join(' | ')}`);
+    await size('130%'); const B = await round();
+    ok(B.every(x => x.mode === 'scroll' && x.tight && !x.flow && !x.k && !x.d && !x.bad.length && x.sw <= 361 && x.i === [0, 4, 5, 7][B.indexOf(x)]),
+      `360 × 740, Textgrösse 130 %: Fahrt bleibt scrollgesteuert in der knappen Darstellung (ohne Beschreibung und Überzeile, Bild ${B[0].stage} px), «Zurück», «Weiter», «Tour überspringen» und die Knöpfe an 4 Stationen ganz im Bild, kein Wort zerteilt ${B.map(x => x.bad.join(',')).filter(Boolean).slice(0, 3).join(' | ')}`);
+    await p.evaluate(() => window.__MT.go(2, { instant: true })); await p.waitForTimeout(400);
+    await size('200%'); const C0 = await seen();
+    ok(C0.mode === 'static' && C0.flow && !C0.tight && C0.i === 2 && C0.k && !C0.bad.length && C0.sw <= 361,
+      `360 × 740, Textgrösse 200 %: ruhige Darstellung mit freier Höhe (${C0.cls.replace('mt ', '')}), Station 03 bleibt, Text vollständig, nichts von der Bühne abgeschnitten, kein Wort zerteilt ${C0.bad.slice(0, 3).join(' | ')}`);
+    /* alles erreichbar: «Tour überspringen» lässt sich über die Kontaktleiste scrollen und liegt frei; «Weiter» wechselt die Station */
+    const reach = await p.evaluate(() => { const e = document.querySelector('.mt-skip'); e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = e.getBoundingClientRect(), mb = document.querySelector('.mbar').getBoundingClientRect(),
+      hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { top: Math.round(r.top), bot: Math.round(r.bottom), bar: Math.round(mb.top), hit: !!hit && (hit === e || e.contains(hit)) }; });
+    await p.evaluate(() => { const e = document.querySelectorAll('.mt-stepb')[1]; e.scrollIntoView({ block: 'center', behavior: 'instant' }); }); await p.waitForTimeout(150);
+    await p.locator('.mt-stepb').nth(1).tap(); await p.waitForTimeout(350); const C1 = await seen();
+    ok(reach.hit && reach.bot <= reach.bar && C1.i === 3 && C1.mode === 'static',
+      `360 × 740, Textgrösse 200 %: «Tour überspringen» frei über der Kontaktleiste erreichbar (${reach.top}–${reach.bot} px, Leiste ab ${reach.bar}), «Weiter» wechselt auf Station ${pad(C1.i + 1)}`);
+    await p.evaluate(() => window.__MT.show(5)); await p.waitForTimeout(400); const C2 = await seen();
+    await size(''); await p.waitForTimeout(500); const D = await seen(), ag = await agree(p);
+    ok(C2.i === 5 && D.mode === 'scroll' && !D.flow && !D.tight && D.i === 5 && ag.ok && !D.bad.length,
+      `360 × 740, zurück auf normale Schrift: Fahrt wieder scrollgesteuert an derselben Station (${pad(D.i + 1)} ${NAMES[D.i]}), Beschriftung und Stationsleiste stimmen überein`);
+    ERR.push(...errs); await c.close(); }
+  for (const [w, h, f, want] of [[390, 844, '115%', 'scroll'], [375, 667, '130%', 'scroll'], [412, 915, '200%', 'scroll'], [320, 568, '130%', 'static'], [360, 640, '130%', 'static']]) {
+    const c = await L.ctx(b, w, h, true), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.addInitScript(f => { const s = () => { if (document.documentElement) document.documentElement.style.fontSize = f; }; s(); document.addEventListener('DOMContentLoaded', s); }, f);
+    await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(700);
+    const r = await p.evaluate(() => { const W = innerWidth, q = s => document.querySelector(s), R = e => e.getBoundingClientRect(), s = window.__MT.state(), pin = R(q('.mt-pin')), top = R(q('header')).bottom, bot = R(q('.mbar')).top, bad = [];
+      [...document.querySelectorAll('.mt-stepb'), q('.mt-skip'), ...document.querySelectorAll('.mt-sc.on .mt-acts a')].forEach(e => { const r = R(e), n = (e.textContent || '').replace(/\u00ad/g, '').trim().slice(0, 18);
+        if (r.left < -1 || r.right > W + 1) bad.push(n + ' seitlich'); if (r.bottom > pin.bottom + 1) bad.push(n + ' abgeschnitten'); if (!s.flow && (r.top < top - 1 || r.bottom > bot + 1)) bad.push(n + ' verdeckt'); });
+      return { mode: s.mode, flow: s.flow, tight: s.tight, bad, sw: document.documentElement.scrollWidth, y: Math.round(scrollY) }; });
+    ok(r.mode === want && r.flow === (want === 'static') && !r.bad.length && r.sw <= w + 1 && r.y === 0,
+      `${w} × ${h}, Textgrösse ${f} von Anfang an (Seitenanfang, Kopf noch hoch, y ${r.y}): ${r.mode === 'scroll' ? 'Fahrt scrollgesteuert' + (r.tight ? ' (knapp)' : '') : 'ruhige Darstellung mit freier Höhe'}, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite ${r.bad.slice(0, 3).join(' | ')}`);
     ERR.push(...errs); await c.close(); }
 
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));

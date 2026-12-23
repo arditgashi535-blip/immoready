@@ -13,6 +13,9 @@ const vis=await p.evaluate(()=>{const r=document.querySelector('.hdr').getBoundi
 ok(vis.lt>=0&&vis.lb<=vis.hb&&Math.abs(vis.lw/vis.lh-1.318)<.01,`Logo im kompakten Kopf vollständig sichtbar, Proportion ${(vis.lw/vis.lh).toFixed(3)} ${JSON.stringify(vis)}`);
 // Neigung
 await p.evaluate(()=>document.querySelector('.hw-media').scrollIntoView({block:'center'}));await p.waitForTimeout(1200);
+// Die Seite gleitet weich zur Karte (rund 1,8 s für 9000 px). Erst messen, wenn sie steht: Nach festen 1,2 s lag die Karte beim
+// Messen noch 300–500 px tiefer, und die Neigung fiel je nach Zeitpunkt zwischen 0,95° und 1,86° aus (Soll 2,4°, Grenze 1,5°).
+await p.waitForFunction(()=>{const w=window,y=Math.round(scrollY);if(w.__ty===y)w.__tn=(w.__tn||0)+1;else{w.__tn=0;w.__ty=y;}return w.__tn>=5;},null,{timeout:8000,polling:100}).catch(()=>{});
 const bx=await p.locator('.hw-media').boundingBox();await p.mouse.move(bx.x+bx.width*.5,bx.y+bx.height*.5);await p.mouse.move(bx.x+bx.width*.95,bx.y+bx.height*.1,{steps:5});await p.waitForTimeout(200);
 const t=await p.evaluate(()=>{const s=document.querySelector('.hw-media').style;return [parseFloat(s.getPropertyValue('--rx')),parseFloat(s.getPropertyValue('--ry'))]});
 ok(t[0]>1.5&&t[0]<=3.01&&t[1]>1.5&&t[1]<=3.01,`Bildkarte neigt sich max. 3° (rx ${t[0]}, ry ${t[1]})`);

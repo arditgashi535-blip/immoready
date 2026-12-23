@@ -258,13 +258,30 @@ Station ein, Chromium liess sie an der Stelle der alten Breite stehen). **Übers
 `hyphens:auto` für Überschriften – Firefox trennte sonst «Un-sere Verantwortung.» (Chromium hier hat ebenfalls ein Wörterbuch,
 trennt im ausgeglichenen Umbruch aber zurückhaltender und zeigte es nur bei 320 px: «für den nächs-ten Schritt»). Prüfung:
 `node tools/abnahme/trennung.js` (Firefox, alle Seiten × 7 Breiten: kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite).
-**Stark vergrösserte Schrift (200 %) auf dem Handy:** Überschriften und Fliesstext (`p, li, dd, dt` bis 760 px) tragen
+**Stark vergrösserte Schrift (bis 200 %):** Überschriften und Fliesstext (`p, li, dd, dt` bis 760 px) tragen
 `overflow-wrap:anywhere` – nicht `break-word`: damit zählt ein langes Wort mit voller Länge zur Mindestbreite von Raster- und
-Flex-Spalten und macht die Seite breiter als das Fenster. Einspaltige Raster in Karten als `minmax(0,1fr)`. Passt ein Wortteil
-einer Überschrift nicht in ihre Zeile, schaltet `hyFit` (`p3b`, `ResizeObserver`) nur für diese Überschrift die Trennung des
-Browsers zu (Klasse `.hy-a`, Regel am Schluss von `p1`); bei normaler Schrift trägt keine Überschrift die Klasse, Titel mit
-`overflow-wrap:normal` (`.display` ab 761 px) werden nie zerteilt. Neue lange Begriffe weiter in `HY` ergänzen. Der Sprunglink
-`.skip` ist über seine eigene Höhe aus dem Bild geschoben (`transform`), nicht um feste 60 px. Prüfung: t40 (Block 14), t20.
+Flex-Spalten und macht die Seite breiter als das Fenster. Einspaltige Raster in Karten als `minmax(0,1fr)` – auch innere Raster
+ohne Spaltenangabe (`.steps li`, `.related a`: sonst bestimmt das längste Wort die Spalte). Bricht eine Überschrift mitten im
+Wort ohne Trennstrich um, schaltet `hyFit` (`p3b`, `ResizeObserver`) nur für diese Überschrift die Trennung des Browsers zu:
+Es beobachtet das Ergebnis des Browsers (es rechnet nicht), nimmt die eigenen weichen Trennstellen heraus («Rohmodus», `__hy0`)
+und setzt die Klasse `.hy-a` (Regel am Schluss von `p1`: `hyphens:auto` und `text-wrap:wrap` – im ausgeglichenen Umbruch setzte
+Chromium «Imp-ressum»); bei normaler Schrift trägt keine Überschrift die Klasse, Titel mit `overflow-wrap:normal` (`.display`
+ab 761 px) werden nie zerteilt. Neue lange Begriffe weiter in `HY` ergänzen – aber nur, wenn der Vergleich bei normaler Schrift
+nichts verschlechtert: Jede weiche Trennstelle wird im normalen Umbruch auch genutzt («Individuelles Unterhalts-/konzept
+anfragen», «Störungs-/meldungen» im Stationstext – beide deshalb nicht aufgenommen). Die Nummer der Formulargruppen
+(`.fgroup>h3 span`) bricht nicht um. Der Sprunglink `.skip` ist über seine eigene Höhe aus dem Bild geschoben (`transform`),
+nicht um feste 60 px. Prüfung: t40 (Block 14), t20.
+**Fahrt bei vergrösserter Schrift:** Die Bühne der Fahrt hat eine feste Höhe; was nicht hineinpasst, wäre abgeschnitten bzw.
+läge hinter der Kontaktleiste. `fitCheck()` in `tour-media.js` misst deshalb bei jedem `layout()` (und über `ResizeObserver`
+der Texte und der Bedienzeile sowie nach dem Laden der Schrift: `refitMode`), ob die Bedienfläche hineinpasst – im engsten
+Zustand, dem Seitenanfang mit noch hohem Kopf (`--mt-lift` = `headGap()`; das Hinweisband der Vorschau zählt nicht mit).
+Zwei Stufen: «knapp» (`.mt-tight`: Beschreibung und Überzeile weichen, die Fahrt bleibt scrollgesteuert) und «frei»
+(`.mt-flow` zusammen mit `.mt-static`: Bild oben, alles andere vollständig darunter, die Seite scrollt normal, Stationen über
+Knöpfe und Stationsleiste); `state().tight` und `state().flow`. Die Bedienzeile (`.mt-steps`) bricht um, «Tour überspringen»
+darf zweizeilig werden; die Knöpfe einer Station (`.mt-acts`) sind Flex-Kinder mit `min-width:auto` und `overflow:clip`
+(nicht `hidden`: sonst ist die Mindestbreite 0 und die Wörter zerfallen) – nebeneinander, solange jedes Wort in seinen Knopf
+passt, sonst untereinander. Bei normaler Schrift gilt in allen geprüften Fenstergrössen unverändert die Fahrt. Prüfung:
+t40 (Block 15), `node tools/abnahme/schriftgroesse.js dist/site` (Stufe je Fenstergrösse und Schrift, alle Stationen).
 **Vorher-Nachher-Regler:**
 `baSetup()` in `p3a` bedient die Linie über Zeigerereignisse überall auf dem Bild (Klasse `.ba-ptr`, `touch-action: pan-y pinch-zoom`,
 mit dem Finger erst ab einer waagrechten Bewegung, Tippen setzt); der Schieberegler darunter bleibt für Tastatur und
@@ -538,6 +555,7 @@ npm run abnahme:fahrt             # Abnahmefälle A–E und Einzelprüfungen der
 xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/engines.js webkit dist/site   # Fahrt und Wege in WebKitGTK (Einrichtung: tools/abnahme/README.md)
 node tools/abnahme/engines.js firefox dist/site   # dasselbe in Firefox ESR
 node tools/abnahme/trennung.js dist/site          # Firefox mit Trennwörterbuch: Umbrüche mitten im Wort, Überbreite
+node tools/abnahme/schriftgroesse.js dist/site    # Fahrt bei vergrösserter Schrift (100–200 %): Bedienung je Station im Bild, Stufe Fahrt/knapp/frei
 node tools/site-audit.js dist/site   # alle Seiten × 5 Breiten: Konsole, Bilder, Überlauf, Links, axe – muss 0 Befunde melden
 python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als Claude-Artefakt (übrige Dateien aus dist/site/)
 ```

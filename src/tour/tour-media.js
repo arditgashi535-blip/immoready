@@ -46,7 +46,42 @@
   clips.sort(function (p, r) { return p.a - r.a; }); clips.forEach(function (c, i) { c.i = i; });
 
   var mode = 'scroll', U = 1, cur = -1, lastA = -2, lastB = -2, X = 0, raf = 0, held = 0, goal = -1, goalT = 0, lastY = 0, snap = true, lastT = 0, gl = 0, glT = 0, idleT = 0, touchT = 0, wheelT = 0, qCur = -2;
-  function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame; }
+  function staticMode() { return (RMQ && RMQ.matches) || window.innerHeight < 430 || !window.requestAnimationFrame || FLOW; }
+  /* ---- Passt die Bedienung in die stehende Bühne? ----
+     Die Bühne der Fahrt hat eine feste Höhe (die sichtbare Fläche unter dem Kopf). Bei vergrösserter Schrift – auf dem Handy je
+     nach Gerät ab 115–150 % – oder in sehr kleinen Fenstern haben Stationsleiste, Text, Knöpfe und Bedienzeile darin keinen
+     Platz mehr: Was unten überstand, war abgeschnitten bzw. lag hinter der Kontaktleiste («Tour überspringen» und «Weiter»
+     waren nicht zu erreichen). Zwei Stufen:
+     1. knapp (.mt-tight): Beschreibung und Überzeile der Station weichen – die Fahrt bleibt scrollgesteuert;
+     2. frei (.mt-flow, zusammen mit der ruhigen Darstellung): Die Bühne ist so hoch wie ihr Inhalt, Bild oben, alles andere
+        darunter und vollständig; die Seite scrollt normal, Stationen wechseln über Knöpfe und Stationsleiste.
+     Gemessen wird im Zustand der Fahrt am Seitenanfang, wo am wenigsten Platz ist: Der Kopf ist dort noch nicht kompakt, die
+     Bedienfläche um diese Differenz angehoben (--mt-lift = HG, 26 bzw. 36 px). Das Hinweisband der Vorschau zählt nicht mit
+     (es scrollt als Erstes weg und fehlt in der öffentlichen Fassung). Verglichen wird die Unterkante der Bedienfläche mit der
+     Unterkante der Bühne. Alle Stationstexte liegen in derselben Rasterzelle – das Ergebnis gilt für jede Station. Steht die
+     Fahrt gerade so am Seitenanfang, ist das eine einzige Messung. Sonst werden Abstand und Klassen kurz umgestellt und wieder
+     zurückgesetzt (dazwischen wird nichts gezeichnet); die Höhe des Abschnitts ist so lange festgehalten und die
+     Scroll-Verankerung aus, damit die Seite dabei nicht rückt.
+     Das Ergebnis hängt nur von Fenster und Schrift ab, nicht vom Zustand davor – es kann nicht hin- und herkippen. */
+  var FLOW = false, TIGHT = false, uiEl = root.querySelector('.mt-ui'), hdEl = document.querySelector('.hdr');
+  function headGap() { return hdEl ? Math.max(0, Math.min(60, Math.ceil(hdEl.getBoundingClientRect().height) - Math.round(pinTop()))) : 0; }   /* nur bei haftender Bühne gültig (.mt-scroll) */
+  function fitCheck() {
+    if (!uiEl || !root.offsetParent) return;                               /* Seite gerade nicht sichtbar: letzter Stand gilt */
+    if (window.innerHeight < 430) { FLOW = TIGHT = false; return; }        /* niedriges Fenster: eigene Darstellung im CSS, ohne feste Höhe */
+    var cl = root.classList, s = cl.contains('mt-static'), f = cl.contains('mt-flow'), sc = cl.contains('mt-scroll'), t = cl.contains('mt-tight'), norm = sc && !s && !f && !t;
+    var over = function () { return uiEl.getBoundingClientRect().bottom - pin.getBoundingClientRect().bottom > 1.5; };
+    if (norm && LIFT >= headGap() - 1 && !over()) { FLOW = TIGHT = false; return; }   /* passt schon bei gleich viel oder mehr Abstand */
+    var de = document.documentElement, oa = de.style.overflowAnchor, lv = root.style.getPropertyValue('--mt-lift'), mh = root.style.minHeight;
+    root.style.minHeight = root.offsetHeight + 'px'; de.style.overflowAnchor = 'none';
+    cl.remove('mt-static'); cl.remove('mt-flow'); cl.remove('mt-tight'); cl.add('mt-scroll'); root.style.setProperty('--mt-lift', headGap() + 'px');
+    if (!over()) FLOW = TIGHT = false;
+    else { cl.add('mt-tight'); FLOW = over(); TIGHT = !FLOW; }
+    cl.toggle('mt-static', s); cl.toggle('mt-flow', f); cl.toggle('mt-scroll', sc); cl.toggle('mt-tight', t);
+    if (lv) root.style.setProperty('--mt-lift', lv); else root.style.removeProperty('--mt-lift');
+    root.style.minHeight = mh; de.style.overflowAnchor = oa;
+  }
+  /* Textgrösse ohne Grössenänderung des Fensters verändert (Einstellung des Browsers, nachgeladene Schrift): neu entscheiden */
+  function refitMode() { var f = FLOW, t = TIGHT; fitCheck(); if (f !== FLOW || t !== TIGHT) layout(); }
   function origin(f) { var m = MOB.matches; return (f.el.getAttribute(m ? 'data-oxm' : 'data-ox') || '50') + '% ' + (f.el.getAttribute(m ? 'data-oym' : 'data-oy') || '55') + '%'; }
   /* Variante des Bilds für die aktuelle Breite; beim ersten Mal das <img> des <picture>, für das andere Format ein zweites <img> */
   function vr(f) { var k = f.url.m && MOB.matches ? 'm' : 'd', v = f.v[k]; if (v) return v;
@@ -300,6 +335,7 @@
     clearTimeout(liftT); if (v === 0 || v === GAP) refit(); else liftT = setTimeout(refit, 140); } }
   function refit() { clearTimeout(liftT); if (cur >= 0 && root.offsetParent) fitHots(); }
   function layout() {
+    fitCheck(); root.classList.toggle('mt-tight', TIGHT);
     var st = staticMode(), same = !st && mode === 'scroll' && root.classList.contains('mt-scroll') && root.offsetParent && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) < 1.5;
     /* nur die Browserleiste hat sich bewegt (Handy) oder ein Ereignis ohne Grössenwechsel: Masse gelten weiter, eine laufende Fahrt läuft weiter */
     if (same && !clips.some(function (c) { var q = c.q[form()]; return c.s && (!q || c.s.u[0] !== q[0]); })) { var o2 = Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop));
@@ -321,7 +357,7 @@
     var ua = !vsame && past && anc && document.documentElement.contains(anc.el) && anc.el.getClientRects().length ? anc : null;   /* gemerkte Lesestelle (nur nach einer Grössenänderung, nur wenn die Seite seither ruhte) */
     var hold = function () { if (!past || !nx) return; var d = ua ? ua.el.getBoundingClientRect().top - (hb() + ua.dy) : nx.getBoundingClientRect().top - nt; if (Math.abs(d) > 1) { try { window.scrollBy({ top: d, behavior: 'instant' }); } catch (e) { window.scrollBy(0, d); } } de.style.overflowAnchor = oa; };
     F.forEach(pick);   /* andere Breite (Gerät gedreht): je Bild die passende, schon geladene Variante zeigen */
-    st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st);
+    st = staticMode(); var wasStatic = mode === 'static' && root.classList.contains('mt-static'); mode = st ? 'static' : 'scroll'; root.classList.toggle('mt-static', st); root.classList.toggle('mt-scroll', !st); root.classList.toggle('mt-flow', st && FLOW);
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
       if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
@@ -479,6 +515,7 @@
       put2(); setTimeout(put2, 220); }, 80);   /* zweimal: der Browser stellt seine eigene (oft falsche) Position teils verspätet her */
   });
   if (RMQ) { if (RMQ.addEventListener) RMQ.addEventListener('change', layout); else if (RMQ.addListener) RMQ.addListener(layout); }
+  if (window.ResizeObserver) { var ro3 = new ResizeObserver(refitMode); ['.mt-texts', '.mt-steps'].forEach(function (q2) { var e = root.querySelector(q2); if (e) ro3.observe(e); }); }
   if (window.ResizeObserver && navO) new ResizeObserver(navPut).observe(navO);   /* Leiste ist breiter oder schmaler geworden: aktive Station wieder in die Mitte */
   if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); else { geoT = 0; schedule(); } }).observe(pin);
   /* Kopf und (in der Vorschau) Hinweisband stehen über dem Rundgang: Ändert sich ihre Höhe ohne Scroll-Ereignis (Schrift nachgeladen,
@@ -486,7 +523,7 @@
   var above = []; (function () { for (var e = root; e && e !== document.body; e = e.parentNode) for (var q = e.previousElementSibling; q; q = q.previousElementSibling) above.push(q); })();
   var regeo = function () { if (!root.offsetParent) return; measure(); schedule(); };
   if (window.ResizeObserver && above.length) { var ro2 = new ResizeObserver(regeo); above.forEach(function (e) { ro2.observe(e); }); }
-  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(regeo);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { refitMode(); regeo(); });
   root.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]'); if (g && root.contains(g)) { e.preventDefault(); glide(+g.getAttribute('data-go'), g.closest('.mt-nav') ? 2600 : 0); return; }
     var s = e.target.closest('[data-step]'); if (s) { glide((goal >= 0 ? goal : cur) + (+s.getAttribute('data-step'))); return; }
@@ -500,6 +537,6 @@
   if (clips.length) { var pf = function () { setTimeout(function () { loaded = true; queue(); schedule(); }, 400); }; if (document.readyState === 'complete') pf(); else window.addEventListener('load', pf); }   /* Bildfolgen erst nach dem Laden der Seite */
   root.__mt = true;
   window.__MT = { go: go, glide: glide, show: show, stop: stopGlide, layout: layout, target: target,
-    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: !!seqC && root.classList.contains('mt-clip') && +film.style.opacity > 0, playing: false, draws: draws, film: shown ? [shown.c, shown.f] : null, ferr: seqC ? ferr : -1, still: !!stillC, spans: clips.map(function (c) { return [+c.x0.toFixed(3), +c.x1.toFixed(3)]; }), started: started, cache: bmN, seqs: clips.map(function (c) { return c.s ? [c.k, c.s.ps[0], c.s.ps[1], c.s.got, c.s.n, c.s.l0 ? 1 : 0] : [c.k, 0, 0, 0, c.q[form()] ? c.q[form()][2] : 0, 0]; }), seqOff: SEQOFF, net: net(), fx: null, frames: F.length, loaded: F.filter(rdy).length, imgs: root.querySelectorAll('.mt-pic img').length }; } };
+    state: function () { return { index: cur, key: keys[cur], n: N, mode: mode, flow: FLOW && mode === 'static', tight: TIGHT, x: +X.toFixed(4), length: +L.toFixed(3), progress: +(X / L).toFixed(4), lag: mode === 'scroll' && root.offsetParent ? +Math.abs(progress() - X).toFixed(4) : 0, moving: root.classList.contains('mt-moving'), clip: !!seqC && root.classList.contains('mt-clip') && +film.style.opacity > 0, playing: false, draws: draws, film: shown ? [shown.c, shown.f] : null, ferr: seqC ? ferr : -1, still: !!stillC, spans: clips.map(function (c) { return [+c.x0.toFixed(3), +c.x1.toFixed(3)]; }), started: started, cache: bmN, seqs: clips.map(function (c) { return c.s ? [c.k, c.s.ps[0], c.s.ps[1], c.s.got, c.s.n, c.s.l0 ? 1 : 0] : [c.k, 0, 0, 0, c.q[form()] ? c.q[form()][2] : 0, 0]; }), seqOff: SEQOFF, net: net(), fx: null, frames: F.length, loaded: F.filter(rdy).length, imgs: root.querySelectorAll('.mt-pic img').length }; } };
   window.__jrGo = function (i) { go(i); };
 })();
