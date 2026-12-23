@@ -22,6 +22,7 @@ run navigation         tools/abnahme/navigation.js "$S"
 run einblicke          tools/abnahme/einblicke.js "$S"
 run punkte             tools/abnahme/punkte.js "$S"
 run bedienzeile        tools/abnahme/bedienzeile.js "$S"
+run start-verschiebung tools/abnahme/start-verschiebung.js "$S"
 run stabil             tools/abnahme/stabil.js "$S"
 run fahrt-drehen       tools/abnahme/fahrt-drehen.js "$S" 768 1024 4
 run fahrt-drehen-mitte tools/abnahme/fahrt-drehen.js "$S" 768 1024 4 mitte

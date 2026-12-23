@@ -51,6 +51,7 @@ Breiten: `360,390,768,1440` (Höhen 740, 844, 1024, 900). Ergebnisse des letzten
 | `einblicke.js` | Videos «Im Alltag» und Schleifenvideos: laden und spielen sie erst, wenn sie im Bild sind – nicht zusammen mit dem Rundgang? |
 | `punkte.js` | Punkte im Bild je Station: Lage, Darstellung, frei anklickbar (`[BxH,…]`) |
 | `bedienzeile.js` | Bedienelemente der Fahrt gegen Bildrand und Kontaktleiste (`[BxH,…]`) |
+| `start-verschiebung.js` | Erste Pixel der Fahrt: Bedienzeile steht je Bild still (mit und ohne Hinweisband der Vorschau), dazu die Layout-Shift-Einträge des Browsers (`[breiten]`) |
 | `stabil.js` | Aktive Station beim Drehen des Handys, bei ein- und ausfahrender Browserleiste, nach Tabwechsel |
 | `fahrt-drehen.js` | Tablet: Stelle der Fahrt nach fünfmal Drehen (`[breite] [höhe] [station] [mitte]`) |
 | `lesestelle-drehen.js` | Lesestelle unterhalb der Fahrt nach dreimal Drehen (`[breite] [selektoren]`) |

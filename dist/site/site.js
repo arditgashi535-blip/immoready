@@ -594,13 +594,13 @@ function hSeen(){try{var st=history.state;if(st&&st.irH!==undefined){hN=Math.max
   var o={},k;if(st&&typeof st==='object')for(k in st)o[k]=st[k];o.irH=hCur=++hN;history.replaceState(o,'');}catch(e){hCur=0;}return false;}
 function hRec(){return HIS[hCur]||(HIS[hCur]={});}
 window.addEventListener('scroll',function(){if(hCur&&pageWas!=='start'&&(location.hash||'')===hHash)hRec().y=window.pageYOffset||document.documentElement.scrollTop||0;},{passive:true});   /* nur solange die Adresse noch zum Eintrag gehört: Scroll-Ereignisse des Seitenwechsels selbst zählen nicht */
+function hLinks(pg,hr){var o=[],all=pg.getElementsByTagName('a');for(var i=0;i<all.length;i++)if(all[i].getAttribute('href')===hr)o.push(all[i]);return o;}   /* alle Links einer Seite mit derselben Adresse (ohne Selektor aus fremdem Text) */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a||!hCur)return;
-  var pg=a.closest('[data-page]'),hr=a.getAttribute('href'),n=0;if(pg){var all=pg.querySelectorAll('a[href="'+hr+'"]');for(var i=0;i<all.length;i++)if(all[i]===a)n=i;}
-  hRec().a=pg?[hr,n]:a;},true);
+  var pg=a.closest('[data-page]'),hr=a.getAttribute('href');hRec().a=pg?[hr,Math.max(0,hLinks(pg,hr).indexOf(a))]:a;},true);
 ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){window.addEventListener(t,function(){hIn=Date.now();},{passive:true,capture:true});});
 function hLink(rec,page){var a=rec&&rec.a,pg;if(!a)return null;
-  if(a.length&&!a.nodeType){pg=document.querySelector('[data-page="'+page+'"]');a=pg?pg.querySelectorAll('a[href="'+a[0]+'"]')[a[1]]:null;}   /* Leistungsseiten werden neu aufgebaut: derselbe Link an derselben Stelle */
-  return a&&document.contains(a)&&a.offsetParent&&!(a.closest&&a.closest('[inert],[hidden]'))&&a.tabIndex>=0?a:null;}
+  try{if(!a.nodeType){pg=document.querySelector('[data-page="'+page+'"]');a=pg?hLinks(pg,a[0])[a[1]]:null;}   /* Leistungsseiten werden neu aufgebaut: derselbe Link an derselben Stelle */
+    return a&&document.contains(a)&&a.offsetParent&&!(a.closest&&a.closest('[inert],[hidden]'))&&a.tabIndex>=0?a:null;}catch(e){return null;}}
 function hPut(y){var id=hCur,t0=Date.now(),n=0;
   var put=function(){var cy=window.pageYOffset||document.documentElement.scrollTop||0;if(Math.abs(cy-y)>1){try{window.scrollTo({top:y,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,y);}}};
   put();(function again(){if(hCur!==id||hIn>t0||++n>24)return;put();requestAnimationFrame(again);})();}   /* der Browser stellt seine eigene, oft falsche Lage teils erst nach dem nächsten Layout her – bis dahin nachstellen, ausser es kommt eine Eingabe */
