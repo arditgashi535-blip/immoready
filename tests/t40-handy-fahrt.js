@@ -215,6 +215,24 @@ let URL = '';
       w + ' px: Knopf oben auf der Leistungsseite → Offerte → zurück: ' + a3.y + ' → ' + z3.y + ' px; ein neuer Aufruf der Übersicht beginnt oben (' + n4.y + ' px), nicht an der früher gemerkten Stelle');
     ERR.push(...errs); await c.close(); }
 
+  /* ============ 11 · «Bewegung reduzieren»: ruhige Darstellung – Einblick-Clip, «Im Rundgang ansehen», «Tour überspringen» ============ */
+  for (const [w, h, touch] of [[390, 844, true], [1440, 900, false]]) { const c = await L.ctx(b, w, h, touch, { reducedMotion: 'reduce' }), p = await c.newPage(); const errs = [];
+    p.on('pageerror', e => errs.push(e.message)); await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.waitForTimeout(700);
+    const hit = sel => touch ? p.locator(sel).tap() : p.locator(sel).click();
+    const m0 = await st(p), sel = '#einblicke figure[data-vid="sanitaer"]', plays = () => p.evaluate(() => [...document.querySelectorAll('#einblicke video')].filter(v => !v.paused && !v.ended).map(v => v.closest('figure').dataset.vid));
+    await p.evaluate(sel => document.querySelector(sel).scrollIntoView({ behavior: 'instant', block: 'center' }), sel); await p.waitForTimeout(900); const auto = await plays();
+    await hit(sel + ' .vclip-play'); let hand = []; for (let i = 0; i < 40; i++) { await p.waitForTimeout(150); hand = await plays(); if (hand.length) break; }
+    await hit(sel + ' a[data-mt-go]'); await p.waitForTimeout(900); const g = await agree(p);
+    const a = await p.evaluate(() => { const r = document.getElementById('reise'), pin = r.querySelector('.mt-pin').getBoundingClientRect(), hd = document.querySelector('header').getBoundingClientRect(), nb = r.querySelectorAll('.mt-nav button')[5];
+      return { top: Math.round(pin.top), hd: Math.round(hd.bottom), vh: innerHeight, focus: document.activeElement === nb, moving: r.classList.contains('mt-moving') }; });
+    const pics = await shown(p); await p.waitForTimeout(500); const after = await plays();
+    ok(m0.mode === 'static' && auto.length === 0 && hand.join() === 'sanitaer' && g.ok && g.key === 'bad' && g.mode === 'static' && pics.length === 1 && /^bad/.test(pics[0]) && a.focus && !a.moving && a.top >= a.hd - 4 && a.top < a.vh * 0.5 && after.length === 0,
+      w + ' px, «Bewegung reduzieren»: Clip startet nicht von selbst (' + auto.length + '), von Hand ja («' + hand.join(',') + '»); «Im Rundgang ansehen» zeigt Station 06 Bad in der ruhigen Darstellung (' + g.key + ', Bild ' + pics.join(',') + ', Bühne bei ' + a.top + ' px, Kopf bis ' + a.hd + ' px, Fokus auf dem Stationsknopf: ' + a.focus + '), danach spielt kein Clip mehr (' + after.length + ')');
+    await hit('#reise a.mt-skip'); await p.waitForTimeout(700);
+    const sk = await p.evaluate(() => { const h2 = document.querySelector('#leistungswelt h2'), r = h2.getBoundingClientRect(), hd = document.querySelector('header').getBoundingClientRect(); return { hash: location.hash, t: h2.textContent.replace(/\s+/g, ' ').trim(), top: Math.round(r.top), hd: Math.round(hd.bottom), vh: innerHeight }; });
+    ok(sk.hash === '#leistungswelt' && sk.top >= sk.hd - 2 && sk.top < sk.vh * 0.6, w + ' px, «Bewegung reduzieren»: «Tour überspringen» führt direkt zu «' + sk.t + '» (Überschrift bei ' + sk.top + ' px, Kopf bis ' + sk.hd + ' px)');
+    ERR.push(...errs); await c.close(); }
+
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));
   await b.close(); srv.close();
   console.log(log.join('\n')); const fl = log.filter(x => x.startsWith('FAIL')).length;
