@@ -81,11 +81,19 @@
     F.forEach(function (f, i) { var on = i === a || i === b; f.el.style.visibility = on ? 'visible' : 'hidden'; f.el.style.zIndex = i === b ? 1 : 0; f.el.style.willChange = on ? 'transform,opacity' : 'auto'; if (!on) put(f, 0); });
     F[a].el.style.transformOrigin = origin(F[a]); if (b >= 0) F[b].el.style.transformOrigin = '50% 55%';
   }
+  /* Stationsleiste (Handy, niedrige Fenster: waagrecht scrollbar): die aktive Station steht in der Mitte – auch nach jeder
+     Breitenänderung (Handy gedreht, Fenster verändert). Vorher blieb die Leiste dort stehen, wo sie für die alte Breite stand; die
+     aktive Station war danach angeschnitten oder gar nicht mehr zu sehen. Gemessen wird am Bildschirm (nicht über offsetLeft:
+     dessen Bezugselement ist nicht die Leiste). Ohne Einrasten (scroll-snap) im CSS: WebKit rastete die Leiste nach jedem
+     Umbruch selbst neu ein und landete dabei auf einer fremden Station. */
+  var navO = navb.length ? navb[0].parentNode.parentNode : null;
+  function navPut() { var b = navb[cur]; if (!b || !navO || navO.scrollWidth <= navO.clientWidth + 2) return;
+    var r = navO.getBoundingClientRect(), c = b.getBoundingClientRect(), d = c.left + c.width / 2 - (r.left + navO.clientLeft + navO.clientWidth / 2); if (Math.abs(d) > 1) navO.scrollLeft += d; }
   function station(i) {
     if (i === cur) return; var af = document.activeElement, inOld = cur >= 0 && af && (texts[cur].contains(af) || (af.classList && af.classList.contains('mt-hot') && root.contains(af)));
     cur = i; root.setAttribute('data-i', i);
     texts.forEach(function (t, k) { var on = k === i; t.classList.toggle('on', on); if (on) { t.removeAttribute('aria-hidden'); t.removeAttribute('inert'); } else { t.setAttribute('aria-hidden', 'true'); t.setAttribute('inert', ''); } });
-    navb.forEach(function (b, k) { b.classList.toggle('on', k === i); if (k === i) { b.setAttribute('aria-current', 'step'); var o = b.parentNode.parentNode; if (o.scrollWidth > o.clientWidth + 2) o.scrollLeft = b.offsetLeft - (o.clientWidth - b.offsetWidth) / 2; } else b.removeAttribute('aria-current'); });
+    navb.forEach(function (b, k) { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); navPut();
     hots.forEach(function (h) { var on = +h.getAttribute('data-sc') === i; h.classList.toggle('on', on); h.tabIndex = on ? 0 : -1; if (on) h.removeAttribute('aria-hidden'); else h.setAttribute('aria-hidden', 'true'); });
     steps[0].disabled = i === 0; steps[1].disabled = i === N - 1;
     /* lag der Fokus in der bisherigen Beschriftung, geht er nicht verloren, sondern auf die aktive Station der Leiste */
@@ -317,7 +325,7 @@
     if (st) { var keepTop = !past && !wasStatic && root.offsetParent && X > 0.02;
       root.style.height = ''; lastA = lastB = -2; render(F[first[gg >= 0 ? gg : Math.max(cur, 0)]].h0); fitHots(); hold();
       if (keepTop) { try { window.scrollTo({ top: Math.max(0, Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop())), behavior: 'instant' }); } catch (e) { } }   /* Abschnitt ist jetzt kurz: an seinen Anfang */
-      measure(); return; }
+      measure(); navPut(); return; }
     clips.forEach(function (c) { var q = c.q[form()]; if (c.s && (!q || c.s.u[0] !== q[0])) drop(c); });   /* andere Bildgrösse (Handy gedreht, Fenster verändert): Bildfolgen der neuen Grösse holen */
     if (!root.offsetParent) { hold(); return; }         /* Seite gerade nicht sichtbar */
     /* Bühnenhöhe = sichtbare Höhe unter allem, was über dem Rundgang steht (Kopf, in der Vorschau auch das Hinweisband) */
@@ -340,7 +348,7 @@
     if (backTo >= 0) { geoT = 0; try { window.scrollTo({ top: target(backTo), behavior: 'instant' }); } catch (e) { } }
     else if (was >= 0 && Math.abs(progress() - was) > (keepX >= 0 ? 0.002 : 0.03)) { geoT = 0; try { window.scrollTo({ top: Math.round(root.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - pinTop() + was * U), behavior: 'instant' }); } catch (e) { } }
     snap = true; update(); fitHots(); if (gg >= 0) { go(gg, { instant: true }); keepX = progress(); keepT = tn; }   /* Gleitfahrt lief: ihr Ziel gilt, auch für die folgenden Durchgänge */
-    queue();
+    navPut(); queue();
   }
   /* Lage des Abschnitts auf der Seite: nicht in jedem Bild gemessen (das erzwingt Layoutberechnungen), sondern beim Aufbau,
      bei Grössenänderungen und während der Bewegung höchstens viermal je Sekunde; je Bild wird nur die Scrollposition gelesen */
@@ -471,6 +479,7 @@
       put2(); setTimeout(put2, 220); }, 80);   /* zweimal: der Browser stellt seine eigene (oft falsche) Position teils verspätet her */
   });
   if (RMQ) { if (RMQ.addEventListener) RMQ.addEventListener('change', layout); else if (RMQ.addListener) RMQ.addListener(layout); }
+  if (window.ResizeObserver && navO) new ResizeObserver(navPut).observe(navO);   /* Leiste ist breiter oder schmaler geworden: aktive Station wieder in die Mitte */
   if (window.ResizeObserver) new ResizeObserver(function () { if (mode === 'scroll' && Math.abs(pin.offsetHeight * (MOB.matches ? 0.8 : 1) - U) > 2) layout(); else { geoT = 0; schedule(); } }).observe(pin);
   /* Kopf und (in der Vorschau) Hinweisband stehen über dem Rundgang: Ändert sich ihre Höhe ohne Scroll-Ereignis (Schrift nachgeladen,
      Kopf wird kompakt), verschiebt sich der Abschnitt – Lage neu messen, sonst stimmt der Abstand der Bedienzeile am Seitenanfang nicht. */

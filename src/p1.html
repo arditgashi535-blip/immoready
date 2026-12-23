@@ -2343,9 +2343,9 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
   .mt-tag{right:auto;left:10px;top:auto;bottom:12px;font-size:.6rem}
   .mt-ui{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:10px;padding-block:10px 10px;background:#1d1c1b}
   .mt-nav{order:-1;min-width:0;max-width:100%;align-self:stretch}
-  .mt-nav ol{display:flex;gap:6px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mt-nav ol{display:flex;gap:6px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   .mt-nav ol::-webkit-scrollbar{display:none}
-  .mt-nav li{flex:none;scroll-snap-align:center}
+  .mt-nav li{flex:none}   /* kein Einrasten: Die aktive Station setzt das Skript in die Mitte (navPut), auch nach dem Drehen */
   .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap;background:#262422}
   .mt-nav button.on{background:#34312e;border-color:var(--lime)}
   .mt-sc{gap:6px;align-self:start}
@@ -2399,9 +2399,9 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
   .mt-ui{flex:1 0 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:16px;padding-block:18px 18px;background:#1d1c1b}
   .mt:not(.mt-static) .mt-ui{padding-bottom:calc(18px + var(--mt-lift,var(--mt-gap,26px)))}
   .mt-nav{order:-1;min-width:0;max-width:100%;align-self:stretch}
-  .mt-nav ol{display:flex;gap:8px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mt-nav ol{display:flex;gap:8px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px;border-radius:999px;scrollbar-width:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   .mt-nav ol::-webkit-scrollbar{display:none}
-  .mt-nav li{flex:none;scroll-snap-align:center}
+  .mt-nav li{flex:none}   /* kein Einrasten: Die aktive Station setzt das Skript in die Mitte (navPut), auch nach dem Drehen */
   .mt-nav button{border:1px solid rgba(252,248,245,.22);border-radius:999px;white-space:nowrap;background:#262422}
   .mt-nav button.on{background:#34312e;border-color:var(--lime)}
   .mt-texts,.mt-sc{align-self:start}

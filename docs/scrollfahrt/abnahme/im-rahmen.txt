@@ -1,0 +1,68 @@
+== 390×844 · Rahmen mit eigenem Ursprung · CPU 4×
+  ok   Seite läuft im Rahmen: Rahmen 390×788, Darstellung scroll, Station aussen, Speicher frei
+  ok   Finger bzw. Rad im Rahmen bewegt die Fahrt: Lage 0.856 Stationslängen, Übergang true, Film, Rückstand 0 px
+  ok   Bildfolge läuft im Übergang: Film true, geladene Bildfolgen (Teil 1) 2
+  ok   Zurückwischen kehrt sofort um: Lage 0.856 → 0.258
+  ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.648
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 213 px (Kopf bis 79 px)
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
+  ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte
+  ok   Keine Skriptfehler: sauber
+== 390×844 · Rahmen ohne eigenen Ursprung, Dateien abrufbar · CPU 4×
+  ok   Seite läuft im Rahmen: Rahmen 390×788, Darstellung scroll, Station aussen, Speicher gesperrt
+  ok   Finger bzw. Rad im Rahmen bewegt die Fahrt: Lage 0.856 Stationslängen, Übergang true, Film, Rückstand 0 px
+  ok   Bildfolge läuft im Übergang: Film true, geladene Bildfolgen (Teil 1) 2
+  ok   Zurückwischen kehrt sofort um: Lage 0.856 → 0.258
+  ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.648
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 215 px (Kopf bis 79 px)
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
+  ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte
+  ok   Keine Skriptfehler: sauber
+== 390×844 · Rahmen ohne eigenen Ursprung, Bildfolgen nicht abrufbar · CPU 4×
+  ok   Seite läuft im Rahmen: Rahmen 390×788, Darstellung scroll, Station aussen, Speicher gesperrt
+  ok   Finger bzw. Rad im Rahmen bewegt die Fahrt: Lage 0.856 Stationslängen, Übergang –, Standbild-Übergang, Rückstand 0 px
+  ok   Ohne Bildfolge trägt der Standbild-Übergang: Film false, geladene Bildfolgen (Teil 1) 0
+  ok   Zurückwischen kehrt sofort um: Lage 0.856 → 0.258
+  ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.648
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 213 px (Kopf bis 79 px)
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
+  ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte
+  ok   Keine Skriptfehler: sauber
+== 1440×900 · Rahmen mit eigenem Ursprung
+  ok   Seite läuft im Rahmen: Rahmen 1440×844, Darstellung scroll, Station aussen, Speicher frei
+  ok   Finger bzw. Rad im Rahmen bewegt die Fahrt: Lage 0.702 Stationslängen, Übergang true, Film, Rückstand 0 px
+  ok   Bildfolge läuft im Übergang: Film true, geladene Bildfolgen (Teil 1) 2
+  ok   Zurückwischen kehrt sofort um: Lage 0.702 → 0.201
+  ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.649
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 302 px (Kopf bis 97 px)
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
+  ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte
+  ok   Keine Skriptfehler: sauber
+== 1440×900 · Rahmen ohne eigenen Ursprung, Dateien abrufbar
+  ok   Seite läuft im Rahmen: Rahmen 1440×844, Darstellung scroll, Station aussen, Speicher gesperrt
+  ok   Finger bzw. Rad im Rahmen bewegt die Fahrt: Lage 0.702 Stationslängen, Übergang true, Film, Rückstand 0 px
+  ok   Bildfolge läuft im Übergang: Film true, geladene Bildfolgen (Teil 1) 2
+  ok   Zurückwischen kehrt sofort um: Lage 0.702 → 0.201
+  ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.649
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 302 px (Kopf bis 97 px)
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
+  ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte
+  ok   Keine Skriptfehler: sauber
+== 1440×900 · Rahmen ohne eigenen Ursprung, Bildfolgen nicht abrufbar
+  ok   Seite läuft im Rahmen: Rahmen 1440×844, Darstellung scroll, Station aussen, Speicher gesperrt
+  ok   Finger bzw. Rad im Rahmen bewegt die Fahrt: Lage 0.702 Stationslängen, Übergang –, Standbild-Übergang, Rückstand 0 px
+  ok   Ohne Bildfolge trägt der Standbild-Übergang: Film false, geladene Bildfolgen (Teil 1) 0
+  ok   Zurückwischen kehrt sofort um: Lage 0.702 → 0.201
+  ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.649
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 300 px (Kopf bis 97 px)
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
+  ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte
+  ok   Keine Skriptfehler: sauber
+
+alle Prüfungen bestanden
