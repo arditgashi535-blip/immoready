@@ -301,6 +301,27 @@ Inhalt – sonst waren im Querformat Stationsleiste, Titel, Knöpfe und Bedienze
 430–580 px Höhe trägt `.mt-ui` auch in der ruhigen Darstellung 66 px unteren Abstand (Kontaktleiste). Die Stationsleiste steht
 ab 701 px Breite bis 580 px Höhe als Zeile (auch unter 430 px). Neue Regeln für `.mt-pin` immer in beiden Darstellungen
 nachmessen. Prüfung: t40 (Block 16), `node tools/abnahme/ruhig-quer.js dist/site`.
+**Kopf mit Desktop-Menü bei vergrösserter Schrift:** `.nav` bricht um (`flex-wrap:wrap; justify-content:flex-end;
+padding-block:18px` – das Polster hält die zweite Zeile im kompakten Kopf sichtbar); bei normaler Schrift bleibt es eine Zeile
+und der Kopf 133 px hoch. Vorher lief «Kontakt» ab 150 % Schrift unter den Knopf «Offerte anfragen». Das Aufklappmenü
+`.dd-panel` liegt über der zweiten Menüzeile (`z-index:5`), ist nie höher als der Platz unter dem Kopf
+(`max-height: calc(var(--vh100) − var(--hdrh) + 18px)`) und scrollt dann in sich – es steht mit dem Kopf, die Seite kann es
+nicht ins Bild scrollen. Prüfung: t40 (Block 18), `node tools/abnahme/kopf.js dist/site`.
+**Lesbarkeit der Beschriftung über dem Bild (Desktop, Tablet quer):** Wo das Bild hinter der Beschriftung liegt (Media-Query
+am Schluss der Fahrt-Regeln in `p1`: ab 701 px Breite und 430 px Höhe, quer oder niedriger als 820 px), trägt der Textblock
+der Station eine weich auslaufende Abdunkelung (`.mt-sc::before`: Fläche 44 px eingerückt, Schatten 110 px weit und 80 px
+weich, Deckkraft .62 in allen Stufen). `.mt-sc` ist dort `justify-self:start` – so breit wie sein Text
+(höchstens 660 px), die Umbrüche bleiben gleich. `z-index:-1` bleibt innerhalb von `.mt-ui` (eigene Stapelebene). Die Punkte im
+Bild liegen dort mit `z-index:5` darüber (unter der Abdunkelung wirkten sie ausgegraut; Text, Stationsleiste und Knöpfe berühren
+sie nie – `fitHots`). Ohne die Abdunkelung stand die Schrift je nach Station vor hellem Himmel (Überzeile 1,05 : 1). Nicht auf
+dem Handy und dem Tablet hochkant: Dort steht der Text unter dem Bild auf dunklem Grund. Bei neuen Stationsbildern nachmessen:
+`node tools/abnahme/lesbarkeit.js dist/site` (Kontrast jeder Textzeile gegen das Gezeichnete, mindestens 3 : 1 an der hellsten
+Stelle; `lib.js → lesbar()`), t40 (Block 19). Die Überzeile erreicht an den hellsten Stellen nicht überall 4,5 : 1 (Messwerte im
+Bericht, Abschnitt 9, Punkt 15). Die Abdunkelung zählt beim Verschiebungswert des Browsers am Seitenanfang mit (sie gehört zur
+stehenden Bedienfläche): 1440 px ohne Hinweisband 0,009 → 0,013 – es bewegt sich nicht mehr als vorher.
+**Für Prüfungen der Fahrt:** `.mt-ui` und `.mt-texts` tragen `pointer-events:none` – `elementFromPoint` sieht Titel, Text und
+Abdunkelung nicht (für eine Trefferprobe kurz `pointer-events:auto` setzen); `.mt-sc.on` setzt `visibility:visible`, ausblenden
+geht nur über `opacity`; für eine Messung des Hintergrunds nur `#reise .mt-sc>*` ausblenden, sonst verschwindet die Abdunkelung mit.
 **Vorher-Nachher-Regler:**
 `baSetup()` in `p3a` bedient die Linie über Zeigerereignisse überall auf dem Bild (Klasse `.ba-ptr`, `touch-action: pan-y pinch-zoom`,
 mit dem Finger erst ab einer waagrechten Bewegung, Tippen setzt); der Schieberegler darunter bleibt für Tastatur und
@@ -580,6 +601,8 @@ node tools/abnahme/engines.js firefox dist/site   # dasselbe in Firefox ESR
 node tools/abnahme/trennung.js dist/site          # Firefox mit Trennwörterbuch: Umbrüche mitten im Wort, Überbreite
 node tools/abnahme/schriftgroesse.js dist/site    # Fahrt bei vergrösserter Schrift (100–200 %): Bedienung je Station im Bild, Stufe Fahrt/knapp/frei
 node tools/abnahme/ruhig-quer.js dist/site        # «Bewegung reduzieren», Handy quer, Drehen, Vorschau mit Hinweisband: Bedienzeile frei, nichts abgeschnitten
+node tools/abnahme/kopf.js dist/site              # Kopf mit Desktop-Menü bei vergrösserter Schrift (8 Breiten × 100–200 %): nichts überdeckt, Aufklappmenü im Fenster
+node tools/abnahme/lesbarkeit.js dist/site        # Beschriftung der Fahrt über dem Bild: Kontrast je Textzeile an allen Stationen, Punkte im Bild nicht abgedunkelt
 node tools/site-audit.js dist/site   # alle Seiten × 5 Breiten: Konsole, Bilder, Überlauf, Links, axe – muss 0 Befunde melden
 python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als Claude-Artefakt (übrige Dateien aus dist/site/)
 ```

@@ -34,7 +34,10 @@ const FS = (process.argv[4] || '100,115,130,150,200').split(',').map(Number), BA
       const r = await p.evaluate(() => { const W = innerWidth, H = innerHeight, q = s => document.querySelector(s), R = e => e ? e.getBoundingClientRect() : null;
         const vis = e => { if (!e) return false; const cs = getComputedStyle(e); return e.getClientRects().length > 0 && cs.visibility !== 'hidden' && +cs.opacity > .05; };
         const hdr = q('header'), mbar = q('.mbar'), top = hdr ? R(hdr).bottom : 0, bot = vis(mbar) ? R(mbar).top : H, out = [], sc = q('.mt-sc.on'), st = window.__MT.state(), flow = !!st.flow;
-        const hit = e => { const r = R(e), el = document.elementFromPoint(Math.min(W - 2, Math.max(2, r.left + r.width / 2)), r.top + r.height / 2); return !!el && (el === e || e.contains(el) || el.contains(e)); };
+        /* Titel und Text nehmen keine Zeiger an (pointer-events:none, damit die Punkte im Bild darunter klickbar bleiben) – für die
+           Probe «liegt etwas darüber?» müssen sie kurz selbst treffbar sein, sonst meldet die Probe auf dem Desktop das Bild dahinter. */
+        const hit = e => { const pe = e.style.pointerEvents; e.style.pointerEvents = 'auto'; const r = R(e), el = document.elementFromPoint(Math.min(W - 2, Math.max(2, r.left + r.width / 2)), r.top + r.height / 2); e.style.pointerEvents = pe;
+          return !!el && (el === e || e.contains(el) || el.contains(e)); };
         const chk = (name, e, need) => { if (!e || !vis(e)) { if (need) out.push(name + ' fehlt'); return null; }
           if (flow) {   // freie Darstellung: jedes Element muss sich ins Bild holen lassen und darf weder abgeschnitten noch verdeckt sein
             e.scrollIntoView({ block: 'center', behavior: 'instant' }); const r2 = R(e), top2 = hdr ? R(hdr).bottom : 0, bot2 = vis(mbar) ? R(mbar).top : H, pr = R(q('.mt-pin'));

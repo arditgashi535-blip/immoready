@@ -367,6 +367,9 @@ normaler Schrift nicht auffällt: Ab 115 % Textgrösse passte die Bedienung der 
 Zuletzt habe ich die Darstellungen geprüft, die der erste Durchgang nur gestreift hatte – «Bewegung reduzieren», das Handy im
 Querformat und die Vorschau mit ihrem Hinweisband auf kleinen Fenstern. Dort lagen drei weitere Fehler (Punkte 11–13), zwei
 davon seit dem Bau der Scrollfahrt: Die Bedienzeile lag hinter der Kontaktleiste bzw. war im Querformat gar nicht erreichbar.
+Ganz am Schluss kam der Desktop an die Reihe, den der Auftrag nur am Rand nennt: der Kopf bei vergrösserter Schrift und die
+Lesbarkeit der Beschriftung über dem Bild (Punkte 15 und 16). Punkt 15 verändert das Aussehen des Einstiegs auf dem Desktop
+leicht – er ist dort ausdrücklich so gekennzeichnet.
 
 ### Was zusätzlich geprüft wurde
 
@@ -380,6 +383,8 @@ davon seit dem Bau der Scrollfahrt: Die Bedienzeile lag hinter der Kontaktleiste
 | Vergrösserte Schrift (Textgrösse 100, 115, 130, 150, 200 %), Chromium: Fahrt bei 8 Handy-Grössen von 320 × 568 bis 430 × 932 – Seitenanfang und alle acht Stationen | Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen», Stationsleiste im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite (`schriftgroesse.js`) | ⟦SCHRIFT⟧ |
 | Vergrösserte Schrift, Chromium: alle 16 Seiten bei 320, 360, 390, 768, 1024, 1280, 1440 px | Seite breiter als das Fenster? Umbrüche mitten im Wort? | ⟦SEITEN⟧ |
 | «Bewegung reduzieren» (13 Fenstergrössen von 320 × 568 bis 1440 × 900), Handy quer (5 Grössen von 568 × 320 bis 932 × 420), Drehen hochkant → quer → hochkant, Vorschau mit Hinweisband (6 kleine Handy-Fenster) – Chromium | Bedienzeile am Seitenanfang frei? Etwas abgeschnitten? Alle acht Stationen mit «Weiter» und Stationsleiste erreichbar? «Tour überspringen»? (`ruhig-quer.js`) | ⟦RUHIG⟧ |
+| Desktop-Kopf bei vergrösserter Schrift, Chromium: 8 Breiten von 981 bis 1920 px × 100, 115, 130, 150, 200 %; dazu Firefox und WebKit mit je 9 Kombinationen | Überdecken sich Logo, Menüpunkte und «Offerte anfragen»? Kompakter Kopf vollständig? Aufklappmenü «Leistungen» im Fenster, alle neun Einträge erreichbar? (`kopf.js`) | ⟦KOPF2⟧ |
+| Lesbarkeit der Beschriftung über dem Bild, Chromium: 6 Desktop-Grössen, 800 × 450, dazu Handy und Tablet hochkant, Schrift 100–200 % – alle acht Stationen | Kontrast jeder Textzeile gegen das wirklich Gezeichnete (mindestens 3 : 1 an der hellsten Stelle); Punkte im Bild nicht abgedunkelt (`lesbarkeit.js`) | ⟦LESBAR⟧ |
 
 Die Textgrösse ist über die Schriftgrösse der Seite nachgestellt – so wirkt die Einstellung «Schriftgrösse» in Firefox und
 Chrome. Die Textgrösse des Betriebssystems bzw. von Safari auf einem echten Gerät ist damit nicht geprüft.
@@ -574,6 +579,45 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
     Einheit kennt (`--vh100`, `@supports` in `src/p1.html`). Nachher, gleich nachgestellt: dieselben Masse wie mit «svh»
     (709, 540, 941, 803 px; auch in der ruhigen Darstellung). **Ein altes Gerät habe ich nicht** – geprüft ist das Verhalten
     des Stylesheets, nicht ein Safari 14 als Ganzes.
+
+15. **Beschriftung der Fahrt auf dem Desktop: schlecht lesbar vor hellem Bild** – Auf dem Desktop und dem Tablet quer liegt
+    das Bild hinter der Beschriftung. Abgedunkelt war es nur durch einen Verlauf von unten, der bei 58 % der Bildhöhe endet –
+    der Textblock reicht höher. Überzeile und die dünn gesetzte erste Titelzeile standen deshalb je nach Station vor hellem
+    Himmel oder heller Wand. Gemessen ist der Kontrast jeder Textzeile gegen das, was wirklich dahinter gezeichnet ist, an
+    der hellsten Stelle hinter der Zeile (üblich verlangt: 4,5 : 1 für normale, 3 : 1 für grosse Schrift ab 24 px). Vorher
+    bei normaler Schrift: 1280 × 720 Überzeile 1,05 : 1 (Station 08), Titel 1,40 : 1, Beschreibung 2,30 : 1; 1440 × 900
+    1,36 / 1,60 / 2,87; 1920 × 1080 1,28 / 1,82 / 3,75. Bei vergrösserter Schrift (130–150 %) und in den Stufen «knapp» und
+    «frei» (200 %) war der Hintergrund stellenweise heller als die Schrift (rechnerisch 0,75–0,95 : 1). Das bestand seit dem
+    Bau der Scrollfahrt und betrifft jede Schriftgrösse; aufgefallen ist es bei der Prüfung der freien Darstellung.
+    Änderung (`src/p1.html`): Hinter dem Textblock der Station liegt eine weich auslaufende Abdunkelung – so gross wie der
+    Text, sie wächst mit der Schrift und blendet mit dem Text ein und aus. Das Bild daneben bleibt hell. Der Textblock ist dafür nur noch so breit wie sein Text (höchstens 660 px wie bisher); die
+    Zeilenumbrüche sind unverändert (verglichen bei sieben Fenstergrössen und Schriftstufen, alle acht Stationen: kein
+    Textblock anders). Die Punkte im Bild liegen über der Abdunkelung – darunter wirkten sie ausgegraut. Auf dem Handy und
+    dem Tablet hochkant steht der Text unter dem Bild auf dunklem Grund (12 : 1 und mehr); dort ändert sich nichts.
+    Nachher, dieselbe Messung über alle acht Stationen: ⟦LESBAR2⟧
+    Für mehr müsste das Bild sichtbar dunkler werden; der Schatten, den die Schrift ohnehin trägt, ist in der Messung
+    nicht enthalten.
+    **Das ist eine sichtbare Änderung am Einstieg auf dem Desktop:** Das Bild ist links unten hinter dem Text dunkler als
+    zuvor. Vergleich: `docs/scrollfahrt/lesbarkeit-vorher-nachher.jpg`. Sie steht in einem einzigen Regelblock und lässt
+    sich dort zurücknehmen oder abschwächen. Prüfung: t40 (Block 19), `tools/abnahme/lesbarkeit.js` – der Stand davor
+    scheitert darin in allen 18 Desktop-Ansichten, eine Gegenprobe mit Punkten unter der Abdunkelung wird erkannt.
+    Nebenwirkungen gemessen: Die Bildabstände der Fahrt sind gleich geblieben (1440 × 900, ganze Fahrt vor und zurück, ohne
+    Grafikkarte: Median 16,7 ms, 95 % der Bilder bis 33,4 ms, keine langen Aufgaben – vorher wie nachher; Handy unverändert).
+    Der Verschiebungswert des Browsers am Seitenanfang steigt auf dem Desktop leicht, weil die Abdunkelung zur stehenden
+    Bedienfläche gehört und als Fläche mitzählt: bei 1440 px ohne Hinweisband 0,009 → 0,013, mit Band 0,019 → 0,025
+    (als gut gilt bis 0,1). Es bewegt sich nicht mehr als vorher – die Knöpfe stehen je Bild still (Spanne 0 px).
+
+16. **Kopf auf dem Desktop bei vergrösserter Schrift** – Das Menü im Kopf (ab 981 px Breite) konnte nur bis zu seinem längsten
+    Wort schrumpfen; danach lief es unter den Knopf «Offerte anfragen». Gemessen: bei 150 % Schrift und 981 px lag «Kontakt»
+    31 px hinter dem Knopf, bei 200 % zwischen 981 und 1200 px ganz dahinter (bis 130 px; die Seite wurde bei 1024 px
+    Fenster 1041 px breit). Das Aufklappmenü «Leistungen» war bei 200 % 1071 px hoch (Fenster 800 px): Die untersten drei
+    der neun Einträge lagen unter dem Fensterrand und liessen sich nicht ins Bild holen, weil das Menü mit dem Kopf stehen
+    bleibt, wenn die Seite scrollt. Menüpunkte einer zweiten Zeile lagen ausserdem über dem aufgeklappten Menü.
+    Änderung (`src/p1.html`): Das Menü bricht bei Platzmangel in eine zweite Zeile um; das Aufklappmenü liegt darüber, ist
+    nie höher als der Platz unter dem Kopf und scrollt dann in sich. Bei normaler Schrift ändert sich nichts – eine Zeile,
+    Kopf 133 px, Aufklappmenü ohne eigenes Scrollen (nachgemessen bei acht Breiten von 981 bis 1920 px, auch in Firefox
+    und WebKit). Nachher: ⟦KOPF⟧ Der Stand davor scheitert in 22 von 120 Prüfungen. Firefox und WebKit: je neun
+    Kombinationen von Breite und Schriftgrösse ohne Befund. Prüfung: t40 (Block 18), `tools/abnahme/kopf.js`.
 
 **Eingebetteter Rahmen**: kein Fehler gefunden. Die Seite läuft auch mit gesperrtem Speicher und, wenn die Bildfolgen nicht
 abrufbar sind, mit Standbild-Übergängen.

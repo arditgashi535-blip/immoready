@@ -2468,6 +2468,25 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 .mt.mt-flow .mt-pin{height:auto;min-height:calc(var(--vh100) - var(--mt-off,var(--hdrh,96px)))}
 @media (max-width:700px){.mt.mt-flow .mt-pin{min-height:0}.mt.mt-flow .mt-stage{flex:none;height:56vw;height:min(62.5vw,46vh);min-height:120px}}
 @media (min-width:701px) and (orientation:portrait) and (min-height:820px){.mt.mt-flow .mt-pin{min-height:0}.mt.mt-flow .mt-stage{flex:none;height:56.25vw}}
+/* Beschriftung über dem Bild (Desktop, Tablet quer): Der Verlauf von unten dunkelt nur die unteren 58 % des Bilds ab, der
+   Textblock reicht aber höher. Überzeile und die dünn gesetzte erste Titelzeile standen deshalb je nach Station auf hellem
+   Himmel – gemessen bei normaler Schrift (Hintergrund hinter jeder Textzeile, hellste Stelle): 1280 × 720, Station 08,
+   Überzeile 1,05 : 1, Titel 1,4 : 1; bei vergrösserter Schrift (Stufen «knapp» und «frei») war der Hintergrund stellenweise
+   heller als die Schrift. Die Abdunkelung hängt jetzt am Textblock der Station: so gross wie er (wächst mit der Schrift),
+   weich auslaufend, sie blendet mit dem Text ein und aus. Das Bild daneben bleibt hell. Eine Stärke für alle Stufen
+   (Fahrt, «knapp», «frei»). Nicht, wo das Bild über der Beschriftung steht (Handy, Tablet hochkant, Fenster unter 430 px
+   Höhe: dort steht der Text auf dunklem Grund).
+   z-index −1 bleibt innerhalb von .mt-ui (eigene Stapelebene): über dem Bild, unter Text, Stationsleiste und Bedienzeile. */
+@media (min-width:701px) and (min-height:430px) and (orientation:landscape),(min-width:701px) and (min-height:430px) and (max-height:819px){
+  .mt-sc{position:relative;justify-self:start}   /* im Raster nicht mehr gestreckt, also so breit wie der Text der Station (höchstens 660 px wie bisher): Die Umbrüche bleiben gleich, die Abdunkelung reicht nicht weiter als nötig */
+  /* Die Fläche selbst ist kleiner als der Textblock (44 px eingerückt), der Schatten reicht 110 px weit und ist 80 px weich:
+     Am Rand der Fläche hat er schon die volle Deckkraft (keine sichtbare Kante), am Rand des Texts noch 95 %, 66 px
+     ausserhalb die Hälfte, nach rund 150 px nichts mehr. */
+  .mt-sc::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:44px;border-radius:24px;background:rgba(20,22,28,.62);box-shadow:0 0 80px 110px rgba(20,22,28,.62)}
+  /* Die Punkte im Bild liegen über der Abdunkelung: Sie stehen oft direkt über oder neben dem Text und wirkten darunter
+     ausgegraut (Station 05, «Aufbereitung anfragen»). Text, Stationsleiste und Knöpfe berühren sie nie (fitHots). */
+  .mt-hot{z-index:5}
+}
 @media (prefers-reduced-motion:reduce){.mt-hot,.mt-sc{transition:none}}
 /* «Im Alltag» mit vier Videos (22.12.2026): helle Schrift auf dunklem Grund, vier Spalten auf dem Desktop */
 .vclips .display{color:var(--ivory)}.vclips .display b{color:var(--lime)}
@@ -2485,5 +2504,16 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 .loc-compact{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.loc-compact li{padding:12px 14px}.loc-compact b{font-size:1rem}
 @media(max-width:980px){.loc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.loc-list,.loc-compact{grid-template-columns:minmax(0,1fr)}}
+/* Kopf bei stark vergrösserter Schrift (Desktop-Menü, ab 981 px): Die Menüpunkte konnten nur bis zu ihrem längsten Wort
+   schrumpfen; reichte auch das nicht, lief das Menü unter den Knopf «Offerte anfragen» – «Kontakt» lag bei 200 % Schrift zwischen
+   981 und 1200 px ganz dahinter (bei 150 % und 981 px 31 px). Jetzt bricht das Menü in eine zweite Zeile um. Der Abstand oben und
+   unten (je 18 px = die Verschiebung des kompakten Kopfs) hält auch zwei Zeilen im sichtbaren Teil des kompakten Kopfs; bei
+   normaler Schrift (eine Zeile, 44 px) ändert er nichts. */
+.nav{flex-wrap:wrap;justify-content:flex-end;padding-block:18px}
+/* Aufklappmenü «Leistungen»: über der zweiten Menüzeile (die Menüpunkte sind selbst positioniert und lagen sonst darüber) und
+   nie höher als der Platz unter dem Kopf – bei 200 % Schrift war es 1071 px hoch, die untersten Einträge lagen unter dem
+   Fensterrand und liessen sich nicht ins Bild holen (das Menü steht mit dem Kopf). Jetzt scrollt es in sich. Bei normaler
+   Schrift (365 px hoch) ändert sich ab 480 px Fensterhöhe nichts. */
+.dd-panel{z-index:5;max-height:calc(var(--vh100) - var(--hdrh,133px) + 18px);overflow-y:auto}
 /* Notfall-Trennung (hyFit in p3b): steht am Schluss und mit doppelter Klasse, damit sie jede Überschriftenregel überstimmt */
 h1.hy-a.hy-a,h2.hy-a.hy-a,h3.hy-a.hy-a,h4.hy-a.hy-a{-webkit-hyphens:auto;hyphens:auto;text-wrap:wrap}

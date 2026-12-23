@@ -5,7 +5,8 @@
 // Zurück im Verlauf ausserhalb der Startseite (Lage und Fokus), Stationsleiste nach dem Drehen, Überschriften ohne automatische Trennung,
 // Vorher-Nachher-Regler mit Finger und Maus, Fahrt bei vergrösserter Schrift (knappe Darstellung, freie Höhe),
 // «Bewegung reduzieren», Handy quer und Vorschau mit Hinweisband (Bedienzeile frei, nichts abgeschnitten),
-// Browser ohne die Einheit «svh» (Bühnenhöhe über --vh100).
+// Browser ohne die Einheit «svh» (Bühnenhöhe über --vh100), Kopf mit Desktop-Menü bei vergrösserter Schrift,
+// Lesbarkeit der Beschriftung über dem Bild (Kontrast je Textzeile, Abdunkelung am Textblock).
 // Chromium-Simulation über HTTP (dist/site): «Drehen» = Fenstergrösse tauschen. Aufruf: node tests/t40-handy-fahrt.js
 const path = require('path'), fs = require('fs');
 const L = require('../tools/abnahme/lib.js');
@@ -428,6 +429,64 @@ let URL = '';
     for (const [w, h] of [[390, 844], [1440, 900]]) { const a = await pinH(w, h, false), z = await pinH(w, h, true);
       ok(a.vh === '100svh' && z.vh === '100vh' && z.mode === 'scroll' && Math.abs(z.pin - a.pin) <= 1 && Math.abs(z.stage - a.stage) <= 1 && z.pin > h * 0.8 && z.under <= 0.5,
         `${w} × ${h}, Einheit «svh» unbekannt (nachgestellt): Bühne ${z.pin} px wie mit «svh» (${a.pin} px), Bild ${z.stage} px, Bedienzeile frei – Höhe über --vh100 = ${z.vh}`); } }
+
+  /* 18 Kopf mit Desktop-Menü bei vergrösserter Schrift. Vorher: Die Menüpunkte konnten nur bis zu ihrem längsten Wort
+        schrumpfen, danach lief das Menü unter den Knopf «Offerte anfragen» – «Kontakt» lag bei 200 % Schrift zwischen 981 und
+        1200 px ganz dahinter (130 px), bei 150 % und 981 px 31 px. Das Aufklappmenü «Leistungen» war bei 200 % 1071 px hoch,
+        die untersten Einträge lagen unter dem Fensterrand und liessen sich nicht ins Bild holen. Jetzt bricht das Menü in
+        eine zweite Zeile um, das Aufklappmenü liegt darüber und scrollt in sich. Bei normaler Schrift bleibt alles gleich. */
+  { const openH = async (w, h, fsz) => { const c = await L.ctx(b, w, h, false), p = await c.newPage(); p.on('pageerror', e => ERR.push(e.message));
+      await p.route('**/*', async r => { if (r.request().resourceType() !== 'document') return r.continue(); const res = await r.fetch();
+        await r.fulfill({ response: res, body: (await res.text()).replace('</head>', '<style>.demo{display:none!important}html{font-size:' + fsz + '% !important}</style></head>') }); });
+      await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500); return { c, p }; };
+    const kopf = p => p.evaluate(() => { const W = innerWidth, out = [];
+      const box = e => { const rg = document.createRange(); rg.selectNodeContents(e); const rs = [...rg.getClientRects()].filter(q => q.width > 0 && q.height > 0), er = e.getBoundingClientRect(); if (!rs.length) return er;
+        return { left: Math.min(er.left, ...rs.map(q => q.left)), right: Math.max(er.right, ...rs.map(q => q.right)), top: Math.min(er.top, ...rs.map(q => q.top)), bottom: Math.max(er.bottom, ...rs.map(q => q.bottom)) }; };
+      const els = [...document.querySelectorAll('.hdr .logo, .nav>a, .nav>div>button, .hdr .btn.top')].filter(e => e.getClientRects().length), it = els.map(e => ({ n: (e.textContent || 'Logo').trim().replace(/\s+/g, ' ').slice(0, 16) || 'Logo', b: box(e) }));
+      for (let i = 0; i < it.length; i++) for (let k = i + 1; k < it.length; k++) { const a = it[i].b, c = it[k].b, ox = Math.min(a.right, c.right) - Math.max(a.left, c.left), oy = Math.min(a.bottom, c.bottom) - Math.max(a.top, c.top); if (ox > 1 && oy > 1) out.push(it[i].n + ' × ' + it[k].n + ' ' + Math.round(ox) + ' px'); }
+      const txt = e => { const rg = document.createRange(); rg.selectNodeContents(e); return Math.min(...[...rg.getClientRects()].filter(q => q.width > 0 && q.height > 0).map(q => q.top)); };
+      const nav = [...document.querySelectorAll('.nav>a, .nav>div>button')], tops = nav.map(e => Math.round(e.getBoundingClientRect().top)), tt = nav.map(e => Math.round(txt(e)));
+      return { out, n: it.length, rows: new Set(tops).size, hdr: Math.round(document.querySelector('header').getBoundingClientRect().height), sw: document.documentElement.scrollWidth, iw: W, minTop: Math.min(...tt), compact: document.body.classList.contains('hdr-compact') }; });
+    for (const w of [981, 1440]) { const { c, p } = await openH(w, 800, 100), k = await kopf(p); await p.click('#ddBtn'); await p.waitForTimeout(400);
+      const d = await p.evaluate(() => { const q = document.getElementById('ddLeistungen'), r = q.getBoundingClientRect(); return { open: !q.hidden, bot: Math.round(r.bottom), sc: q.scrollHeight - q.clientHeight, ih: innerHeight }; });
+      ok(k.n === 6 && k.rows === 1 && k.hdr === 133 && !k.out.length && k.sw <= k.iw + 1 && d.open && d.bot <= d.ih && d.sc <= 1,
+        `${w} px, normale Schrift: Desktop-Menü in einer Zeile (${k.rows}), Kopf ${k.hdr} px wie bisher, nichts überdeckt ${k.out.join(' | ')}; Aufklappmenü ganz im Fenster (bis ${d.bot} von ${d.ih} px) und ohne eigenes Scrollen (${d.sc} px)`); await c.close(); }
+    for (const [w, fsz] of [[981, 150], [1024, 200], [1200, 200], [1440, 200]]) { const { c, p } = await openH(w, 800, fsz), k = await kopf(p);
+      ok(k.n === 6 && !k.out.length && k.sw <= k.iw + 1, `${w} px, Textgrösse ${fsz} %: Logo, alle vier Menüpunkte und «Offerte anfragen» überdecken sich nicht (Menü in ${k.rows} Zeilen, Kopf ${k.hdr} px), Seite nicht breiter als das Fenster ${k.out.join(' | ')}`); await c.close(); }
+    { const { c, p } = await openH(1024, 800, 200); await p.mouse.move(512, 500); for (let i = 0; i < 5; i++) { await p.mouse.wheel(0, 100); await p.waitForTimeout(80); } await p.waitForTimeout(700); const k = await kopf(p);
+      ok(k.compact && k.minTop >= 0 && !k.out.length, `1024 px, Textgrösse 200 %, kompakter Kopf nach dem Scrollen: beide Menüzeilen ganz im sichtbaren Teil (oberster Text bei ${k.minTop} px), nichts überdeckt ${k.out.join(' | ')}`);
+      await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(500); await p.click('#ddBtn'); await p.waitForTimeout(450);
+      const d = await p.evaluate(() => { const q = document.getElementById('ddLeistungen'), r = q.getBoundingClientRect(), kt = [...document.querySelectorAll('.nav>a')].pop(), kr = kt.getBoundingClientRect(), el = document.elementFromPoint(kr.left + kr.width / 2, kr.top + kr.height / 2);
+        return { open: !q.hidden, bot: Math.round(r.bottom), ih: innerHeight, sc: q.scrollHeight - q.clientHeight, over: !!el && q.contains(el), row2: kr.bottom > r.top + 10 && kr.top < r.bottom, n: q.querySelectorAll('a').length }; });
+      const last = p.locator('#ddLeistungen a').last(), href = await last.getAttribute('href'); await last.scrollIntoViewIfNeeded(); await p.waitForTimeout(250);
+      const lr = await p.evaluate(() => { const q = document.getElementById('ddLeistungen'), r = q.getBoundingClientRect(), a = [...q.querySelectorAll('a')].pop().getBoundingClientRect(); return { in: a.top >= r.top - 1 && a.bottom <= r.bottom + 1 && a.bottom <= innerHeight, y: Math.round(scrollY) }; });
+      await last.click(); await p.waitForTimeout(600); const hash = await p.evaluate(() => location.hash);
+      ok(d.open && d.bot <= d.ih && d.sc > 50 && d.row2 && d.over && lr.in && lr.y === 0 && hash === href,
+        `1024 px, Textgrösse 200 %, Aufklappmenü «Leistungen»: endet im Fenster (${d.bot} von ${d.ih} px), liegt über der zweiten Menüzeile, scrollt in sich (${d.sc} px), der letzte der ${d.n} Einträge lässt sich ins Bild holen (Seite bleibt bei y ${lr.y}) und öffnet ${hash}`); await c.close(); } }
+
+  /* 19 Lesbarkeit der Beschriftung über dem Bild (Desktop, Tablet quer). Vorher stand die Schrift direkt auf dem Bild, nur
+        mit dem Verlauf von unten: Überzeile und dünner Titel lagen je nach Station vor hellem Himmel oder heller Wand
+        (1280 × 720, Station 08: Überzeile 1,05 : 1; freie Darstellung bei 200 % Schrift: Titel 0,91 : 1). Jetzt liegt
+        hinter dem Textblock eine weich auslaufende Abdunkelung, die Punkte im Bild liegen darüber. Gemessen wird der
+        Kontrast jeder Textzeile gegen das wirklich Gezeichnete, an der hellsten Stelle hinter der Zeile (lib.js → lesbar;
+        Text-Schatten zählen nicht mit). Auf dem Handy und dem Tablet hochkant steht der Text unter dem Bild auf dunklem
+        Grund – dort gibt es die Abdunkelung nicht. */
+  { const openL = async (w, h, fsz, touch) => { const c = await L.ctx(b, w, h, !!touch), p = await c.newPage(), hp = await c.newPage(); p.on('pageerror', e => ERR.push(e.message));
+      await p.route('**/*', async r => { if (r.request().resourceType() !== 'document') return r.continue(); const res = await r.fetch();
+        await r.fulfill({ response: res, body: (await res.text()).replace('</head>', '<style>.demo{display:none!important}html{font-size:' + fsz + '% !important}</style></head>') }); });
+      await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600); await p.bringToFront(); return { c, p, hp }; };
+    const scrim = p => p.evaluate(() => { const r = document.getElementById('reise'), sc = r.querySelector('.mt-sc.on'), q = getComputedStyle(sc, '::before'), s = window.__MT.state(), ui = r.querySelector('.mt-ui');
+      return { has: q.content !== 'none' && q.content !== 'normal' && q.position === 'absolute', bg: q.backgroundColor, pe: q.pointerEvents, z: getComputedStyle(r.querySelector('.mt-hot')).zIndex, uiz: getComputedStyle(ui).zIndex,
+        w: Math.round(sc.getBoundingClientRect().width), stage: s.flow ? 'frei' : s.tight ? 'knapp' : s.mode === 'scroll' ? 'Fahrt' : 'ruhig' }; });
+    for (const [w, h, fsz, want, mk, mt, md] of [[1280, 720, 100, 'Fahrt', 3, 4, 4.5], [1024, 768, 100, 'Fahrt', 3, 4, 4.5], [1280, 720, 200, 'frei', 3, 4, 4], [1440, 900, 200, 'knapp', 3, 4, 4]]) {
+      const { c, p, hp } = await openL(w, h, fsz), sc = await scrim(p), R = await L.lesbar(p, hp, 1100); const worst = {}; let hv = 0, hu = 0;
+      for (const s of R) { hv += s.hots[0]; hu += s.hots[1]; for (const e of s.els) { const q = worst[e.k] || (worst[e.k] = { v: 99, st: 0 }); if (e.hell < q.v) { q.v = e.hell; q.st = s.i + 1; } } }
+      const lim = { 'Überzeile': mk, 'Titel': mt, 'Text': md }, keys = Object.keys(worst), good = keys.length > 0 && keys.every(k => worst[k].v >= lim[k]);
+      ok(sc.stage === want && sc.has && sc.pe === 'none' && +sc.z > +sc.uiz && R.length === 8 && good && hv > 0 && hu === hv,
+        `${w} × ${h}, Textgrösse ${fsz} % (${sc.stage}): Abdunkelung hinter dem Textblock, Kontrast an der hellsten Stelle über alle ${R.length} Stationen mindestens ${keys.map(k => k + ' ' + worst[k].v.toFixed(2) + ' : 1 (Station ' + pad(worst[k].st) + ', verlangt ' + lim[k] + ')').join(' · ')}; Punkte im Bild liegen darüber (${hu} von ${hv} mit und ohne Abdunkelung gleich hell)`);
+      await c.close(); }
+    for (const [w, h, name] of [[390, 844, 'Handy'], [768, 1024, 'Tablet hochkant']]) { const { c, p } = await openL(w, h, 100, true), sc = await scrim(p);
+      ok(sc.stage === 'Fahrt' && !sc.has, `${w} × ${h} (${name}): Text steht unter dem Bild auf dunklem Grund – keine Abdunkelung am Textblock`); await c.close(); } }
 
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));
   await b.close(); srv.close();
