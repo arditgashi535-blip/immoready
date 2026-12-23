@@ -1,5 +1,6 @@
-// Silbentrennung und Wortumbrüche in einem Browser MIT deutschem Trennwörterbuch (Firefox). Chromium hat in dieser Umgebung
-// keines – dort sieht jede Überschrift ungetrennt aus, auch wenn echte Browser sie trennen würden.
+// Silbentrennung und Wortumbrüche in Firefox. Mit «hyphens:auto» trennte Firefox Überschriften auch in breiten Fenstern nach
+// seinem deutschen Wörterbuch («Un-sere Verantwortung.»). Chromium in dieser Umgebung hat ebenfalls ein Wörterbuch, trennt im
+// ausgeglichenen Umbruch (text-wrap:balance) aber zurückhaltender und zeigte es nur bei 320 px – der Fehler fiel erst hier auf.
 // Gemeldet wird jeder Umbruch mitten in einem Wort, an dem weder eine weiche Trennstelle (Wörterbuch HY in src/p3b.html) noch
 // ein Bindestrich steht: automatische Trennung («Un-sere») oder Notumbruch ohne Trennstrich («Management» / «.»).
 // Dazu je Ansicht: Ist die Seite breiter als das Fenster (waagrechtes Scrollen)?

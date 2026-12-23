@@ -7,6 +7,7 @@
 // WebKitGTK ist dieselbe Engine wie Safari, aber NICHT Safari auf dem iPhone: anderer Bildaufbau, andere Videotechnik,
 // keine Finger-Eingabe, keine ein- und ausfahrende Browserleiste. Die schmalste Fensterbreite ist 447 px (Firefox: 500 px).
 const http = require('http'), net = require('net'), fs = require('fs'), os = require('os'), path = require('path'); const { spawn } = require('child_process');
+const moveActs = (x, y) => [{ type: 'pointer', id: 'm', parameters: { pointerType: 'mouse' }, actions: [{ type: 'pointerMove', duration: 0, x: Math.round(x), y: Math.round(y) }] }];
 const dragActs = (pts, kind, ms) => [{ type: 'pointer', id: kind === 'touch' ? 'f' : 'm', parameters: { pointerType: kind || 'mouse' }, actions: [{ type: 'pointerMove', duration: 0, x: Math.round(pts[0][0]), y: Math.round(pts[0][1]) }, { type: 'pointerDown', button: 0 }].concat(pts.slice(1).map(q => ({ type: 'pointerMove', duration: ms || 60, x: Math.round(q[0]), y: Math.round(q[1]) })), [{ type: 'pause', duration: 80 }, { type: 'pointerUp', button: 0 }]) }];   /* Zeiger drücken, über die Punkte führen, loslassen (kind: 'mouse' oder 'touch') */
 exports.start = exports.webkit = async port => { port = port || 4477; const sleep = ms => new Promise(r => setTimeout(r, ms));
   const rq = (m, p, b) => new Promise((res, rej) => { const d = b ? JSON.stringify(b) : null; const r = http.request({ host: '127.0.0.1', port, path: p, method: m, headers: d ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(d) } : {} }, x => { let s = ''; x.on('data', c => s += c); x.on('end', () => { try { res(JSON.parse(s)); } catch (e) { res({ raw: s }); } }); }); r.on('error', rej); if (d) r.write(d); r.end(); });
@@ -25,6 +26,7 @@ exports.start = exports.webkit = async port => { port = port || 4477; const slee
     go: url => rq('POST', S + '/url', { url }).then(val), back: () => rq('POST', S + '/back', {}).then(val), forward: () => rq('POST', S + '/forward', {}).then(val),
     size: (w, h) => rq('POST', S + '/window/rect', { width: w, height: h }).then(val),
     shot: async file => { const r = await rq('GET', S + '/screenshot'); require('fs').writeFileSync(file, Buffer.from(val(r), 'base64')); },
+    move: (x, y) => rq('POST', S + '/actions', { actions: moveActs(x, y) }).then(val),   /* Maus an eine Stelle des Fensters, ohne Taste */
     drag: (pts, kind, ms) => rq('POST', S + '/actions', { actions: dragActs(pts, kind, ms) }).then(val),
     wheel: (x, y, dy, ms) => rq('POST', S + '/actions', { actions: [{ type: 'wheel', id: 'w', actions: [{ type: 'scroll', x, y, deltaX: 0, deltaY: Math.round(dy), duration: ms || 0 }] }] }).then(val),   /* Mausrad an einer Stelle des Fensters */
     /* echter Klick. Vorher ohne Gleiten ins Bild holen: Die Seite scrollt weich (scroll-behavior), der Treiber misst sonst zu früh und meldet «not interactable» */
@@ -57,6 +59,7 @@ exports.firefox = async port => { port = port || 2828; const sleep = ms => new P
     size: async (w, h) => { await cmd('WebDriver:SetWindowRect', { width: w + dw, height: h + dh }); await sleep(250); const d = await ex('return [window.innerWidth, window.outerWidth, window.innerHeight, window.outerHeight]');
       if (d[0] !== w) { dw = d[1] - d[0]; await cmd('WebDriver:SetWindowRect', { width: w + dw, height: h + dh }); await sleep(250); } },
     shot: async file => { fs.writeFileSync(file, Buffer.from(val(await cmd('WebDriver:TakeScreenshot', { full: false, hash: false })), 'base64')); },
+    move: (x, y) => cmd('WebDriver:PerformActions', { actions: moveActs(x, y) }),
     drag: (pts, kind, ms) => cmd('WebDriver:PerformActions', { actions: dragActs(pts, kind, ms) }),
     wheel: (x, y, dy, ms) => cmd('WebDriver:PerformActions', { actions: [{ type: 'wheel', id: 'w', actions: [{ type: 'scroll', x, y, deltaX: 0, deltaY: Math.round(dy), duration: ms || 0 }] }] }),
     click: async sel => { await ex("var e=document.querySelector(arguments[0]);if(e){var r=e.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)e.scrollIntoView({behavior:'instant',block:'center'});}return 1", [sel]); await sleep(150); return cmd('WebDriver:ElementClick', { id: await el(sel) }); },

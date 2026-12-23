@@ -26,10 +26,13 @@ const L = require('./lib.js'); const SITE = process.argv[2] || 'dist/site'; cons
       /* 3 · tippen */
       const s3a = await rd(); await p.touchscreen.tap(s3a.x + s3a.w * 0.25, s3a.y + s3a.h * 0.8); await sleep(200); const s3 = await rd();
       say(s3.v >= 24 && s3.v <= 26, `getippt bei 25 % der Breite: Wert ${s3.v}, Linie bei ${s3.line} px`);
-    } else { /* Maus: drücken setzt, ziehen folgt, loslassen beendet */
-      const y = s0.y + s0.h * 0.3; await p.mouse.move(s0.x + s0.w * 0.2, y); await p.mouse.down(); await sleep(60); const a = await rd();
-      await p.mouse.move(s0.x + s0.w * 0.7, y + 40, { steps: 8 }); await sleep(60); const m = await rd(); await p.mouse.up(); await p.mouse.move(s0.x + s0.w * 0.4, y, { steps: 4 }); await sleep(80); const e = await rd();
-      say(a.v === 20 && m.v === 70 && Math.abs(m.line - m.w * 0.7) <= 2 && e.v === 70 && e.foc, `Maus: Drücken bei 20 % → ${a.v}, Ziehen bis 70 % → ${m.v} (Linie bei ${m.line} von ${Math.round(m.w)} px), nach dem Loslassen bleibt ${e.v}; Regler hat den Fokus`);
+    } else { /* Maus: drücken setzt, ziehen folgt, loslassen beendet. Unter der Maus vergrössert sich das Bild leicht (Hover, rund 3,5 %) –
+                erst messen, wenn es steht, und die Linie mit dem Zeiger vergleichen (nicht mit der Grösse von vorher). */
+      const y = s0.y + s0.h * 0.3; await p.mouse.move(s0.x + s0.w * 0.2, y); let h0 = await rd(); for (let i = 0; i < 25; i++) { await sleep(80); const n = await rd(); if (Math.abs(n.w - h0.w) < 0.05 && Math.abs(n.x - h0.x) < 0.05) break; h0 = n; }
+      const xa = h0.x + h0.w * 0.2, xb = h0.x + h0.w * 0.7; await p.mouse.move(xa, y); await p.mouse.down(); await sleep(60); const a = await rd();
+      await p.mouse.move(xb, y + 40, { steps: 8 }); await sleep(60); const m = await rd(); await p.mouse.up(); await p.mouse.move(h0.x + h0.w * 0.4, y, { steps: 4 }); await sleep(80); const e = await rd();
+      say(Math.abs(a.v - 20) <= 1 && Math.abs(a.x + a.line - xa) <= 4 && Math.abs(m.v - 70) <= 1 && Math.abs(m.x + m.line - xb) <= 4 && e.v === m.v && e.foc,
+        `Maus: Drücken bei 20 % → ${a.v}, Ziehen bis 70 % → ${m.v} (Linie ${Math.round(Math.abs(m.x + m.line - xb))} px neben dem Zeiger, Bild unter der Maus ${Math.round(m.w)} px breit), nach dem Loslassen bleibt ${e.v}; Regler hat den Fokus`);
       const sel1 = await p.evaluate(() => String(getSelection())); say(sel1 === '', 'beim Ziehen wird kein Text markiert'); }
     /* Tastatur: Schieberegler bleibt bedienbar */
     await p.locator(sel + ' input[type=range]').focus(); const k0 = await rd(); for (let i = 0; i < 5; i++) await p.keyboard.press('ArrowRight'); await sleep(120); const k1 = await rd(); for (let i = 0; i < 9; i++) await p.keyboard.press('ArrowLeft'); await sleep(120); const k2 = await rd();

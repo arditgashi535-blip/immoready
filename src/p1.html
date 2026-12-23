@@ -39,18 +39,23 @@ img,svg{max-width:100%;display:block}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 /* Überschriften trennen nur an festgelegten Stellen (weiche Trennstellen aus dem Wörterbuch HY in p3b). Mit «hyphens:auto» trennten
-   Browser mit deutschem Trennwörterbuch (Firefox, Safari, Chrome auf echten Geräten) auch kurze Wörter in grosser Schrift –
-   «Un-sere Verantwortung.», «Jeder Trop-fen zählt.», «in gu-ten Händen». Chromium in der Prüfumgebung hat kein Wörterbuch und
-   zeigte das nie. overflow-wrap bleibt als letzte Sicherung gegen Überbreite. */
-h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word}
+   die Browser nach ihrem eigenen Wörterbuch auch kurze Wörter in grosser Schrift – Firefox «Un-sere Verantwortung.», «Jeder Trop-fen
+   zählt.», «in gu-ten Händen», Chromium bei 320 px «für den nächs-ten Schritt», «digi-tale Innovation» – und jeder Browser anders.
+   overflow-wrap:anywhere ist die letzte Sicherung: Ein Wort ohne Trennstelle darf die Spalte nie breiter machen als das Fenster
+   (bei «break-word» zählt es mit seiner vollen Länge zur Mindestbreite von Raster- und Flex-Spalten).
+   Passt ein Wortteil gar nicht in die Zeile (stark vergrösserte Schrift), setzt hyFit() in p3b für genau diese Überschrift .hy-a:
+   dann – und nur dann – trennt der Browser selbst, mit Trennstrich statt irgendwo im Wort. */
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;overflow-wrap:anywhere}
 p{margin:0}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
 .mono{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;font-stretch:115%}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .dark :focus-visible,.on-dark:focus-visible{outline-color:var(--lime)}
-.skip{position:absolute;left:12px;top:-60px;background:var(--lime);color:var(--ink);padding:10px 14px;z-index:100;font-weight:600}
-.skip:focus{top:12px}
+/* Sprunglink: ausserhalb des Bilds, bis er den Fokus hat. Über seine eigene Höhe verschoben (nicht um feste 60 px) – bei stark
+   vergrösserter Schrift ist er zweizeilig und ragte sonst mit der unteren Hälfte in die Seite. */
+.skip{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);transform:translateY(calc(-100% - 28px));background:var(--lime);color:var(--ink);padding:10px 14px;z-index:100;font-weight:600}
+.skip:focus{transform:none}
 
 /* ---------- Vorschau-Leiste ---------- */
 .demo{background:#000;color:#E8E6DF;font-size:.8rem}
@@ -1850,8 +1855,12 @@ body.hdr-compact .hdr .wrap>.logo{transform:translateY(18px) scale(.75)}
 .jr-static .jr-ui{grid-template-columns:minmax(0,1fr)}
 .jr-ui>*,.wrap>*,.ftr .wrap *,.formwrap>*,.sx *,.grid12>*{min-width:0}
 h1,h2,h3,h4,p,li,dd,dt,legend,label,.btn{overflow-wrap:break-word}
-@media (max-width:760px){h1,h2,h3,.display,.hx-title,.jr-big,.jr-t{overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}
+@media (max-width:760px){h1,h2,h3,.display,.hx-title,.jr-big,.jr-t{overflow-wrap:break-word;overflow-wrap:anywhere;-webkit-hyphens:manual;hyphens:manual}
   main,footer,.mnav,.sec{overflow-wrap:anywhere}
+  /* Fliesstext auf dem Handy: ein überlanges Wort bricht, statt Raster- und Flex-Spalten breiter zu machen als das Fenster
+     (die allgemeine Regel darüber setzt p, li … auf «break-word»; damit zählte ein Wort mit voller Länge zur Mindestbreite –
+     bei 320 px und 200 % Schrift war «Für Verwaltungen» deshalb bis 38 px zu breit). Knöpfe und Beschriftungen bleiben wie sie sind. */
+  p,li,dd,dt{overflow-wrap:anywhere}
   .hw-list li{grid-template-columns:3rem minmax(0,1fr)}
   .aud li{min-width:0;max-width:100%}
   .side-l,.side-l>*{min-width:0}.side-l{grid-template-columns:minmax(0,1fr)}
@@ -2196,10 +2205,10 @@ body.review .team-c.review-only{display:block}
 @media (max-width:980px){.vt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.vt{grid-template-columns:minmax(0,1fr)}}
 .ak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(32px,4vw,56px)}
-.ak article{background:#fff;border:1px solid var(--line);border-radius:var(--radius-media,14px);padding:clamp(22px,2.6vw,32px);display:grid;gap:12px;align-content:start;scroll-margin-top:calc(var(--hdrh,90px) + 16px)}
+.ak article{background:#fff;border:1px solid var(--line);border-radius:var(--radius-media,14px);padding:clamp(22px,2.6vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;scroll-margin-top:calc(var(--hdrh,90px) + 16px)}
 .ak h3{font-size:1.35rem;font-weight:650;font-stretch:110%}
 .ak p{color:var(--stone)}
-.ak ul{margin:4px 0;padding-left:1.1em;display:grid;gap:6px}
+.ak ul{margin:4px 0;padding-left:1.1em;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}   /* Spalte darf schmaler werden als das längste Wort (320 px bei 200 % Schrift: Karte war 21–38 px zu breit) */
 .ak .ak-p{font-weight:600;color:#7E6343;margin-top:6px}
 .ak .btn{justify-self:start;margin-top:6px}
 .ak article:target{border-color:var(--sand-d);box-shadow:var(--shadow)}
@@ -2450,4 +2459,6 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
 .loc-compact{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}.loc-compact li{padding:12px 14px}.loc-compact b{font-size:1rem}
 @media(max-width:980px){.loc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.loc-list,.loc-compact{grid-template-columns:minmax(0,1fr)}}
+/* Notfall-Trennung (hyFit in p3b): steht am Schluss und mit doppelter Klasse, damit sie jede Überschriftenregel überstimmt */
+h1.hy-a.hy-a,h2.hy-a.hy-a,h3.hy-a.hy-a,h4.hy-a.hy-a{-webkit-hyphens:auto;hyphens:auto}
 </style>

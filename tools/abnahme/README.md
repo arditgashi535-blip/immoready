@@ -9,6 +9,10 @@ Prozessor, das Netz wird über das DevTools-Protokoll gedrosselt, gezeichnet wir
 Ein echtes iPhone oder Android-Gerät und Safari ersetzen die Skripte nicht. «Drehen» heisst hier: Fenstergrösse tauschen;
 «Tabwechsel» ist nur nachgestellt.
 
+Seit dem zweiten Durchgang (23.12.2026) laufen die wichtigsten Wege zusätzlich in zwei weiteren Browser-Engines – WebKit
+(WebKitGTK, dieselbe Engine wie Safari) und Firefox (Gecko) –, siehe «Andere Browser-Engines». Auch das ersetzt kein
+iPhone: Es sind Desktop-Fassungen ohne Finger, ohne ein- und ausfahrende Browserleiste, mit anderer Videotechnik.
+
 Aufruf jeweils vom Projektordner aus, nach `python3 build.py`:
 
 ```bash
@@ -17,7 +21,8 @@ node tools/abnahme/<skript>.js dist/site [weitere Angaben]
 
 Nie zwei Skripte gleichzeitig laufen lassen (die Bildzeiten werden sonst verfälscht).
 
-Alles nacheinander (rund eine Stunde; Ausgaben und `_lauf.txt` mit Dauer und Ende je Skript nach `docs/scrollfahrt/abnahme/`):
+Alles nacheinander (rund eineinviertel Stunden; Ausgaben und `_lauf.txt` mit Dauer und Ende je Skript nach `docs/scrollfahrt/abnahme/`;
+die Läufe in WebKit und Firefox werden übersprungen, wenn die Engines nicht installiert sind):
 
 ```bash
 sh tools/abnahme/alle.sh
@@ -58,6 +63,42 @@ Breiten: `360,390,768,1440` (Höhen 740, 844, 1024, 900). Ergebnisse des letzten
 | `bildformate.js` | Hoch- und Querformat der Stationsbilder: keine Datei doppelt geladen, nach dem Drehen das richtige Bild (`[breite] [ordner]`) |
 | `speicher-schritte.js` | Arbeitsspeicher je Prozessart bei wiederholten Schritten (`[breite] [runden] [schritt] [selektor]`) |
 | `speicher-bild.js` | Kontrollseite ohne unseren Code: wächst der Speicher, wenn ein Bildelement beim Drehen die Quelle wechselt? (`[picture\|img\|jssrc\|twoimg\|layer] [runden]`) |
+| `regler.js` | Vorher-Nachher-Regler: Linie folgt dem Finger überall auf dem Bild, senkrechtes Wischen scrollt die Seite, Tippen, Maus, Pfeiltasten |
+| `im-rahmen.js` | Die Seite in einem eingebetteten Rahmen unter fremder Adresse (so läuft der private Vorschau-Link): mit eigenem Ursprung · ohne (Speicher gesperrt) · ohne und ohne abrufbare Bildfolgen (`[breiten]`) |
+
+## Andere Browser-Engines
+
+| Skript | Prüft |
+|---|---|
+| `engines.js webkit` | Fahrt und wichtigste Wege in **WebKitGTK**: Bildfolgen auf dem Canvas, langsam durch die Tür und zurück, Umkehr, Sprung Garten → Bad → Garten, alle acht Stationen, Fenster schmaler/breiter (wie Drehen), «Tour überspringen», Menü, Leistung öffnen und zurück, Einblick-Clips, «Im Rundgang ansehen», Vorher-Nachher-Regler, Formular (`[site] [breiten] [bildordner]`; kleinste Fensterbreite 447 px) |
+| `engines.js firefox` | dasselbe in **Firefox ESR** (Gecko), ohne Bildschirm (kleinste Fensterbreite 500 px) |
+| `trennung.js` | Firefox trennt mit seinem deutschen Wörterbuch freizügiger als Chromium (dort fiel es nur bei 320 px auf): alle Seiten bei 320–1440 px – wird irgendwo mitten im Wort umbrochen, ohne dass dort eine festgelegte Trennstelle steht? Ist eine Seite breiter als das Fenster? (`[site] [breiten]`) |
+
+`webdriver.js` steuert beide ohne `playwright install`: WebKit über `WebKitWebDriver`, Firefox über sein eingebautes
+Marionette-Protokoll (ohne geckodriver). Einrichtung, einmalig je Maschine (Debian/Ubuntu):
+
+```bash
+apt-get install -y --no-install-recommends webkit2gtk-driver xvfb gstreamer1.0-libav gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad
+```
+
+Firefox ESR aus dem Paketverzeichnis von Mozilla (`packages.mozilla.org/apt`, Paket `firefox-esr`). Hinter einem Proxy mit eigenem
+Zertifikat braucht Firefox dieses in `/etc/firefox/policies/policies.json` (`Certificates.Install`), sonst lädt die Schrift nicht.
+
+```bash
+xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/engines.js webkit dist/site
+```
+
+```bash
+node tools/abnahme/engines.js firefox dist/site
+```
+
+```bash
+node tools/abnahme/trennung.js dist/site
+```
+
+Was diese Läufe **nicht** zeigen: Safari auf dem iPhone und Chrome auf Android (Finger, Schwung beim Loslassen, Browserleiste,
+Energiesparmodus, Arbeitsspeicher des Geräts). «Finger» heisst in `engines.js`: Die Seite bekommt eine Berührung gemeldet bzw.
+die Fernsteuerung schickt Zeigerereignisse vom Typ «touch».
 
 ## Bildschirmaufnahme vorher/nachher
 

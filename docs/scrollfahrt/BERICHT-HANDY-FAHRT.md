@@ -6,13 +6,18 @@ Stand 23.12.2026 · Auftrag «Masterprompt» · Zweig `claude/nifty-mendel-f7195
 
 **Alles in diesem Bericht ist Simulation.** Geprüft wurde die gebaute Seite `dist/site` in Chromium (Playwright, ohne Fenster,
 ohne Grafikkarte). Handybreiten laufen mit Touch-Eingaben über das DevTools-Protokoll und vierfach gedrosseltem Prozessor,
-das Netz wird über das DevTools-Protokoll gedrosselt.
+das Netz wird über das DevTools-Protokoll gedrosselt. Im zweiten Durchgang (Abschnitt 9) kamen zwei weitere Browser-Engines
+und der eingebettete Rahmen des Vorschau-Links dazu – ebenfalls ohne echtes Gerät.
 
 | | Stand |
 |---|---|
 | Chromium-Simulation 360×740, 390×844 (Touch, Prozessor 4×), 768×1024 (Touch), 1440×900 (Mausrad) | geprüft |
 | Echtes iPhone (Safari), echtes Android-Gerät (Chrome) | **nicht geprüft** |
-| Safari und Firefox auf dem Desktop | **nicht geprüft** |
+| WebKit – dieselbe Engine wie Safari, hier als WebKitGTK 2.52.6 unter Linux | geprüft im zweiten Durchgang (Abschnitt 9) – das ist **kein** Safari und **kein** iPhone |
+| Firefox ESR 153.9 (Gecko) | geprüft im zweiten Durchgang (Abschnitt 9) |
+| Safari auf dem Mac | **nicht geprüft** |
+| Eingebetteter Rahmen wie im privaten Vorschau-Link | in Chromium nachgestellt (Abschnitt 9); der echte Rahmen ist nicht geprüft |
+| Ältere iPhones (iOS 14 und älter) | **nicht geprüft**, nur das Skript und das Stylesheet durchgesehen (Abschnitt 9) |
 | Drehen des Geräts | nur nachgestellt (Fenstergrösse getauscht) |
 | Ein- und ausfahrende Browserleiste | nur nachgestellt (Fensterhöhe −56 px) |
 | Tabwechsel | nur nachgestellt (`visibilitychange`) |
@@ -296,6 +301,10 @@ rund 35 Minuten, ohne Wiederholung): **912 Prüfungen bestanden, 1 fehlgeschlage
 6. **Test t19** (3D-Rundgang, nicht Teil der Seite): die Prüfung «Geometrie nicht pauschal erhöht» schlägt fehl (502 386 statt
    höchstens 451 680 Eckpunkte). Das bestand schon vor diesem Auftrag; an der 3D-Szene wurde nichts geändert.
 7. **Livegang**: nicht freigegeben. Wix, Domain und die öffentliche Website wurden nicht angefasst.
+8. **Vorher-Nachher-Regler auf dem iPhone**: am Gerät prüfen (Abschnitt 9, Punkt 3) – die Zeigerbedienung ist in Chromium,
+   Firefox und WebKitGTK geprüft, nicht in Safari auf dem iPhone.
+9. **Suchmaschinen-Seiten der Release-Fassung** (`tools/seo-pages.py`, nicht Teil der Vorschau): Sie haben ein eigenes kleines
+   Stylesheet mit automatischer Silbentrennung, auch in Überschriften. Beim Livegang mit ansehen.
 
 ## 8. Nachvollziehen
 
@@ -316,3 +325,97 @@ node tools/fahrt-handy-messung.js dist/site nachher
 ```
 
 Skripte und Beschreibung der Abnahme: `tools/abnahme/README.md`.
+
+Zweiter Durchgang (WebKit und Firefox müssen installiert sein, siehe `tools/abnahme/README.md`):
+
+```bash
+xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/engines.js webkit dist/site
+```
+
+```bash
+node tools/abnahme/engines.js firefox dist/site
+```
+
+```bash
+node tools/abnahme/trennung.js dist/site
+```
+
+```bash
+node tools/abnahme/im-rahmen.js dist/site
+```
+
+## 9. Zweiter Durchgang: andere Browser, eingebetteter Rahmen (23.12.2026)
+
+Derselbe Auftrag kam ein zweites Mal. Der erste Durchgang war abgeschlossen; offen war vor allem, was er **nicht prüfen konnte**.
+Der zweite Durchgang hat deshalb dort gesucht: in zwei weiteren Browser-Engines, im eingebetteten Rahmen des Vorschau-Links und
+im Skript selbst (was ältere iPhones nicht kennen). Dabei kamen drei Fehler zum Vorschein, die Chromium in der Prüfumgebung
+nicht zeigt.
+
+### Was zusätzlich geprüft wurde
+
+| Umgebung | Umfang | Ergebnis (Endstand) |
+|---|---|---|
+| Eingebetteter Rahmen, Chromium, 390 und 1440 px: `<iframe sandbox>` unter fremder Adresse – mit eigenem Ursprung · ohne (Speicher gesperrt) · ohne und ohne abrufbare Bildfolgen | Fahrt, Sprungziele, «Tour überspringen», Leistung und zurück, «Im Rundgang ansehen», Formular (`im-rahmen.js`) | ⟦RAHMEN⟧ |
+| **WebKitGTK 2.52.6** (Engine von Safari), Fenster 447×806 und 1440×862 | Bildfolgen auf dem Canvas, langsam durch die Tür und zurück, Umkehr, Sprung Garten → Bad → Garten, alle acht Stationen, Fenster schmaler/breiter, «Tour überspringen», Menü, Leistung und zurück, Einblick-Clips, «Im Rundgang ansehen», Vorher-Nachher-Regler, Formular (`engines.js webkit`) | ⟦WEBKIT⟧ |
+| **Firefox ESR 153.9.0** (Gecko), Fenster 500×758 und 1440×814 | dasselbe (`engines.js firefox`) | ⟦FIREFOX⟧ |
+| Firefox mit deutschem Trennwörterbuch: 16 Seiten und die acht Stationen bei 320, 360, 390, 500, 768, 1024, 1440 px | Umbruch mitten im Wort ohne festgelegte Trennstelle? Seite breiter als das Fenster? (`trennung.js`) | ⟦TRENNUNG⟧ |
+| Vorher-Nachher-Regler, Chromium, 360/390/768 (Finger) und 1440 (Maus) | waagrecht ziehen, senkrecht wischen, tippen, Maus, Pfeiltasten (`regler.js`) | ⟦REGLER⟧ |
+
+WebKitGTK und Firefox laufen hier als Desktop-Fassungen: kein Finger (die Seite bekommt eine Berührung gemeldet, die
+Fernsteuerung schickt Zeigerereignisse vom Typ «touch»), keine ein- und ausfahrende Browserleiste, kleinste Fensterbreite 447
+bzw. 500 px, gezeichnet ohne Grafikkarte. **Ein iPhone ersetzt das nicht.**
+
+Messwerte aus diesen Läufen (Handybreite, Schritt für Schritt gescrollt): Rückstand des Bilds hinter der Scrollposition p95 0 px
+in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox p95 17 ms – beides ohne Grafikkarte.
+
+### Gefundene Ursachen und Änderungen
+
+1. **Stationsleiste nach dem Drehen** – Die aktive Station stand nach einer Breitenänderung angeschnitten oder gar nicht mehr in
+   der Leiste (430×932 hoch → quer → hoch: «06 Bad» bei 411–496 von 405 px). Ursache: Die Leiste wurde nur beim Stationswechsel
+   in die Mitte geschoben; nach dem Drehen blieb sie, wo sie für die alte Breite stand. WebKit rastete sie zusätzlich über
+   `scroll-snap` auf eine fremde Station ein. Änderung: `navPut()` setzt die aktive Station bei jedem Stationswechsel, bei jeder
+   Grössenänderung und bei jeder Änderung der Leiste selbst in die Mitte; das Einrasten ist entfernt (`src/tour/tour-media.js`,
+   `src/p1.html`).
+2. **Überschriften wurden automatisch getrennt** – «Ihre Liegenschaft. Un-sere Verantwortung.», «Jeder Trop-fen zählt.»,
+   «Facility Ma-nagement.», «Liegenschaften in gu-ten Händen.». Ursache: `hyphens: auto` für alle Überschriften. Chromium in der
+   Prüfumgebung trennt im ausgeglichenen Umbruch zurückhaltender und zeigte es nur bei 320 px («für den nächs-ten Schritt»,
+   «digi-tale Innovation») – deshalb fiel es im ersten Durchgang nicht auf. *(Berichtigung: In einer früheren Fassung dieses
+   Berichts stand, Chromium habe hier kein Trennwörterbuch. Das war falsch.)* Erhebung in Firefox vor der Änderung: 55 solche
+   Trennungen bei 360, 390, 500 und 768 px. Änderung:
+   Überschriften trennen nur noch an den festgelegten Stellen des eigenen Wörterbuchs (`hyphens: manual`, `HY` in `src/p3b.html`,
+   ergänzt um «Manage-ment» und «funktio-nieren»). Zusammengesetzte Wörter wie «Liegenschafts-betreuung» trennen weiter sauber.
+3. **Vorher-Nachher-Regler** – Der Regler war ein unsichtbarer Schieberegler über dem Bild. Safari auf dem iPhone bewegt einen
+   Schieberegler nur, wenn der Finger genau auf dem Griff beginnt (hier unsichtbar und klein); ein Wisch daneben tut dort nichts.
+   *Das ist eine bekannte Eigenschaft von Safari auf dem iPhone – am Gerät gesehen habe ich es nicht.* Änderung: Die Linie folgt
+   jetzt Finger, Maus und Stift überall auf dem Bild; mit dem Finger beginnt das Ziehen erst bei einer waagrechten Bewegung,
+   Tippen setzt die Linie, senkrechtes Wischen scrollt die Seite wie überall. Der Schieberegler bleibt für Tastatur und
+   Vorleseprogramme (`baSetup` in `src/p3a.html`).
+4. **Kleineres**: Die Kontaktleiste «Anrufen / Offerte» verschwand, solange der Regler den Fokus hatte (er galt als Texteingabe);
+   `-webkit-user-select` für Safari ergänzt; eine Höhenangabe der ruhigen Darstellung hatte keinen Rückfall für Safari vor
+   15.4; zwei doppelte Einträge im Trennwörterbuch entfernt; Logo und Symbol fehlten im eingecheckten `dist/site` (sie
+   entstanden erst beim Bauen – die Vorschau war davon nicht betroffen).
+
+**Eingebetteter Rahmen**: kein Fehler gefunden. Die Seite läuft auch mit gesperrtem Speicher und, wenn die Bildfolgen nicht
+abrufbar sind, mit Standbild-Übergängen.
+
+**Skript und Stylesheet für ältere iPhones durchgesehen** (ohne Gerät): Das Skript der Seite ist auf der alten Sprachstufe
+ES5 lesbar; alle neueren Schnittstellen haben einen Rückfall (Bilder dekodieren, Abbruch von Abrufen, Verbindungsart,
+Gerätespeicher, Beobachter für Sichtbarkeit und Grösse). Eingabefelder haben mindestens 16 px Schrift (Safari zoomt die Seite
+sonst beim Antippen). Für die volle Darstellung braucht es iOS 15 oder neuer (Seitenverhältnis-Angaben, WebP ab iOS 14); ältere
+Geräte sind nicht geprüft.
+
+### Tests (Endstand zweiter Durchgang)
+
+- `t40-handy-fahrt`: **38 von 38** (neu: Stationsleiste nach dem Drehen bei 440×900, 390×844 und 768×1024 – je 15 Zustände;
+  Überschriften ohne automatische Trennung; Regler mit Finger und Maus). Gegenprobe: gegen den Stand vor diesem Durchgang
+  scheitern die neuen Prüfungen wie erwartet (32 von 36).
+- Gesamtlauf `npm test`: ⟦NPMTEST⟧
+- `node tools/site-audit.js dist/site`: ⟦AUDIT⟧
+- Abnahme `tools/abnahme/alle.sh`: ⟦ABNAHME⟧
+
+### Weiterhin nicht geprüft
+
+Echtes iPhone (Safari) und echtes Android-Gerät (Chrome): Finger und Schwung beim Loslassen, Drehen des Geräts, ein- und
+ausfahrende Browserleiste, Energiesparmodus, Arbeitsspeicher, Mobilfunk. Safari auf dem Mac. Der echte Rahmen des
+Vorschau-Links. Versand über Wix Forms (Demo-Modus, es wurde nichts gesendet). Neue Kosten sind nicht entstanden
+(Higgsfield: nichts erzeugt).

@@ -109,8 +109,10 @@ function serve() {
     await p.click('#vw_next'); await p.waitForTimeout(200);
     const e0 = await p.evaluate(() => ({ n: [...document.querySelectorAll('#vwf [aria-invalid="true"]')].map(x => x.name), foc: document.activeElement.name, up: !!document.querySelector('#vwf input[type=file]') }));
     ok(e0.n.join() === 'ort,name,email' && e0.foc === 'ort' && subs.length === n0 && !e0.up, 'Verwaltungsformular leer: nur Standort, Name, E-Mail Pflicht; Fokus auf erstem Fehler; kein Datei-Upload');
-    await p.fill('#vw_ort', 'Baden'); await p.fill('#vw_name', 'Mock Verwaltung'); await p.fill('#vw_email', 'pruefung@beispiel.ch'); await p.fill('#vw_anzahl', '3');
-    await p.check('#vw_l_hauswartung', { force: true }); await p.check('#vw_l_technik', { force: true });
+    await still(p); await p.fill('#vw_ort', 'Baden'); await p.fill('#vw_name', 'Mock Verwaltung'); await p.fill('#vw_email', 'pruefung@beispiel.ch'); await p.fill('#vw_anzahl', '3');
+    /* wie oben: Nach «Weiter» mit Fehlern scrollt die Seite rund 0,3 s weich zum ersten Fehlerfeld. Ein erzwungener Klick in diese
+       Bewegung traf in 2 von 60 Durchgängen das Kästchen darunter – das Kästchen zuerst ins Bild holen, dann klicken, wenn die Seite steht. */
+    for (const id of ['#vw_l_hauswartung', '#vw_l_technik']) { await p.locator(id).scrollIntoViewIfNeeded(); await still(p); await p.check(id, { force: true }); }
     await p.evaluate(() => { const b = document.getElementById('vw_next'); b.click(); b.click(); });
     await p.waitForFunction(() => !document.getElementById('vw_result').hidden, null, { timeout: 10000 }).catch(() => {});
     const sb = subs.length > n0 ? subs[subs.length - 1].body.submission.submissions : {};

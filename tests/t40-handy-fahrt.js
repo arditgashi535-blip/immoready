@@ -237,7 +237,7 @@ let URL = '';
   /* ============ 12 · Stationsleiste nach dem Drehen; Überschriften ohne automatische Silbentrennung ============ */
   // Befunde des zweiten Durchgangs (WebKit und Firefox): Nach einer Breitenänderung blieb die Leiste stehen, wo sie für die alte
   // Breite stand (WebKit rastete sie per scroll-snap sogar auf eine fremde Station ein) – die aktive Station war angeschnitten oder
-  // nicht mehr zu sehen. Und: Überschriften trugen «hyphens:auto»; Browser mit Trennwörterbuch trennten «Un-sere Verantwortung.».
+  // nicht mehr zu sehen. Und: Überschriften trugen «hyphens:auto»; Firefox trennte «Un-sere Verantwortung.», Chromium bei 320 px «für den nächs-ten Schritt».
   for (const [w, h] of [[440, 900], [390, 844], [768, 1024]]) { const c = await L.ctx(b, w, h, true), p = await c.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.waitForTimeout(600);
     const bar = () => p.evaluate(() => { const o = document.querySelector('#reise .mt-nav ol'), on = o.querySelector('button[aria-current="step"]'), r = o.getBoundingClientRect(), c = on.getBoundingClientRect(), s = window.__MT.state();
@@ -269,11 +269,36 @@ let URL = '';
       for (let i = 1; i <= 10; i++) { await T('touchMove', [{ x: xs + (i % 2), y: ys - 16 * i }]); await p.waitForTimeout(24); } await T('touchEnd', []); await p.waitForTimeout(700); const s2 = await rd();
       ok(/pan-y/.test(s0.ta) && s0.v === 50 && s1.v >= 76 && s1.v <= 80 && Math.abs(mid.line - mid.w * 0.78) <= 4 && s1.sy === s0.sy && s2.v === s1.v && s2.sy - s1.sy > 100,
         `${w} px, Vorher-Nachher-Regler mit dem Finger: waagrecht gezogen ab 12 % der Breite ${s0.v} → ${s1.v} (Linie bei ${mid.line} von ${Math.round(mid.w)} px, Seite steht); senkrecht gewischt: Seite scrollt ${s2.sy - s1.sy} px, Regler bleibt bei ${s2.v}`);
-    } else { const y = s0.y + s0.h * 0.3; await p.mouse.move(s0.x + s0.w * 0.2, y); await p.mouse.down(); await p.waitForTimeout(60); const a = await rd();
-      await p.mouse.move(s0.x + s0.w * 0.7, y + 40, { steps: 8 }); await p.waitForTimeout(60); const m = await rd(); await p.mouse.up(); await p.waitForTimeout(60);
+    } else { const y = s0.y + s0.h * 0.3; await p.mouse.move(s0.x + s0.w * 0.2, y);
+      /* Unter der Maus vergrössert sich das Bild leicht (Hover, rund 3,5 %). Erst messen, wenn es steht, und die Linie mit dem Zeiger
+         vergleichen – mit der Grösse von vorher lag «70 % der Breite» je nach Zeitpunkt bei 69 oder 70. */
+      let h0 = await rd(); for (let i = 0; i < 25; i++) { await p.waitForTimeout(80); const n = await rd(); if (Math.abs(n.w - h0.w) < 0.05 && Math.abs(n.x - h0.x) < 0.05) break; h0 = n; }
+      const xa = h0.x + h0.w * 0.2, xb = h0.x + h0.w * 0.7; await p.mouse.move(xa, y); await p.mouse.down(); await p.waitForTimeout(60); const a = await rd();
+      await p.mouse.move(xb, y + 40, { steps: 8 }); await p.waitForTimeout(60); const m = await rd(); await p.mouse.up(); await p.waitForTimeout(60);
       await p.locator(sel + ' input[type=range]').focus(); for (let i = 0; i < 5; i++) await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(120); const k = await rd();
-      ok(a.v === 20 && m.v === 70 && Math.abs(m.line - m.w * 0.7) <= 2 && k.v === 65 && k.line < m.line,
-        `${w} px, Vorher-Nachher-Regler: Maus drückt bei 20 % → ${a.v}, zieht bis 70 % → ${m.v} (Linie bei ${m.line} von ${Math.round(m.w)} px); Pfeiltasten → ${k.v}`); }
+      ok(Math.abs(a.v - 20) <= 1 && Math.abs(a.x + a.line - xa) <= 4 && Math.abs(m.v - 70) <= 1 && Math.abs(m.x + m.line - xb) <= 4 && k.v === m.v - 5 && k.line < m.line,
+        `${w} px, Vorher-Nachher-Regler: Maus drückt bei 20 % → ${a.v}, zieht bis 70 % → ${m.v} (Linie ${Math.round(Math.abs(m.x + m.line - xb))} px neben dem Zeiger, Bild unter der Maus ${Math.round(m.w)} px breit); Pfeiltasten → ${k.v}`); }
+    ERR.push(...errs); await c.close(); }
+
+  /* 14 Stark vergrösserte Schrift auf dem Handy (320 px, Textgrösse 200 %): Überschriften und Fliesstext brechen, statt die Seite breiter
+        zu machen als das Fenster. Überschriften trennen sonst nur an festgelegten Stellen (hyphens:manual); passt ein Wortteil nicht in
+        die Zeile, schaltet hyFit (p3b) für diese eine Überschrift die Trennung des Browsers zu (.hy-a). Bei normaler Schrift greift das nie. */
+  { const c = await L.ctx(b, 320, 640, true), p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(URL, { waitUntil: 'load' }); await p.waitForFunction(() => window.__MT); await L.prep(p); await p.evaluate(() => document.fonts.ready);
+    const look = async (pg, fs) => { await p.evaluate(f => { document.documentElement.style.fontSize = f; }, fs); await p.evaluate(h => { location.hash = '#' + h; }, pg); await p.waitForTimeout(600);
+      return p.evaluate(() => { const hs = [...document.querySelectorAll('h1,h2,h3,h4')].filter(e => e.getClientRects().length > 0 && !e.classList.contains('sr')), sk = document.querySelector('.skip').getBoundingClientRect();
+        return { sw: document.documentElement.scrollWidth, hy: hs.filter(e => e.classList.contains('hy-a')).length, cut: hs.filter(e => e.scrollWidth > e.clientWidth + 2).length, skip: Math.round(sk.bottom + scrollY) }; }); };
+    const PG = ['start', 'verwaltungen', 'hauswartung', 'kontakt', 'offerte'], N = [], G = [];
+    for (const pg of PG) N.push(await look(pg, ''));
+    for (const pg of PG) G.push(await look(pg, '200%'));
+    await p.evaluate(() => document.querySelector('.skip').focus()); await p.waitForTimeout(200);
+    const sf = await p.evaluate(() => { const q = document.querySelector('.skip').getBoundingClientRect(); return { t: Math.round(q.top), l: Math.round(q.left), r: Math.round(q.right), h: Math.round(q.height) }; });
+    await p.evaluate(() => document.activeElement.blur()); const Z = await look('verwaltungen', '');
+    ok(N.every(x => x.sw <= 321 && x.hy === 0 && x.skip <= 0) && Z.hy === 0 && Z.sw <= 321,
+      `320 px, normale Schrift: ${PG.length} Seiten ohne Überbreite, keine Überschrift mit Notfall-Trennung (${N.map(x => x.hy).join('/')}; nach der Rückkehr von 200 %: ${Z.hy}), Sprunglink ausserhalb des Bilds`);
+    ok(G.every(x => x.sw <= 321 && x.cut === 0 && x.skip <= 0) && G.some(x => x.hy > 0),
+      `320 px, Textgrösse 200 %: ${PG.length} Seiten ohne Überbreite (${G.map(x => x.sw).join('/')} px), kein Überschriftenwort ragt über seine Spalte, Notfall-Trennung an ${G.map(x => x.hy).join('/')} Überschriften, Sprunglink bleibt ausserhalb (Unterkante ${G.map(x => x.skip).join('/')} px)`);
+    ok(sf.t >= 0 && sf.l >= 0 && sf.r <= 320 && sf.h > 40, `320 px, Textgrösse 200 %: Sprunglink mit Fokus ganz im Bild (oben ${sf.t} px, ${sf.l}–${sf.r} px, ${sf.h} px hoch)`);
     ERR.push(...errs); await c.close(); }
 
   ok(ERR.length === 0, 'keine JS-Fehler ' + ERR.slice(0, 4).join(' | '));

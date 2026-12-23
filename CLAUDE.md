@@ -246,6 +246,35 @@ Der Verschiebungswert des Browsers (CLS) zählt die am Seitenanfang stehende Bed
 über eine längere Strecke); je Bild steht sie still – `tools/abnahme/start-verschiebung.js`.
 Offen (nur mit neuem Clip lösbar, 35 Credits nach Freigabe): Garten → Eingang beginnt der Film in einer anderen Einstellung als das Standbild.
 
+**Zweiter Durchgang in anderen Browsern (23.12.2026, derselbe Auftrag erneut):** Chromium der Prüfumgebung zeigt nicht alles. Geprüft
+wurde zusätzlich in **WebKitGTK** (Engine von Safari) und **Firefox ESR** (`tools/abnahme/engines.js webkit|firefox`, Fernsteuerung
+`webdriver.js` ohne `playwright install`: WebKitWebDriver bzw. Marionette) und im **eingebetteten Rahmen** wie im privaten
+Vorschau-Link (`im-rahmen.js`: `<iframe sandbox>` unter fremder Adresse, auch ohne Speicher und ohne abrufbare Bildfolgen).
+Einrichtung der Engines: `tools/abnahme/README.md`. Befunde und Regeln, die daraus gelten:
+**Stationsleiste** – `navPut()` in `tour-media.js` setzt die aktive Station in die Mitte (Stationswechsel, jedes `layout()`,
+`ResizeObserver` der Leiste); `.mt-nav` hat **kein `scroll-snap`** mehr (WebKit rastete die Leiste nach einem Umbruch auf eine fremde
+Station ein, Chromium liess sie an der Stelle der alten Breite stehen). **Überschriften trennen nur an festgelegten Stellen:**
+`h1–h4` tragen `hyphens:manual`; getrennt wird nur an den weichen Trennstellen aus dem Wörterbuch `HY` (`p3b`). Kein allgemeines
+`hyphens:auto` für Überschriften – Firefox trennte sonst «Un-sere Verantwortung.» (Chromium hier hat ebenfalls ein Wörterbuch,
+trennt im ausgeglichenen Umbruch aber zurückhaltender und zeigte es nur bei 320 px: «für den nächs-ten Schritt»). Prüfung:
+`node tools/abnahme/trennung.js` (Firefox, alle Seiten × 7 Breiten: kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite).
+**Stark vergrösserte Schrift (200 %) auf dem Handy:** Überschriften und Fliesstext (`p, li, dd, dt` bis 760 px) tragen
+`overflow-wrap:anywhere` – nicht `break-word`: damit zählt ein langes Wort mit voller Länge zur Mindestbreite von Raster- und
+Flex-Spalten und macht die Seite breiter als das Fenster. Einspaltige Raster in Karten als `minmax(0,1fr)`. Passt ein Wortteil
+einer Überschrift nicht in ihre Zeile, schaltet `hyFit` (`p3b`, `ResizeObserver`) nur für diese Überschrift die Trennung des
+Browsers zu (Klasse `.hy-a`, Regel am Schluss von `p1`); bei normaler Schrift trägt keine Überschrift die Klasse, Titel mit
+`overflow-wrap:normal` (`.display` ab 761 px) werden nie zerteilt. Neue lange Begriffe weiter in `HY` ergänzen. Der Sprunglink
+`.skip` ist über seine eigene Höhe aus dem Bild geschoben (`transform`), nicht um feste 60 px. Prüfung: t40 (Block 14), t20.
+**Vorher-Nachher-Regler:**
+`baSetup()` in `p3a` bedient die Linie über Zeigerereignisse überall auf dem Bild (Klasse `.ba-ptr`, `touch-action: pan-y pinch-zoom`,
+mit dem Finger erst ab einer waagrechten Bewegung, Tippen setzt); der Schieberegler darunter bleibt für Tastatur und
+Vorleseprogramme, nimmt aber keine Zeiger an (Safari auf dem iPhone bewegt Schieberegler nur am Griff). Nicht in `.sx-cimg`
+(Kartenbild). `KBSEL` in `p3b` ohne `type=range` (sonst verschwand die Kontaktleiste, solange der Regler den Fokus hatte).
+Safari braucht `-webkit-user-select`; `svh` immer mit `vh`-Zeile davor. Das Skript der Seite bleibt auf Sprachstufe ES5 lesbar,
+neuere Schnittstellen nur mit Rückfall. Prüfung: t40 (Blöcke 12 und 13), `tools/abnahme/regler.js`. **Für Prüfungen:** Unter der Maus
+vergrössert sich ein Bild um 3,5 % (`.fig:hover .illu`) – erst hinfahren, warten, dann messen. Erzwungene Klicks (`force:true`) erst,
+wenn die Seite ruht (`still()` in t31): nach einem Formularfehler gleitet sie rund 0,3 s zum ersten fehlerhaften Feld.
+
 **Einzige Quelle für Fakten und Tour: `rise.json`** (geprüft gegen `rise.schema.json` und die Regeln in
 `tools/rise.py`). Firmen-/Kontaktdaten, Leistungsschlüssel, Stationen und Texte, Kameraroute, Türen,
 Hervorhebung, Ereignisse und Wix-Regeln werden **nur dort** geändert, nie direkt im erzeugten Code.
@@ -505,7 +534,10 @@ python3 tools/abnahme-collage.py  # docs/v17: 22 Abnahmebilder, V16/V17-Vergleic
 node tests/bench-frames.js <html> …  # Bildzeiten (Testumgebung)
 npm run test:fahrt                # Scrollfahrt: t38, t40 (Handy-Fahrt) und die Bildfolgen-Dateien (test_sequenzen.py)
 python3 tools/fahrt-sequenzen.py  # Bildfolgen der Fahrt neu erzeugen (aus docs/cinematic/higgsfield/clips/, braucht ffmpeg)
-npm run abnahme:fahrt             # Abnahmefälle A–E und Einzelprüfungen der Fahrt (rund 1 h) → docs/scrollfahrt/abnahme/
+npm run abnahme:fahrt             # Abnahmefälle A–E und Einzelprüfungen der Fahrt (rund 1 ¼ h) → docs/scrollfahrt/abnahme/
+xvfb-run -a -s "-screen 0 1600x1200x24" node tools/abnahme/engines.js webkit dist/site   # Fahrt und Wege in WebKitGTK (Einrichtung: tools/abnahme/README.md)
+node tools/abnahme/engines.js firefox dist/site   # dasselbe in Firefox ESR
+node tools/abnahme/trennung.js dist/site          # Firefox mit Trennwörterbuch: Umbrüche mitten im Wort, Überbreite
 node tools/site-audit.js dist/site   # alle Seiten × 5 Breiten: Konsole, Bilder, Überlauf, Links, axe – muss 0 Befunde melden
 python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als Claude-Artefakt (übrige Dateien aus dist/site/)
 ```
