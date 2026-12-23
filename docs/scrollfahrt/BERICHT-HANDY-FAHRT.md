@@ -219,8 +219,21 @@ nichts im Browserspeicher.
 | Arbeitsspeicher der Seitenprozesse | 425 / 428 / 434 MB | 426 / 427 / 428 MB | 612 / 612 / 610 MB | 629 / 635 / 628 MB |
 | übertragen je Runde | 11,0 MB / 0 / 0 | 11,0 MB / 0 / 0 | 25,7 MB / 0 / 0 | 27,6 MB / 0 / 0 |
 
-Höchstens 24 dekodierte Bilder gleichzeitig. Konsole ohne Fehler, keine fehlende Datei, nichts doppelt geholt. Der JS-Speicher
-steigt je Runde um rund 0,1 MB; woraus dieser Rest besteht, ist nicht untersucht.
+Höchstens 24 dekodierte Bilder gleichzeitig. Konsole ohne Fehler, keine fehlende Datei, nichts doppelt geholt.
+
+Weil der Speicher in drei Runden noch leicht stieg, lief derselbe Ablauf bei 390×844 zusätzlich **20 Runden** am Stück
+(`fall-e-390-20runden.json`, 3424 Stichproben ohne Widerspruch, je Runde 14 Stationswechsel, 0 doppelte Ereignisse):
+
+| | Start | Runde 1 | Runde 5 | Runde 9 | Runde 10 | Runde 15 | Runde 20 |
+|---|---|---|---|---|---|---|---|
+| JS-Speicher | 1,75 MB | 3,07 | 3,31 | 3,32 | 3,34 | 3,39 | 3,40 MB |
+| Arbeitsspeicher Seitenprozess | 167 MB | 341 | 355 | 360 | 332 | 334 | 335 MB |
+| Arbeitsspeicher Grafikprozess | 74 MB | 88 | 87 | 88 | 87 | 86 | 88 MB |
+| Zuhörer / dekodierte Bilder | 138 / 4 | 172 / 24 | 172 / 24 | 172 / 24 | 172 / 24 | 172 / 24 | 172 / 24 |
+
+Der Seitenprozess steigt bis Runde 9 von 341 auf 360 MB, gibt dann 28 MB frei und bleibt bis Runde 20 bei 332–335 MB; der
+JS-Speicher läuft bei 3,4 MB aus. In dieser Simulation wächst also nichts unbegrenzt. Auf echten Handys ist der
+Arbeitsspeicher nicht gemessen.
 
 **Einzelprüfungen**
 

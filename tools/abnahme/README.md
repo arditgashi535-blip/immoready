@@ -37,7 +37,7 @@ Die zweite Form lässt nur die genannten Läufe laufen. Kurzform für alles: `np
 | `fall-b.js` | **B** Langsam vom Eingang durch die Tür, mittendrin stoppen, vor und zurück; schnell vom Garten ins Bad und sofort zurück; Stationssprung bei gedrosseltem Netz | `[breiten] [json]` |
 | `fall-c.js` | **C** Die Bildfolge Eingang → Treppenhaus blockieren (404, Abbruch, abgeschnitten, hängend, verspätet, verspätet mitten im Übergang) | `[breiten] [arten]` |
 | `fall-d.js` | **D** Sanitärclip → «Im Rundgang ansehen» → Bad 06 → Sanitäranfrage; ungültige Eingabe, Korrektur, Demo-Fehler, Demo-Ergebnis | `[breiten]` |
-| `fall-e.js` | **E** Dauerlauf: Tour durch und zurück, drehen, Menü, Detailseite und zurück – mehrere Runden; Ereignisse, Zuhörer, Knoten, Speicher, Konsole, Dateien | `[breiten] [runden] [json]` |
+| `fall-e.js` | **E** Dauerlauf: Tour durch und zurück, drehen, Menü, Detailseite und zurück – mehrere Runden; Ereignisse, Zuhörer, Knoten, Speicher (JS, Seitenprozess, Grafikprozess), Konsole, Dateien. Langer Lauf zum Speicher: `node tools/abnahme/fall-e.js dist/site 390 20 <json>` (rund 13 min, Ergebnis `fall-e-390-20runden.*`) | `[breiten] [runden] [json]` |
 
 Breiten: `360,390,768,1440` (Höhen 740, 844, 1024, 900). Ergebnisse des letzten Laufs: `docs/scrollfahrt/abnahme/`.
 
