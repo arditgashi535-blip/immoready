@@ -49,7 +49,11 @@ Inhaber ausdrücklich freigibt.
   Reinigung, Leerstandsmanagement, Räumung, Entsorgung als eigene Leistung (alte Adressen leiten weiter: `ALIAS` in `p3a`).
   Das Wix-Formular kennt nur die alten Schlüssel (feste Auswahl) → `WIXKEY` in `p3c` (aufbereitung→raeumung, neue→mehrere +
   Zeile «Leistung: …»); ReadyOS akzeptiert alte und neue Schlüssel.
-- **Keine persönlichen Angaben in Marketingbereichen:** kein Name des Inhabers, keine Qualifikation, keine Versicherung
+- **Geschäftsführung und Standorte (Auftrag des Inhabers, 23.12.2026):** Auf «Über ImmoReady» steht nur Ardit Gashi als «Geschäftsführer und Inhaber»
+  (`rise.json → team.members`, ein Platz, ohne Foto bis ein eigenes vorliegt; keine weiteren Plätze). Standorte aus `rise.json → firm.locations`
+  (`locations_markup`): Regensdorf, Ostring 6 (Hauptsitz) · Würenlos, Haldeweg 17 · Suhr, Bahnhofstrasse 12 · Cham, Hinterbergstrasse 17 · «und weitere
+  Standorte» – auf «Über ImmoReady» und «Kontakt»; Postleitzahlen nicht ergänzen ohne Angabe. Rechtlicher Sitz bleibt `firm.company.address`.
+- **Sonst keine persönlichen Angaben in Marketingbereichen:** Name des Inhabers nur im Bereich «Geschäftsführung», keine Qualifikation, keine Versicherung
   (`firm.insurance` bleibt intern), Footer nur Marke. Impressum und Datenschutz nennen den Inhaber (gesetzlich nötig).
 - **Technologiepartner ReadyStudio** (https://readystudio.ch, Logo `assets/partner/readystudio-white.svg` unverändert aus dem
   ReadyStudio-Projekt). ReadyOS öffentlich erst nennen, wenn Funktionen produktiv verfügbar sind.

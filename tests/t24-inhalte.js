@@ -65,12 +65,12 @@ const plain = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/data:[a-
   ok(/Ihre Liegenschaft\.\s*Unsere Verantwortung\./.test(tour.h) && /Illustrative Visualisierung/.test(tour.tag) && tour.skip === '#leistungswelt' && tour.acts.includes('#verwaltungen'), 'Gebäude-Einstieg: Titel, als Illustration gekennzeichnet, «Tour überspringen» → Leistungen, zweiter Button «Für Verwaltungen»');
 
   /* 3 Keine persönlichen Angaben in Marketingbereichen */
-  const pub = await p.evaluate(() => { const t = []; document.querySelectorAll('[data-page]').forEach(pg => { const k = pg.getAttribute('data-page'); if (!['impressum', 'datenschutz', 'umsetzung'].includes(k)) t.push(pg.textContent); }); t.push(document.querySelector('.ftr').textContent, document.querySelector('header').textContent); return t.join(' '); });
-  ok(!/Ardit|Gashi|EFZ|Haftpflicht|CHF 5 Mio|Kipper/.test(pub), 'kein Name des Inhabers, keine Qualifikation, keine Versicherung in Marketingbereichen');
+  const pub = await p.evaluate(() => { const t = []; document.querySelectorAll('[data-page]').forEach(pg => { const k = pg.getAttribute('data-page'); if (!['impressum', 'datenschutz', 'umsetzung'].includes(k)) { const c = pg.cloneNode(true); c.querySelectorAll('#team').forEach(x => x.remove()); t.push(c.textContent); } }); t.push(document.querySelector('.ftr').textContent, document.querySelector('header').textContent); return t.join(' '); });
+  ok(!/Ardit|Gashi|EFZ|Haftpflicht|CHF 5 Mio|Kipper/.test(pub), 'Name des Inhabers nur im Bereich «Geschäftsführung» (Über ImmoReady); keine Qualifikation, keine Versicherung in Marketingbereichen');
   ok(await p.evaluate(() => !document.querySelector('#ueber-immoready img')), 'kein künstliches Porträt im Unternehmensbereich');
   await p.goto(url + '#ueber'); await p.waitForTimeout(300);
   const ue = await p.evaluate(() => document.querySelector('[data-page="ueber"]').innerText.replace(/­/g, ''));
-  ok(/Qualitätsanspruch/.test(ue) && /Digitale Prozesse/.test(ue) && !/Ardit|Lebenslauf|Grundbildung/.test(ue), 'Über uns: kompakt, unternehmensorientiert, ohne persönliche Geschichte');
+  ok(/Qualitätsanspruch/.test(ue) && /Digitale Prozesse/.test(ue) && /Ardit Gashi\s*Geschäftsführer und Inhaber/.test(ue) && (ue.match(/Ardit/g) || []).length === 1 && !/Lebenslauf|Grundbildung/.test(ue), 'Über uns: kompakt, nur der Inhaber als Geschäftsführer und Inhaber, ohne persönliche Geschichte');
   await p.goto(url + '#impressum'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => /Inhaber: Ardit Gashi/.test(document.querySelector('[data-page="impressum"]').innerText)), 'Impressum nennt den Inhaber weiterhin (gesetzlich nötig)');
 

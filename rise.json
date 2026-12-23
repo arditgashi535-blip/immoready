@@ -45,6 +45,29 @@
       "goLiveApprovedOn": "2026-11-08",
       "approvals": { "legalDraftsApproved": true, "aiPhotosApproved": true }
     },
+    "locations": {
+      "_note": "Standorte nach Angabe des Inhabers vom 23.12.2026. Postleitzahlen der weiteren Standorte nicht angegeben – nicht ergänzen ohne Bestätigung. Rechtlicher Sitz bleibt firm.company.address.",
+      "more": "und weitere Standorte",
+      "items": [
+        {
+          "place": "Regensdorf",
+          "street": "Ostring 6",
+          "main": true
+        },
+        {
+          "place": "Würenlos",
+          "street": "Haldeweg 17"
+        },
+        {
+          "place": "Suhr",
+          "street": "Bahnhofstrasse 12"
+        },
+        {
+          "place": "Cham",
+          "street": "Hinterbergstrasse 17"
+        }
+      ]
+    },
     "insurance": "Betriebshaftpflichtversicherung CHF 5 Mio.", "insuranceSource": "Betriebsdaten des Inhabers (Skill «immoready-offerte», Stand Herbst 2026); Police vor dem Domainwechsel bestätigen",
     "doNotClaim": [
       "GmbH ohne Bestätigung",
@@ -989,17 +1012,18 @@
     "tour-error": {"code": "WEBGL_UNAVAILABLE | WEBGL_INIT_FAILED | WEBGL_CONTEXT_LOST", "fallback": "stills"}
   },
   "team": {
-    "_note": "Team auf «Über ImmoReady» (docs/TEAM.md). Sechs Plätze. Ein Platz gilt als ausgefüllt, sobald name UND role gesetzt sind; text (max. 220 Zeichen) und photo sind freiwillig. photo = Datei unter assets/team/ (nur eigenes Foto der Person mit deren Einverständnis – kein KI- oder Stockporträt), photoAlt = Bildbeschreibung. Leere Plätze erscheinen nur in der Vorschau als neutrale Platzhalter; öffentlich nur ausgefüllte, ohne ausgefüllte kein Abschnitt. Keine Namen, Funktionen oder Fotos erfinden.",
-    "kicker": "Team",
-    "title": "Die Menschen hinter ImmoReady.",
-    "intro": "Ein eingespieltes Team für Hauswartung, Technik, Garten und Aufbereitung.",
+    "_note": "Bereich «Geschäftsführung» auf «Über ImmoReady» (docs/TEAM.md). Seit 23.12.2026 auf Wunsch des Inhabers nur er selbst als Geschäftsführer und Inhaber (wie bei ReadyStudio); keine weiteren Plätze. Ein Platz gilt als ausgefüllt, sobald name UND role gesetzt sind; text (max. 220 Zeichen) und photo sind freiwillig. photo = Datei unter assets/team/ (nur eigenes Foto der Person – kein KI- oder Stockporträt), photoAlt = Bildbeschreibung. Keine Namen, Funktionen oder Fotos erfinden.",
+    "kicker": "Geschäftsführung",
+    "title": "Ihr Ansprechpartner.",
+    "intro": "",
     "members": [
-      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
-      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
-      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
-      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
-      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"},
-      {"name": "[UNSPECIFIED]", "role": "[UNSPECIFIED]", "text": "[UNSPECIFIED]", "photo": "[UNSPECIFIED]", "photoAlt": "[UNSPECIFIED]"}
+      {
+        "name": "Ardit Gashi",
+        "role": "Geschäftsführer und Inhaber",
+        "text": "[UNSPECIFIED]",
+        "photo": "[UNSPECIFIED]",
+        "photoAlt": "[UNSPECIFIED]"
+      }
     ]
   },
   "references": {

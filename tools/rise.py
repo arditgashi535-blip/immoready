@@ -492,6 +492,20 @@ def team_markup(d, release=False, photo_src=None):
     return '<section class="%s" id="team" aria-labelledby="h-team"><div class="wrap">%s<ul class="team-grid" data-n="%d">%s</ul>%s</div></section>' % (cls, head, len(filled), ''.join(cards), note)
 
 
+def locations_markup(d, compact=False):
+    """Standorte aus rise.json → firm.locations (Angabe des Inhabers). compact: Liste für die Kontaktseite."""
+    L = d['firm'].get('locations')
+    if not L or not L.get('items'):
+        return ''
+    li = ''.join('<li%s><b>%s</b><span>%s%s</span></li>' % (' class="loc-main"' if x.get('main') else '', _e(x['place']), _e(x['street']),
+                                                         ' · Hauptsitz' if x.get('main') else '') for x in L['items'])
+    more = ('<p class="loc-more">%s</p>' % _e(L['more'][0].upper() + L['more'][1:] + '.')) if L.get('more') else ''
+    if compact:
+        return '<p class="mono eyebrow" style="margin-top:28px">Standorte</p><ul class="loc-list loc-compact">%s</ul>%s' % (li, more)
+    return ('<section class="sec paper locs" id="standorte" aria-labelledby="h-locs"><div class="wrap"><p class="num"><span>·</span>Standorte</p>'
+            '<h2 class="display" id="h-locs">In Ihrer <b>Nähe.</b></h2><ul class="loc-list">%s</ul>%s</div></section>') % (li, more)
+
+
 def careers_markup(d):
     """Karrierebereich: Initiativbewerbung per E-Mail (kein Formular, kein Upload, keine erfundenen Stellen)."""
     import urllib.parse
