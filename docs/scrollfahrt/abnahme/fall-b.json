@@ -5,16 +5,16 @@
   "einheitPx": 490,
   "ablaeufe": {
    "1 langsam vom Eingang in die Tür, Stopp mittendrin": {
-    "bilder": 549,
+    "bilder": 547,
     "dauerS": 9.2,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
-     "max": 50
+     "max": 33.4
     },
     "inBewegung": {
      "bilder": 222,
-     "ueber25ms": 7,
+     "ueber25ms": 9,
      "ueber50ms": 0,
      "bildabstandP95": 16.8
     },
@@ -40,18 +40,18 @@
     "ende": "eingang (3) x 4.4179"
    },
    "2 in der Tür viermal vor und zurück": {
-    "bilder": 486,
+    "bilder": 479,
     "dauerS": 8.2,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.4
+     "p95": 33.3,
+     "max": 50.1
     },
     "inBewegung": {
      "bilder": 152,
-     "ueber25ms": 6,
-     "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "ueber25ms": 12,
+     "ueber50ms": 1,
+     "bildabstandP95": 33.3
     },
     "rueckstandPx": {
      "p95": 0,
@@ -83,16 +83,16 @@
     "ende": "eingang (3) x 4.4179"
    },
    "3 langsam weiter ins Treppenhaus": {
-    "bilder": 406,
-    "dauerS": 6.8,
+    "bilder": 409,
+    "dauerS": 6.9,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
-     "max": 33.3
+     "max": 33.4
     },
     "inBewegung": {
      "bilder": 152,
-     "ueber25ms": 1,
+     "ueber25ms": 5,
      "ueber50ms": 0,
      "bildabstandP95": 16.8
     },
@@ -118,8 +118,8 @@
     "ende": "treppenhaus (4) x 5.5558"
    },
    "4 langsam zurück zum Eingang": {
-    "bilder": 653,
-    "dauerS": 10.9,
+    "bilder": 658,
+    "dauerS": 11.1,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
@@ -127,7 +127,7 @@
     },
     "inBewegung": {
      "bilder": 268,
-     "ueber25ms": 5,
+     "ueber25ms": 10,
      "ueber50ms": 0,
      "bildabstandP95": 16.8
     },
@@ -153,18 +153,18 @@
     "ende": "eingang (3) x 3.1883"
    },
    "5 schnell Garten → Bad und sofort zurück": {
-    "bilder": 422,
-    "dauerS": 7.2,
+    "bilder": 419,
+    "dauerS": 7.6,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.4
+     "p95": 33.3,
+     "max": 49.9
     },
     "inBewegung": {
      "bilder": 80,
-     "ueber25ms": 6,
+     "ueber25ms": 16,
      "ueber50ms": 0,
-     "bildabstandP95": 33.4
+     "bildabstandP95": 33.3
     },
     "rueckstandPx": {
      "p95": 0,
@@ -175,10 +175,10 @@
     ],
     "nachStoppMs": 0,
     "film": {
-     "anteilImUebergang": 0.9,
+     "anteilImUebergang": 0.91,
      "ruecksprung": 0,
      "rueckblende": 0,
-     "abweichungBilderP95": 4
+     "abweichungBilderP95": 3
     },
     "langeAufgaben": {
      "n": 0,
@@ -191,22 +191,22 @@
     "amWendepunkt": "bad"
    },
    "6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten": {
-    "bilder": 448,
-    "dauerS": 7.5,
+    "bilder": 457,
+    "dauerS": 7.7,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
-     "max": 33.3
+     "max": 133.2
     },
     "inBewegung": {
-     "bilder": 151,
-     "ueber25ms": 3,
-     "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bilder": 66,
+     "ueber25ms": 5,
+     "ueber50ms": 1,
+     "bildabstandP95": 33.3
     },
     "rueckstandPx": {
-     "p95": 5,
-     "max": 5
+     "p95": 3,
+     "max": 4
     },
     "umkehrMs": [],
     "nachStoppMs": 17,
@@ -214,7 +214,7 @@
      "anteilImUebergang": 1,
      "ruecksprung": 0,
      "rueckblende": 0,
-     "abweichungBilderP95": 2
+     "abweichungBilderP95": 15
     },
     "langeAufgaben": {
      "n": 0,
@@ -240,7 +240,7 @@
   "einheitPx": 567,
   "ablaeufe": {
    "1 langsam vom Eingang in die Tür, Stopp mittendrin": {
-    "bilder": 621,
+    "bilder": 620,
     "dauerS": 10.4,
     "bildabstandMs": {
      "median": 16.7,
@@ -248,8 +248,8 @@
      "max": 50.1
     },
     "inBewegung": {
-     "bilder": 257,
-     "ueber25ms": 6,
+     "bilder": 258,
+     "ueber25ms": 11,
      "ueber50ms": 1,
      "bildabstandP95": 16.8
     },
@@ -275,18 +275,18 @@
     "ende": "eingang (3) x 4.4264"
    },
    "2 in der Tür viermal vor und zurück": {
-    "bilder": 482,
-    "dauerS": 8.1,
+    "bilder": 475,
+    "dauerS": 8,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
-     "max": 33.4
+     "max": 33.5
     },
     "inBewegung": {
      "bilder": 152,
-     "ueber25ms": 6,
+     "ueber25ms": 13,
      "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bildabstandP95": 33.3
     },
     "rueckstandPx": {
      "p95": 0,
@@ -318,18 +318,18 @@
     "ende": "eingang (3) x 4.4264"
    },
    "3 langsam weiter ins Treppenhaus": {
-    "bilder": 457,
+    "bilder": 456,
     "dauerS": 7.6,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.7,
-     "max": 33.3
+     "p95": 16.8,
+     "max": 50
     },
     "inBewegung": {
      "bilder": 177,
-     "ueber25ms": 0,
+     "ueber25ms": 7,
      "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bildabstandP95": 16.8
     },
     "rueckstandPx": {
      "p95": 0,
@@ -353,17 +353,17 @@
     "ende": "treppenhaus (4) x 5.5724"
    },
    "4 langsam zurück zum Eingang": {
-    "bilder": 741,
+    "bilder": 744,
     "dauerS": 12.4,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
-     "max": 66.6
+     "max": 33.4
     },
     "inBewegung": {
-     "bilder": 312,
-     "ueber25ms": 7,
-     "ueber50ms": 1,
+     "bilder": 313,
+     "ueber25ms": 9,
+     "ueber50ms": 0,
      "bildabstandP95": 16.8
     },
     "rueckstandPx": {
@@ -388,18 +388,18 @@
     "ende": "eingang (3) x 3.1923"
    },
    "5 schnell Garten → Bad und sofort zurück": {
-    "bilder": 488,
-    "dauerS": 8.3,
+    "bilder": 482,
+    "dauerS": 8.5,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
+     "p95": 33.3,
      "max": 33.4
     },
     "inBewegung": {
      "bilder": 98,
-     "ueber25ms": 4,
+     "ueber25ms": 15,
      "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
      "p95": 0,
@@ -410,10 +410,10 @@
     ],
     "nachStoppMs": 0,
     "film": {
-     "anteilImUebergang": 0.7,
+     "anteilImUebergang": 1,
      "ruecksprung": 0,
      "rueckblende": 0,
-     "abweichungBilderP95": 4
+     "abweichungBilderP95": 3
     },
     "langeAufgaben": {
      "n": 0,
@@ -422,22 +422,22 @@
     "widerspruch": {},
     "stationswechsel": "2>3>4>5>4>3>2>1",
     "doppelteEreignisse": 0,
-    "ende": "garten (2) x 1.6496",
+    "ende": "garten (2) x 1.7096",
     "amWendepunkt": "bad"
    },
    "6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten": {
-    "bilder": 445,
-    "dauerS": 7.4,
+    "bilder": 446,
+    "dauerS": 7.5,
     "bildabstandMs": {
      "median": 16.7,
      "p95": 16.8,
-     "max": 50
+     "max": 66.7
     },
     "inBewegung": {
-     "bilder": 169,
-     "ueber25ms": 0,
-     "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bilder": 167,
+     "ueber25ms": 3,
+     "ueber50ms": 1,
+     "bildabstandP95": 16.8
     },
     "rueckstandPx": {
      "p95": 6,
@@ -475,18 +475,18 @@
   "einheitPx": 941,
   "ablaeufe": {
    "1 langsam vom Eingang in die Tür, Stopp mittendrin": {
-    "bilder": 978,
+    "bilder": 977,
     "dauerS": 16.3,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.4
+     "p95": 16.7,
+     "max": 33.3
     },
     "inBewegung": {
      "bilder": 435,
      "ueber25ms": 0,
      "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bildabstandP95": 16.7
     },
     "rueckstandPx": {
      "p95": 0,
@@ -521,7 +521,7 @@
      "bilder": 152,
      "ueber25ms": 0,
      "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bildabstandP95": 16.8
     },
     "rueckstandPx": {
      "p95": 0,
@@ -553,18 +553,18 @@
     "ende": "eingang (3) x 4.448"
    },
    "3 langsam weiter ins Treppenhaus": {
-    "bilder": 708,
-    "dauerS": 11.8,
+    "bilder": 706,
+    "dauerS": 11.7,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.7,
-     "max": 33.3
+     "p95": 16.8,
+     "max": 33.4
     },
     "inBewegung": {
      "bilder": 299,
      "ueber25ms": 0,
      "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bildabstandP95": 16.8
     },
     "rueckstandPx": {
      "p95": 0,
@@ -623,7 +623,7 @@
     "ende": "eingang (3) x 3.2195"
    },
    "5 schnell Garten → Bad und sofort zurück": {
-    "bilder": 663,
+    "bilder": 664,
     "dauerS": 11,
     "bildabstandMs": {
      "median": 16.7,
@@ -634,7 +634,7 @@
      "bilder": 154,
      "ueber25ms": 0,
      "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bildabstandP95": 16.8
     },
     "rueckstandPx": {
      "p95": 0,
@@ -648,7 +648,7 @@
      "anteilImUebergang": 0.87,
      "ruecksprung": 0,
      "rueckblende": 0,
-     "abweichungBilderP95": 3
+     "abweichungBilderP95": 4
     },
     "langeAufgaben": {
      "n": 0,
@@ -661,22 +661,22 @@
     "amWendepunkt": "bad"
    },
    "6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten": {
-    "bilder": 431,
+    "bilder": 432,
     "dauerS": 7.2,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.4
+     "p95": 16.7,
+     "max": 33.3
     },
     "inBewegung": {
-     "bilder": 169,
-     "ueber25ms": 2,
+     "bilder": 168,
+     "ueber25ms": 1,
      "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bildabstandP95": 16.7
     },
     "rueckstandPx": {
      "p95": 10,
-     "max": 11
+     "max": 12
     },
     "umkehrMs": [],
     "nachStoppMs": 17,
@@ -710,22 +710,22 @@
   "einheitPx": 803,
   "ablaeufe": {
    "1 langsam vom Eingang in die Tür, Stopp mittendrin": {
-    "bilder": 313,
-    "dauerS": 5.4,
+    "bilder": 312,
+    "dauerS": 6.5,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
+     "p95": 33.4,
      "max": 50
     },
     "inBewegung": {
      "bilder": 127,
-     "ueber25ms": 3,
+     "ueber25ms": 35,
      "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
-     "p95": 17,
-     "max": 17
+     "p95": 15,
+     "max": 16
     },
     "umkehrMs": [],
     "nachStoppMs": 200,
@@ -745,33 +745,33 @@
     "ende": "eingang (3) x 4.4795"
    },
    "2 in der Tür viermal vor und zurück": {
-    "bilder": 357,
-    "dauerS": 6,
+    "bilder": 359,
+    "dauerS": 7.1,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.3
+     "p95": 33.4,
+     "max": 50.1
     },
     "inBewegung": {
      "bilder": 152,
-     "ueber25ms": 1,
-     "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "ueber25ms": 31,
+     "ueber50ms": 1,
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
-     "p95": 17,
-     "max": 18
+     "p95": 15,
+     "max": 16
     },
     "umkehrMs": [
      50,
+     67,
+     67,
      50,
-     50,
-     50,
-     50,
-     50,
+     67,
+     67,
      50
     ],
-    "nachStoppMs": 200,
+    "nachStoppMs": 183,
     "film": {
      "anteilImUebergang": 1,
      "ruecksprung": 0,
@@ -788,25 +788,25 @@
     "ende": "eingang (3) x 4.4795"
    },
    "3 langsam weiter ins Treppenhaus": {
-    "bilder": 301,
-    "dauerS": 5.2,
+    "bilder": 300,
+    "dauerS": 6.2,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.4
+     "p95": 33.4,
+     "max": 50.1
     },
     "inBewegung": {
      "bilder": 121,
-     "ueber25ms": 2,
-     "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "ueber25ms": 39,
+     "ueber50ms": 1,
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
-     "p95": 17,
-     "max": 17
+     "p95": 15,
+     "max": 16
     },
     "umkehrMs": [],
-    "nachStoppMs": 200,
+    "nachStoppMs": 167,
     "film": {
      "anteilImUebergang": 1,
      "ruecksprung": 0,
@@ -823,25 +823,25 @@
     "ende": "treppenhaus (4) x 5.6787"
    },
    "4 langsam zurück zum Eingang": {
-    "bilder": 554,
-    "dauerS": 9.3,
+    "bilder": 551,
+    "dauerS": 11.5,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
-     "max": 33.4
+     "p95": 33.4,
+     "max": 50
     },
     "inBewegung": {
      "bilder": 247,
-     "ueber25ms": 3,
+     "ueber25ms": 62,
      "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
-     "p95": 17,
+     "p95": 16,
      "max": 17
     },
     "umkehrMs": [],
-    "nachStoppMs": 200,
+    "nachStoppMs": 183,
     "film": {
      "anteilImUebergang": 1,
      "ruecksprung": 0,
@@ -858,27 +858,27 @@
     "ende": "eingang (3) x 3.2192"
    },
    "5 schnell Garten → Bad und sofort zurück": {
-    "bilder": 340,
-    "dauerS": 5.7,
+    "bilder": 335,
+    "dauerS": 7.5,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.7,
-     "max": 33.3
+     "p95": 33.4,
+     "max": 50.1
     },
     "inBewegung": {
      "bilder": 134,
-     "ueber25ms": 0,
+     "ueber25ms": 54,
      "ueber50ms": 0,
-     "bildabstandP95": 16.7
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
-     "p95": 187,
-     "max": 201
+     "p95": 154,
+     "max": 174
     },
     "umkehrMs": [
-     50
+     17
     ],
-    "nachStoppMs": 350,
+    "nachStoppMs": 333,
     "film": {
      "anteilImUebergang": 1,
      "ruecksprung": 0,
@@ -896,22 +896,22 @@
     "amWendepunkt": "bad"
    },
    "6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten": {
-    "bilder": 421,
+    "bilder": 390,
     "dauerS": 7.1,
     "bildabstandMs": {
      "median": 16.7,
-     "p95": 16.8,
+     "p95": 33.3,
      "max": 33.4
     },
     "inBewegung": {
-     "bilder": 159,
-     "ueber25ms": 7,
+     "bilder": 130,
+     "ueber25ms": 37,
      "ueber50ms": 0,
-     "bildabstandP95": 16.8
+     "bildabstandP95": 33.4
     },
     "rueckstandPx": {
-     "p95": 11,
-     "max": 15
+     "p95": 13,
+     "max": 19
     },
     "umkehrMs": [],
     "nachStoppMs": 17,

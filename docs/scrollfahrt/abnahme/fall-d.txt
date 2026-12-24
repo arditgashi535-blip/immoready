@@ -1,6 +1,6 @@
 == 360×740 · Touch · CPU 4×
-  ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (1.1 s, 1280 px breit) · gleichzeitig laufend: sanitaer
-  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 71–684 px (Kopf bis 71), Punkt: Sanitär­arbeiten; ruht nach 812 ms; Fokus button.on «Bad»; Clip unten angehalten
+  ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (1.0 s, 1280 px breit) · gleichzeitig laufend: sanitaer
+  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 71–684 px (Kopf bis 71), Punkt: Sanitär­arbeiten; ruht nach 836 ms; Fokus button.on «Bad»; Clip unten angehalten
   ok   Das verlassene Video ist angehalten
   ok   «Sanitäranfrage stellen» öffnet die Offertanfrage mit der Leistung Sanitär: Seite offerte («Offerte anfragen»), Leistung sanitaer, Auftrag einzel, Seite steht bei 0 px
   ok   Zurück: wieder Bad 06 an derselben Stelle, Fokus auf dem benutzten Knopf; vor: Auswahl bleibt: zurück: Seite start, Station bad, Lage +0 px, Fokus a.btn «Sanitäranfrage stellen»; vor: Seite offerte, Leistung sanitaer
@@ -11,7 +11,7 @@
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber
 == 390×844 · Touch · CPU 4×
   ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (1.1 s, 1280 px breit) · gleichzeitig laufend: sanitaer
-  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 79–788 px (Kopf bis 79), Punkt: Sanitär­arbeiten; ruht nach 834 ms; Fokus button.on «Bad»; Clip unten angehalten
+  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 79–788 px (Kopf bis 79), Punkt: Sanitär­arbeiten; ruht nach 869 ms; Fokus button.on «Bad»; Clip unten angehalten
   ok   Das verlassene Video ist angehalten
   ok   «Sanitäranfrage stellen» öffnet die Offertanfrage mit der Leistung Sanitär: Seite offerte («Offerte anfragen»), Leistung sanitaer, Auftrag einzel, Seite steht bei 0 px
   ok   Zurück: wieder Bad 06 an derselben Stelle, Fokus auf dem benutzten Knopf; vor: Auswahl bleibt: zurück: Seite start, Station bad, Lage +0 px, Fokus a.btn «Sanitäranfrage stellen»; vor: Seite offerte, Leistung sanitaer
@@ -21,8 +21,8 @@
   ok   Erneut senden: Demo-Ergebnis ohne Versandbestätigung, nichts gesendet oder gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In de…» · Anfragen ausser GET: 0 · fremde Adressen: 0 · Formulardaten im Browserspeicher: nein
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber
 == 768×1024 · Touch
-  ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (0.9 s, 1280 px breit) · gleichzeitig laufend: garten, treppenhaus, wohnung, sanitaer
-  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 83–1024 px (Kopf bis 83), Punkt: Sanitär­arbeiten; ruht nach 788 ms; Fokus button.on «Bad»; Clip unten angehalten
+  ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (1.0 s, 1280 px breit) · gleichzeitig laufend: garten, treppenhaus, wohnung, sanitaer
+  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 83–1024 px (Kopf bis 83), Punkt: Sanitär­arbeiten; ruht nach 786 ms; Fokus button.on «Bad»; Clip unten angehalten
   ok   Das verlassene Video ist angehalten
   ok   «Sanitäranfrage stellen» öffnet die Offertanfrage mit der Leistung Sanitär: Seite offerte («Offerte anfragen»), Leistung sanitaer, Auftrag einzel, Seite steht bei 0 px
   ok   Zurück: wieder Bad 06 an derselben Stelle, Fokus auf dem benutzten Knopf; vor: Auswahl bleibt: zurück: Seite start, Station bad, Lage +0 px, Fokus a.btn «Sanitäranfrage stellen»; vor: Seite offerte, Leistung sanitaer
@@ -32,8 +32,8 @@
   ok   Erneut senden: Demo-Ergebnis ohne Versandbestätigung, nichts gesendet oder gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In de…» · Anfragen ausser GET: 0 · fremde Adressen: 0 · Formulardaten im Browserspeicher: nein
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber
 == 1440×900 · Maus
-  ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (1.0 s, 1280 px breit) · gleichzeitig laufend: garten, treppenhaus, wohnung, sanitaer
-  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 97–900 px (Kopf bis 97), Punkt: Sanitär­arbeiten; ruht nach 745 ms; Fokus button.on «Bad»; Clip unten angehalten
+  ok   Sanitärclip: «Station 06 · Bad», Video läuft: «Station 06 · Bad» · «Sanitär­arbeiten» · Video läuft (0.9 s, 1280 px breit) · gleichzeitig laufend: garten, treppenhaus, wohnung, sanitaer
+  ok   «Im Rundgang ansehen» öffnet direkt Bad 06: Station bad, Stationsanzeige «06 Bad», Titel «Sanitär­arbeiten. Sorgfältig bis ins Det», Bühne 97–900 px (Kopf bis 97), Punkt: Sanitär­arbeiten; ruht nach 772 ms; Fokus button.on «Bad»; Clip unten angehalten
   ok   Das verlassene Video ist angehalten
   ok   «Sanitäranfrage stellen» öffnet die Offertanfrage mit der Leistung Sanitär: Seite offerte («Offerte anfragen»), Leistung sanitaer, Auftrag einzel, Seite steht bei 0 px
   ok   Zurück: wieder Bad 06 an derselben Stelle, Fokus auf dem benutzten Knopf; vor: Auswahl bleibt: zurück: Seite start, Station bad, Lage +0 px, Fokus a.btn «Sanitäranfrage stellen»; vor: Seite offerte, Leistung sanitaer

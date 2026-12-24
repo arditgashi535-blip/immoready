@@ -2514,8 +2514,11 @@ section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible{outline:none} 
    schrumpfen; reichte auch das nicht, lief das Menü unter den Knopf «Offerte anfragen» – «Kontakt» lag bei 200 % Schrift zwischen
    981 und 1200 px ganz dahinter (bei 150 % und 981 px 31 px). Jetzt bricht das Menü in eine zweite Zeile um. Der Abstand oben und
    unten (je 18 px = die Verschiebung des kompakten Kopfs) hält auch zwei Zeilen im sichtbaren Teil des kompakten Kopfs; bei
-   normaler Schrift (eine Zeile, 44 px) ändert er nichts. */
-.nav{flex-wrap:wrap;justify-content:flex-end;padding-block:18px}
+   normaler Schrift (eine Zeile, 44 px) ändert er nichts.
+   Als Aussenabstand, nicht als Innenabstand: Der Kasten des Menüs bleibt so hoch wie seine Zeilen. Daran hängt die wandernde
+   Markierung unter dem aktiven Menüpunkt (.nav-ind, bottom:-6px – mit Innenabstand sass sie 18 px zu tief), und der Browser
+   zählt den Kasten bei Verschiebungen mit (Verschiebungswert beim Laden der 3D-Fassung 0,050 → 0,055, t7). */
+.nav{flex-wrap:wrap;justify-content:flex-end;margin-block:18px}
 /* Aufklappmenü «Leistungen»: über der zweiten Menüzeile (die Menüpunkte sind selbst positioniert und lagen sonst darüber) und
    nie höher als der Platz unter dem Kopf – bei 200 % Schrift war es 1071 px hoch, die untersten Einträge lagen unter dem
    Fensterrand und liessen sich nicht ins Bild holen (das Menü steht mit dem Kopf). Jetzt scrollt es in sich. Bei normaler
@@ -7339,7 +7342,9 @@ function checkLazy(){if(lazyIO||!lazyQ.length)return;lazyQ=lazyQ.filter(function
 /* ---------- Navigation: wandernde Markierung ---------- */
 (function(){var nav=document.querySelector('.nav');if(!nav||nav.__ind)return;nav.__ind=true;
   var ind=document.createElement('span');ind.className='nav-ind';ind.setAttribute('aria-hidden','true');nav.appendChild(ind);
-  function to(a){if(!a){ind.style.opacity='0';return;}var nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect();ind.style.opacity='1';ind.style.transform='translateX('+(r.left-nr.left)+'px) scaleX('+(r.width/100)+')';}
+  /* Die Markierung sitzt 6 px unter dem Menü. Ist das Menü umbrochen (stark vergrösserte Schrift: zwei Zeilen), rückt sie unter
+     die Zeile des Menüpunkts – sonst stand sie bei einem Punkt der ersten Zeile unter der zweiten. Einzeilig bleibt alles wie bisher. */
+  function to(a){if(!a){ind.style.opacity='0';return;}var nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect(),dy=nr.height>r.height*1.5?Math.round(r.bottom-nr.bottom):0;ind.style.opacity='1';ind.style.transform='translate('+(r.left-nr.left)+'px,'+dy+'px) scaleX('+(r.width/100)+')';}
   function cur(){return nav.querySelector('a[aria-current="page"]');}
   nav.addEventListener('pointerover',function(e){var a=e.target.closest('.nav>a,.nav>.dd>button');if(a)to(a);});
   nav.addEventListener('focusin',function(e){var a=e.target.closest('.nav>a,.nav>.dd>button');if(a)to(a);});

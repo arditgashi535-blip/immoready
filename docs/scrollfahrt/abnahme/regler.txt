@@ -1,0 +1,33 @@
+== 360×740 (Finger)
+  ok   Regler bereit: Wert 50, Linie bei 165 von 328 px, touch-action «pan-y pinch-zoom»
+  ok   waagrecht gezogen (Start bei 12 % der Breite, weit neben dem Griff): Wert 50 → 78, Linie höchstens 1 px neben dem Finger, Seite nicht verschoben
+  ok   senkrecht gewischt auf dem Bild: Seite scrollt 188 px, Regler bleibt bei 78
+  ok   getippt bei 25 % der Breite: Wert 25, Linie bei 84 px
+  ok   Pfeiltasten: 25 → 30 → 21, Linie folgt (100 → 70 px)
+  ok   kein Kartenbild mit Vorher-Nachher in dieser Ansicht
+  ok   keine Skriptfehler
+== 390×844 (Finger)
+  ok   Regler bereit: Wert 50, Linie bei 180 von 358 px, touch-action «pan-y pinch-zoom»
+  ok   waagrecht gezogen (Start bei 12 % der Breite, weit neben dem Griff): Wert 50 → 78, Linie höchstens 1 px neben dem Finger, Seite nicht verschoben
+  ok   senkrecht gewischt auf dem Bild: Seite scrollt 191 px, Regler bleibt bei 78
+  ok   getippt bei 25 % der Breite: Wert 25, Linie bei 91 px
+  ok   Pfeiltasten: 25 → 30 → 21, Linie folgt (109 → 76 px)
+  ok   kein Kartenbild mit Vorher-Nachher in dieser Ansicht
+  ok   keine Skriptfehler
+== 768×1024 (Finger)
+  ok   Regler bereit: Wert 50, Linie bei 354 von 707 px, touch-action «pan-y pinch-zoom»
+  ok   waagrecht gezogen (Start bei 12 % der Breite, weit neben dem Griff): Wert 50 → 78, Linie höchstens 1 px neben dem Finger, Seite nicht verschoben
+  ok   senkrecht gewischt auf dem Bild: Seite scrollt 188 px, Regler bleibt bei 78
+  ok   getippt bei 25 % der Breite: Wert 25, Linie bei 179 px
+  ok   Pfeiltasten: 25 → 30 → 21, Linie folgt (213 → 149 px)
+  ok   kein Kartenbild mit Vorher-Nachher in dieser Ansicht
+  ok   keine Skriptfehler
+== 1440×900 (Maus)
+  ok   Regler bereit: Wert 50, Linie bei 232 von 461 px, touch-action «pan-y pinch-zoom»
+  ok   Maus: Drücken bei 20 % → 20, Ziehen bis 70 % → 70 (Linie 1 px neben dem Zeiger, Bild unter der Maus 477 px breit), nach dem Loslassen bleibt 70; Regler hat den Fokus
+  ok   beim Ziehen wird kein Text markiert
+  ok   Pfeiltasten: 70 → 75 → 66, Linie folgt (359 → 316 px)
+  ok   kein Kartenbild mit Vorher-Nachher in dieser Ansicht
+  ok   keine Skriptfehler
+
+alle Prüfungen bestanden

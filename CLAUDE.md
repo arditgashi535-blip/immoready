@@ -302,11 +302,15 @@ Inhalt – sonst waren im Querformat Stationsleiste, Titel, Knöpfe und Bedienze
 ab 701 px Breite bis 580 px Höhe als Zeile (auch unter 430 px). Neue Regeln für `.mt-pin` immer in beiden Darstellungen
 nachmessen. Prüfung: t40 (Block 16), `node tools/abnahme/ruhig-quer.js dist/site`.
 **Kopf mit Desktop-Menü bei vergrösserter Schrift:** `.nav` bricht um (`flex-wrap:wrap; justify-content:flex-end;
-padding-block:18px` – das Polster hält die zweite Zeile im kompakten Kopf sichtbar); bei normaler Schrift bleibt es eine Zeile
-und der Kopf 133 px hoch. Vorher lief «Kontakt» ab 150 % Schrift unter den Knopf «Offerte anfragen». Das Aufklappmenü
+margin-block:18px` – der Abstand hält die zweite Zeile im kompakten Kopf sichtbar); bei normaler Schrift bleibt es eine Zeile
+und der Kopf 133 px hoch. Der Abstand ist ein **Aussenabstand, kein Innenabstand**: Der Kasten von `.nav` muss so hoch bleiben
+wie seine Zeilen (44 px) – daran hängt die wandernde Markierung unter dem Menüpunkt (`.nav-ind`, `bottom:-6px`; mit
+Innenabstand sass sie 18 px zu tief), und der Browser zählt den Kasten bei Verschiebungen mit (t7: Verschiebungswert beim
+Laden der 3D-Fassung 0,050 → 0,055). Im umbrochenen Menü rückt die Markierung unter die Zeile des Punkts (`to()` in `p3g`).
+Vorher lief «Kontakt» ab 150 % Schrift unter den Knopf «Offerte anfragen». Das Aufklappmenü
 `.dd-panel` liegt über der zweiten Menüzeile (`z-index:5`), ist nie höher als der Platz unter dem Kopf
 (`max-height: calc(var(--vh100) − var(--hdrh) + 18px)`) und scrollt dann in sich – es steht mit dem Kopf, die Seite kann es
-nicht ins Bild scrollen. Prüfung: t40 (Block 18), `node tools/abnahme/kopf.js dist/site`.
+nicht ins Bild scrollen. Prüfung: t40 (Block 18, auch die Lage der Markierung), `node tools/abnahme/kopf.js dist/site`.
 **Lesbarkeit der Beschriftung über dem Bild (Desktop, Tablet quer):** Wo das Bild hinter der Beschriftung liegt (Media-Query
 am Schluss der Fahrt-Regeln in `p1`: ab 701 px Breite und 430 px Höhe, quer oder niedriger als 820 px), trägt der Textblock
 der Station eine weich auslaufende Abdunkelung (`.mt-sc::before`: Fläche 44 px eingerückt, Schatten 110 px weit und 80 px
@@ -632,8 +636,15 @@ python3 tools/artefakt-vorschau.py   # index.html für die private Vorschau als 
 - Texturen sind prozedural (eigene Werke); fotografische, lizenzierte Materialscans könnten den Realismus weiter
   steigern (Lizenz und Kosten vorher klären – nur nach Freigabe).
 - Echte GPUs (Mac/Windows, iPhone/Android im Querformat-Tablet) noch nicht gemessen.
-- Fahrt auf dem Handy: echtes iPhone (Safari) und echtes Android-Gerät (Chrome) prüfen – bisher nur Chromium-Simulation.
-  Garten → Eingang: neuer Clip nötig (35 Higgsfield-Credits, nur nach Freigabe). Auf Tablet und Desktop spielen mehrere
-  Einblick-Clips gleichzeitig, wenn sie zusammen im Bild sind.
+- Fahrt auf dem Handy: echtes iPhone (Safari) und echtes Android-Gerät (Chrome) prüfen – bisher Chromium-Simulation, dazu
+  WebKitGTK und Firefox ESR unter Linux (zweiter Durchgang); kein echtes Gerät, kein Safari, nicht der echte Rahmen des
+  Vorschau-Links. Garten → Eingang: neuer Clip nötig (35 Higgsfield-Credits, nur nach Freigabe). Auf Tablet und Desktop
+  spielen mehrere Einblick-Clips gleichzeitig, wenn sie zusammen im Bild sind.
+- Abdunkelung hinter der Beschriftung der Fahrt auf dem Desktop (zweiter Durchgang, Punkt 15 im Bericht): sichtbare Änderung
+  am Einstieg, Sichtabnahme durch den Inhaber offen (`docs/scrollfahrt/lesbarkeit-vorher-nachher.jpg`). Die Überzeile
+  erreicht an den hellsten Bildstellen nicht überall 4,5 : 1 – mehr wäre eine Gestaltungsfrage (dunkleres Bild oder
+  kräftigere Überzeile).
+- Bei stark vergrösserter Schrift brechen einzelne Wörter in Knöpfen und Links ohne Trennstrich um («Anruf|en» in der
+  Kontaktleiste ab 150 % auf dem Handy); nichts ist abgeschnitten, keine Seite breiter als das Fenster.
 - t19 «Geometrie nicht pauschal erhöht» schlägt fehl (502 386 Eckpunkte, Grenze 451 680) – bestand schon vor dem Auftrag
   «Masterprompt»; Grenze oder Szene klären (die Prüfung wurde nicht angepasst).

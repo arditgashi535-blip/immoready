@@ -1,0 +1,122 @@
+  ok   981 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   981 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   981 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   981 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 137 px)
+  ok   981 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 14 px)
+  ok   981 px / 115 %, Aufklappmenü «Leistungen»: 80–540 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   981 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 144 px)
+  ok   981 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   981 px / 130 %, Aufklappmenü «Leistungen»: 84–584 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   981 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 154 px)
+  ok   981 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   981 px / 150 %, Aufklappmenü «Leistungen»: 88–725 von 800 px, liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   981 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   981 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   981 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1024 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1024 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1024 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1024 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 137 px)
+  ok   1024 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 14 px)
+  ok   1024 px / 115 %, Aufklappmenü «Leistungen»: 80–540 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1024 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 144 px)
+  ok   1024 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   1024 px / 130 %, Aufklappmenü «Leistungen»: 84–584 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1024 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 154 px)
+  ok   1024 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   1024 px / 150 %, Aufklappmenü «Leistungen»: 88–725 von 800 px, liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1024 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1024 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1024 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1100 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1100 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1100 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1100 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1100 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 38 px)
+  ok   1100 px / 115 %, Aufklappmenü «Leistungen»: 104–564 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1100 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 144 px)
+  ok   1100 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   1100 px / 130 %, Aufklappmenü «Leistungen»: 84–584 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1100 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 154 px)
+  ok   1100 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   1100 px / 150 %, Aufklappmenü «Leistungen»: 88–725 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1100 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1100 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1100 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1200 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1200 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1200 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1200 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1200 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 38 px)
+  ok   1200 px / 115 %, Aufklappmenü «Leistungen»: 104–564 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1200 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1200 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 37 px)
+  ok   1200 px / 130 %, Aufklappmenü «Leistungen»: 106–606 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1200 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 154 px)
+  ok   1200 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 15 px)
+  ok   1200 px / 150 %, Aufklappmenü «Leistungen»: 88–725 von 800 px, liegt über 1 Menüpunkt der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1200 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1200 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1200 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1280 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1280 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1280 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1280 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1280 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 38 px)
+  ok   1280 px / 115 %, Aufklappmenü «Leistungen»: 104–564 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1280 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1280 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 37 px)
+  ok   1280 px / 130 %, Aufklappmenü «Leistungen»: 106–606 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1280 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1280 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 35 px)
+  ok   1280 px / 150 %, Aufklappmenü «Leistungen»: 108–745 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1280 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1280 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1280 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1366 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1366 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1366 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1366 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1366 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 38 px)
+  ok   1366 px / 115 %, Aufklappmenü «Leistungen»: 104–564 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1366 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1366 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 37 px)
+  ok   1366 px / 130 %, Aufklappmenü «Leistungen»: 106–606 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1366 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1366 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 35 px)
+  ok   1366 px / 150 %, Aufklappmenü «Leistungen»: 108–745 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1366 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1366 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1366 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1440 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1440 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1440 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1440 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1440 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 38 px)
+  ok   1440 px / 115 %, Aufklappmenü «Leistungen»: 104–564 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1440 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1440 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 37 px)
+  ok   1440 px / 130 %, Aufklappmenü «Leistungen»: 106–606 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1440 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1440 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 35 px)
+  ok   1440 px / 150 %, Aufklappmenü «Leistungen»: 108–745 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1440 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1440 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1440 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1920 px / 100 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1920 px / 100 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 40 px)
+  ok   1920 px / 100 %, Aufklappmenü «Leistungen»: 102–467 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1920 px / 115 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1920 px / 115 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 38 px)
+  ok   1920 px / 115 %, Aufklappmenü «Leistungen»: 104–564 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1920 px / 130 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1920 px / 130 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 37 px)
+  ok   1920 px / 130 %, Aufklappmenü «Leistungen»: 106–606 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1920 px / 150 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 1 Zeile, Kopf 133 px)
+  ok   1920 px / 150 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 35 px)
+  ok   1920 px / 150 %, Aufklappmenü «Leistungen»: 108–745 von 800 px, liegt über 0 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+  ok   1920 px / 200 %: Logo, vier Menüpunkte und Knopf frei nebeneinander (Menü in 2 Zeilen, Kopf 178 px)
+  ok   1920 px / 200 %, kompakter Kopf: alle Menüzeilen im sichtbaren Teil (oberster Text bei 17 px)
+  ok   1920 px / 200 %, Aufklappmenü «Leistungen»: 101–740 von 800 px, scrollt in sich (433 px), liegt über 2 Menüpunkten der zweiten Zeile, 9 von 9 Einträgen im Bild erreichbar, Seite bei y 0
+
+Summe: 120 von 120 Prüfungen in Ordnung

@@ -1,0 +1,10 @@
+Firefox 153.9.0 (Gecko, mit deutschem Trennwörterbuch) · Seite im Rahmen
+  ok   320 px (Rahmen 320 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+  ok   360 px (Rahmen 360 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+  ok   390 px (Rahmen 390 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+  ok   500 px (Rahmen 500 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+  ok   768 px (Rahmen 768 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+  ok   1024 px (Rahmen 1024 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+  ok   1440 px (Rahmen 1440 px breit): kein Umbruch mitten im Wort ohne Trennstelle, keine Überbreite
+
+alle 161 Ansichten in Ordnung

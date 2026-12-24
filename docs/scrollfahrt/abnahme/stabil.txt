@@ -1,22 +1,22 @@
 == 390×844
-  drehen Station 2: ok | hoch garten/garten/Garten x1.648 scroll Bild garten | quer garten/garten/Garten x1.37 static Bild garten | zurück garten/garten/Garten x1.709 scroll Bild garten
-  drehen Station 5: ok | hoch wohnung/wohnung/Wohnung x7.249 scroll Bild wohnung | quer wohnung/wohnung/Wohnung x6.97 static Bild wohnung | zurück wohnung/wohnung/Wohnung x7.257 scroll Bild wohnung
-  drehen Station 6: ok | hoch bad/bad/Bad x8.819 scroll Bild bad | quer bad/bad/Bad x8.54 static Bild bad | zurück bad/bad/Bad x8.829 scroll Bild bad
-  drehen Station 8: ok | hoch abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.969 scroll Bild abschluss
-  im Übergang: vorher treppenhaus/treppenhaus/Treppenhaus x4.571 scroll Bild eingang-tuer +Film | quer treppenhaus/treppenhaus/Treppenhaus x5.4 static Bild treppenhaus | zurück treppenhaus/treppenhaus/Treppenhaus x5.714 scroll Bild treppenhaus
+  drehen Station 2: ok | hoch garten/garten/Garten x1.648 scroll Bild garten | quer garten/garten/Garten x1.37 static Bild garten | zurück garten/garten/Garten x1.714 scroll Bild garten
+  drehen Station 5: ok | hoch wohnung/wohnung/Wohnung x7.25 scroll Bild wohnung | quer wohnung/wohnung/Wohnung x6.97 static Bild wohnung | zurück wohnung/wohnung/Wohnung x7.257 scroll Bild wohnung
+  drehen Station 6: ok | hoch bad/bad/Bad x8.819 scroll Bild bad | quer bad/bad/Bad x8.54 static Bild bad | zurück bad/bad/Bad x8.827 scroll Bild bad
+  drehen Station 8: ok | hoch abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.967 scroll Bild abschluss
+  im Übergang: vorher treppenhaus/treppenhaus/Treppenhaus x4.571 scroll Bild eingang-tuer | quer treppenhaus/treppenhaus/Treppenhaus x5.4 static Bild treppenhaus | zurück treppenhaus/treppenhaus/Treppenhaus x5.687 scroll Bild treppenhaus
   Browserleiste: bad/bad/Bad x8.819 scroll Bild bad | −56 px bad/bad/Bad x8.819 scroll Bild bad | zurück bad/bad/Bad x8.819 scroll Bild bad
   Tabwechsel (visible): danach bad/bad/Bad x8.819 scroll Bild bad
-  unterhalb der Fahrt: Überschrift bei 215 px | quer 234 px | zurück 199 px (Fensterhöhe 844)
-  letzte Station: abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.967 scroll Bild abschluss
+  unterhalb der Fahrt: Überschrift bei 213 px | quer 233 px | zurück 197 px (Fensterhöhe 844)
+  letzte Station: abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.969 scroll Bild abschluss
   Fehler: keine
 == 360×740
-  drehen Station 2: ok | hoch garten/garten/Garten x1.65 scroll Bild garten | quer garten/garten/Garten x1.37 static Bild garten | zurück garten/garten/Garten x1.577 scroll Bild garten
+  drehen Station 2: ok | hoch garten/garten/Garten x1.65 scroll Bild garten | quer garten/garten/Garten x1.37 static Bild garten | zurück garten/garten/Garten x1.574 scroll Bild garten
   drehen Station 5: ok | hoch wohnung/wohnung/Wohnung x7.249 scroll Bild wohnung | quer wohnung/wohnung/Wohnung x6.97 static Bild wohnung | zurück wohnung/wohnung/Wohnung x7.237 scroll Bild wohnung
   drehen Station 6: ok | hoch bad/bad/Bad x8.819 scroll Bild bad | quer bad/bad/Bad x8.54 static Bild bad | zurück bad/bad/Bad x8.809 scroll Bild bad
-  drehen Station 8: ok | hoch abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.951 scroll Bild abschluss
-  im Übergang: vorher treppenhaus/treppenhaus/Treppenhaus x4.571 scroll Bild eingang-tuer +Film | quer treppenhaus/treppenhaus/Treppenhaus x5.4 static Bild treppenhaus | zurück treppenhaus/treppenhaus/Treppenhaus x5.637 scroll Bild treppenhaus
-  Browserleiste: bad/bad/Bad x8.819 scroll Bild bad | −56 px bad/bad/Bad x8.82 scroll Bild bad | zurück bad/bad/Bad x8.819 scroll Bild bad
+  drehen Station 8: ok | hoch abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.948 scroll Bild abschluss
+  im Übergang: vorher treppenhaus/treppenhaus/Treppenhaus x4.571 scroll Bild eingang-tuer +Film | quer treppenhaus/treppenhaus/Treppenhaus x5.4 static Bild treppenhaus | zurück treppenhaus/treppenhaus/Treppenhaus x5.665 scroll Bild treppenhaus
+  Browserleiste: bad/bad/Bad x8.82 scroll Bild bad | −56 px bad/bad/Bad x8.82 scroll Bild bad | zurück bad/bad/Bad x8.819 scroll Bild bad
   Tabwechsel (visible): danach bad/bad/Bad x8.819 scroll Bild bad
   unterhalb der Fahrt: Überschrift bei 205 px | quer 205 px | zurück 221 px (Fensterhöhe 740)
-  letzte Station: abschluss/abschluss/Vermittlung x11.96 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.949 scroll Bild abschluss
+  letzte Station: abschluss/abschluss/Vermittlung x11.959 scroll Bild abschluss | quer abschluss/abschluss/Vermittlung x11.68 static Bild abschluss | zurück abschluss/abschluss/Vermittlung x11.948 scroll Bild abschluss
   Fehler: keine

@@ -1,0 +1,64 @@
+320×568 / 100 % [Fahrt, Bild 122–122 px]: ok
+320×568 / 115 % [frei, Bild 200–200 px]: ok
+320×568 / 130 % [frei, Bild 200–200 px]: ok
+320×568 / 150 % [frei, Bild 200–200 px]: ok
+320×568 / 200 % [frei, Bild 200–200 px]: ok
+320×800 / 100 % [Fahrt, Bild 261–261 px]: ok
+320×800 / 115 % [Fahrt, Bild 142–142 px]: ok
+320×800 / 130 % [knapp, Bild 238–238 px]: ok
+320×800 / 150 % [knapp, Bild 179–179 px]: ok
+320×800 / 200 % [frei, Bild 200–200 px]: ok
+360×640 / 100 % [Fahrt, Bild 169–169 px]: ok
+360×640 / 115 % [Fahrt, Bild 169–169 px]: ok
+360×640 / 130 % [frei, Bild 225–225 px]: ok
+360×640 / 150 % [frei, Bild 225–225 px]: ok
+360×640 / 200 % [frei, Bild 225–225 px]: ok
+360×740 / 100 % [Fahrt, Bild 240–240 px]: ok
+360×740 / 115 % [Fahrt, Bild 170–170 px]: ok
+360×740 / 130 % [knapp, Bild 203–203 px]: ok
+360×740 / 150 % [knapp, Bild 143–143 px]: ok
+360×740 / 200 % [frei, Bild 225–225 px]: ok
+360×800 / 100 % [Fahrt, Bild 269–269 px]: ok
+360×800 / 115 % [Fahrt, Bild 230–230 px]: ok
+360×800 / 130 % [Fahrt, Bild 119–119 px]: ok
+360×800 / 150 % [knapp, Bild 203–203 px]: ok
+360×800 / 200 % [frei, Bild 225–225 px]: ok
+390×844 / 100 % [Fahrt, Bild 284–284 px]: ok
+390×844 / 115 % [Fahrt, Bild 284–284 px]: ok
+390×844 / 130 % [Fahrt, Bild 173–173 px]: ok
+390×844 / 150 % [knapp, Bild 259–259 px]: ok
+390×844 / 200 % [frei, Bild 244–244 px]: ok
+412×915 / 100 % [Fahrt, Bild 312–312 px]: ok
+412×915 / 115 % [Fahrt, Bild 312–312 px]: ok
+412×915 / 130 % [Fahrt, Bild 275–275 px]: ok
+412×915 / 150 % [Fahrt, Bild 165–165 px]: ok
+412×915 / 200 % [knapp, Bild 219–219 px]: ok
+430×932 / 100 % [Fahrt, Bild 316–316 px]: ok
+430×932 / 115 % [Fahrt, Bild 316–316 px]: ok
+430×932 / 130 % [Fahrt, Bild 316–316 px]: ok
+430×932 / 150 % [Fahrt, Bild 199–199 px]: ok
+430×932 / 200 % [knapp, Bild 228–228 px]: ok
+768×1024 / 100 % [Fahrt, Bild 432–432 px]: ok
+768×1024 / 115 % [Fahrt, Bild 395–395 px]: ok
+768×1024 / 130 % [Fahrt, Bild 330–330 px]: ok
+768×1024 / 150 % [Fahrt, Bild 278–278 px]: ok
+768×1024 / 200 % [frei, Bild 432–432 px]: ok
+1280×720 / 100 % [Fahrt, Bild 623–623 px]: ok
+1280×720 / 115 % [Fahrt, Bild 623–623 px]: ok
+1280×720 / 130 % [Fahrt, Bild 623–623 px]: ok
+1280×720 / 150 % [Fahrt, Bild 623–623 px]: ok
+1280×720 / 200 % [frei, Bild 657–657 px]: ok
+
+Stufe je Ansicht:
+  320×568: 100 % Fahrt · 115 % frei · 130 % frei · 150 % frei · 200 % frei
+  320×800: 100 % Fahrt · 115 % Fahrt · 130 % knapp · 150 % knapp · 200 % frei
+  360×640: 100 % Fahrt · 115 % Fahrt · 130 % frei · 150 % frei · 200 % frei
+  360×740: 100 % Fahrt · 115 % Fahrt · 130 % knapp · 150 % knapp · 200 % frei
+  360×800: 100 % Fahrt · 115 % Fahrt · 130 % Fahrt · 150 % knapp · 200 % frei
+  390×844: 100 % Fahrt · 115 % Fahrt · 130 % Fahrt · 150 % knapp · 200 % frei
+  412×915: 100 % Fahrt · 115 % Fahrt · 130 % Fahrt · 150 % Fahrt · 200 % knapp
+  430×932: 100 % Fahrt · 115 % Fahrt · 130 % Fahrt · 150 % Fahrt · 200 % knapp
+  768×1024: 100 % Fahrt · 115 % Fahrt · 130 % Fahrt · 150 % Fahrt · 200 % frei
+  1280×720: 100 % Fahrt · 115 % Fahrt · 130 % Fahrt · 150 % Fahrt · 200 % frei
+
+Summe: 0 von 450 Ansichten mit Befund (je Fenstergrösse und Schriftstufe: Seitenanfang und alle Stationen)

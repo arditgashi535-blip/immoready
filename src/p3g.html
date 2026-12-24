@@ -46,7 +46,9 @@
 /* ---------- Navigation: wandernde Markierung ---------- */
 (function(){var nav=document.querySelector('.nav');if(!nav||nav.__ind)return;nav.__ind=true;
   var ind=document.createElement('span');ind.className='nav-ind';ind.setAttribute('aria-hidden','true');nav.appendChild(ind);
-  function to(a){if(!a){ind.style.opacity='0';return;}var nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect();ind.style.opacity='1';ind.style.transform='translateX('+(r.left-nr.left)+'px) scaleX('+(r.width/100)+')';}
+  /* Die Markierung sitzt 6 px unter dem Menü. Ist das Menü umbrochen (stark vergrösserte Schrift: zwei Zeilen), rückt sie unter
+     die Zeile des Menüpunkts – sonst stand sie bei einem Punkt der ersten Zeile unter der zweiten. Einzeilig bleibt alles wie bisher. */
+  function to(a){if(!a){ind.style.opacity='0';return;}var nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect(),dy=nr.height>r.height*1.5?Math.round(r.bottom-nr.bottom):0;ind.style.opacity='1';ind.style.transform='translate('+(r.left-nr.left)+'px,'+dy+'px) scaleX('+(r.width/100)+')';}
   function cur(){return nav.querySelector('a[aria-current="page"]');}
   nav.addEventListener('pointerover',function(e){var a=e.target.closest('.nav>a,.nav>.dd>button');if(a)to(a);});
   nav.addEventListener('focusin',function(e){var a=e.target.closest('.nav>a,.nav>.dd>button');if(a)to(a);});

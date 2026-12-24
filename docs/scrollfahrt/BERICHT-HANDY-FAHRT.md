@@ -19,6 +19,7 @@ und der eingebettete Rahmen des Vorschau-Links dazu – ebenfalls ohne echtes Ge
 | Eingebetteter Rahmen wie im privaten Vorschau-Link | in Chromium nachgestellt (Abschnitt 9); der echte Rahmen ist nicht geprüft |
 | Ältere iPhones (iOS 14 und älter) | **nicht geprüft**, nur das Skript und das Stylesheet durchgesehen; die dort fehlende Einheit für die Fensterhöhe ist in Chromium nachgestellt (Abschnitt 9, Punkt 14) |
 | «Bewegung reduzieren», Handy im Querformat, vergrösserte Schrift | nur nachgestellt (Chromium: Einstellung des Browsers, Fenstergrösse, Schriftgrösse der Seite) – Abschnitt 9 |
+| Desktop: Kopf bei vergrösserter Schrift, Lesbarkeit der Beschriftung über dem Bild | gemessen in Chromium (Kontrast je Textzeile gegen das Gezeichnete), Stichproben in WebKitGTK und Firefox – Abschnitt 9, Punkte 15 und 16; kein echter Bildschirm |
 | Drehen des Geräts | nur nachgestellt (Fenstergrösse getauscht) |
 | Ein- und ausfahrende Browserleiste | nur nachgestellt (Fensterhöhe −56 px) |
 | Tabwechsel | nur nachgestellt (`visibilitychange`) |
@@ -318,6 +319,13 @@ rund 35 Minuten, ohne Wiederholung): **912 Prüfungen bestanden, 1 fehlgeschlage
     eine Gestaltungsfrage und ist nicht gebaut.
 13. **Ältere Browser** (Safari vor 15.4, Chrome vor 108): Die Höhe der Bühne ist berichtigt (Abschnitt 9, Punkt 14); ob dort
     alles andere stimmt (Seitenverhältnis-Angaben, `overflow:clip`), ist ohne ein solches Gerät nicht geprüft.
+14. **Abdunkelung hinter der Beschriftung auf dem Desktop** (Abschnitt 9, Punkt 15): Das ist eine sichtbare Änderung am
+    Einstieg – bitte ansehen (`docs/scrollfahrt/lesbarkeit-vorher-nachher.jpg`). Die Überzeile (kleine Schrift in
+    Grossbuchstaben) erreicht an den hellsten Bildstellen nicht überall 4,5 : 1; mehr ginge nur mit einem dunkleren Bild
+    oder einer grösseren bzw. kräftigeren Überzeile – das ist eine Gestaltungsfrage und nicht entschieden.
+15. **Firefox ohne Weichzeichner hinter der Stationsleiste** (Desktop): In Firefox ESR dieser Prüfumgebung (ohne
+    Grafikkarte) scheint das Bild scharf durch die Stationsleiste; lesbar bleibt sie. Das bestand schon vorher. Ob Firefox
+    auf echter Hardware den Weichzeichner zeichnet, ist nicht geprüft.
 
 ## 8. Nachvollziehen
 
@@ -375,16 +383,16 @@ leicht – er ist dort ausdrücklich so gekennzeichnet.
 
 | Umgebung | Umfang | Ergebnis (Endstand) |
 |---|---|---|
-| Eingebetteter Rahmen, Chromium, 390 und 1440 px: `<iframe sandbox>` unter fremder Adresse – mit eigenem Ursprung · ohne (Speicher gesperrt) · ohne und ohne abrufbare Bildfolgen | Fahrt, Sprungziele, «Tour überspringen», Leistung und zurück, «Im Rundgang ansehen», Formular (`im-rahmen.js`) | ⟦RAHMEN⟧ |
-| **WebKitGTK 2.52.6** (Engine von Safari), Fenster 447×806 und 1440×862 | Bildfolgen auf dem Canvas, langsam durch die Tür und zurück, Umkehr, Sprung Garten → Bad → Garten, alle acht Stationen, Fenster schmaler/breiter, «Tour überspringen», Menü, Leistung und zurück, Einblick-Clips, «Im Rundgang ansehen», Vorher-Nachher-Regler, Formular (`engines.js webkit`) | ⟦WEBKIT⟧ |
-| **Firefox ESR 153.9.0** (Gecko), Fenster 500×758 und 1440×814 | dasselbe (`engines.js firefox`) | ⟦FIREFOX⟧ |
-| Firefox mit deutschem Trennwörterbuch: 16 Seiten und die acht Stationen bei 320, 360, 390, 500, 768, 1024, 1440 px | Umbruch mitten im Wort ohne festgelegte Trennstelle? Seite breiter als das Fenster? (`trennung.js`) | ⟦TRENNUNG⟧ |
-| Vorher-Nachher-Regler, Chromium, 360/390/768 (Finger) und 1440 (Maus) | waagrecht ziehen, senkrecht wischen, tippen, Maus, Pfeiltasten (`regler.js`) | ⟦REGLER⟧ |
-| Vergrösserte Schrift (Textgrösse 100, 115, 130, 150, 200 %), Chromium: Fahrt bei 8 Handy-Grössen von 320 × 568 bis 430 × 932 – Seitenanfang und alle acht Stationen | Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen», Stationsleiste im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite (`schriftgroesse.js`) | ⟦SCHRIFT⟧ |
-| Vergrösserte Schrift, Chromium: alle 16 Seiten bei 320, 360, 390, 768, 1024, 1280, 1440 px | Seite breiter als das Fenster? Umbrüche mitten im Wort? | ⟦SEITEN⟧ |
-| «Bewegung reduzieren» (13 Fenstergrössen von 320 × 568 bis 1440 × 900), Handy quer (5 Grössen von 568 × 320 bis 932 × 420), Drehen hochkant → quer → hochkant, Vorschau mit Hinweisband (6 kleine Handy-Fenster) – Chromium | Bedienzeile am Seitenanfang frei? Etwas abgeschnitten? Alle acht Stationen mit «Weiter» und Stationsleiste erreichbar? «Tour überspringen»? (`ruhig-quer.js`) | ⟦RUHIG⟧ |
-| Desktop-Kopf bei vergrösserter Schrift, Chromium: 8 Breiten von 981 bis 1920 px × 100, 115, 130, 150, 200 %; dazu Firefox und WebKit mit je 9 Kombinationen | Überdecken sich Logo, Menüpunkte und «Offerte anfragen»? Kompakter Kopf vollständig? Aufklappmenü «Leistungen» im Fenster, alle neun Einträge erreichbar? (`kopf.js`) | ⟦KOPF2⟧ |
-| Lesbarkeit der Beschriftung über dem Bild, Chromium: 6 Desktop-Grössen, 800 × 450, dazu Handy und Tablet hochkant, Schrift 100–200 % – alle acht Stationen | Kontrast jeder Textzeile gegen das wirklich Gezeichnete (mindestens 3 : 1 an der hellsten Stelle); Punkte im Bild nicht abgedunkelt (`lesbarkeit.js`) | ⟦LESBAR⟧ |
+| Eingebetteter Rahmen, Chromium, 390 und 1440 px: `<iframe sandbox>` unter fremder Adresse – mit eigenem Ursprung · ohne (Speicher gesperrt) · ohne und ohne abrufbare Bildfolgen | Fahrt, Sprungziele, «Tour überspringen», Leistung und zurück, «Im Rundgang ansehen», Formular (`im-rahmen.js`) | 60 von 60 Prüfungen bestanden, keine Skriptfehler |
+| **WebKitGTK 2.52.6** (Engine von Safari), Fenster 447×806 und 1440×862 | Bildfolgen auf dem Canvas, langsam durch die Tür und zurück, Umkehr, Sprung Garten → Bad → Garten, alle acht Stationen, Fenster schmaler/breiter, «Tour überspringen», Menü, Leistung und zurück, Einblick-Clips, «Im Rundgang ansehen», Vorher-Nachher-Regler, Formular (`engines.js webkit`) | 44 von 44 Prüfungen bestanden, keine Skriptfehler |
+| **Firefox ESR 153.9.0** (Gecko), Fenster 500×758 und 1440×814 | dasselbe (`engines.js firefox`) | 44 von 44 Prüfungen bestanden, keine Skriptfehler |
+| Firefox mit deutschem Trennwörterbuch: 16 Seiten und die acht Stationen bei 320, 360, 390, 500, 768, 1024, 1440 px | Umbruch mitten im Wort ohne festgelegte Trennstelle? Seite breiter als das Fenster? (`trennung.js`) | alle 161 Ansichten in Ordnung |
+| Vorher-Nachher-Regler, Chromium, 360/390/768 (Finger) und 1440 (Maus) | waagrecht ziehen, senkrecht wischen, tippen, Maus, Pfeiltasten (`regler.js`) | 27 von 27 Prüfungen bestanden |
+| Vergrösserte Schrift (Textgrösse 100, 115, 130, 150, 200 %), Chromium: Fahrt bei 8 Handy-Grössen von 320 × 568 bis 430 × 932, dazu 768 × 1024 und 1280 × 720 – Seitenanfang und alle acht Stationen | Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen», Stationsleiste im Bild bzw. erreichbar, kein Wort eines Knopfs zerteilt, keine Überbreite (`schriftgroesse.js`) | 0 von 450 Ansichten mit Befund |
+| Vergrösserte Schrift, Chromium: alle 16 Seiten bei 320, 360, 390, 768, 1024, 1280, 1440 px | Seite breiter als das Fenster? Umbrüche mitten im Wort? | keine Seite breiter als das Fenster (Handy-Breiten bei 100, 115, 130, 150, 200 %; ab 768 px bei 100, 130, 150, 200 %). Überschriften trennen bei stark vergrösserter Schrift mit Trennstrich; einzelne Wörter in Knöpfen, Links und Beschriftungen brechen ab 150 % ohne Trennstrich um (Abschnitt 7, Punkt 10) |
+| «Bewegung reduzieren» (13 Fenstergrössen von 320 × 568 bis 1440 × 900), Handy quer (5 Grössen von 568 × 320 bis 932 × 420), Drehen hochkant → quer → hochkant, Vorschau mit Hinweisband (6 kleine Handy-Fenster) – Chromium | Bedienzeile am Seitenanfang frei? Etwas abgeschnitten? Alle acht Stationen mit «Weiter» und Stationsleiste erreichbar? «Tour überspringen»? (`ruhig-quer.js`) | 69 von 69 Prüfungen in Ordnung |
+| Desktop-Kopf bei vergrösserter Schrift, Chromium: 8 Breiten von 981 bis 1920 px × 100, 115, 130, 150, 200 %; dazu Firefox und WebKit mit je 9 Kombinationen | Überdecken sich Logo, Menüpunkte und «Offerte anfragen»? Kompakter Kopf vollständig? Aufklappmenü «Leistungen» im Fenster, alle neun Einträge erreichbar? (`kopf.js`) | 120 von 120 Prüfungen in Ordnung (Chromium); Firefox und WebKit ohne Befund |
+| Lesbarkeit der Beschriftung über dem Bild, Chromium: 6 Desktop-Grössen, 800 × 450, dazu Handy und Tablet hochkant, Schrift 100–200 % – alle acht Stationen | Kontrast jeder Textzeile gegen das wirklich Gezeichnete (mindestens 3 : 1 an der hellsten Stelle); Punkte im Bild nicht abgedunkelt (`lesbarkeit.js`) | 33 von 33 Ansichten in Ordnung; kleinster Kontrast an der hellsten Stelle: Überzeile 3,35 : 1, Titel 4,34 : 1, Beschreibung 4,20 : 1; alle Punkte im Bild nicht abgedunkelt. Der Stand davor: 0 von 18 Desktop-Ansichten in Ordnung |
 
 Die Textgrösse ist über die Schriftgrösse der Seite nachgestellt – so wirkt die Einstellung «Schriftgrösse» in Firefox und
 Chrome. Die Textgrösse des Betriebssystems bzw. von Safari auf einem echten Gerät ist damit nicht geprüft.
@@ -493,7 +501,7 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
    Fensterhöhe (bei 412 und 430 px Breite ab 580 px) die Fahrt wie bisher, knapp darunter die knappe, unter rund 520 px
    die freie Darstellung (36 Fenstergrössen von 320 × 440 bis 430 × 560 gemessen, vorher und nachher).
 
-   Nachher: ⟦SCHRIFT2⟧ Bei normaler Schrift gilt in allen 36 geprüften Fenstergrössen (320 × 568 bis 1920 × 1080, auch
+   Nachher: In allen 450 geprüften Ansichten (10 Fenstergrössen × 5 Schriftstufen, je Seitenanfang und alle acht Stationen) sind Titel, Knöpfe, «Zurück», «Weiter», «Tour überspringen» und die Stationsleiste im Bild bzw. erreichbar, kein Wort eines Knopfs ist zerteilt, keine Ansicht ist breiter als das Fenster. Bei normaler Schrift gilt in allen 36 geprüften Fenstergrössen (320 × 568 bis 1920 × 1080, auch
    niedrige Fenster wie 375 × 553, 360 × 560 und 800 × 450) unverändert die Fahrt. Welche Stufe gilt (ohne Hinweisband):
 
    | Fenster | 100 % | 115 % | 130 % | 150 % | 200 % |
@@ -590,22 +598,27 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
     «frei» (200 %) war der Hintergrund stellenweise heller als die Schrift (rechnerisch 0,75–0,95 : 1). Das bestand seit dem
     Bau der Scrollfahrt und betrifft jede Schriftgrösse; aufgefallen ist es bei der Prüfung der freien Darstellung.
     Änderung (`src/p1.html`): Hinter dem Textblock der Station liegt eine weich auslaufende Abdunkelung – so gross wie der
-    Text, sie wächst mit der Schrift und blendet mit dem Text ein und aus. Das Bild daneben bleibt hell. Der Textblock ist dafür nur noch so breit wie sein Text (höchstens 660 px wie bisher); die
-    Zeilenumbrüche sind unverändert (verglichen bei sieben Fenstergrössen und Schriftstufen, alle acht Stationen: kein
+    Text, sie wächst mit der Schrift und blendet mit dem Text ein und aus. Das Bild daneben bleibt hell. Der Textblock
+    ist dafür nur noch so breit wie sein Text (höchstens 660 px wie bisher); die Zeilenumbrüche sind unverändert (verglichen bei sieben Fenstergrössen und Schriftstufen, alle acht Stationen: kein
     Textblock anders). Die Punkte im Bild liegen über der Abdunkelung – darunter wirkten sie ausgegraut. Auf dem Handy und
     dem Tablet hochkant steht der Text unter dem Bild auf dunklem Grund (12 : 1 und mehr); dort ändert sich nichts.
-    Nachher, dieselbe Messung über alle acht Stationen: ⟦LESBAR2⟧
-    Für mehr müsste das Bild sichtbar dunkler werden; der Schatten, den die Schrift ohnehin trägt, ist in der Messung
-    nicht enthalten.
+    Nachher, dieselbe Messung über alle acht Stationen: bei normaler Schrift auf sechs Desktop-Grössen (1024 × 768 bis
+    1920 × 1080) Überzeile 3,82–4,91 : 1, Titel 5,49–6,83 : 1, Beschreibung 7,38–9,23 : 1; bei 130–150 % Überzeile
+    3,40–4,44, Titel 4,39–5,02, Beschreibung 4,20–7,92; bei 200 % (Stufen «knapp» und «frei», bei 1920 × 1080 die Fahrt)
+    Überzeile 3,35–3,69, Titel 4,41–4,67, Beschreibung 4,20–4,66. Titel und Beschreibung erfüllen damit überall, was für
+    ihre Schriftgrösse verlangt ist. **Die Überzeile (kleine Schrift in Grossbuchstaben) erreicht an den hellsten Stellen
+    nicht überall 4,5 : 1** – im Mittel der Zeile sind es bei normaler Schrift 4,56–5,84 : 1. Für mehr müsste das Bild
+    sichtbar dunkler werden; der Schatten, den die Schrift ohnehin trägt, ist in der Messung nicht enthalten.
     **Das ist eine sichtbare Änderung am Einstieg auf dem Desktop:** Das Bild ist links unten hinter dem Text dunkler als
     zuvor. Vergleich: `docs/scrollfahrt/lesbarkeit-vorher-nachher.jpg`. Sie steht in einem einzigen Regelblock und lässt
     sich dort zurücknehmen oder abschwächen. Prüfung: t40 (Block 19), `tools/abnahme/lesbarkeit.js` – der Stand davor
     scheitert darin in allen 18 Desktop-Ansichten, eine Gegenprobe mit Punkten unter der Abdunkelung wird erkannt.
     Nebenwirkungen gemessen: Die Bildabstände der Fahrt sind gleich geblieben (1440 × 900, ganze Fahrt vor und zurück, ohne
     Grafikkarte: Median 16,7 ms, 95 % der Bilder bis 33,4 ms, keine langen Aufgaben – vorher wie nachher; Handy unverändert).
-    Der Verschiebungswert des Browsers am Seitenanfang steigt auf dem Desktop leicht, weil die Abdunkelung zur stehenden
-    Bedienfläche gehört und als Fläche mitzählt: bei 1440 px ohne Hinweisband 0,009 → 0,013, mit Band 0,019 → 0,025
-    (als gut gilt bis 0,1). Es bewegt sich nicht mehr als vorher – die Knöpfe stehen je Bild still (Spanne 0 px).
+    Der Verschiebungswert des Browsers steigt auf dem Desktop leicht, weil die Abdunkelung zur Bedienfläche gehört und
+    als Fläche mitzählt: am Seitenanfang bei 1440 px ohne Hinweisband 0,009 → 0,013, mit Band 0,019 → 0,025; beim Laden
+    der Seite (die Schrift trifft ein, der Textblock bricht neu um) 0,005–0,015 → 0,010–0,022 in je vier Läufen (als gut
+    gilt bis 0,1). Es bewegt sich nicht mehr als vorher – die Knöpfe stehen je Bild still (Spanne 0 px).
 
 16. **Kopf auf dem Desktop bei vergrösserter Schrift** – Das Menü im Kopf (ab 981 px Breite) konnte nur bis zu seinem längsten
     Wort schrumpfen; danach lief es unter den Knopf «Offerte anfragen». Gemessen: bei 150 % Schrift und 981 px lag «Kontakt»
@@ -616,8 +629,21 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
     Änderung (`src/p1.html`): Das Menü bricht bei Platzmangel in eine zweite Zeile um; das Aufklappmenü liegt darüber, ist
     nie höher als der Platz unter dem Kopf und scrollt dann in sich. Bei normaler Schrift ändert sich nichts – eine Zeile,
     Kopf 133 px, Aufklappmenü ohne eigenes Scrollen (nachgemessen bei acht Breiten von 981 bis 1920 px, auch in Firefox
-    und WebKit). Nachher: ⟦KOPF⟧ Der Stand davor scheitert in 22 von 120 Prüfungen. Firefox und WebKit: je neun
+    und WebKit). Nachher: 120 von 120 Prüfungen in Ordnung (8 Breiten × 5 Schriftstufen: nichts überdeckt, kompakter Kopf vollständig, Aufklappmenü im Fenster und alle neun Einträge erreichbar). Der Stand davor scheitert in 22 von 120 Prüfungen. Firefox und WebKit: je neun
     Kombinationen von Breite und Schriftgrösse ohne Befund. Prüfung: t40 (Block 18), `tools/abnahme/kopf.js`.
+    **Nachkorrektur nach dem Gesamtlauf:** Die erste Fassung dieser Änderung gab dem Menü den Abstand für die zweite Zeile
+    als Innenabstand (je 18 px oben und unten). Der Gesamtlauf zeigte zwei Folgen, beide auch bei normaler Schrift:
+    (a) t7 meldete den Verschiebungswert beim Laden mit 0,055 statt unter 0,05 (vorher 0,050) – der Browser zählt den
+    Kasten des Menüs mit, wenn die Schrift eintrifft und das Menü 12 px wandert, und der Kasten war 80 statt 44 px hoch;
+    (b) die wandernde Markierung unter dem Menüpunkt hängt an der Unterkante dieses Kastens und sass deshalb 22 statt 4 px
+    unter dem Menüpunkt (im umbrochenen Menü bei einem Punkt der ersten Zeile 95 px darunter, unter der zweiten Zeile).
+    Jetzt ist es ein Aussenabstand: Der Kasten ist wieder so hoch wie seine Zeilen, der Kopf unverändert 133 px. Im
+    umbrochenen Menü rückt die Markierung unter die Zeile des Punkts (`src/p3g.html`). Gemessen: Markierung 4 px unter
+    dem Punkt wie vor diesem Durchgang (1280 px, alle vier Menüpunkte), bei 200 % Schrift und 1024 px 3,6 bis 4 px in
+    beiden Zeilen; t7 dreimal hintereinander 68 von 68 (Verschiebungswert 0,050 · 0,050 · 0,030 – wie vor der Änderung
+    am Kopf; die Grenze der Prüfung wurde nicht angefasst). Die fehlerhafte Fassung stand nur als Zwischenstand im
+    Arbeitszweig (Commit 154c03e); der private Vorschau-Link wurde erst mit dem Endstand aktualisiert und hat sie nie
+    gezeigt. Prüfung dazu neu in t40 (Block 18: Lage der Markierung einzeilig und umbrochen).
 
 **Eingebetteter Rahmen**: kein Fehler gefunden. Die Seite läuft auch mit gesperrtem Speicher und, wenn die Bildfolgen nicht
 abrufbar sind, mit Standbild-Übergängen.
@@ -631,15 +657,17 @@ Punkt 14.
 
 ### Tests (Endstand zweiter Durchgang)
 
-- `t40-handy-fahrt`: **38 von 38** (neu: Stationsleiste nach dem Drehen bei 440×900, 390×844 und 768×1024 – je 15 Zustände;
-  Überschriften ohne automatische Trennung; Regler mit Finger und Maus). Gegenprobe: gegen den Stand vor diesem Durchgang
-  scheitern die neuen Prüfungen wie erwartet (32 von 36).
+- `t40-handy-fahrt`: **80 von 80** (im ersten Durchgang 32; neu: Stationsleiste nach dem Drehen, Überschriften ohne
+  automatische Trennung, Regler mit Finger und Maus, vergrösserte Schrift auf den Seiten und in der Fahrt, niedrige Fenster,
+  «Bewegung reduzieren», Handy quer, Vorschau mit Hinweisband, Rückfall für die Fensterhöhe, Kopf bei vergrösserter
+  Schrift, Lesbarkeit der Beschriftung). Gegenprobe: Gegen den Stand vor diesem Durchgang bestehen 41 von 80 – die 32
+  Prüfungen des ersten Durchgangs und 9 neue, die schon damals stimmten; 39 neue scheitern wie erwartet.
 - Gesamtlauf `npm test` mit dem Endstand (32 Prüfdateien, rund 40 Minuten, ohne Wiederholung): **931 Prüfungen bestanden,
   1 fehlgeschlagen** – weiterhin nur «Geometrie nicht pauschal erhöht» in t19 (3D-Szene, bestand schon vor dem Auftrag,
   Prüfung nicht angepasst). t38 51 von 51, t40 51 von 51, t35 22, t36 13, t37 16, t39 13, t31 17, t9 18, t20 42, t22 20
   – alle bestanden. Im ersten Durchgang waren es 912 Prüfungen; dazugekommen sind 19 in t40.
-- `node tools/site-audit.js dist/site`: ⟦AUDIT⟧
-- Abnahme `tools/abnahme/alle.sh`: ⟦ABNAHME⟧
+- `node tools/site-audit.js dist/site`: 16 Seiten × 5 Breiten = 80 Ansichten, 2999 Links, 229 Bilder, 32 axe-Läufe – **0 Befunde**.
+- Abnahme `tools/abnahme/alle.sh`: 29 Läufe, alle ohne Fehler beendet, in keiner Ausgabe ein Befund (Fälle A–E, 20 Einzelprüfungen, eingebetteter Rahmen, zwei Läufe in Firefox, einer in WebKit; zusammen 72 Minuten). Ausgaben: `docs/scrollfahrt/abnahme/`.
 
 ### Weiterhin nicht geprüft
 

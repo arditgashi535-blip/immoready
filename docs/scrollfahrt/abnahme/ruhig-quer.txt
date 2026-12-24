@@ -1,0 +1,78 @@
+== 1. «Bewegung reduzieren» (ruhige Darstellung), wie öffentlich ohne Hinweisband
+  ok   320 × 568, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 96 px
+  ok   320 × 568: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   320 × 568: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   360 × 640, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 161 px
+  ok   360 × 640: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   360 × 640: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   375 × 553, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (8.3 px Abstand), Bild 96 px
+  ok   375 × 553: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   375 × 553: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   375 × 667, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 170 px
+  ok   375 × 667: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   375 × 667: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   390 × 664, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 166 px
+  ok   390 × 664: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   390 × 664: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   390 × 844, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 273 px
+  ok   390 × 844: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   390 × 844: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   412 × 915, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 302 px
+  ok   412 × 915: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   412 × 915: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   740 × 500, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 387 px
+  ok   740 × 500: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   740 × 500: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   760 × 580, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (10 px Abstand), Bild 467 px
+  ok   760 × 580: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   760 × 580: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   744 × 1133, Seitenanfang: ruhige Darstellung, Bedienung frei über der Kontaktleiste (18 px Abstand), Bild 419 px
+  ok   744 × 1133: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   744 × 1133: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   768 × 1024, Seitenanfang: ruhige Darstellung, Bedienung frei über dem Fensterrand (18 px Abstand), Bild 432 px
+  ok   768 × 1024: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   768 × 1024: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 38 px unter dem Kopf)
+  ok   1024 × 600, Seitenanfang: ruhige Darstellung, Bedienung frei über dem Fensterrand (12 px Abstand), Bild 467 px
+  ok   1024 × 600: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   1024 × 600: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 48 px unter dem Kopf)
+  ok   1440 × 900, Seitenanfang: ruhige Darstellung, Bedienung frei über dem Fensterrand (22 px Abstand), Bild 767 px
+  ok   1440 × 900: alle 8 Stationen mit «Weiter» erreicht, Titel und Stationsleiste stimmen je Station, «Zurück» führt auf 07 
+  ok   1440 × 900: «Tour überspringen» erreichbar und führt zu den Leistungen (Abschnitt 48 px unter dem Kopf)
+
+== 2. Niedrige Fenster (Handy quer, unter 430 px Höhe), wie öffentlich ohne Hinweisband
+  ok   568 × 320: Bild oben (249 px), Beschriftung darunter – Bühne so hoch wie ihr Inhalt (544 px), nichts abgeschnitten, der nächste Abschnitt folgt danach
+  ok   568 × 320: Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen und antippen 
+  ok   568 × 320: alle 8 Stationen mit «Weiter», Sprung über die Stationsleiste auf 03 
+  ok   667 × 375: Bild oben (292 px), Beschriftung darunter – Bühne so hoch wie ihr Inhalt (572 px), nichts abgeschnitten, der nächste Abschnitt folgt danach
+  ok   667 × 375: Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen und antippen 
+  ok   667 × 375: alle 8 Stationen mit «Weiter», Sprung über die Stationsleiste auf 03 
+  ok   740 × 360: Bild oben (324 px), Beschriftung darunter – Bühne so hoch wie ihr Inhalt (596 px), nichts abgeschnitten, der nächste Abschnitt folgt danach
+  ok   740 × 360: Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen und antippen 
+  ok   740 × 360: alle 8 Stationen mit «Weiter», Sprung über die Stationsleiste auf 03 
+  ok   844 × 390: Bild oben (369 px), Beschriftung darunter – Bühne so hoch wie ihr Inhalt (642 px), nichts abgeschnitten, der nächste Abschnitt folgt danach
+  ok   844 × 390: Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen und antippen 
+  ok   844 × 390: alle 8 Stationen mit «Weiter», Sprung über die Stationsleiste auf 03 
+  ok   932 × 420: Bild oben (408 px), Beschriftung darunter – Bühne so hoch wie ihr Inhalt (681 px), nichts abgeschnitten, der nächste Abschnitt folgt danach
+  ok   932 × 420: Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen und antippen 
+  ok   932 × 420: alle 8 Stationen mit «Weiter», Sprung über die Stationsleiste auf 03 
+
+== 3. Drehen: hochkant in der Fahrt → quer (niedriges Fenster) → hochkant
+  ok   390 × 844, Station 05: quer bleibt die Station (05, Titel «Aufbereitung, Reparature» und «Tour überspringen» erreichbar, nichts abgeschnitten), zurück hochkant wieder Fahrt an Station 05
+  ok   375 × 667, Station 03: quer bleibt die Station (03, Titel «Hauswartung. Ein Ansprec» und «Tour überspringen» erreichbar, nichts abgeschnitten), zurück hochkant wieder Fahrt an Station 03
+  ok   412 × 915, Station 07: quer bleibt die Station (07, Titel «Technik, die zuverlässig» und «Tour überspringen» erreichbar, nichts abgeschnitten), zurück hochkant wieder Fahrt an Station 07
+
+== 4. Vorschau mit Hinweisband: Seitenanfang auf kleinen Handy-Fenstern (Fahrt und «Bewegung reduzieren»)
+  ok   320 × 568: Band 78 px hoch, Bedienung am Seitenanfang frei (9.6 px über der Kontaktleiste), Bild dort 18 px, nach dem Band 122 px
+  ok   320 × 568, «Bewegung reduzieren»: Band 78 px hoch, Bedienung am Seitenanfang frei (9.6 px über der Kontaktleiste), Bild dort 18 px
+  ok   360 × 560: Band 78 px hoch, Bedienung am Seitenanfang frei (9.6 px über der Kontaktleiste), Bild dort 26 px, nach dem Band 130 px
+  ok   360 × 560, «Bewegung reduzieren»: Band 78 px hoch, Bedienung am Seitenanfang frei (9.6 px über der Kontaktleiste), Bild dort 26 px
+  ok   375 × 553: Band 78 px hoch, Bedienung am Seitenanfang frei (7.8 px über der Kontaktleiste), Bild dort 18 px, nach dem Band 120 px
+  ok   375 × 553, «Bewegung reduzieren»: Band 78 px hoch, Bedienung am Seitenanfang frei (7.8 px über der Kontaktleiste), Bild dort 18 px
+  ok   390 × 600: Band 63 px hoch, Bedienung am Seitenanfang frei (9.7 px über der Kontaktleiste), Bild dort 67 px, nach dem Band 153 px
+  ok   390 × 600, «Bewegung reduzieren»: Band 63 px hoch, Bedienung am Seitenanfang frei (9.7 px über der Kontaktleiste), Bild dort 67 px
+  ok   390 × 664: Band 63 px hoch, Bedienung am Seitenanfang frei (9.7 px über der Kontaktleiste), Bild dort 131 px, nach dem Band 175 px
+  ok   390 × 664, «Bewegung reduzieren»: Band 63 px hoch, Bedienung am Seitenanfang frei (9.7 px über der Kontaktleiste), Bild dort 131 px
+  ok   412 × 915: Band 63 px hoch, Bedienung am Seitenanfang frei (9.7 px über der Kontaktleiste), Bild dort 308 px, nach dem Band 312 px
+  ok   412 × 915, «Bewegung reduzieren»: Band 63 px hoch, Bedienung am Seitenanfang frei (9.7 px über der Kontaktleiste), Bild dort 276 px
+
+Summe: 69 von 69 Prüfungen in Ordnung

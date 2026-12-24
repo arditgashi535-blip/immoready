@@ -1,34 +1,34 @@
 == 360×740 · Touch · CPU 4×
-  ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 35 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 2: 34 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 3: 34 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung
-  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 490 Stichproben, 0 mit Widerspruch
+  ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 36 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 2: 35 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 3: 35 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung
+  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 504 Stichproben, 0 mit Widerspruch
   ok   Keine doppelten Ereignisse: Stationswechsel je Runde: 14 / 14 / 14 (gleich viele in jeder Runde), doppelte Folgemeldungen 0, doppelte hashchange/Anfrage-Ereignisse 0
-  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 138 → 172 → 172 → 172 · Knoten: 4165 → 4373 → 4373 → 4373 · Elemente im Dokument: 1657 → 1787 → 1787 → 1787 · Dokumente 1/1/1
-  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.75 MB → 3.06 → 3.14 → 3.24 MB
-  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 700 / 700 / 700 · Arbeitsspeicher der Seitenprozesse (RSS): Start 234 → 425 → 428 → 434 MB
+  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 143 → 181 → 181 → 181 · Knoten: 4165 → 4373 → 4373 → 4373 · Elemente im Dokument: 1657 → 1787 → 1787 → 1787 · Dokumente 1/1/1
+  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.8 MB → 3.08 → 3.19 → 3.31 MB
+  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 700 / 700 / 700 · Arbeitsspeicher der Seitenprozesse (RSS): Start 236 → 428 → 429 → 432 MB · davon Seite 165 → 340 → 342 → 345 MB, Grafikprozess 72 → 89 → 87 → 87 MB
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber · übertragen je Runde 11040 / 0 / 0 kB · mehrfach geholt (ohne Bildfolgen): nichts
 == 390×844 · Touch · CPU 4×
-  ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 37 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 2: 36 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 3: 36 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung
-  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 518 Stichproben, 0 mit Widerspruch
+  ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 38 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 2: 37 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung · Runde 3: 37 s, 14 Stationswechsel (12345676543210), gedreht: ruhige Darstellung
+  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 528 Stichproben, 0 mit Widerspruch
   ok   Keine doppelten Ereignisse: Stationswechsel je Runde: 14 / 14 / 14 (gleich viele in jeder Runde), doppelte Folgemeldungen 0, doppelte hashchange/Anfrage-Ereignisse 0
-  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 138 → 172 → 172 → 172 · Knoten: 4165 → 4373 → 4373 → 4373 · Elemente im Dokument: 1657 → 1787 → 1787 → 1787 · Dokumente 1/1/1
-  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.75 MB → 3.04 → 3.14 → 3.25 MB
-  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 700 / 700 / 700 · Arbeitsspeicher der Seitenprozesse (RSS): Start 240 → 426 → 427 → 428 MB
+  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 143 → 181 → 181 → 181 · Knoten: 4165 → 4373 → 4373 → 4373 · Elemente im Dokument: 1657 → 1787 → 1787 → 1787 · Dokumente 1/1/1
+  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.8 MB → 3.13 → 3.21 → 3.31 MB
+  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 700 / 700 / 700 · Arbeitsspeicher der Seitenprozesse (RSS): Start 238 → 425 → 432 → 432 MB · davon Seite 165 → 340 → 345 → 346 MB, Grafikprozess 73 → 85 → 87 → 87 MB
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber · übertragen je Runde 11040 / 0 / 0 kB · mehrfach geholt (ohne Bildfolgen): nichts
 == 768×1024 · Touch
   ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 40 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt · Runde 2: 40 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt · Runde 3: 40 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt
-  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 571 Stichproben, 0 mit Widerspruch
+  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 570 Stichproben, 0 mit Widerspruch
   ok   Keine doppelten Ereignisse: Stationswechsel je Runde: 14 / 14 / 14 (gleich viele in jeder Runde), doppelte Folgemeldungen 0, doppelte hashchange/Anfrage-Ereignisse 0
-  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 138 → 164 → 164 → 164 · Knoten: 4165 → 4365 → 4365 → 4365 · Elemente im Dokument: 1657 → 1783 → 1783 → 1783 · Dokumente 1/1/1
-  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.75 MB → 3.09 → 3.2 → 3.28 MB
-  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 950 / 950 / 950 · Arbeitsspeicher der Seitenprozesse (RSS): Start 278 → 612 → 612 → 610 MB
+  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 143 → 173 → 173 → 173 · Knoten: 4165 → 4365 → 4365 → 4365 · Elemente im Dokument: 1657 → 1783 → 1783 → 1783 · Dokumente 1/1/1
+  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.8 MB → 3.18 → 3.27 → 3.36 MB
+  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 950 / 950 / 950 · Arbeitsspeicher der Seitenprozesse (RSS): Start 272 → 637 → 627 → 616 MB · davon Seite 192 → 514 → 508 → 502 MB, Grafikprozess 81 → 123 → 119 → 115 MB
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber · übertragen je Runde 25658 / 0 / 0 kB · mehrfach geholt (ohne Bildfolgen): nichts
 == 1440×900 · Mausrad
-  ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 32 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt · Runde 2: 31 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt · Runde 3: 30 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt
-  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 445 Stichproben, 0 mit Widerspruch
+  ok   3 Runden: Tour ganz durch und zurück, drehen, Menü, Detailseite und zurück: Runde 1: 29 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt · Runde 2: 30 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt · Runde 3: 31 s, 14 Stationswechsel (12345676543210), gedreht: Scrollfahrt
+  ok   Bild, Text und Stationsanzeige passen in jeder Stichprobe zusammen: 430 Stichproben, 0 mit Widerspruch
   ok   Keine doppelten Ereignisse: Stationswechsel je Runde: 14 / 14 / 14 (gleich viele in jeder Runde), doppelte Folgemeldungen 0, doppelte hashchange/Anfrage-Ereignisse 0
-  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 140 → 166 → 166 → 166 · Knoten: 4495 → 4693 → 4693 → 4693 · Elemente im Dokument: 1690 → 1815 → 1815 → 1815 · Dokumente 1/1/1
-  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.74 MB → 3.05 → 3.15 → 3.24 MB
-  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 950 / 950 / 950 · Arbeitsspeicher der Seitenprozesse (RSS): Start 293 → 629 → 635 → 628 MB
+  ok   Zuhörer und Knoten wachsen nicht: Zuhörer: Start 145 → 175 → 175 → 175 · Knoten: 4503 → 4701 → 4701 → 4701 · Elemente im Dokument: 1690 → 1815 → 1815 → 1815 · Dokumente 1/1/1
+  ok   JS-Speicher wächst nicht von Runde zu Runde: JS-Speicher nach erzwungener Bereinigung: Start 1.78 MB → 3.11 → 3.21 → 3.32 MB
+  ok   Zwischenspeicher der Bilder bleibt begrenzt: dekodierte Bilder: höchstens 24 gleichzeitig, am Rundenende 24 / 24 / 24 · geladene Einzelbilder der Folgen am Rundenende 950 / 950 / 950 · Arbeitsspeicher der Seitenprozesse (RSS): Start 306 → 638 → 640 → 640 MB · davon Seite 206 → 503 → 504 → 506 MB, Grafikprozess 100 → 135 → 135 → 133 MB
   ok   Keine Konsolenfehler, keine fehlenden Dateien: sauber · übertragen je Runde 27585 / 0 / 0 kB · mehrfach geholt (ohne Bildfolgen): nichts
 
 alle Prüfungen bestanden

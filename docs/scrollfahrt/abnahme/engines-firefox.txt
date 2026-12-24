@@ -1,0 +1,50 @@
+== Firefox 153.9.0 (Gecko) · Fenster 500×758 (Handy-Darstellung; Berührung nur gemeldet, kein echter Finger)
+  Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
+  ok   Seite lädt ohne Skriptfehler: Fenster 500×758, Darstellung scroll, Station aussen, Fehler: keine
+  ok   Erste Bildfolge ist geladen und dekodiert: Teile 20 00 00 00 00 00 00 (2 = da), 26 Bilder geladen, 4 dekodiert, Verbindung 2
+  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.825, Bild 42 der Folge, Canvas 720×648, Helligkeitsspanne 213, Deckkraft 1; 156 Bilder, davon 73 mit Film, Rücksprünge 0
+  ok   Bild folgt der Scrollposition (wie unter dem Finger: unmittelbar): Rückstand p95 0 px (grösster 0 px, Grenze 4 px) · Bildabstand Median 16.3 / p95 17.2 / grösster 17.3 ms (ohne Grafikkarte gerechnet – nur Richtwert)
+  ok   Umkehr mitten im Übergang: Lage 0.825 → 0.329, Rücksprünge 0, Rückstand p95 0 px
+  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.573, Station treppenhaus, Bild 55, Helligkeitsspanne 196, 192 Bilder (145 mit Film), Rückstand p95 0 px, Bildabstand p95 17.2 ms
+  ok   Zurück zum Eingang: Standbild der Station steht: Station eingang, Bild eingang-hoch.webp:960, Film sichtbar: false
+  ok   Sprung Garten → Bad → sofort zurück: Garten steht: Station garten, Bild garten-hoch.webp:960, Rückstand 0
+  ok   Alle acht Stationen: Bild, Text und Stationsleiste passen, Standbilder sind dekodiert: 01–08 in Ordnung, aktiver Knopf jeweils im Bild, keine Punkte ausserhalb der Bühne
+  ok   Fenster schmaler und breiter (wie Drehen): Station, Bild und Stationsleiste bleiben: 18 Zustände in Ordnung (Stationen 06, 01, 08 je 700×844, 844×500, 1100×700 und zurück) – aktive Station jedes Mal ganz in der Leiste
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 223 px (Kopf bis 87 px)
+  ok   Menü öffnet, Escape schliesst, Fokus zurück auf dem Menüknopf: offen: 15 Links, Fokus im Menü true · nach Escape: geschlossen true, Fokus auf dem Knopf true
+  ok   Menü → «Leistungen» und zurück an dieselbe Stelle: Seite leistungen (oben bei 0 px) → zurück: start, Lage +0 px
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   Einblick-Clip im Bild spielt stumm und inline, auf dem Handy nur einer gleichzeitig: garten: steht stumm inline · treppenhaus: steht stumm inline · wohnung: steht stumm inline · sanitaer: läuft stumm inline (1 laufen)
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Bild bad-hoch.webp:960, Fokus auf dem Stationsknopf: true
+  ok   Zurück im Rundgang: kein Einblick-Clip läuft weiter: garten: steht stumm inline · treppenhaus: steht stumm inline · wohnung: steht stumm inline · sanitaer: steht stumm inline
+  ok   Vorher-Nachher-Regler: Maus zieht die Linie überall auf dem Bild: Wert 50 → 70, Linie 1 px neben dem Zeiger (Bild unter der Maus 464 px breit), touch-action «pan-y pinch-zoom»
+  ok   Vorher-Nachher-Regler: Finger zieht waagrecht (Start weit neben dem Griff): Wert 70 → 40, Linie bei 186 von 464 px, Seite nicht verschoben
+  ok   Vorher-Nachher-Regler: Pfeiltasten: Wert 40 → 44, Linie 186 → 205 px
+  ok   Formular: leer senden zeigt Meldungen, Fokus im ersten Fehler: markierte Felder 5, sichtbare Meldungen 5, Fokus leistung_hauswartung
+  ok   Keine Skriptfehler während des ganzen Ablaufs: sauber
+== Firefox 153.9.0 (Gecko) · Fenster 1440×814
+  Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
+  ok   Seite lädt ohne Skriptfehler: Fenster 1440×814, Darstellung scroll, Station aussen, Fehler: keine
+  ok   Erste Bildfolge ist geladen und dekodiert: Teile 20 00 00 00 00 00 00 (2 = da), 26 Bilder geladen, 4 dekodiert, Verbindung 2
+  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.824, Bild 42 der Folge, Canvas 1280×720, Helligkeitsspanne 221, Deckkraft 1; 61 Bilder, davon 29 mit Film, Rücksprünge 0
+  ok   Bild folgt der Scrollposition (wie mit dem Mausrad: kurz geglättet): Rückstand p95 13 px (grösster 13 px, Grenze 60 px) · Bildabstand Median 49.6 / p95 66.7 / grösster 83 ms (ohne Grafikkarte gerechnet – nur Richtwert)
+  ok   Umkehr mitten im Übergang: Lage 0.824 → 0.329, Rücksprünge 0, Rückstand p95 41 px
+  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 82, Helligkeitsspanne 205, 72 Bilder (53 mit Film), Rückstand p95 16 px, Bildabstand p95 50.7 ms
+  ok   Zurück zum Eingang: Standbild der Station steht: Station eingang, Bild eingang.webp:1920, Film sichtbar: false
+  ok   Sprung Garten → Bad → sofort zurück: Garten steht: Station garten, Bild garten.webp:1920, Rückstand 0
+  ok   Alle acht Stationen: Bild, Text und Stationsleiste passen, Standbilder sind dekodiert: 01–08 in Ordnung, aktiver Knopf jeweils im Bild, keine Punkte ausserhalb der Bühne
+  ok   Fenster schmaler und breiter (wie Drehen): Station, Bild und Stationsleiste bleiben: 12 Zustände in Ordnung (Stationen 06, 01, 08 je 500×844, 768×1024 und zurück) – aktive Station jedes Mal ganz in der Leiste
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 302 px (Kopf bis 97 px)
+  ok   Aufklappmenü «Leistungen» öffnet, Escape schliesst, Fokus zurück auf dem Knopf: offen: 9 Links · nach Escape: geschlossen true, Fokus auf dem Knopf true
+  ok   Menü → «Leistungen» und zurück an dieselbe Stelle: Seite leistungen (oben bei 0 px) → zurück: start, Lage +0 px
+  ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
+  ok   Einblick-Clip im Bild spielt stumm und inline: garten: läuft stumm inline · treppenhaus: läuft stumm inline · wohnung: läuft stumm inline · sanitaer: läuft stumm inline (4 laufen)
+  ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Bild bad.webp:1920, Fokus auf dem Stationsknopf: true
+  ok   Zurück im Rundgang: kein Einblick-Clip läuft weiter: garten: steht stumm inline · treppenhaus: steht stumm inline · wohnung: steht stumm inline · sanitaer: steht stumm inline
+  ok   Vorher-Nachher-Regler: Maus zieht die Linie überall auf dem Bild: Wert 50 → 70, Linie 1 px neben dem Zeiger (Bild unter der Maus 477 px breit), touch-action «pan-y pinch-zoom»
+  ok   Vorher-Nachher-Regler: Finger zieht waagrecht (Start weit neben dem Griff): Wert 70 → 40, Linie bei 192 von 477 px, Seite nicht verschoben
+  ok   Vorher-Nachher-Regler: Pfeiltasten: Wert 40 → 44, Linie 192 → 211 px
+  ok   Formular: leer senden zeigt Meldungen, Fokus im ersten Fehler: markierte Felder 5, sichtbare Meldungen 5, Fokus leistung_hauswartung
+  ok   Keine Skriptfehler während des ganzen Ablaufs: sauber
+
+alle Prüfungen bestanden

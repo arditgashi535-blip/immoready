@@ -458,11 +458,21 @@ let URL = '';
       await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(500); await p.click('#ddBtn'); await p.waitForTimeout(450);
       const d = await p.evaluate(() => { const q = document.getElementById('ddLeistungen'), r = q.getBoundingClientRect(), kt = [...document.querySelectorAll('.nav>a')].pop(), kr = kt.getBoundingClientRect(), el = document.elementFromPoint(kr.left + kr.width / 2, kr.top + kr.height / 2);
         return { open: !q.hidden, bot: Math.round(r.bottom), ih: innerHeight, sc: q.scrollHeight - q.clientHeight, over: !!el && q.contains(el), row2: kr.bottom > r.top + 10 && kr.top < r.bottom, n: q.querySelectorAll('a').length }; });
-      const last = p.locator('#ddLeistungen a').last(), href = await last.getAttribute('href'); await last.scrollIntoViewIfNeeded(); await p.waitForTimeout(250);
+      /* Liegt der Eintrag unter dem Fensterrand (so war es vorher), lässt er sich nicht anklicken: als Befund melden, nicht abbrechen */
+      const last = p.locator('#ddLeistungen a').last(), href = await last.getAttribute('href'); let reach = true; try { await last.scrollIntoViewIfNeeded({ timeout: 4000 }); } catch (e) { reach = false; } await p.waitForTimeout(250);
       const lr = await p.evaluate(() => { const q = document.getElementById('ddLeistungen'), r = q.getBoundingClientRect(), a = [...q.querySelectorAll('a')].pop().getBoundingClientRect(); return { in: a.top >= r.top - 1 && a.bottom <= r.bottom + 1 && a.bottom <= innerHeight, y: Math.round(scrollY) }; });
-      await last.click(); await p.waitForTimeout(600); const hash = await p.evaluate(() => location.hash);
-      ok(d.open && d.bot <= d.ih && d.sc > 50 && d.row2 && d.over && lr.in && lr.y === 0 && hash === href,
-        `1024 px, Textgrösse 200 %, Aufklappmenü «Leistungen»: endet im Fenster (${d.bot} von ${d.ih} px), liegt über der zweiten Menüzeile, scrollt in sich (${d.sc} px), der letzte der ${d.n} Einträge lässt sich ins Bild holen (Seite bleibt bei y ${lr.y}) und öffnet ${hash}`); await c.close(); } }
+      try { await last.click({ timeout: 4000 }); } catch (e) { reach = false; } await p.waitForTimeout(600); const hash = await p.evaluate(() => location.hash);
+      ok(d.open && d.bot <= d.ih && d.sc > 50 && d.row2 && d.over && lr.in && lr.y === 0 && reach && hash === href,
+        `1024 px, Textgrösse 200 %, Aufklappmenü «Leistungen»: endet im Fenster (${d.bot} von ${d.ih} px), liegt über der zweiten Menüzeile, scrollt in sich (${d.sc} px), der letzte der ${d.n} Einträge lässt sich ins Bild holen (Seite bleibt bei y ${lr.y}) und öffnet ${hash}`); await c.close(); }
+    /* Wandernde Markierung unter dem Menüpunkt (.nav-ind, hängt an der Unterkante des Menüs): einzeilig direkt unter dem Punkt wie
+       bisher – mit einem Innenabstand am Menü sass sie 18 px zu tief –, im umbrochenen Menü unter der Zeile des Punkts. */
+    for (const [w, fsz, zeilen] of [[1280, 100, 1], [1024, 200, 2]]) { const { c, p } = await openH(w, 800, fsz);
+      const its = await p.evaluate(() => [...document.querySelectorAll('.nav>a,.nav>.dd>button')].map(a => { const r = a.getBoundingClientRect(); return { x: r.left, w: r.width, top: r.top, bot: r.bottom }; })), res = [];
+      for (const it of its) { await p.mouse.move(it.x + it.w / 2, it.top + 12); await p.waitForTimeout(450);
+        res.push(await p.evaluate(it => { const i = document.querySelector('.nav-ind'), r = i.getBoundingClientRect(); return { op: +getComputedStyle(i).opacity, dy: +(r.top - it.bot).toFixed(1), dx: Math.round(r.left - it.x), dw: Math.round(r.width - it.w) }; }, it)); }
+      const rows = new Set(its.map(i => Math.round(i.top))).size;
+      ok(res.length === 4 && rows === zeilen && res.every(r => r.op === 1 && r.dy >= 2 && r.dy <= 6 && Math.abs(r.dx) <= 1 && Math.abs(r.dw) <= 2),
+        `${w} px, Textgrösse ${fsz} %: Markierung unter dem Menüpunkt, auf den die Maus zeigt – Menü in ${rows} Zeile(n), Abstand zur Unterkante des Punkts ${res.map(r => r.dy).join(' / ')} px, gleiche Lage und Breite wie der Punkt`); await c.close(); } }
 
   /* 19 Lesbarkeit der Beschriftung über dem Bild (Desktop, Tablet quer). Vorher stand die Schrift direkt auf dem Bild, nur
         mit dem Verlauf von unten: Überzeile und dünner Titel lagen je nach Station vor hellem Himmel oder heller Wand

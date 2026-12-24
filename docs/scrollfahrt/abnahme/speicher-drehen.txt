@@ -1,9 +1,9 @@
-Start {"browser":348,"zygote":84,"gpu-process":72,"":76,"renderer":163} {"heap":1.75,"total":2.6}
-Runde 1 {"browser":348,"zygote":84,"gpu-process":87,"":79,"renderer":253} {"heap":1.91,"total":2.8} Bitmaps 20 4212 reise vid:0/0 canvas:300x150
-Runde 2 {"browser":348,"zygote":84,"gpu-process":84,"":79,"renderer":247} {"heap":1.95,"total":2.8} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
-Runde 3 {"browser":348,"zygote":84,"gpu-process":86,"":79,"renderer":250} {"heap":1.96,"total":2.8} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
-Runde 4 {"browser":348,"zygote":84,"gpu-process":87,"":79,"renderer":251} {"heap":2.03,"total":2.8} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
-Runde 5 {"browser":348,"zygote":84,"gpu-process":87,"":79,"renderer":252} {"heap":2.05,"total":3.1} Bitmaps 20 4212 reise vid:0/0 canvas:300x150
-Runde 6 {"browser":348,"zygote":84,"gpu-process":87,"":79,"renderer":252} {"heap":2.05,"total":2.6} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
-Runde 7 {"browser":348,"zygote":84,"gpu-process":89,"":79,"renderer":253} {"heap":2.05,"total":2.6} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
-Runde 8 {"browser":348,"zygote":84,"gpu-process":91,"":79,"renderer":260} {"heap":2.05,"total":2.6} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
+Start {"browser":348,"zygote":86,"gpu-process":74,"":75,"renderer":166} {"heap":1.81,"total":2.6}
+Runde 1 {"browser":348,"zygote":86,"gpu-process":86,"":78,"renderer":238} {"heap":1.96,"total":2.8} Bitmaps 20 4207 reise vid:0/0 canvas:300x150
+Runde 2 {"browser":348,"zygote":86,"gpu-process":84,"":78,"renderer":238} {"heap":2.02,"total":3.1} Bitmaps 20 4206 reise vid:0/0 canvas:300x150
+Runde 3 {"browser":348,"zygote":86,"gpu-process":84,"":78,"renderer":237} {"heap":2.03,"total":2.8} Bitmaps 20 4208 reise vid:0/0 canvas:300x150
+Runde 4 {"browser":348,"zygote":86,"gpu-process":85,"":78,"renderer":240} {"heap":2.04,"total":2.6} Bitmaps 20 4208 reise vid:0/0 canvas:300x150
+Runde 5 {"browser":348,"zygote":86,"gpu-process":84,"":78,"renderer":237} {"heap":2.05,"total":3.1} Bitmaps 20 4201 reise vid:0/0 canvas:300x150
+Runde 6 {"browser":348,"zygote":86,"gpu-process":86,"":78,"renderer":239} {"heap":2.05,"total":2.6} Bitmaps 20 4208 reise vid:0/0 canvas:300x150
+Runde 7 {"browser":348,"zygote":86,"gpu-process":86,"":78,"renderer":238} {"heap":2.07,"total":3.1} Bitmaps 20 4209 reise vid:0/0 canvas:300x150
+Runde 8 {"browser":348,"zygote":86,"gpu-process":87,"":78,"renderer":239} {"heap":2.07,"total":3.1} Bitmaps 20 4208 reise vid:0/0 canvas:300x150

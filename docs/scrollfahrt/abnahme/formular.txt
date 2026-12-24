@@ -7,7 +7,7 @@
   ok   Demo-Fehler: Meldung, Eingaben und Auswahl bleiben: «Ihre Anfrage konnte nicht gesendet werden.Ihre Eingaben sind erhalten. Bitte versuchen Sie es erneut oder rufen Sie uns » · Felder unverändert: true · Fotos 4 · Leistung sanitaer
   ok   Demo-Modus: keine Versandbestätigung, nichts gesendet, nichts gespeichert: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.In der Wix-Ve…» · Anfragen ausser GET: 0 · fremde Adressen: keine · Speicher des Browsers ohne Formulardaten: true
   ok   «Angaben bearbeiten»: Formular wieder da, alles erhalten: 4 Fotos, Leistung sanitaer, Ort Baden
-  ok   «Portfolio besprechen» öffnet die Verwaltungsanfrage: Seite verwaltungen, Anliegen «Portfolio besprechen», Formular bei 430 px
+  ok   «Portfolio besprechen» öffnet die Verwaltungsanfrage: Seite verwaltungen, Anliegen «Portfolio besprechen», Formular bei 426 px
   ok   Verwaltungsanfrage: Pflichtfelder, Fehler, Demo-Ergebnis: leer: 3 Meldungen, Fokus «vw_ort»; ungültige E-Mail: «Bitte geben Sie eine gültige E-Mail-Adresse an.», Eingaben erhalten; Ergebnis: «Demo-Modus · keine ÜbermittlungEs wurde nichts gesendet und nichts gespeichert.I…»
   Konsole/Fehler: keine
 == 390×844

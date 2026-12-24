@@ -15,7 +15,7 @@
   ok   Bildfolge läuft im Übergang: Film true, geladene Bildfolgen (Teil 1) 2
   ok   Zurückwischen kehrt sofort um: Lage 0.856 → 0.258
   ok   Stationsleiste: Bad, sofort danach Garten – Ziel ist Garten: Station garten, Lage 1.648
-  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 215 px (Kopf bis 79 px)
+  ok   «Tour überspringen» führt zu den Leistungen: «Acht Leistungen. Ein Partner.» bei 213 px (Kopf bis 79 px)
   ok   Leistung öffnen und zurück: gleiche Stelle, Fokus auf dem Link: Seite leistung (oben bei 0 px) → zurück: start, Lage +0 px, Fokus auf dem Link: true
   ok   «Im Rundgang ansehen» öffnet Bad 06: Station bad, Fokus auf dem Stationsknopf: true
   ok   Formular im Rahmen: leer senden zeigt Meldungen, die Seite bleibt: markierte Felder 5, Fokus leistung_hauswartung, Seite offerte

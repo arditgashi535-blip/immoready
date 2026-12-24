@@ -1,84 +1,84 @@
 == 360×740 · CPU 4× · Touch · 1 Einheit = 490 px
   ok   1 langsam vom Eingang in die Tür, Stopp mittendrin
-       Bildabstand Median 16.7 / p95 16.8 / max 50 ms · in Bewegung 222 Bilder, > 25 ms: 7, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 222 Bilder, > 25 ms: 9, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel – · doppelt 0 · Ende eingang (3) x 4.4179
   ok   2 in der Tür viermal vor und zurück
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 152 Bilder, > 25 ms: 6, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17,17,17,17,17,17,17] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.3 / max 50.1 ms · in Bewegung 152 Bilder, > 25 ms: 12, > 50 ms: 1 · Rückstand p95 0 px (max 0) · Umkehr [17,17,17,17,17,17,17] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3>2>3>2>3>2>3>2 · doppelt 0 · Ende eingang (3) x 4.4179
   ok   3 langsam weiter ins Treppenhaus
-       Bildabstand Median 16.7 / p95 16.8 / max 33.3 ms · in Bewegung 152 Bilder, > 25 ms: 1, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 152 Bilder, > 25 ms: 5, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3 · doppelt 0 · Ende treppenhaus (4) x 5.5558
   ok   4 langsam zurück zum Eingang
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 268 Bilder, > 25 ms: 5, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 268 Bilder, > 25 ms: 10, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2 · doppelt 0 · Ende eingang (3) x 3.1883
   ok   5 schnell Garten → Bad und sofort zurück
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 80 Bilder, > 25 ms: 6, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17] ms · steht 0 ms nach dem Stopp
-       Film im Übergang 0.9 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 4 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.6488 · am Wendepunkt bad
+       Bildabstand Median 16.7 / p95 33.3 / max 49.9 ms · in Bewegung 80 Bilder, > 25 ms: 16, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17] ms · steht 0 ms nach dem Stopp
+       Film im Übergang 0.91 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 3 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.6488 · am Wendepunkt bad
   ok   6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten
-       Bildabstand Median 16.7 / p95 16.8 / max 33.3 ms · in Bewegung 151 Bilder, > 25 ms: 3, > 50 ms: 0 · Rückstand p95 5 px (max 5) · Umkehr [] ms · steht 17 ms nach dem Stopp
-       Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 2 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 1 · doppelt 0 · Ende garten (2) x 1.6488
+       Bildabstand Median 16.7 / p95 16.8 / max 133.2 ms · in Bewegung 66 Bilder, > 25 ms: 5, > 50 ms: 1 · Rückstand p95 3 px (max 4) · Umkehr [] ms · steht 17 ms nach dem Stopp
+       Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 15 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 1 · doppelt 0 · Ende garten (2) x 1.6488
        nach der Wahl garten x 1.6488 y 913 → nach dem Nachladen (3 s) garten x 1.6488 y 913 · Ziel bleibt: true
   Konsole/Fehler: keine · fehlende Dateien: keine
 == 390×844 · CPU 4× · Touch · 1 Einheit = 567 px
   ok   1 langsam vom Eingang in die Tür, Stopp mittendrin
-       Bildabstand Median 16.7 / p95 16.8 / max 50.1 ms · in Bewegung 257 Bilder, > 25 ms: 6, > 50 ms: 1 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 50.1 ms · in Bewegung 258 Bilder, > 25 ms: 11, > 50 ms: 1 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel – · doppelt 0 · Ende eingang (3) x 4.4264
   ok   2 in der Tür viermal vor und zurück
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 152 Bilder, > 25 ms: 6, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17,17,17,17,17,17,17] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 33.5 ms · in Bewegung 152 Bilder, > 25 ms: 13, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17,17,17,17,17,17,17] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3>2>3>2>3>2>3>2 · doppelt 0 · Ende eingang (3) x 4.4264
   ok   3 langsam weiter ins Treppenhaus
-       Bildabstand Median 16.7 / p95 16.7 / max 33.3 ms · in Bewegung 177 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 50 ms · in Bewegung 177 Bilder, > 25 ms: 7, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3 · doppelt 0 · Ende treppenhaus (4) x 5.5724
   ok   4 langsam zurück zum Eingang
-       Bildabstand Median 16.7 / p95 16.8 / max 66.6 ms · in Bewegung 312 Bilder, > 25 ms: 7, > 50 ms: 1 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 313 Bilder, > 25 ms: 9, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2 · doppelt 0 · Ende eingang (3) x 3.1923
   ok   5 schnell Garten → Bad und sofort zurück
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 98 Bilder, > 25 ms: 4, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17] ms · steht 0 ms nach dem Stopp
-       Film im Übergang 0.7 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 4 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.6496 · am Wendepunkt bad
+       Bildabstand Median 16.7 / p95 33.3 / max 33.4 ms · in Bewegung 98 Bilder, > 25 ms: 15, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17] ms · steht 0 ms nach dem Stopp
+       Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 3 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.7096 · am Wendepunkt bad
   ok   6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten
-       Bildabstand Median 16.7 / p95 16.8 / max 50 ms · in Bewegung 169 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 6 px (max 8) · Umkehr [] ms · steht 17 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 66.7 ms · in Bewegung 167 Bilder, > 25 ms: 3, > 50 ms: 1 · Rückstand p95 6 px (max 8) · Umkehr [] ms · steht 17 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 1 · doppelt 0 · Ende garten (2) x 1.6496
        nach der Wahl garten x 1.6496 y 1025 → nach dem Nachladen (3 s) garten x 1.6496 y 1025 · Ziel bleibt: true
   Konsole/Fehler: keine · fehlende Dateien: keine
 == 768×1024 · CPU 1× · Touch · 1 Einheit = 941 px
   ok   1 langsam vom Eingang in die Tür, Stopp mittendrin
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 435 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.7 / max 33.3 ms · in Bewegung 435 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel – · doppelt 0 · Ende eingang (3) x 4.448
   ok   2 in der Tür viermal vor und zurück
        Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 152 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17,17,17,17,17,17,17] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3>2>3>2>3>2>3>2 · doppelt 0 · Ende eingang (3) x 4.448
   ok   3 langsam weiter ins Treppenhaus
-       Bildabstand Median 16.7 / p95 16.7 / max 33.3 ms · in Bewegung 299 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 299 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3 · doppelt 0 · Ende treppenhaus (4) x 5.6148
   ok   4 langsam zurück zum Eingang
        Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 523 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [] ms · steht 0 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2 · doppelt 0 · Ende eingang (3) x 3.2195
   ok   5 schnell Garten → Bad und sofort zurück
        Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 154 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 0 px (max 0) · Umkehr [17] ms · steht 0 ms nach dem Stopp
-       Film im Übergang 0.87 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 3 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.6488 · am Wendepunkt bad
+       Film im Übergang 0.87 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 4 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.6488 · am Wendepunkt bad
   ok   6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 169 Bilder, > 25 ms: 2, > 50 ms: 0 · Rückstand p95 10 px (max 11) · Umkehr [] ms · steht 17 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 16.7 / max 33.3 ms · in Bewegung 168 Bilder, > 25 ms: 1, > 50 ms: 0 · Rückstand p95 10 px (max 12) · Umkehr [] ms · steht 17 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 1 · doppelt 0 · Ende garten (2) x 1.6488
        nach der Wahl garten x 1.6488 y 1644 → nach dem Nachladen (3 s) garten x 1.6488 y 1644 · Ziel bleibt: true
   Konsole/Fehler: keine · fehlende Dateien: keine
 == 1440×900 · CPU 1× · Mausrad · 1 Einheit = 803 px
   ok   1 langsam vom Eingang in die Tür, Stopp mittendrin
-       Bildabstand Median 16.7 / p95 16.8 / max 50 ms · in Bewegung 127 Bilder, > 25 ms: 3, > 50 ms: 0 · Rückstand p95 17 px (max 17) · Umkehr [] ms · steht 200 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.4 / max 50 ms · in Bewegung 127 Bilder, > 25 ms: 35, > 50 ms: 0 · Rückstand p95 15 px (max 16) · Umkehr [] ms · steht 200 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel – · doppelt 0 · Ende eingang (3) x 4.4795
   ok   2 in der Tür viermal vor und zurück
-       Bildabstand Median 16.7 / p95 16.8 / max 33.3 ms · in Bewegung 152 Bilder, > 25 ms: 1, > 50 ms: 0 · Rückstand p95 17 px (max 18) · Umkehr [50,50,50,50,50,50,50] ms · steht 200 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.4 / max 50.1 ms · in Bewegung 152 Bilder, > 25 ms: 31, > 50 ms: 1 · Rückstand p95 15 px (max 16) · Umkehr [50,67,67,50,67,67,50] ms · steht 183 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3>2 · doppelt 0 · Ende eingang (3) x 4.4795
   ok   3 langsam weiter ins Treppenhaus
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 121 Bilder, > 25 ms: 2, > 50 ms: 0 · Rückstand p95 17 px (max 17) · Umkehr [] ms · steht 200 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.4 / max 50.1 ms · in Bewegung 121 Bilder, > 25 ms: 39, > 50 ms: 1 · Rückstand p95 15 px (max 16) · Umkehr [] ms · steht 167 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 3 · doppelt 0 · Ende treppenhaus (4) x 5.6787
   ok   4 langsam zurück zum Eingang
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 247 Bilder, > 25 ms: 3, > 50 ms: 0 · Rückstand p95 17 px (max 17) · Umkehr [] ms · steht 200 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.4 / max 50 ms · in Bewegung 247 Bilder, > 25 ms: 62, > 50 ms: 0 · Rückstand p95 16 px (max 17) · Umkehr [] ms · steht 183 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2 · doppelt 0 · Ende eingang (3) x 3.2192
   ok   5 schnell Garten → Bad und sofort zurück
-       Bildabstand Median 16.7 / p95 16.7 / max 33.3 ms · in Bewegung 134 Bilder, > 25 ms: 0, > 50 ms: 0 · Rückstand p95 187 px (max 201) · Umkehr [50] ms · steht 350 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.4 / max 50.1 ms · in Bewegung 134 Bilder, > 25 ms: 54, > 50 ms: 0 · Rückstand p95 154 px (max 174) · Umkehr [17] ms · steht 333 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 4 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 2>3>4>5>4>3>2>1 · doppelt 0 · Ende garten (2) x 1.6488 · am Wendepunkt bad
   ok   6 Stationsleiste: Bad, sofort danach Garten (Netz gedrosselt), Nachladen abwarten
-       Bildabstand Median 16.7 / p95 16.8 / max 33.4 ms · in Bewegung 159 Bilder, > 25 ms: 7, > 50 ms: 0 · Rückstand p95 11 px (max 15) · Umkehr [] ms · steht 17 ms nach dem Stopp
+       Bildabstand Median 16.7 / p95 33.3 / max 33.4 ms · in Bewegung 130 Bilder, > 25 ms: 37, > 50 ms: 0 · Rückstand p95 13 px (max 19) · Umkehr [] ms · steht 17 ms nach dem Stopp
        Film im Übergang 1 · Rücksprünge 0 · Rückblenden 0 · Abw. p95 0 Bilder · lange Aufgaben 0 (max 0 ms) · Wechsel 1 · doppelt 0 · Ende garten (2) x 1.6488
        nach der Wahl garten x 1.6488 y 1398 → nach dem Nachladen (3 s) garten x 1.6488 y 1398 · Ziel bleibt: true
   Konsole/Fehler: keine · fehlende Dateien: keine
