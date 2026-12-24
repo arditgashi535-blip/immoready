@@ -2,8 +2,8 @@
   Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
   ok   Seite lädt ohne Skriptfehler: Fenster 500×758, Darstellung scroll, Station aussen, Fehler: keine
   ok   Erste Bildfolge ist geladen und dekodiert: Teile 20 00 00 00 00 00 00 (2 = da), 26 Bilder geladen, 4 dekodiert, Verbindung 2
-  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.825, Bild 42 der Folge, Canvas 720×648, Helligkeitsspanne 213, Deckkraft 1; 156 Bilder, davon 73 mit Film, Rücksprünge 0
-  ok   Bild folgt der Scrollposition (wie unter dem Finger: unmittelbar): Rückstand p95 0 px (grösster 0 px, Grenze 4 px) · Bildabstand Median 16.3 / p95 17.2 / grösster 17.3 ms (ohne Grafikkarte gerechnet – nur Richtwert)
+  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.825, Bild 42 der Folge, Canvas 720×648, Helligkeitsspanne 213, Deckkraft 1; 155 Bilder, davon 74 mit Film, Rücksprünge 0
+  ok   Bild folgt der Scrollposition (wie unter dem Finger: unmittelbar): Rückstand p95 0 px (grösster 0 px, Grenze 4 px) · Bildabstand Median 16.4 / p95 17.2 / grösster 33.4 ms (ohne Grafikkarte gerechnet – nur Richtwert)
   ok   Umkehr mitten im Übergang: Lage 0.825 → 0.329, Rücksprünge 0, Rückstand p95 0 px
   ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.573, Station treppenhaus, Bild 55, Helligkeitsspanne 196, 192 Bilder (145 mit Film), Rückstand p95 0 px, Bildabstand p95 17.2 ms
   ok   Zurück zum Eingang: Standbild der Station steht: Station eingang, Bild eingang-hoch.webp:960, Film sichtbar: false
@@ -26,10 +26,10 @@
   Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Gecko/20100101 Firefox/153.0
   ok   Seite lädt ohne Skriptfehler: Fenster 1440×814, Darstellung scroll, Station aussen, Fehler: keine
   ok   Erste Bildfolge ist geladen und dekodiert: Teile 20 00 00 00 00 00 00 (2 = da), 26 Bilder geladen, 4 dekodiert, Verbindung 2
-  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.824, Bild 42 der Folge, Canvas 1280×720, Helligkeitsspanne 221, Deckkraft 1; 61 Bilder, davon 29 mit Film, Rücksprünge 0
-  ok   Bild folgt der Scrollposition (wie mit dem Mausrad: kurz geglättet): Rückstand p95 13 px (grösster 13 px, Grenze 60 px) · Bildabstand Median 49.6 / p95 66.7 / grösster 83 ms (ohne Grafikkarte gerechnet – nur Richtwert)
-  ok   Umkehr mitten im Übergang: Lage 0.824 → 0.329, Rücksprünge 0, Rückstand p95 41 px
-  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 82, Helligkeitsspanne 205, 72 Bilder (53 mit Film), Rückstand p95 16 px, Bildabstand p95 50.7 ms
+  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.824, Bild 42 der Folge, Canvas 1280×720, Helligkeitsspanne 221, Deckkraft 1; 64 Bilder, davon 29 mit Film, Rücksprünge 0
+  ok   Bild folgt der Scrollposition (wie mit dem Mausrad: kurz geglättet): Rückstand p95 14 px (grösster 14 px, Grenze 60 px) · Bildabstand Median 49.4 / p95 50.5 / grösster 66.6 ms (ohne Grafikkarte gerechnet – nur Richtwert)
+  ok   Umkehr mitten im Übergang: Lage 0.824 → 0.329, Rücksprünge 0, Rückstand p95 40 px
+  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 82, Helligkeitsspanne 205, 73 Bilder (55 mit Film), Rückstand p95 16 px, Bildabstand p95 66.5 ms
   ok   Zurück zum Eingang: Standbild der Station steht: Station eingang, Bild eingang.webp:1920, Film sichtbar: false
   ok   Sprung Garten → Bad → sofort zurück: Garten steht: Station garten, Bild garten.webp:1920, Rückstand 0
   ok   Alle acht Stationen: Bild, Text und Stationsleiste passen, Standbilder sind dekodiert: 01–08 in Ordnung, aktiver Knopf jeweils im Bild, keine Punkte ausserhalb der Bühne

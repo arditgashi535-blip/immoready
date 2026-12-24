@@ -1,0 +1,42 @@
+Gesamtlauf npm test am Stand a2ab668, Start 2026-12-24T03:03:55Z, Zeitlimit 3000 s
+
+> test
+> sh tests/run-all.sh
+
+test_rise 39/0
+test_sequenzen 4/0
+t38-scrollfahrt 51/0
+t40-handy-fahrt 83/0
+t39-referenz 13/0
+t37-team-kennzeichnung 16/0
+t36-canva-bilder 13/0
+t35-medienrundgang 22/0
+t7 68/0
+t9 18/0
+t21-fertigstellung 21/0
+t22-mobil 20/0
+t23-gmbh 25/0
+t24-inhalte 31/0
+t25-premium 25/0
+t26-videos 21/0
+t31-formular-wix 17/0
+t32-readyos 16/0
+t33-seo-seiten 48/0
+t15-velo 10/0
+t12 14/0
+t13-component 24/0
+t11 38/0
+t14-v13 28/0
+t16-v14 19/0
+t17-v15 18/0
+t18-v16 17/0
+t19-v17 81/1
+t20-v171 42/0
+t27-reise 23/0
+t28-realismus 51/0
+t29-buehne 47/0
+Fehlgeschlagen: 1
+Ende 03:40:32Z nach 2197 s, Exit-Code 1
+
+Fehlschläge wörtlich:
+FAIL Geometrie nicht pauschal erhöht: 502386 Eckpunkte (V16: 361 344, Grenze +25 %)

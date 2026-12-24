@@ -1,0 +1,14 @@
+  ok firefox Fenster 1000 px / 100 %: Menü in 1 Zeile(n), Kopf 133 px, 6 Teile
+  ok firefox Fenster 1040 px / 100 %: Menü in 1 Zeile(n), Kopf 133 px, 6 Teile
+  ok firefox Fenster 1100 px / 100 %: Menü in 1 Zeile(n), Kopf 133 px, 6 Teile
+  ok firefox Fenster 1280 px / 100 %: Menü in 1 Zeile(n), Kopf 133 px, 6 Teile
+  ok firefox Fenster 1440 px / 100 %: Menü in 1 Zeile(n), Kopf 133 px, 6 Teile
+  ok firefox Fenster 1040 px / 150 %: Menü in 2 Zeile(n), Kopf 154 px, 6 Teile
+  ok firefox Fenster 1040 px / 200 %: Menü in 2 Zeile(n), Kopf 178 px, 6 Teile
+  ok firefox Fenster 1280 px / 200 %: Menü in 2 Zeile(n), Kopf 178 px, 6 Teile
+  ok firefox Fenster 1440 px / 200 %: Menü in 2 Zeile(n), Kopf 178 px, 6 Teile
+  ok firefox Fenster 1280 px / 100 %: Markierung unter «Kontakt» – Versatz 0 px, Breite 0 px, 4 px unter dem Punkt
+  ok firefox Fenster 1280 px / 125 %: Markierung unter «Kontakt» – Versatz 0 px, Breite 0 px, 4 px unter dem Punkt
+  ok firefox Fenster 1040 px / 200 %: Markierung unter «Kontakt» – Versatz 0 px, Breite 0 px, 4 px unter dem Punkt
+
+kein Befund

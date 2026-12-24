@@ -664,17 +664,20 @@ Punkt 14.
 
 ### Tests (Endstand zweiter Durchgang)
 
-- `t40-handy-fahrt`: **80 von 80** (im ersten Durchgang 32; neu: Stationsleiste nach dem Drehen, Überschriften ohne
+- `t40-handy-fahrt`: **83 von 83** (im ersten Durchgang 32; neu: Stationsleiste nach dem Drehen, Überschriften ohne
   automatische Trennung, Regler mit Finger und Maus, vergrösserte Schrift auf den Seiten und in der Fahrt, niedrige Fenster,
   «Bewegung reduzieren», Handy quer, Vorschau mit Hinweisband, Rückfall für die Fensterhöhe, Kopf bei vergrösserter
-  Schrift, Lesbarkeit der Beschriftung). Gegenprobe: Gegen den Stand vor diesem Durchgang bestehen 41 von 80 – die 32
-  Prüfungen des ersten Durchgangs und 9 neue, die schon damals stimmten; 39 neue scheitern wie erwartet.
-- Gesamtlauf `npm test` mit dem Endstand (32 Prüfdateien, rund 40 Minuten, ohne Wiederholung): **931 Prüfungen bestanden,
-  1 fehlgeschlagen** – weiterhin nur «Geometrie nicht pauschal erhöht» in t19 (3D-Szene, bestand schon vor dem Auftrag,
-  Prüfung nicht angepasst). t38 51 von 51, t40 51 von 51, t35 22, t36 13, t37 16, t39 13, t31 17, t9 18, t20 42, t22 20
-  – alle bestanden. Im ersten Durchgang waren es 912 Prüfungen; dazugekommen sind 19 in t40.
+  Schrift, Lesbarkeit der Beschriftung, Lage der Menü-Markierung). Gegenprobe: Gegen den Stand vor diesem Durchgang
+  bestehen 41 von 80 – die 32 Prüfungen des ersten Durchgangs und 9 neue, die schon damals stimmten; 39 neue scheitern
+  wie erwartet (gemessen, bevor die drei Prüfungen zur Menü-Markierung dazukamen).
+- Gesamtlauf `npm test` mit dem Endstand a2ab668 (32 Prüfdateien, 36,6 Minuten, Zeitlimit 50 Minuten, ohne Wiederholung):
+  **963 Prüfungen bestanden, 1 fehlgeschlagen** – weiterhin nur «Geometrie nicht pauschal erhöht» in t19 (3D-Szene, bestand
+  schon vor dem Auftrag, Prüfung nicht angepasst). t38 51 von 51, t40 83 von 83, t35 22, t36 13, t37 16, t39 13, t31 17,
+  t7 68, t9 18, t20 42, t22 20 – alle bestanden. Im ersten Durchgang waren es 912 Prüfungen; dazugekommen sind 51 in t40.
+  (Ein Lauf davor am Stand 154c03e: 959 bestanden, 2 fehlgeschlagen – neben t19 der Verschiebungswert in t7, Ursache und
+  Korrektur in Punkt 16.)
 - `node tools/site-audit.js dist/site`: 16 Seiten × 5 Breiten = 80 Ansichten, 2999 Links, 229 Bilder, 32 axe-Läufe – **0 Befunde**.
-- Abnahme `tools/abnahme/alle.sh`: 29 Läufe, alle ohne Fehler beendet, in keiner Ausgabe ein Befund (Fälle A–E, 20 Einzelprüfungen, eingebetteter Rahmen, zwei Läufe in Firefox, einer in WebKit; zusammen 72 Minuten). Ausgaben: `docs/scrollfahrt/abnahme/`.
+- Abnahme `tools/abnahme/alle.sh`: 29 Läufe, alle ohne Fehler beendet, in keiner Ausgabe ein Befund (Fälle A–E, 20 Einzelprüfungen, eingebetteter Rahmen, zwei Läufe in Firefox, einer in WebKit; zusammen 72 Minuten) – gelaufen am Stand 154c03e, vor den zwei kleinen Korrekturen am Menü. Danach am Endstand wiederholt, was das Menü berührt: Kopf, Formular, Navigation, Wege, Verschiebung am Seitenanfang, Fahrt in Firefox und WebKit – alle ohne Befund (Abschnitt 10). Ausgaben: `docs/scrollfahrt/abnahme/`.
 
 ### Weiterhin nicht geprüft
 
@@ -682,3 +685,56 @@ Echtes iPhone (Safari) und echtes Android-Gerät (Chrome): Finger und Schwung be
 ausfahrende Browserleiste, Energiesparmodus, Arbeitsspeicher, Mobilfunk. Safari auf dem Mac. Der echte Rahmen des
 Vorschau-Links. Die Textgrösse des Betriebssystems auf echten Geräten – hier über die Schriftgrösse der Seite nachgestellt. Versand über Wix Forms (Demo-Modus, es wurde nichts gesendet). Neue Kosten sind nicht entstanden
 (Higgsfield: nichts erzeugt).
+
+## 10. Abschluss (24.12.2026)
+
+### Stand der Aufgaben aus dem Masterprompt
+
+| Auftrag | Stand | Beleg |
+|---|---|---|
+| 1 · Bestehende Arbeit schützen: Korrekturen in den Quellen, Design, Logo, Farben, Schrift, Schreibweise, acht Leistungen, Ardit Gashi als einziger Geschäftsführer und Inhaber, vier Standorte; nichts veröffentlichen, keine echten Anfragen | erledigt | Änderungen nur in `src/`, `tools/`, `tests/`, `docs/`; `python3 tools/rise.py` gültig; `release.approved` ist `false`; Wix, Domain und Live-Seite nicht angefasst |
+| 2 · Rundgang stabilisieren: Messung vorher/nachher, Stationen 01–08, natives Scrollen ohne Sperre, neueste Eingabe gilt sofort, Medien nach Bedarf, verspäteter Clip setzt nichts zurück, stumm und inline, «Bewegung reduzieren», Datensparmodus, Drehen, Browserleiste, Tabwechsel | erledigt – in der Simulation | Abschnitte 2 bis 5 und 9; t38 51 von 51, t40 83 von 83 |
+| 3 · Wege zur Anfrage: «Gebäude betreten», «Tour überspringen», «Im Rundgang ansehen», Zurück mit Lage und Fokus, Menü, acht Leistungsdetails, Vorher-Nachher, FAQ, Kontaktlinks, Leiste «Anrufen / Offerte»; Offertanfrage mit Leistung, «Portfolio besprechen», Pflichtfelder, Fehlermeldungen, bis fünf Fotos, Eingaben bleiben, Demo-Modus ohne Versand | erledigt | `tools/abnahme/wege.js`, `navigation.js`, `formular.js`; t31 mit nachgestellter Wix-Antwort (es geht nichts an Wix) |
+| 4 · Abnahme bei 360, 390, 768, 1440 px, Fälle A bis E, Messungen | erledigt in Chromium (Simulation), dazu WebKitGTK und Firefox ESR | `docs/scrollfahrt/abnahme/` |
+| 4 · echtes iPhone (Safari), echtes Android-Gerät (Chrome) | **offen** – in dieser Umgebung nicht möglich | — |
+| Abschluss: aktualisierte Vorschau und Bericht | erledigt | privater Vorschau-Link, dieser Bericht |
+
+Offen bleibt nur, was Sie braucht oder bewusst nicht angefasst wurde: die Prüfung auf echten Geräten, Ihre Freigabe für den
+Livegang (samt einer echten Testanfrage über Wix), der neue Clip Garten → Eingang (35 Higgsfield-Credits), Ihre Sichtabnahme
+der Abdunkelung auf dem Desktop, echte Referenzfotos (im Projekt liegen keine – `references.items` ist leer, der Abschnitt
+erscheint deshalb nicht) und die Punkte in Abschnitt 7.
+
+### Lange Laufzeit am 23./24.12.
+
+Es hing kein Prozess. Die Laufzeit kam von zwei vollständigen Schlussläufen nacheinander (Abnahme 72 Minuten, Gesamttest
+40 Minuten), die nach jeder kleinen Korrektur neu fällig geworden wären. Ab hier gilt: gezielte Läufe mit eigenem Zeitlimit,
+ein Gesamttest am Schluss, ebenfalls mit Zeitlimit. Protokolle: `docs/scrollfahrt/testlauf/`.
+
+### Gezielte Prüfungen am Endstand (je mit Zeitlimit, `docs/scrollfahrt/testlauf/gezielt.txt`)
+
+| Prüfung | Zeitlimit | Dauer | Ergebnis |
+|---|---|---|---|
+| Kopf und Menü bei 100–200 % Schrift (`kopf.js`) | 300 s | 132 s | 120 von 120 |
+| Formulare: Pflichtfelder, Fehler, Fotos, Demo-Modus (`formular.js`) | 200 s | 54 s | ohne Befund |
+| Navigation, Menü, Zurück (`navigation.js`) | 300 s | 109 s | ohne Befund |
+| Wege zur Anfrage (`wege.js`) | 400 s | 154 s | ohne Befund |
+| Verschiebung am Seitenanfang (`start-verschiebung.js`) | 150 s | 37 s | ohne Befund |
+| Menü und Markierung in Firefox ESR | 200 s | 30 s | 12 von 12 |
+| Menü und Markierung in WebKitGTK | 200 s | 30 s | 12 von 12 |
+| Fahrt und Wege in WebKitGTK (`engines.js`) | 300 s | 132 s | alle bestanden |
+| Fahrt und Wege in Firefox ESR (`engines.js`) | 300 s | 141 s | alle bestanden |
+| Alle Seiten × 5 Breiten: Konsole, Bilder, Links, Überlauf, axe (`site-audit.js`) | 540 s | 150 s | 0 Befunde (80 Ansichten, 2999 Links, 229 Bilder) |
+| Ladezeit und Bildzeiten der Fahrt (`fahrt-messung.js`, lokaler Server, ohne Drosselung) | 300 s | 43 s | Desktop: grösstes Bild nach 376 ms, Verschiebung 0,022, 2842 kB; Handy-Simulation: 192 ms, 0, 1556 kB; Bildabstand im Median 16,7 ms, keine lange Aufgabe |
+
+Kein Lauf hat sein Zeitlimit erreicht.
+
+### Gesamttest am Endstand
+
+`npm test` einmal, mit Zeitlimit 3000 s, am Stand a2ab668: **abgeschlossen nach 2197 s (36,6 Minuten)**, ohne Wiederholung.
+32 Prüfdateien, **963 Prüfungen bestanden, 1 fehlgeschlagen**: «Geometrie nicht pauschal erhöht: 502386 Eckpunkte» in t19.
+Das betrifft die 3D-Szene, die nicht Teil der Seite ist; der Fehlschlag bestand schon vor dem Auftrag, an der Szene wurde
+nichts geändert, und die Prüfung wurde nicht angepasst. Alle anderen 31 Dateien ohne Fehlschlag – unter anderem t38 51
+(Scrollfahrt), t40 83 (Handy-Fahrt), t22 20 (Handy), t7 68 und t9 18 (Seite, Bedienung), t31 17 (Formular mit nachgestellter
+Wix-Antwort), t39 13 (Referenzen), t36 13 und t35 22 (Bilder, Rundgang), t37 16 (Kennzeichnung), t33 48 (SEO-Seiten).
+Protokoll: `docs/scrollfahrt/testlauf/gesamtlauf-endstand.txt`.
+

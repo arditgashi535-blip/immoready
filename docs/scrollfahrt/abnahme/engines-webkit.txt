@@ -2,10 +2,10 @@
   Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
   ok   Seite lädt ohne Skriptfehler: Fenster 447×806, Darstellung scroll, Station aussen, Fehler: keine
   ok   Erste Bildfolge ist geladen und dekodiert: Teile 20 00 00 00 00 00 00 (2 = da), 26 Bilder geladen, 4 dekodiert, Verbindung 2
-  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.826, Bild 42 der Folge, Canvas 720×648, Helligkeitsspanne 213, Deckkraft 1; 253 Bilder, davon 103 mit Film, Rücksprünge 0
-  ok   Bild folgt der Scrollposition (wie unter dem Finger: unmittelbar): Rückstand p95 0 px (grösster 0 px, Grenze 4 px) · Bildabstand Median 9 / p95 16 / grösster 38 ms (ohne Grafikkarte gerechnet – nur Richtwert)
+  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.826, Bild 42 der Folge, Canvas 720×648, Helligkeitsspanne 213, Deckkraft 1; 263 Bilder, davon 105 mit Film, Rücksprünge 0
+  ok   Bild folgt der Scrollposition (wie unter dem Finger: unmittelbar): Rückstand p95 0 px (grösster 0 px, Grenze 4 px) · Bildabstand Median 9 / p95 15 / grösster 41 ms (ohne Grafikkarte gerechnet – nur Richtwert)
   ok   Umkehr mitten im Übergang: Lage 0.826 → 0.33, Rücksprünge 0, Rückstand p95 0 px
-  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 54, Helligkeitsspanne 198, 198 Bilder (149 mit Film), Rückstand p95 0 px, Bildabstand p95 17 ms
+  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 54, Helligkeitsspanne 198, 200 Bilder (151 mit Film), Rückstand p95 0 px, Bildabstand p95 17 ms
   ok   Zurück zum Eingang: Standbild der Station steht: Station eingang, Bild eingang-hoch.webp:960, Film sichtbar: false
   ok   Sprung Garten → Bad → sofort zurück: Garten steht: Station garten, Bild garten-hoch.webp:960, Rückstand 0
   ok   Alle acht Stationen: Bild, Text und Stationsleiste passen, Standbilder sind dekodiert: 01–08 in Ordnung, aktiver Knopf jeweils im Bild, keine Punkte ausserhalb der Bühne
@@ -26,10 +26,10 @@
   Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15
   ok   Seite lädt ohne Skriptfehler: Fenster 1440×862, Darstellung scroll, Station aussen, Fehler: keine
   ok   Erste Bildfolge ist geladen und dekodiert: Teile 22 20 00 00 00 00 00 (2 = da), 126 Bilder geladen, 8 dekodiert, Verbindung 2
-  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.825, Bild 42 der Folge, Canvas 1280×720, Helligkeitsspanne 221, Deckkraft 1; 69 Bilder, davon 31 mit Film, Rücksprünge 0
-  ok   Bild folgt der Scrollposition (wie mit dem Mausrad: kurz geglättet): Rückstand p95 12 px (grösster 12 px, Grenze 60 px) · Bildabstand Median 32 / p95 59 / grösster 62 ms (ohne Grafikkarte gerechnet – nur Richtwert)
-  ok   Umkehr mitten im Übergang: Lage 0.825 → 0.329, Rücksprünge 0, Rückstand p95 41 px
-  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 82, Helligkeitsspanne 205, 80 Bilder (52 mit Film), Rückstand p95 18 px, Bildabstand p95 57 ms
+  ok   Langsam in den ersten Übergang: Film liegt auf dem Canvas: Lage 0.825, Bild 42 der Folge, Canvas 1280×720, Helligkeitsspanne 221, Deckkraft 1; 78 Bilder, davon 33 mit Film, Rücksprünge 0
+  ok   Bild folgt der Scrollposition (wie mit dem Mausrad: kurz geglättet): Rückstand p95 12 px (grösster 12 px, Grenze 60 px) · Bildabstand Median 26 / p95 55 / grösster 61 ms (ohne Grafikkarte gerechnet – nur Richtwert)
+  ok   Umkehr mitten im Übergang: Lage 0.825 → 0.329, Rücksprünge 0, Rückstand p95 42 px
+  ok   Durch die Tür (Eingang → Treppenhaus): Film läuft, Text passt: Lage 4.572, Station treppenhaus, Bild 82, Helligkeitsspanne 205, 83 Bilder (53 mit Film), Rückstand p95 18 px, Bildabstand p95 55 ms
   ok   Zurück zum Eingang: Standbild der Station steht: Station eingang, Bild eingang.webp:1920, Film sichtbar: false
   ok   Sprung Garten → Bad → sofort zurück: Garten steht: Station garten, Bild garten.webp:1920, Rückstand 0
   ok   Alle acht Stationen: Bild, Text und Stationsleiste passen, Standbilder sind dekodiert: 01–08 in Ordnung, aktiver Knopf jeweils im Bild, keine Punkte ausserhalb der Bühne

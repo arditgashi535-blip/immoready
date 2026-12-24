@@ -41,7 +41,7 @@
   ok   Kontaktlinks: 16 Links · tel:+41786309333 · mailto:info@immoready.ch · Schreibweise 078 630 93 33 Anrufen | 078 630 93 33 | Telefon078 630 93 33+41 78 630 93 33 | +41 78 630 93 33
   ok   Kontaktleiste verdeckt am Seitenende nichts: #start frei · #leistungen frei · #sanitaer frei · #ueber frei · #kontakt frei · #offerte keine Leiste (Formularseite, so vorgesehen) · #impressum frei · #datenschutz frei
   ok   Kontaktleiste: Anrufen / Offerte: tel:+41786309333 · Seite offerte
-  ok   Tastaturweg #start: 115 Ziele, alle sichtbar und frei
+  ok   Tastaturweg #start: 113 Ziele, alle sichtbar und frei
   ok   Tastaturweg #offerte: 43 Ziele, alle sichtbar und frei
   ok   Tastaturweg #kontakt: 31 Ziele, alle sichtbar und frei
   ok   Tastaturweg #sanitaer: 38 Ziele, alle sichtbar und frei

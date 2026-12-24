@@ -1,0 +1,12 @@
+Gezielte Prüfungen am Stand a2ab668 (24.12.2026), je mit eigenem Zeitlimit
+kopf: abgeschlossen nach 132 s, Zeilen mit Befund: 0
+formular: abgeschlossen nach 54 s, Zeilen mit Befund: 0
+navigation: abgeschlossen nach 109 s, Zeilen mit Befund: 0
+start-verschiebung: abgeschlossen nach 37 s, Zeilen mit Befund: 0
+wege: abgeschlossen nach 154 s, Zeilen mit Befund: 0
+menue-firefox: abgeschlossen nach 30 s, Zeilen mit Befund: 0
+menue-webkit: abgeschlossen nach 30 s, Zeilen mit Befund: 0
+engines-webkit: abgeschlossen nach 132 s, Zeilen mit Befund: 0
+engines-firefox: abgeschlossen nach 141 s, Zeilen mit Befund: 0
+site-audit: abgeschlossen nach 150 s, Zeilen mit Befund: 0
+ladezeit-fahrt: abgeschlossen nach 43 s, Zeilen mit Befund: 0
