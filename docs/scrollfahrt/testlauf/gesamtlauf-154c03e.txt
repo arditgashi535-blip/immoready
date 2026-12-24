@@ -1,0 +1,43 @@
+Gesamtlauf npm test am Stand 154c03e (vor der Korrektur am Menü), 24.12.2026 – vollständig abgeschlossen
+
+> test
+> sh tests/run-all.sh
+
+test_rise 39/0
+test_sequenzen 4/0
+t38-scrollfahrt 51/0
+t40-handy-fahrt 80/0
+t39-referenz 13/0
+t37-team-kennzeichnung 16/0
+t36-canva-bilder 13/0
+t35-medienrundgang 22/0
+t7 67/1
+t9 18/0
+t21-fertigstellung 21/0
+t22-mobil 20/0
+t23-gmbh 25/0
+t24-inhalte 31/0
+t25-premium 25/0
+t26-videos 21/0
+t31-formular-wix 17/0
+t32-readyos 16/0
+t33-seo-seiten 48/0
+t15-velo 10/0
+t12 14/0
+t13-component 24/0
+t11 38/0
+t14-v13 28/0
+t16-v14 19/0
+t17-v15 18/0
+t18-v16 17/0
+t19-v17 81/1
+t20-v171 42/0
+t27-reise 23/0
+t28-realismus 51/0
+t29-buehne 47/0
+Fehlgeschlagen: 2
+exit 1
+
+Fehlschläge:
+FAIL Geometrie nicht pauschal erhöht: 502386 Eckpunkte (V16: 361 344, Grenze +25 %)
+FAIL Layoutverschiebung beim Laden < 0.05 (CLS 0.055)   [t7 – behoben in d78699a]

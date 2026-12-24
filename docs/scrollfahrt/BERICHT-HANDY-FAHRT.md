@@ -644,6 +644,13 @@ in beiden Engines; Bildabstand in WebKit im Median 13 ms (p95 27 ms), in Firefox
     am Kopf; die Grenze der Prüfung wurde nicht angefasst). Die fehlerhafte Fassung stand nur als Zwischenstand im
     Arbeitszweig (Commit 154c03e); der private Vorschau-Link wurde erst mit dem Endstand aktualisiert und hat sie nie
     gezeigt. Prüfung dazu neu in t40 (Block 18: Lage der Markierung einzeilig und umbrochen).
+    **Markierung folgt dem Menü (24.12.2026):** Beim Nachmessen fiel ein älterer Fehler auf: Die Markierung wurde nur
+    0,4 s nach dem Laden, beim Seitenwechsel und unter der Maus gesetzt. Traf die Schrift später ein (langsame
+    Verbindung), stand sie 18,5 px neben dem Menüpunkt und war 2,5 px zu breit, bis die Maus das Menü berührte; nach
+    einer Änderung der Schriftgrösse 79 px daneben; nach dem Drehen eines Tablets von hoch (Klappmenü) auf quer (Menü im
+    Kopf) fehlte sie ganz (Breite 0). Jetzt beobachtet die Seite Menü und Menüpunkte und setzt die Markierung nach, auch
+    wenn die Schrift fertig geladen ist (`src/p3g.html`). Nachher in allen vier Fällen 0 px Versatz, gleiche Breite, 4 px
+    unter dem Punkt (`docs/scrollfahrt/testlauf/menue-markierung.txt`); t40 prüft es (83 von 83).
 
 **Eingebetteter Rahmen**: kein Fehler gefunden. Die Seite läuft auch mit gesperrtem Speicher und, wenn die Bildfolgen nicht
 abrufbar sind, mit Standbild-Übergängen.

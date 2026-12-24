@@ -48,12 +48,20 @@
   var ind=document.createElement('span');ind.className='nav-ind';ind.setAttribute('aria-hidden','true');nav.appendChild(ind);
   /* Die Markierung sitzt 6 px unter dem Menü. Ist das Menü umbrochen (stark vergrösserte Schrift: zwei Zeilen), rückt sie unter
      die Zeile des Menüpunkts – sonst stand sie bei einem Punkt der ersten Zeile unter der zweiten. Einzeilig bleibt alles wie bisher. */
-  function to(a){if(!a){ind.style.opacity='0';return;}var nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect(),dy=nr.height>r.height*1.5?Math.round(r.bottom-nr.bottom):0;ind.style.opacity='1';ind.style.transform='translate('+(r.left-nr.left)+'px,'+dy+'px) scaleX('+(r.width/100)+')';}
+  var seen=false,last=null;
+  function to(a){seen=true;last=a||null;if(!a){ind.style.opacity='0';return;}var nr=nav.getBoundingClientRect(),r=a.getBoundingClientRect(),dy=nr.height>r.height*1.5?Math.round(r.bottom-nr.bottom):0;ind.style.opacity='1';ind.style.transform='translate('+(r.left-nr.left)+'px,'+dy+'px) scaleX('+(r.width/100)+')';}
   function cur(){return nav.querySelector('a[aria-current="page"]');}
   nav.addEventListener('pointerover',function(e){var a=e.target.closest('.nav>a,.nav>.dd>button');if(a)to(a);});
   nav.addEventListener('focusin',function(e){var a=e.target.closest('.nav>a,.nav>.dd>button');if(a)to(a);});
   nav.addEventListener('pointerleave',function(){to(cur());});
   window.addEventListener('hashchange',function(){setTimeout(function(){to(cur());},60);});
   setTimeout(function(){to(cur());},400);
+  /* Das Menü ändert sich auch ohne Eingabe: Die Schrift trifft erst nach dem ersten Setzen ein (langsame Verbindung – die
+     Markierung stand dann 18 px neben dem Menüpunkt, bis die Maus das Menü berührte), die Schriftgrösse oder die Fensterbreite
+     ändert sich, das Menü bricht um oder wird erst sichtbar (Tablet von hoch auf quer). Die Markierung folgt dann dem Punkt,
+     an dem sie steht. Ohne ResizeObserver (ältere Browser) bleibt es beim bisherigen Verhalten. */
+  function again(){if(seen)to(last&&nav.contains(last)?last:cur());}
+  if(window.ResizeObserver){var ro=new ResizeObserver(again);ro.observe(nav);[].forEach.call(nav.querySelectorAll('.nav>a,.nav>.dd>button'),function(e){ro.observe(e);});}
+  if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(function(){setTimeout(again,60);});
 })();
 

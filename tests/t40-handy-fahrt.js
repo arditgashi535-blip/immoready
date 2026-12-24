@@ -472,7 +472,19 @@ let URL = '';
         res.push(await p.evaluate(it => { const i = document.querySelector('.nav-ind'), r = i.getBoundingClientRect(); return { op: +getComputedStyle(i).opacity, dy: +(r.top - it.bot).toFixed(1), dx: Math.round(r.left - it.x), dw: Math.round(r.width - it.w) }; }, it)); }
       const rows = new Set(its.map(i => Math.round(i.top))).size;
       ok(res.length === 4 && rows === zeilen && res.every(r => r.op === 1 && r.dy >= 2 && r.dy <= 6 && Math.abs(r.dx) <= 1 && Math.abs(r.dw) <= 2),
-        `${w} px, Textgrösse ${fsz} %: Markierung unter dem Menüpunkt, auf den die Maus zeigt – Menü in ${rows} Zeile(n), Abstand zur Unterkante des Punkts ${res.map(r => r.dy).join(' / ')} px, gleiche Lage und Breite wie der Punkt`); await c.close(); } }
+        `${w} px, Textgrösse ${fsz} %: Markierung unter dem Menüpunkt, auf den die Maus zeigt – Menü in ${rows} Zeile(n), Abstand zur Unterkante des Punkts ${res.map(r => r.dy).join(' / ')} px, gleiche Lage und Breite wie der Punkt`); await c.close(); }
+    /* Die Markierung folgt dem Menü, wenn es sich ohne Eingabe ändert (Schrift trifft spät ein, Schriftgrösse, Umbruch, Fensterbreite):
+       Vorher wurde sie nur beim Laden, beim Seitenwechsel und unter der Maus gesetzt – nach spät eintreffender Schrift stand sie
+       18 px neben dem Menüpunkt, nach einer Grössenänderung 79 px. */
+    { const c = await L.ctx(b, 1280, 800, false), p = await c.newPage(); p.on('pageerror', e => ERR.push(e.message));
+      await p.goto(URL + '#kontakt', { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
+      const mk = () => p.evaluate(() => { const i = document.querySelector('.nav-ind'), r = i.getBoundingClientRect(), a = document.querySelector('.nav a[aria-current="page"]'), q = a.getBoundingClientRect(); return { op: +getComputedStyle(i).opacity, dx: +(r.left - q.left).toFixed(1), dw: +(r.width - q.width).toFixed(1), dy: +(r.top - q.bottom).toFixed(1), w: Math.round(q.width), rows: new Set([...document.querySelectorAll('.nav>a,.nav>.dd>button')].map(e => Math.round(e.getBoundingClientRect().top))).size }; });
+      const good = m => m.op === 1 && Math.abs(m.dx) <= 1 && Math.abs(m.dw) <= 2 && m.dy >= 2 && m.dy <= 6;
+      const m0 = await mk(); await p.evaluate(() => { document.documentElement.style.fontSize = '125%'; }); await p.waitForTimeout(900); const m1 = await mk();
+      await p.evaluate(() => { document.documentElement.style.fontSize = '200%'; }); await p.setViewportSize({ width: 1024, height: 800 }); await p.waitForTimeout(900); const m2 = await mk();
+      await p.evaluate(() => { document.documentElement.style.fontSize = ''; }); await p.setViewportSize({ width: 1280, height: 800 }); await p.waitForTimeout(900); const m3 = await mk();
+      ok(good(m0) && good(m1) && good(m2) && good(m3) && m1.w > m0.w && m2.rows === 2 && m3.rows === 1,
+        `Markierung folgt dem Menü ohne Eingabe (Seite «Kontakt», 1280 px): nach dem Laden ${m0.dx}/${m0.dw} px neben dem Punkt, Schrift 125 % ${m1.dx}/${m1.dw} px, 200 % bei 1024 px (Menü in ${m2.rows} Zeilen) ${m2.dx}/${m2.dw} px, zurück ${m3.dx}/${m3.dw} px (Lage/Breite gegen den Menüpunkt)`); await c.close(); } }
 
   /* 19 Lesbarkeit der Beschriftung über dem Bild (Desktop, Tablet quer). Vorher stand die Schrift direkt auf dem Bild, nur
         mit dem Verlauf von unten: Überzeile und dünner Titel lagen je nach Station vor hellem Himmel oder heller Wand

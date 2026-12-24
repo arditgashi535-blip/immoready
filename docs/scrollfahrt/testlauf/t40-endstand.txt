@@ -1,0 +1,86 @@
+PASS Stationsleiste: acht Stationen in der Reihenfolge 01 Gebäude · 02 Garten · 03 Eingang · 04 Treppenhaus · 05 Wohnung · 06 Bad · 07 Technikraum · 08 Vermittlung, Nummer je Eintrag aus dem Zähler (Gebäude, Garten, Eingang, Treppenhaus, Wohnung, Bad, Technikraum, Vermittlung)
+PASS «Was an den Stationen anfällt»: Nummer, Name und Sprungziel stimmen mit der Fahrt überein – Station 02 · Garten → 2 | Station 04 · Treppenhaus → 4 | Station 05 · Wohnung → 5 | Station 06 · Bad → 6
+PASS solange der Rundgang im Bild ist: kein Video weiter unten geladen (auch kein Standbild der Einblicke), keines spielt
+PASS Handy: es spielt immer nur ein Einblick-Clip – von Hand gestartet «wohnung», danach nur «sanitaer» (in allen Stichproben höchstens 1 gleichzeitig)
+PASS «Im Rundgang ansehen» am Sanitärclip öffnet direkt Station 06 Bad: Bild, Text und Stationsanzeige passen, Bühne unter dem Kopf (79 px), Fokus auf dem Stationsknopf, Clip unten angehalten
+PASS Bildfolge Eingang → Treppenhaus hängt: mitten im Übergang stehen Standbilder (eingang-tuer-hoch.webp), kein Film, Text und Stationsanzeige passen (eingang)
+PASS hängender Abruf wird nach rund 15 s abgebrochen und neu versucht: Folge nach 24 s da (2 Abrufe), der Film blendet an derselben Stelle ein – Station eingang, Lage unverändert (4.450 → 4.450)
+PASS Handy gedreht an der Station Wohnung: hochkant wohnung-hoch.webp:960, quer wohnung.webp:1920 (static), wieder hochkant wohnung-hoch.webp:960; Station, Text und Anzeige bleiben Wohnung
+PASS Bildformate ohne Umschalten im selben Element: zweites Bild je Station einmal angelegt (9 → 13 Bildelemente, nach vier weiteren Drehungen 13), keine Bilddatei doppelt geladen
+PASS Tablet 768×1024 dreimal gedreht: Fahrt steht weiter an der Station (x 7.249 → 7.246); mitten im Übergang nach zwei Drehungen x 7.846 → 7.845
+PASS unterhalb der Fahrt lesen (Ablauf), dreimal drehen: die Stelle bleibt im Bild (Bezugstext bei 140 px, danach 131 / 131 / 131 px)
+PASS «Tour überspringen» mitten in der Gleitfahrt (Seite schon bei 137 px): «Acht Leistungen. Ein Partner.» nach 143 ms im Bild, die Fahrt ist beendet (Seite steht bei 7674 px)
+PASS zweiter Tipp auf «Tour überspringen» (Sprungziel steht schon in der Adresse) führt wieder sofort hin (67 ms)
+PASS niedrige Fenster: «Tour überspringen», Weiter/Zurück, Knöpfe der Station und die aktive Station der Leiste liegen ganz im Bild – 1024×500 Station 01: ok · 1024×500 Station 05: ok · 720×540 Station 01: ok · 720×540 Station 05: ok
+PASS Fotos im Offertformular: HEIC und PNG angenommen, PDF abgelehnt («plan.pdf ist kein JPG-, PNG- oder HEIC-Bild.», bleibt stehen), 10,5 MB abgelehnt, höchstens fünf (5); übrige Eingaben bleiben erhalten
+PASS Datensparmodus: keine Bildfolge geladen (0 Abrufe), der Übergang zeigt Standbilder (eingang-tuer-hoch.webp), Stationen, Text und Sprünge funktionieren (Bad 06 erreicht)
+PASS Datensparmodus: Einblicke starten nicht von selbst (kein Video geladen, Standbild und Abspielknopf stehen), von Hand lässt sich der Clip starten
+PASS langsame Verbindung (3G): nur der erste Teil der Bildfolgen wird geladen (2 Dateien, kein zweiter Teil), der Film läuft damit schon; Text und Stationsanzeige passen
+PASS 360 px: Übersicht → Leistung → zurück: wieder an derselben Stelle (1371 → 1371 px), Fokus auf der benutzten Karte (#aufbereitung); die Leistungsseite begann oben (0)
+PASS 360 px: Leistungsseite unten → Offerte → zurück: dieselbe Stelle (3690 → 3690 px), Fokus auf dem benutzten Knopf; vor: Offerte wieder bei 380 px, Leistung aufbereitung gewählt
+PASS 360 px: Knopf oben auf der Leistungsseite → Offerte → zurück: 76 → 76 px; ein neuer Aufruf der Übersicht beginnt oben (0 px), nicht an der früher gemerkten Stelle
+PASS 390 px: Übersicht → Leistung → zurück: wieder an derselben Stelle (1201 → 1201 px), Fokus auf der benutzten Karte (#aufbereitung); die Leistungsseite begann oben (0)
+PASS 390 px: Leistungsseite unten → Offerte → zurück: dieselbe Stelle (3514 → 3514 px), Fokus auf dem benutzten Knopf; vor: Offerte wieder bei 380 px, Leistung aufbereitung gewählt
+PASS 390 px: Knopf oben auf der Leistungsseite → Offerte → zurück: 0 → 0 px; ein neuer Aufruf der Übersicht beginnt oben (0 px), nicht an der früher gemerkten Stelle
+PASS 1440 px: Übersicht → Leistung → zurück: wieder an derselben Stelle (899 → 899 px), Fokus auf der benutzten Karte (#aufbereitung); die Leistungsseite begann oben (0)
+PASS 1440 px: Leistungsseite unten → Offerte → zurück: dieselbe Stelle (2697 → 2697 px), Fokus auf dem benutzten Knopf; vor: Offerte wieder bei 380 px, Leistung aufbereitung gewählt
+PASS 1440 px: Knopf oben auf der Leistungsseite → Offerte → zurück: 40 → 40 px; ein neuer Aufruf der Übersicht beginnt oben (0 px), nicht an der früher gemerkten Stelle
+PASS 390 px, «Bewegung reduzieren»: Clip startet nicht von selbst (0), von Hand ja («sanitaer»); «Im Rundgang ansehen» zeigt Station 06 Bad in der ruhigen Darstellung (bad, Bild bad-hoch.webp:960, Bühne bei 105 px, Kopf bis 105 px, Fokus auf dem Stationsknopf: true), danach spielt kein Clip mehr (0)
+PASS 390 px, «Bewegung reduzieren»: «Tour überspringen» führt direkt zu «Acht Leistungen. Ein Partner.» (Überschrift bei 215 px, Kopf bis 79 px)
+PASS 1440 px, «Bewegung reduzieren»: Clip startet nicht von selbst (0), von Hand ja («sanitaer»); «Im Rundgang ansehen» zeigt Station 06 Bad in der ruhigen Darstellung (bad, Bild bad.webp:1920, Bühne bei 133 px, Kopf bis 133 px, Fokus auf dem Stationsknopf: true), danach spielt kein Clip mehr (0)
+PASS 1440 px, «Bewegung reduzieren»: «Tour überspringen» führt direkt zu «Acht Leistungen. Ein Partner.» (Überschrift bei 302 px, Kopf bis 97 px)
+PASS 440×900 px: aktive Station bleibt nach jedem Drehen ganz in der Stationsleiste (15 Zustände: Stationen 06, 08, 01 je hoch – quer – hoch – quer – hoch)
+PASS 390×844 px: aktive Station bleibt nach jedem Drehen ganz in der Stationsleiste (15 Zustände: Stationen 06, 08, 01 je hoch – quer – hoch – quer – hoch)
+PASS Überschriften trennen nur an festgelegten Stellen: 73 Überschriften auf sechs Seiten mit «hyphens: manual»; weiche Trennstelle im Titel «Technischer Gebäude·unterhalt und Facility Manage·ment.»
+PASS 768×1024 px: aktive Station bleibt nach jedem Drehen ganz in der Stationsleiste (15 Zustände: Stationen 06, 08, 01 je hoch – quer – hoch – quer – hoch)
+PASS 390 px, Vorher-Nachher-Regler mit dem Finger: waagrecht gezogen ab 12 % der Breite 50 → 78 (Linie bei 280 von 358 px, Seite steht); senkrecht gewischt: Seite scrollt 190 px, Regler bleibt bei 78
+PASS 1440 px, Vorher-Nachher-Regler: Maus drückt bei 20 % → 20, zieht bis 70 % → 70 (Linie 1 px neben dem Zeiger, Bild unter der Maus 477 px breit); Pfeiltasten → 65
+PASS 320 px, normale Schrift: 5 Seiten ohne Überbreite, keine Überschrift mit Notfall-Trennung (0/0/0/0/0; nach der Rückkehr von 200 %: 0), Sprunglink ausserhalb des Bilds
+PASS 320 px, Textgrösse 200 %: 5 Seiten ohne Überbreite (320/320/320/320/320 px), kein Überschriftenwort ragt über seine Spalte, Notfall-Trennung an 15/8/2/1/1 Überschriften, Sprunglink bleibt ausserhalb (Unterkante -16/-16/-16/-16/-16 px)
+PASS 320 px, Textgrösse 200 %: Sprunglink mit Fokus ganz im Bild (oben 12 px, 12–308 px, 129 px hoch)
+PASS 360 × 740, normale Schrift: Fahrt scrollgesteuert, weder knapp noch frei, Bedienzeile und Knöpfe an 4 Stationen im Bild 
+PASS 360 × 740, Textgrösse 130 %: Fahrt bleibt scrollgesteuert in der knappen Darstellung (ohne Beschreibung und Überzeile, Bild 203 px), «Zurück», «Weiter», «Tour überspringen» und die Knöpfe an 4 Stationen ganz im Bild, kein Wort zerteilt 
+PASS 360 × 740, Textgrösse 200 %: ruhige Darstellung mit freier Höhe (mt-static mt-flow), Station 03 bleibt, Text vollständig, nichts von der Bühne abgeschnitten, kein Wort zerteilt 
+PASS 360 × 740, Textgrösse 200 %: «Tour überspringen» frei über der Kontaktleiste erreichbar (370–414 px, Leiste ab 682), «Weiter» wechselt auf Station 04
+PASS 360 × 740, zurück auf normale Schrift: Fahrt wieder scrollgesteuert an derselben Station (06 Bad), Beschriftung und Stationsleiste stimmen überein
+PASS 390 × 844, Textgrösse 115% von Anfang an (Seitenanfang, Kopf noch hoch, y 0): Fahrt scrollgesteuert, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 375 × 667, Textgrösse 130% von Anfang an (Seitenanfang, Kopf noch hoch, y 0): Fahrt scrollgesteuert (knapp), Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 412 × 915, Textgrösse 200% von Anfang an (Seitenanfang, Kopf noch hoch, y 0): Fahrt scrollgesteuert (knapp), Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 320 × 568, Textgrösse 130% von Anfang an (Seitenanfang, Kopf noch hoch, y 0): ruhige Darstellung mit freier Höhe, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 360 × 640, Textgrösse 130% von Anfang an (Seitenanfang, Kopf noch hoch, y 0): ruhige Darstellung mit freier Höhe, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 375 × 553, normale Schrift von Anfang an (Seitenanfang, Kopf noch hoch, y 0): Fahrt scrollgesteuert, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 390 × 540, normale Schrift von Anfang an (Seitenanfang, Kopf noch hoch, y 0): Fahrt scrollgesteuert (knapp), Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 390 × 500, normale Schrift von Anfang an (Seitenanfang, Kopf noch hoch, y 0): ruhige Darstellung mit freier Höhe, Bedienzeile und Knöpfe im Bild bzw. vollständig, keine Überbreite 
+PASS 375 × 553, «Bewegung reduzieren»: ruhige Darstellung, Bedienzeile am Seitenanfang frei über der Kontaktleiste (8.3 px Abstand, vorher 46 px dahinter), Bild 96 px, «Weiter» wechselt auf Station 02
+PASS 390 × 844, «Bewegung reduzieren»: ruhige Darstellung, Bedienzeile am Seitenanfang frei über der Kontaktleiste (10 px Abstand, vorher 46 px dahinter), Bild 273 px, «Weiter» wechselt auf Station 02
+PASS 740 × 500, «Bewegung reduzieren»: ruhige Darstellung, Bedienzeile am Seitenanfang frei über der Kontaktleiste (10 px Abstand, vorher 46 px dahinter), Bild 387 px, «Weiter» wechselt auf Station 02
+PASS 667 × 375 (Handy quer): Bühne so hoch wie ihr Inhalt (572 px, Bild 292 px), nichts abgeschnitten, Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen, «Weiter» wechselt auf Station 02 
+PASS 844 × 390 (Handy quer): Bühne so hoch wie ihr Inhalt (642 px, Bild 369 px), nichts abgeschnitten, Stationsleiste, Titel, Knöpfe und Bedienzeile lassen sich ins Bild holen, «Weiter» wechselt auf Station 02 
+PASS 390 × 844 an Station 05 → quer → hochkant: quer bleibt Station 05 (Titel und «Tour überspringen» erreichbar, nichts abgeschnitten), zurück hochkant wieder scrollgesteuert an Station 05
+PASS 375 × 553, Vorschau mit Hinweisband (78 px): Bedienzeile am Seitenanfang frei über der Kontaktleiste (7.8 px Abstand), das Bild gibt den Platz ab (18 px, nach dem Band 120 px)
+PASS 320 × 568, Vorschau mit Hinweisband (78 px): Bedienzeile am Seitenanfang frei über der Kontaktleiste (9.6 px Abstand), das Bild gibt den Platz ab (18 px, nach dem Band 122 px)
+PASS 375 × 553, Vorschau mit Hinweisband (78 px), «Bewegung reduzieren»: Bedienzeile am Seitenanfang frei über der Kontaktleiste (7.8 px Abstand), das Bild gibt den Platz ab (18 px)
+PASS Stylesheet: keine Rückfallzeile vor einer Angabe mit var() (dort wirkungslos), keine Höhe mit «svh» und var() in einer Angabe; --vh100 ist 100vh und nur mit @supports 100svh 
+PASS 390 × 844, Einheit «svh» unbekannt (nachgestellt): Bühne 709 px wie mit «svh» (709 px), Bild 284 px, Bedienzeile frei – Höhe über --vh100 = 100vh
+PASS 1440 × 900, Einheit «svh» unbekannt (nachgestellt): Bühne 803 px wie mit «svh» (803 px), Bild 803 px, Bedienzeile frei – Höhe über --vh100 = 100vh
+PASS 981 px, normale Schrift: Desktop-Menü in einer Zeile (1), Kopf 133 px wie bisher, nichts überdeckt ; Aufklappmenü ganz im Fenster (bis 467 von 800 px) und ohne eigenes Scrollen (0 px)
+PASS 1440 px, normale Schrift: Desktop-Menü in einer Zeile (1), Kopf 133 px wie bisher, nichts überdeckt ; Aufklappmenü ganz im Fenster (bis 467 von 800 px) und ohne eigenes Scrollen (0 px)
+PASS 981 px, Textgrösse 150 %: Logo, alle vier Menüpunkte und «Offerte anfragen» überdecken sich nicht (Menü in 2 Zeilen, Kopf 154 px), Seite nicht breiter als das Fenster 
+PASS 1024 px, Textgrösse 200 %: Logo, alle vier Menüpunkte und «Offerte anfragen» überdecken sich nicht (Menü in 2 Zeilen, Kopf 178 px), Seite nicht breiter als das Fenster 
+PASS 1200 px, Textgrösse 200 %: Logo, alle vier Menüpunkte und «Offerte anfragen» überdecken sich nicht (Menü in 2 Zeilen, Kopf 178 px), Seite nicht breiter als das Fenster 
+PASS 1440 px, Textgrösse 200 %: Logo, alle vier Menüpunkte und «Offerte anfragen» überdecken sich nicht (Menü in 2 Zeilen, Kopf 178 px), Seite nicht breiter als das Fenster 
+PASS 1024 px, Textgrösse 200 %, kompakter Kopf nach dem Scrollen: beide Menüzeilen ganz im sichtbaren Teil (oberster Text bei 17 px), nichts überdeckt 
+PASS 1024 px, Textgrösse 200 %, Aufklappmenü «Leistungen»: endet im Fenster (740 von 800 px), liegt über der zweiten Menüzeile, scrollt in sich (433 px), der letzte der 9 Einträge lässt sich ins Bild holen (Seite bleibt bei y 0) und öffnet #leistungen
+PASS 1280 px, Textgrösse 100 %: Markierung unter dem Menüpunkt, auf den die Maus zeigt – Menü in 1 Zeile(n), Abstand zur Unterkante des Punkts 4 / 4 / 4 / 4 px, gleiche Lage und Breite wie der Punkt
+PASS 1024 px, Textgrösse 200 %: Markierung unter dem Menüpunkt, auf den die Maus zeigt – Menü in 2 Zeile(n), Abstand zur Unterkante des Punkts 3.6 / 3.6 / 4 / 4 px, gleiche Lage und Breite wie der Punkt
+PASS Markierung folgt dem Menü ohne Eingabe (Seite «Kontakt», 1280 px): nach dem Laden 0/0 px neben dem Punkt, Schrift 125 % 0/0 px, 200 % bei 1024 px (Menü in 2 Zeilen) 0/0 px, zurück 0/0 px (Lage/Breite gegen den Menüpunkt)
+PASS 1280 × 720, Textgrösse 100 % (Fahrt): Abdunkelung hinter dem Textblock, Kontrast an der hellsten Stelle über alle 8 Stationen mindestens Überzeile 4.05 : 1 (Station 08, verlangt 3) · Titel 5.80 : 1 (Station 05, verlangt 4) · Text 7.38 : 1 (Station 03, verlangt 4.5); Punkte im Bild liegen darüber (14 von 14 mit und ohne Abdunkelung gleich hell)
+PASS 1024 × 768, Textgrösse 100 % (Fahrt): Abdunkelung hinter dem Textblock, Kontrast an der hellsten Stelle über alle 8 Stationen mindestens Überzeile 4.52 : 1 (Station 08, verlangt 3) · Titel 6.06 : 1 (Station 05, verlangt 4) · Text 7.77 : 1 (Station 01, verlangt 4.5); Punkte im Bild liegen darüber (14 von 14 mit und ohne Abdunkelung gleich hell)
+PASS 1280 × 720, Textgrösse 200 % (frei): Abdunkelung hinter dem Textblock, Kontrast an der hellsten Stelle über alle 8 Stationen mindestens Überzeile 3.35 : 1 (Station 07, verlangt 3) · Titel 4.47 : 1 (Station 07, verlangt 4) · Text 4.20 : 1 (Station 05, verlangt 4); Punkte im Bild liegen darüber (10 von 10 mit und ohne Abdunkelung gleich hell)
+PASS 1440 × 900, Textgrösse 200 % (knapp): Abdunkelung hinter dem Textblock, Kontrast an der hellsten Stelle über alle 8 Stationen mindestens Titel 4.41 : 1 (Station 08, verlangt 4); Punkte im Bild liegen darüber (13 von 13 mit und ohne Abdunkelung gleich hell)
+PASS 390 × 844 (Handy): Text steht unter dem Bild auf dunklem Grund – keine Abdunkelung am Textblock
+PASS 768 × 1024 (Tablet hochkant): Text steht unter dem Bild auf dunklem Grund – keine Abdunkelung am Textblock
+PASS keine JS-Fehler 
+
+t40: 83/83 bestanden
+exit 0

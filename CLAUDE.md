@@ -307,6 +307,9 @@ und der Kopf 133 px hoch. Der Abstand ist ein **Aussenabstand, kein Innenabstand
 wie seine Zeilen (44 px) – daran hängt die wandernde Markierung unter dem Menüpunkt (`.nav-ind`, `bottom:-6px`; mit
 Innenabstand sass sie 18 px zu tief), und der Browser zählt den Kasten bei Verschiebungen mit (t7: Verschiebungswert beim
 Laden der 3D-Fassung 0,050 → 0,055). Im umbrochenen Menü rückt die Markierung unter die Zeile des Punkts (`to()` in `p3g`).
+Sie folgt dem Menü auch ohne Eingabe (`again()`: `ResizeObserver` auf Menü und Menüpunkten, dazu `document.fonts.ready`) –
+vorher wurde sie nur beim Laden, beim Seitenwechsel und unter der Maus gesetzt und stand nach spät eintreffender Schrift
+18 px neben dem Punkt, nach dem Drehen eines Tablets von hoch auf quer fehlte sie (Messung: `docs/scrollfahrt/testlauf/menue-markierung.txt`).
 Vorher lief «Kontakt» ab 150 % Schrift unter den Knopf «Offerte anfragen». Das Aufklappmenü
 `.dd-panel` liegt über der zweiten Menüzeile (`z-index:5`), ist nie höher als der Platz unter dem Kopf
 (`max-height: calc(var(--vh100) − var(--hdrh) + 18px)`) und scrollt dann in sich – es steht mit dem Kopf, die Seite kann es

@@ -1,0 +1,15 @@
+Menü-Markierung (.nav-ind) – Lage gegen den aktiven Menüpunkt «Kontakt», 1280 px (dx = waagrechter Versatz, dw = Breitenunterschied, dy = Abstand unter dem Punkt, in px)
+
+== vorher (Stand 154c03e)
+(a) Schrift 1,5 s verzögert (1 Schriftabrufe): nach 0,7 s {"op":"1","dx":0,"dw":0,"dy":22,"w":82,"fam":0} · nach 4 s {"op":"1","dx":18.5,"dw":2.5,"dy":22,"w":79,"fam":1}
+(b) Schrift bei offener Seite auf 125 %: vorher {"op":"1","dx":0,"dw":0,"dy":22,"w":79,"fam":1} · nachher {"op":"1","dx":-79.3,"dw":-13.9,"dy":22,"w":93,"fam":1}
+(c) dazu 200 % und Fenster 1024 px (Menü bricht um): {"op":"1","dx":5.5,"dw":-55.5,"dy":22,"w":135,"fam":1}
+Tablet 768 hoch -> 1024 quer:
+{"navSichtbar":"flex","op":"1","markeBreite":0,"punktBreite":79,"dx":-415.8,"dy":22}
+
+== nachher (Endstand)
+(a) Schrift 1,5 s verzögert (1 Schriftabrufe): nach 0,7 s {"op":"1","dx":0,"dw":0,"dy":4,"w":82,"fam":0} · nach 4 s {"op":"1","dx":0,"dw":0,"dy":4,"w":79,"fam":1}
+(b) Schrift bei offener Seite auf 125 %: vorher {"op":"1","dx":0,"dw":0,"dy":4,"w":79,"fam":1} · nachher {"op":"1","dx":0,"dw":0,"dy":4,"w":93,"fam":1}
+(c) dazu 200 % und Fenster 1024 px (Menü bricht um): {"op":"1","dx":0,"dw":0,"dy":4,"w":135,"fam":1}
+Tablet 768 hoch -> 1024 quer:
+{"navSichtbar":"flex","op":"1","markeBreite":79.4,"punktBreite":79,"dx":0,"dy":4}
