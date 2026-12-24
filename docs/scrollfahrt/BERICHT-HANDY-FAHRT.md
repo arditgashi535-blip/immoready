@@ -738,3 +738,9 @@ nichts geändert, und die Prüfung wurde nicht angepasst. Alle anderen 31 Dateie
 Wix-Antwort), t39 13 (Referenzen), t36 13 und t35 22 (Bilder, Rundgang), t37 16 (Kennzeichnung), t33 48 (SEO-Seiten).
 Protokoll: `docs/scrollfahrt/testlauf/gesamtlauf-endstand.txt`.
 
+### Vorschau
+
+Der private Vorschau-Link ist am 24.12.2026 auf diesen Stand aktualisiert (Stylesheet und Skript; Startseite, Bilder und
+Bildfolgen sind unverändert). Nichts ist veröffentlicht: Domain, Wix und die Live-Seite wurden nicht angefasst, die
+Formulare der Vorschau laufen im Demo-Modus, es ging keine Anfrage und keine E-Mail hinaus.
+
